@@ -50,3 +50,7 @@ idx["baked"] = {"by": "pipeline/pointcloud/bl_light.py (Blender Geometry Nodes R
                 "date": time.strftime("%Y-%m-%d %H:%M")}
 json.dump(idx, open(os.path.join(L["PCD"], "index.json"), "w"), separators=(",", ":"))
 print(f"[Punktwolke] fertig in {round((time.time() - t0) / 60, 1)} min", flush=True)
+# Atmosphäre-Modus (web/js/atmo.js): Licht-Kanäle t_*.lk + kanaele.json neu (Kacheln werden nur gelesen, ~10 min).
+# Überspringen mit "-- --ohne-kanaele"; einzeln nachholen: blender -b --factory-startup -P pipeline/pointcloud/bl_kanaele.py
+if "--ohne-kanaele" not in argv and os.path.exists(os.path.join(HERE, "bl_kanaele.py")):
+    load("bl_kanaele.py")

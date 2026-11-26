@@ -27899,15 +27899,6 @@
 "instances": 25
 },
 {
-"id": "ID_76a128e6-97fc-314e-ba0f-ce49a5604c19",
-"kind": "canopy",
-"street": null,
-"number": null,
-"tile": "bldg_1_-3",
-"tris": 370,
-"instances": 0
-},
-{
 "id": "ID_d47ea884-277b-340a-b1aa-c7d76d77b6a9",
 "kind": "shed",
 "street": null,
@@ -28113,15 +28104,6 @@
 "instances": 0
 },
 {
-"id": "ID_cef3e985-1045-3c22-b5da-cc26518df2b0",
-"kind": "canopy",
-"street": null,
-"number": null,
-"tile": "bldg_1_-3",
-"tris": 350,
-"instances": 0
-},
-{
 "id": "ID_73a09e5b-49f0-332c-9244-29e20305daff",
 "kind": "canopy",
 "street": null,
@@ -28198,15 +28180,6 @@
 "tile": "bldg_-1_-7",
 "tris": 2143,
 "instances": 280
-},
-{
-"id": "ID_600d13f4-70bf-3db0-a69f-4b9255a48bd2",
-"kind": "canopy",
-"street": null,
-"number": null,
-"tile": "bldg_1_-3",
-"tris": 350,
-"instances": 0
 },
 {
 "id": "ID_0ea5df03-f593-3a6a-884b-9b7180880f7d",
@@ -28730,70 +28703,6 @@
 "tile": "bldg_-2_-9",
 "tris": 637,
 "instances": 30
-},
-{
-"id": "ID_08ef696a-0853-3b40-9c85-316ded9957e1",
-"kind": "nachkrieg",
-"street": null,
-"number": null,
-"storeys": 4,
-"storey_h": 3.66,
-"gf_h": 4.17,
-"height": 15.7,
-"retail_walls": 2,
-"openings": 183,
-"pitched": true,
-"wall_mat": "plaster",
-"shops": [
-{
-"id": "osm-w346586277",
-"name": "Espresso House",
-"kind": "cafe",
-"p": [
-117.64,
--1.29,
--237.17
-],
-"n": [
--0.604,
-0.797
-],
-"sign": "fascia_panel"
-},
-{
-"id": "osm-n339037317",
-"name": "Avis",
-"kind": "office",
-"p": [
-91.86,
--1.31,
--256.68
-],
-"n": [
--0.603,
-0.797
-],
-"sign": "fascia_panel"
-},
-{
-"id": "osm-w346586276",
-"name": "DB Reisezentrum",
-"kind": "office",
-"p": [
-95.29,
--1.29,
--254.09
-],
-"n": [
--0.603,
-0.797
-],
-"sign": "light_box"
-}
-],
-"tile": "bldg_1_-3",
-"tris": 16751,
-"instances": 710
 },
 {
 "id": "ID_ba9404fc-7608-30b2-a833-d9651902cec5",
@@ -36337,23 +36246,6 @@
 "instances": 160
 },
 {
-"id": "ID_16759a91-7ea1-319a-834e-72125fd92ac5",
-"kind": "nachkrieg",
-"street": "Ernst-August-Platz",
-"number": "1",
-"storeys": 4,
-"storey_h": 5.08,
-"gf_h": 4.0,
-"height": 19.8,
-"retail_walls": 3,
-"openings": 226,
-"pitched": true,
-"wall_mat": "panel",
-"tile": "bldg_1_-3",
-"tris": 26442,
-"instances": 905
-},
-{
 "id": "ID_c52aaf7a-0ada-3d9b-badc-bdb7c1e6adc4",
 "kind": "nachkrieg",
 "street": "Ferdinandstraße",
@@ -39781,5 +39673,32 @@
 "tile": "bldg_-4_2",
 "tris": 5239,
 "instances": 84
+},
+{
+"id": "ID_76a128e6-97fc-314e-ba0f-ce49a5604c19",
+"kind": "canopy",
+"street": null,
+"number": null,
+"tile": "bldg_1_-3",
+"tris": 370,
+"instances": 0
+},
+{
+"id": "ID_cef3e985-1045-3c22-b5da-cc26518df2b0",
+"kind": "canopy",
+"street": null,
+"number": null,
+"tile": "bldg_1_-3",
+"tris": 350,
+"instances": 0
+},
+{
+"id": "ID_600d13f4-70bf-3db0-a69f-4b9255a48bd2",
+"kind": "canopy",
+"street": null,
+"number": null,
+"tile": "bldg_1_-3",
+"tris": 350,
+"instances": 0
 }
 ]

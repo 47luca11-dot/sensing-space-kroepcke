@@ -1,0 +1,40 @@
+00:01.843  blend            | Read blend: "C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\data\kroepcke_cycles\kroepcke_bake.blend"
+00:03.812  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[nah] 17:24:46 Cycles GPU OPTIX
+bake_nah:142: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+17:24:47 | INFO: Data are loaded, start creating Blender stuff
+17:24:47 | INFO: Blender create Mesh node var0_mittel_laub
+17:24:47 | INFO: Blender create Mesh node var0_mittel_rinde
+17:24:48 | INFO: Blender create Mesh node var0_nah_laub
+17:24:49 | INFO: Blender create Mesh node var0_nah_rinde
+17:24:49 | INFO: Blender create Mesh node var0_nah_zweig
+17:24:49 | INFO: Blender create Mesh node var0_weit_laub
+17:24:49 | INFO: Blender create Mesh node var0_weit_rinde
+17:24:49 | INFO: Blender create Mesh node var1_mittel_laub
+17:24:49 | INFO: Blender create Mesh node var1_mittel_rinde
+17:24:49 | INFO: Blender create Mesh node var1_nah_laub
+17:24:50 | INFO: Blender create Mesh node var1_nah_rinde
+17:24:51 | INFO: Blender create Mesh node var1_nah_zweig
+17:24:51 | INFO: Blender create Mesh node var1_weit_laub
+17:24:51 | INFO: Blender create Mesh node var1_weit_rinde
+17:24:51 | INFO: Blender create Mesh node var2_mittel_laub
+17:24:51 | INFO: Blender create Mesh node var2_mittel_rinde
+17:24:51 | INFO: Blender create Mesh node var2_nah_laub
+17:24:52 | INFO: Blender create Mesh node var2_nah_rinde
+17:24:52 | INFO: Blender create Mesh node var2_weit_laub
+17:24:52 | INFO: Blender create Mesh node var2_weit_rinde
+17:24:52 | INFO: glTF import finished in 4.69s
+[nah] 17:24:52   Bäume (nah): 71 Bäume, 202 Teile
+PBR: 83 Materialien ersetzt: AR_Dachziegel->clay_roof_tiles_02, AR_Schiefer->roof_slates_02, AR_Zink->metal_plate_02, Cafe_Dach_Bitumen->bitumen, Cafe_Edelstahl->metal_plate_02, Cafe_Granit->granite_tile_03, Cafe_Holz->weathered_planks, Cafe_Kupfer_Falz->metal_plate_02, Cafe_Kupfer_Patina->metal_plate_02, Cafe_Stahl_Deckleiste->metal_plate_02, Cafe_Stahl_Dunkel->metal_plate_02, Granit_Stufe->granite_tile_03, Ground asphalt 3019aa0c->asphalt_02, Ground asphalt 5cceef0e->asphalt_02, Ground asphalt 61feabfb->asphalt_02, Ground colour #3C3D3F->concrete_wall_008, Ground colour #5B6671->concrete_wall_008, Ground colour #9C978F->concrete_wall_008, Ground colour #9C9D9C->concrete_wall_008, Ground colour #B3AA98->concrete_wall_008, Ground plain ab6ad4c1->concrete_wall_008, Ground plain aee9afcd->concrete_wall_008, Ground setts 39b1f728->cobblestone_floor_03, Ground setts 84d7cf54->cobblestone_floor_03, Ground setts b698f512->cobblestone_floor_03, Ground setts e5a0df7b->cobblestone_floor_03, Ground slabs 3b6841b3->granite_tile, Ground slabs 9cf4e093->granite_tile, Ground slabs b23c554f->granite_tile, Ground slabs f833e41b->granite_tile, Gusseisen_Dunkel->metal_plate_02, Gusseisen_Gruen->metal_plate_02, Holz_Pflanzkuebel->weathered_planks, KC Granite->granite_tile_03, KC Gravel->gravel_floor_02, KC Pavers->pavement_04, KC Roof Membrane->bitumen, KC Steel->metal_plate_02, KC Steel Dark->metal_plate_02, KC_Platz_Granit->granite_tile, Roof Bitumen R2 v3 relief->bitumen, Roof Copper R2 v4 relief->metal_plate_02, Roof Gravel R2 v3 relief->gravel_floor_02, Roof Membrane R2 v3 relief->bitumen, Stahl_verzinkt->metal_plate_02, asphalt->asphalt_02, asphalt2->asphalt_04, bin_grey->metal_plate_02, bldg_brick->red_brick, bldg_metal->metal_plate_02, bldg_panel->concrete_wall_008, bldg_plaster->plastered_wall_04, bldg_roof_gravel->gravel_floor_02, bldg_roof_membrane->bitumen, bldg_roof_metal->metal_plate_02, bldg_roof_slate->roof_slates_02, bldg_roof_tile->clay_roof_tiles_02, bldg_stone->sandstone_blocks_08, bldg_trim->plastered_wall, concrete->concrete_wall_008, concrete_panel->concrete_wall_008, d_ground_slabs_3b6841b3->granite_tile, d_ground_slabs_f833e41b->granite_tile, granite->granite_tile, granite_dark->granite_tile_03, granite_step->granite_tile_03, kerb->granite_tile_03, paint_dark->metal_plate_02, paint_green->metal_plate_02, paint_grey->metal_plate_02, pavers->pavement_04, setts_arc->patterned_cobblestone, setts_road->cobblestone_floor_03, setts_small->cobblestone_floor_03, slabs_ped->concrete_pavement_02, slats->weathered_planks, slats_dark->weathered_planks, stainless->metal_plate_02, steel->metal_plate_02, steel_dark->metal_plate_02, stone_light->granite_tile_03, wallstone->granite_tile, wood->weathered_planks
+[nah] 17:24:56   PBR für den Bake: materialien_blender.apply (relief=True)
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\referenz_render.py:25: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("REF_Himmel"); w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
+00:58.218  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\screenshots_2026-11-23\wegA_blender_cafe.jpg'
+[nah] 17:25:41 Referenz cafe: 45s
+01:43.953  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\screenshots_2026-11-23\wegA_blender_kroepcke_n.jpg'
+[nah] 17:26:27 Referenz kroepcke_n: 46s
+03:00.468  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\screenshots_2026-11-23\wegA_blender_bahnhofstr.jpg'
+[nah] 17:27:43 Referenz bahnhofstr: 77s
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

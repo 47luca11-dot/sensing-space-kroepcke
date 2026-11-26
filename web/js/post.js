@@ -3,8 +3,8 @@
 // gelegentliche Störstreifen, feine Zeilen), senkrechte Lichtschlieren, Vignette.
 // Ablauf: begin() -> alle Durchgänge rendern in rtMain (linear, HalfFloat) -> end() setzt das Bild auf den Canvas.
 import * as THREE from 'three';
+import { QUAD_VERT, HASH_GLSL } from './glsl.js';
 
-const VERT = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
 
 const BLUR = /* glsl */`
 varying vec2 vUv; uniform sampler2D tSrc; uniform vec2 uDir; uniform float uGain;
@@ -19,15 +19,15 @@ const COMPOSITE = /* glsl */`
 varying vec2 vUv;
 uniform sampler2D tBase, tGlow1, tGlow2;
 uniform vec2 uRes; uniform float uTime, uGlow, uNoise, uStreak;
-float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+${HASH_GLSL}
 float luma(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
 void main(){
   vec2 uv = vUv;
   float tf = floor(uTime * 14.0);
   // Störstreifen: selten einzelne waagerechte Bänder kurz versetzen
   float band = floor(uv.y * 70.0);
-  float glitch = step(0.992, hash(vec2(band, tf))) * uNoise;
-  uv.x += glitch * (hash(vec2(band + 3.0, tf)) - 0.5) * 0.02;
+  float glitch = step(0.992, h2(vec2(band, tf))) * uNoise;
+  uv.x += glitch * (h2(vec2(band + 3.0, tf)) - 0.5) * 0.02;
   vec3 c = texture2D(tBase, uv).rgb;
   if (glitch > 0.0) c = vec3(texture2D(tBase, uv + vec2(0.003, 0.0)).r, c.g, texture2D(tBase, uv - vec2(0.003, 0.0)).b);
   // Glühen
@@ -37,14 +37,14 @@ void main(){
   if (uStreak > 0.0) {
     float s = 0.0;
     for (int k = 1; k <= 6; k++) s += luma(texture2D(tGlow1, vUv + vec2(0.0, float(k) * 0.012)).rgb) * (1.0 - float(k) / 7.0);
-    float col = hash(vec2(floor(vUv.x * uRes.x / 2.0), 5.0));
+    float col = h2(vec2(floor(vUv.x * uRes.x / 2.0), 5.0));
     c += vec3(0.85, 0.9, 1.0) * s * 0.10 * uStreak * smoothstep(0.55, 1.0, col);
   }
   // digitales Rauschen: Korn (stärker in hellen Bereichen), aufblitzende Pixel, feine Zeilen
   vec2 px = floor(vUv * uRes);
-  float n = hash(px + fract(uTime * 37.0) * vec2(113.0, 71.0)) - 0.5;
+  float n = h2(px + fract(uTime * 37.0) * vec2(113.0, 71.0)) - 0.5;
   c += n * uNoise * (0.025 + 0.22 * luma(c));
-  float spark = step(0.99935, hash(px * 0.5 + vec2(tf * 17.31, tf * 11.73)));
+  float spark = step(0.99935, h2(px * 0.5 + vec2(tf * 17.31, tf * 11.73)));
   c += spark * vec3(0.5) * uNoise;
   c *= 1.0 - 0.035 * uNoise * step(0.5, fract(px.y * 0.5));
   // Vignette
@@ -63,9 +63,9 @@ export class PostFX {
     this.rtA = new THREE.WebGLRenderTarget(2, 2, small); this.rtB = new THREE.WebGLRenderTarget(2, 2, small);
     this.rtC = new THREE.WebGLRenderTarget(1, 1, small); this.rtD = new THREE.WebGLRenderTarget(1, 1, small);
     this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    this.blur = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: BLUR, depthTest: false, depthWrite: false, toneMapped: false,
+    this.blur = new THREE.ShaderMaterial({ vertexShader: QUAD_VERT, fragmentShader: BLUR, depthTest: false, depthWrite: false, toneMapped: false,
       uniforms: { tSrc: { value: null }, uDir: { value: new THREE.Vector2() }, uGain: { value: 1 } } });
-    this.comp = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: COMPOSITE, depthTest: false, depthWrite: false, toneMapped: false,
+    this.comp = new THREE.ShaderMaterial({ vertexShader: QUAD_VERT, fragmentShader: COMPOSITE, depthTest: false, depthWrite: false, toneMapped: false,
       uniforms: { tBase: { value: this.rtMain.texture }, tGlow1: { value: this.rtB.texture }, tGlow2: { value: this.rtD.texture },
         uRes: { value: new THREE.Vector2(1, 1) }, uTime: { value: 0 }, uGlow: { value: 1 }, uNoise: { value: 1 }, uStreak: { value: 1 } } });
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.blur); this.quad.frustumCulled = false;

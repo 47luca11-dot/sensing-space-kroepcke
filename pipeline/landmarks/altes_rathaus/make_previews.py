@@ -4,7 +4,7 @@ Wartet, bis >= 5 GB RAM frei sind (je 60 s), startet Blender, beendet es nach de
 import sys, os, subprocess, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = "C:/Users/luca/Documents/Sensing Space/Claude Code/output/hannover"
-BL = "C:/Program Files/Blender Foundation/Blender 5.0/blender.exe"
+BL = "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
 args = sys.argv[1:]
 shots = args[0] if args else 'all'
 prefix = next((a.split('=', 1)[1] for a in args if a.startswith('--prefix=')), ROOT + '/blender/previews/lm_altes_rathaus_')

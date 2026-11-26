@@ -1,0 +1,17 @@
+{
+ "quelle": "pipeline/scans/kiosk_innen/neu_lidar/einbau.py (LiDAR-Splat-Scan 23.11.2026, nur Verkaufsraum)",
+ "punkte": 1680326,
+ "hell": 0.22,
+ "bbox": [
+  [
+   -444.010009765625,
+   -2.0299999713897705,
+   347.57000732421875
+  ],
+  [
+   -435.0799865722656,
+   1.3700000047683716,
+   357.489990234375
+  ]
+ ]
+}

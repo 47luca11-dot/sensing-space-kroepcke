@@ -4,7 +4,7 @@ set -euo pipefail
 H="C:/Users/luca/Documents/Sensing Space/Claude Code/output/hannover"
 HERE="$H/pipeline/landmarks/kroepcke_center"
 PY="C:/Users/luca/AppData/Local/Temp/claude/86a9b6371061b51e/b8a76d7d-27b8-490e-b6de-334a309ea42a/scratchpad/work/.venv/Scripts/python.exe"
-BL="C:/Program Files/Blender Foundation/Blender 5.0/blender.exe"
+BL="C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
 BUILD="$HERE/build"; TEX="$H/data/landmarks_raw/tex"
 RAW="$H/data/landmarks_raw/kroepcke_center.glb"
 WEB="$H/web/assets/city/landmarks/kroepcke_center.glb"

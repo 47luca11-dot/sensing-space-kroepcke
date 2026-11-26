@@ -135,8 +135,11 @@ def mat(name, hexcol, rough=0.8, metal=0.0, emis=None, estr=0.0, img=None, alpha
     m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree; bs = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    # wiederverwendetes Material (z. B. aus einer Prüfszene mit Emission-Vorschau) zurücksetzen: nur BSDF -> Ausgang
     for n in list(nt.nodes):
-        if n.type == "TEX_IMAGE": nt.nodes.remove(n)
+        if n.type not in ("BSDF_PRINCIPLED", "OUTPUT_MATERIAL") or (n.type == "BSDF_PRINCIPLED" and n != bs): nt.nodes.remove(n)
+    out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"), None) or nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(bs.outputs[0], out.inputs["Surface"])
     if img is not None:
         tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = img
         nt.links.new(tx.outputs["Color"], bs.inputs["Base Color"])
@@ -159,7 +162,7 @@ M = dict(
     fairy="GF_Lichterkette", wire="GF_Kabel", steel="GF_Gelaender_Stahl", statue="GF_Figur_Bronze", plinth="GF_Sockel_Stein",
     red="GF_Stuhl_Rot", blue="GF_Stuhl_Blau", black="GF_Moebel_Schwarz", wood="GF_Holz", shade="GF_Lampenschirm",
     crate="GF_Kiste_Schwarz", fridge="GF_Kuehlschrank_Licht", roof="GF_Dach_Kies", coping="GF_Abdeckung", slab="GF_Deckenrand",
-    paving="GF_Pflaster_Nische",
+    paving="GF_Pflaster_Nische", innen="GF_Innenwand_Kiosk",
 )
 def make_materials():
     # Klinker nach Google Earth: warmes Ocker-Braun (dunkler als vorher), Bänder etwas dunkler
@@ -195,23 +198,74 @@ def make_materials():
     mat(M["roof"], "#7b7871", rough=0.95)
     mat(M["coping"], "#5b4c3c", rough=0.5, metal=0.5)
     mat(M["slab"], "#5f4d3a", rough=0.6, metal=0.4)
+    mat(M["innen"], "#cfc6b6", rough=0.9)          # Innenflächen des ausgehöhlten EG (hinter dünnen Stellen der Scan-Wände)
     mat(M["paving"], "#8e8a83", rough=0.9)
 
 # ------------------------------------------------------------------ Bauteile
-NICHE = (1.25, 4.35, -2.2)     # Kiosk-Nische: u0, u1, Rückwand n
+NICHE = (1.25, 3.2, -2.2)      # Kiosk-Nische: u0, u1, Rückwand n (Street View 2026-11-23: schmal, rechts Blechornament, Logo daneben)
 BAL = (11.75, None, -1.1)      # Balkonachse OG: u0, (bis LE-0.05), Vorderkante Rückwand n
+# Innenraum (Scan, pipeline/scans/kiosk_innen): Rahmen K (x entlang Fassade nach Norden, y ins Haus) -> u = x + 1.14, n = -2.2 - y
+# (0,85 m weiter nördlich als in spiel_transformation_agent.json: sonst ragte die Südwestecke des Verkaufsraums durch die Südfassade).
+# Im EG ist der Baukörper dort ausgehöhlt (bis YF + 3.30, damit die gescannten Decken sichtbar bleiben):
+#   A = Verkaufsraum (K x 0..4,82, y 0..6,40), B = Lager/WC/Werkstatt dahinter (K x 2,0..7,06, y 6,58..15,41).
+INNEN_A = (1.09, 6.01, -8.65)          # u0, u1, hintere Kante n (vorn = Nischen-Rückwand NICHE[2])
+INNEN_B = (3.04, 8.25, -17.66)         # u0, u1, hintere Kante n (vorn = INNEN_A[2])
+INNEN_H = 3.30
+
+INNEN_JSON = os.path.join(ROOT, "pipeline", "scans", "kiosk_innen", "puzzle", "innen_grundriss.json")
+
+def _prism_obj(name, poly2, y0, y1):
+    if _ccw(poly2): poly2 = poly2[::-1]
+    n = len(poly2); v = [(p[0], -p[1], y0) for p in poly2] + [(p[0], -p[1], y1) for p in poly2]   # Blender: (x, -z, y)
+    f = [list(range(n - 1, -1, -1)), list(range(n, 2 * n))] + [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)]
+    me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.validate(); me.update()
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob); return ob
+
+def eg_ausgehoehlt(ring2, innen2, extra=()):
+    """EG-Prisma (BASE..YF+INNEN_H) minus Innenraum-Prisma (YF-0.02..YF+INNEN_H+0.1); Ergebnis in den Klinker-Sammler"""
+    eg = _prism_obj("_GF_EG", ring2, BASE, YF + INNEN_H)
+    cut = _prism_obj("_GF_Innen", [tuple(p) for p in innen2], YF - 0.02, YF + INNEN_H + 0.1)
+    m = eg.modifiers.new("aus", "BOOLEAN"); m.operation = "DIFFERENCE"; m.solver = "EXACT"; m.object = cut
+    weg = [cut]
+    for i, (poly, h) in enumerate(extra):                    # Einbuchtungen der Südfassade
+        c2 = _prism_obj(f"_GF_Bucht{i}", poly, YF - 0.3, YF + h); weg.append(c2)
+        mm = eg.modifiers.new(f"b{i}", "BOOLEAN"); mm.operation = "DIFFERENCE"; mm.solver = "EXACT"; mm.object = c2
+    dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(eg.evaluated_get(dg))
+    verts = [(v.co.x, v.co.z, -v.co.y) for v in me.vertices]; faces = [list(p.vertices) for p in me.polygons]
+    # Flächen des Hohlraums (Boden, Wände, Decke des Ladens) hell verputzt statt Klinker, Rest Klinker
+    poly = [tuple(p) for p in innen2]
+    def _innen(f):
+        cx = sum(verts[i][0] for i in f) / len(f); cy = sum(verts[i][1] for i in f) / len(f); cz = sum(verts[i][2] for i in f) / len(f)
+        if not (YF - 0.03 <= cy <= YF + INNEN_H + 0.11): return False
+        ins = False; d2 = 1e9
+        for k in range(len(poly)):
+            (ax, az), (bx, bz) = poly[k - 1], poly[k]
+            if (az > cz) != (bz > cz) and cx < (bx - ax) * (cz - az) / (bz - az) + ax: ins = not ins
+            dx, dz = bx - ax, bz - az; s = max(0.0, min(1.0, ((cx - ax) * dx + (cz - az) * dz) / (dx * dx + dz * dz or 1)))
+            d2 = min(d2, (cx - ax - s * dx) ** 2 + (cz - az - s * dz) ** 2)
+        return ins or d2 < 0.02 ** 2
+    fi = [f for f in faces if _innen(f)]; fa = [f for f in faces if not _innen(f)]
+    add_poly_faces(M["brick"], verts, fa); add_poly_faces(M["innen"], verts, fi)
+    for o in [eg] + weg: bpy.data.objects.remove(o, do_unlink=True)
+    bpy.data.meshes.remove(me)
 
 def build_mass():
     west = [(-446.38, 359.33), (-446.76, 359.57), (-449.61, 361.34), (-451.63, 358.17), (-454.87, 353.09),
             (-454.94, 352.99), (-451.98, 351.11), (-451.82, 351.00), (-452.75, 349.30), (-442.04, 342.49)]
     C0 = tuple(P0 + B * nE + B * nS)                  # zurückgesetzte Ecke
     u0b, nbb = BAL[0], BAL[2] - 0.5
-    east_gf = [E(LE, B), E(NICHE[1], B), E(NICHE[1], NICHE[2]), E(NICHE[0], NICHE[2]), E(NICHE[0], B)]
+    nb = NICHE[2]
+    east_gf = [E(LE, B), E(NICHE[1], B), E(NICHE[1], nb), E(NICHE[0], nb), E(NICHE[0], B)]   # Nische
     east_og = [E(LE, B), E(LE - 0.05, B), E(LE - 0.05, nbb), E(u0b, nbb), E(u0b, B)]
     def ring(east):          # Ecke -> Südkante -> West/Nord (LoD2) -> Ostkante (Nord -> Süd)
         return [C0, S(LS, B), tuple(PS)] + west + [tuple(PN)] + east
-    prism(M["brick"], ring(east_gf), BASE, YF + 2.95)
-    prism(M["brick"], ring([E(LE, B)]), YF + 2.95, YB)            # Sturzzone: Ostkante gerade
+    if os.path.exists(INNEN_JSON):     # EG-Baukörper minus Kiosk-Innenraum (Grundriss aus den Scans, exakter Boolean)
+        buchten = [([S(s0, mh), S(s1, mh), S(s1, 0.5), S(s0, 0.5)], hh) for (s0, s1, mh, hh) in SUED_BUCHTEN if mh < B]
+        eg_ausgehoehlt(ring(east_gf), json.load(open(INNEN_JSON))["polygon"], buchten)
+    else:
+        prism(M["brick"], ring(east_gf), BASE, YF + INNEN_H)
+    prism(M["brick"], ring([E(LE, B)]), YF + INNEN_H, YB)         # Sturzzone: Ostkante gerade
     prism(M["brick"], ring(east_og), YB, TOP - PARA)
     prism(M["roof"], ring(east_og), TOP - PARA, TOP - PARA + 0.04)
 
@@ -263,34 +317,35 @@ def east_facade():
     fbox(M["band"], E, 0.0, 11.75, 0.30, 0.44, YB - 0.10, YB + 0.06)          # EG-Gesims (Haken der Lichterkette)
     # --- Nische
     fbox(M["soffit"], E, u_n0, u_n1, nb, 0.35, YF + 2.93, YF + 2.95)
-    fbox(M["paving"], E, u_n0, u_n1, nb, 0.35, YF - 0.25, YF + 0.005)                    # Nischenboden (Gelände hat hier ein Loch)
+    fbox(M["paving"], E, u_n0, u_n1, nb, 0.0, YF - 0.6, YF + 0.005)                    # Nischenboden (Gelände hat hier ein Loch)
     for uu in (u_n0 + 0.55, (u_n0 + u_n1) / 2, u_n1 - 0.55):
         fcyl(M["light"], E, uu, -0.6, 0.07, YF + 2.915, YF + 2.93, seg=12)
-    du0, du1 = u_n0 + 1.35, u_n1 - 0.12                                     # Glastür + Seitenteil
+    du0, du1 = u_n0 + 0.20, u_n1 - 0.10                                     # Glastür (Seitenteil + offener Flügel)
     for a, b, y0, y1 in ((du0, du1, YF, YF + 0.06), (du0, du1, YF + 2.38, YF + 2.45)):
         fbox(M["door"], E, a, b, nb, nb + 0.07, y0, y1)
     for uu in (du0, du0 + 0.55, du1 - 0.06):
         fbox(M["door"], E, uu, uu + 0.06, nb, nb + 0.07, YF + 0.06, YF + 2.38)
-    fbox(M["glass"], E, du0 + 0.06, du1 - 0.06, nb + 0.035, nb + 0.045, YF + 0.06, YF + 2.38)
-    fbox(M["dark"], E, du0 + 0.06, du1 - 0.06, nb + 0.005, nb + 0.012, YF + 0.06, YF + 2.38)
-    fbox(M["fridge"], E, du1 - 0.7, du1 - 0.12, nb + 0.012, nb + 0.018, YF + 0.1, YF + 1.9)    # Lichtschein Kühlschrank
-    fbox(M["door"], E, du0 + 0.62, du0 + 0.66, nb + 0.07, nb + 0.12, YF + 0.9, YF + 1.3)        # Griffstange
-    wu0, wu1 = u_n0 + 0.2, u_n0 + 1.2                                         # Fenster mit Kreidetafel
-    for a, b, y0, y1 in ((wu0, wu0 + 0.06, YF + 0.35, YF + 2.45), (wu1 - 0.06, wu1, YF + 0.35, YF + 2.45),
-                         (wu0, wu1, YF + 0.35, YF + 0.41), (wu0, wu1, YF + 2.39, YF + 2.45)):
-        fbox(M["door"], E, a, b, nb, nb + 0.07, y0, y1)
-    fbox(M["board"], E, wu0 + 0.06, wu1 - 0.06, nb + 0.005, nb + 0.012, YF + 0.41, YF + 2.39)
-    fbox(M["glass"], E, wu0 + 0.06, wu1 - 0.06, nb + 0.035, nb + 0.045, YF + 0.41, YF + 2.39)
-    for k in range(7):
-        y = YF + 0.75 + k * 0.2; w = 0.2 + 0.3 * ((k * 37) % 5) / 5
-        fbox(M["chalk"], E, wu0 + 0.15, wu0 + 0.15 + w, nb + 0.012, nb + 0.016, y, y + 0.035)
-    fbox(M["canopy"], E, du0 - 0.2, u_n1, nb, nb + 0.38, YF + 2.45, YF + 2.82)              # Blechkasten über der Tür
-    for uu in (du0 + 0.25, du1 - 0.3):
-        fcyl(M["light"], E, uu, nb + 0.2, 0.05, YF + 2.44, YF + 2.45, seg=10)
+    fbox(M["glass"], E, du0 + 0.06, du0 + 0.55, nb + 0.035, nb + 0.045, YF + 0.06, YF + 2.38)   # festes Seitenteil
+    # Türflügel (an der Südseite angeschlagen) steht offen nach innen an der Gangwand -> Durchgang nach Norden in den Laden frei
+    lw = du1 - 0.06 - (du0 + 0.61); h0 = du0 + 0.61
+    for a, b, y0, y1 in ((-lw, 0.0, YF + 0.02, YF + 0.08), (-lw, 0.0, YF + 2.32, YF + 2.38)):
+        fbox(M["door"], E, h0, h0 + 0.06, nb + a, nb + b, y0, y1)
+    for a in (-lw, -0.06):
+        fbox(M["door"], E, h0, h0 + 0.06, nb + a, nb + a + 0.06, YF + 0.08, YF + 2.32)
+    fbox(M["glass"], E, h0 + 0.025, h0 + 0.035, nb - lw + 0.06, nb - 0.06, YF + 0.08, YF + 2.32)
+    fbox(M["door"], E, h0 + 0.06, h0 + 0.10, nb - lw + 0.08, nb - lw + 0.12, YF + 0.9, YF + 1.3)  # Griffstange
+    fbox(M["door"], E, du0, du1, nb, nb + 0.07, YF + 2.45, YF + 2.93)                         # Sturzblende über der Tür
+    # gefaltetes Blechornament oben an der rechten Nischenkante (zwei geknickte Dreiecksbleche, ragt etwas vor)
+    for y0, y1, n0, n1 in ((YF + 2.40, YF + 2.93, -0.25, 0.42), (YF + 2.52, YF + 2.80, 0.05, 0.62)):
+        uu0, uu1 = u_n1 - 0.55, u_n1 + 0.02
+        v = [(*[E(uu1, n0)[0]], y1, E(uu1, n0)[1]), (E(uu0, n0)[0], y1, E(uu0, n0)[1]), (E(uu1, n0)[0], y0, E(uu1, n0)[1]),
+             (E(uu1, n1)[0], y1, E(uu1, n1)[1]), (E(uu0, n1)[0], (y0 + y1) / 2, E(uu0, n1)[1]), (E(uu1, n1)[0], y0, E(uu1, n1)[1])]
+        add_poly_faces(M["canopy"], v, [[0, 1, 2], [3, 5, 4], [0, 3, 4, 1], [1, 4, 5, 2], [2, 5, 3, 0]])
+    # Logo „Gottfried's Kiosk“ auf dem Eckblock rechts der Nische
+    fbox(M["logo"], E, u_n1 + 0.30, u_n1 + 1.95, 0.35, 0.38, YF + 2.0, YF + 2.75)
+    logo_text(u_n1 + 0.30, u_n1 + 1.95, 0.38, YF + 2.0)
     # --- Logo-Pfeiler unter Erker A
     fbox(M["brick"], E, 5.4, 7.6, B, 0.2, BASE, YB)
-    fbox(M["logo"], E, 5.55, 7.4, 0.2, 0.24, YF + 2.2, YF + 2.95)
-    logo_text(5.55, 7.4, 0.24, YF + 2.2)
     # --- Erker A (3-teilig), Pilaster, Erker B (4-teilig) mit Schaufenster im EG
     bronze_bay(E, 5.4, 7.6, 0.12, (5.78, 7.22), 3)
     for u0, u1 in ((7.6, 8.4), (11.05, 11.75)):
@@ -354,24 +409,53 @@ def logo_text(u0, u1, n, y0):
     text_mesh("KIOSK", r"C:\Windows\Fonts\arialbd.ttf", 0.10, um + 0.3, y0 + 0.18)
     text_mesh("im Leibnizhaus", r"C:\Windows\Fonts\segoesc.ttf", 0.055, um + 0.3, y0 + 0.08)
 
+# Einbuchtungen im EG der Südfassade (S-Rahmen: s entlang Fassade, m nach außen): (s0, s1, m_hinten, Höhe) – auch aus dem Baukörper geschnitten
+SUED_BUCHTEN = [(0.85, 2.8, -0.4, 2.75), (3.4, 4.7, -0.75, 2.9), (6.4, 10.75, -1.15, 2.9)]
+
+def bank(F, s0, s1, m0, m1):
+    fbox(M["wood"], F, s0, s1, m0, m1, YF + 0.42, YF + 0.47)
+    for ss in (s0 + 0.07, s1 - 0.07):
+        fbox(M["steel"], F, ss - 0.03, ss + 0.03, m0 + 0.04, m1 - 0.04, YF, YF + 0.42)
+
 def south_facade():
-    # EG: geschlossene Ecke, Hauseingang (Rücksprung 0,4), Pfeiler mit Satteldach-Abdeckung + Bank, Wand mit Fenstern
-    fbox(M["brick"], S, -0.35, 2.4, B, 0.2, BASE, YB)
-    door = (2.55, 3.35, YF, YF + 2.35)
-    wall_holes(M["brick"], S, 2.4, 3.5, B, 0.2, BASE, YB, [door])
-    window(S, door[0], door[1], door[2], door[3], 0.2, lights=1, recess=0.4, depth=0.26)
-    fbox(M["brick"], S, 3.5, 4.5, B, 0.42, BASE, YF + 3.05)
-    fbox(M["brick"], S, 3.5, 4.5, B, 0.2, YF + 3.05, YB)
-    a0, a1, a2, a3 = S(3.45, -0.02), S(4.55, -0.02), S(4.55, 0.47), S(3.45, 0.47)
-    m0, m1 = S(4.0, -0.02), S(4.0, 0.47)
-    yb, yt = YF + 3.05, YF + 3.38
+    # EG nach Street View (2026-11-23), von der Ecke nach Westen:
+    #  Eckblock: Eckpfeiler, blinde Einbuchtung (0,6 tief, Ziegel-Rückwand, Sturz mit Rollschicht), schmaler Pfeiler
+    #  Glastür „KIOSK" 0,95 zurückgesetzt unter Erker 1 · Pfeiler mit abgetrepptem Ziegelmuster + Satteldach-Abdeckung
+    #  tiefe Einbuchtung (1,35) unter Mittelpfeiler + Erker 2: Schaufenster über die ganze Breite, Bank davor · Wand mit Hauseingang
+    fbox(M["brick"], S, -0.35, 0.85, B, 0.2, BASE, YB)
+    for (s0, s1, mh, hh) in SUED_BUCHTEN:
+        if mh > B: fbox(M["brick"], S, s0, s1, B, mh, BASE, YF + hh)                 # Rückwand (tiefere Buchten: aus dem Baukörper geschnitten)
+        fbox(M["brick"], S, s0, s1, mh, 0.2, YF + hh, YB)                              # Sturz
+        fbox(M["band"], S, s0 - 0.02, s1 + 0.02, 0.2, 0.23, YF + hh, YF + hh + 0.12)   # Rollschicht am Sturz
+        fbox(M["soffit"], S, s0, s1, mh, 0.2, YF + hh - 0.02, YF + hh)
+        fbox(M["paving"], S, s0, s1, mh, 0.0, YF - 0.6, YF + 0.005)
+    fbox(M["brick"], S, 2.8, 3.4, B, 0.2, BASE, YB)
+    # Glastür „KIOSK" (Kreideschrift auf dem Glas) in der zweiten Bucht
+    s0, s1, mh, hh = SUED_BUCHTEN[1]
+    window(S, s0 + 0.1, s1 - 0.1, YF, YF + 2.6, mh, lights=2, recess=0.02, depth=0.3)
+    for k, w in enumerate((0.55, 0.42, 0.6, 0.38)):
+        fbox(M["chalk"], S, s0 + 0.3, s0 + 0.3 + w, mh + 0.005, mh + 0.01, YF + 1.6 - k * 0.22, YF + 1.64 - k * 0.22)
+    # Pfeiler mit abgetrepptem Ziegelmuster (Relief) und Satteldach-Abdeckung
+    fbox(M["brick"], S, 4.7, 6.4, B, 0.42, BASE, YF + 3.05)
+    fbox(M["brick"], S, 4.7, 6.4, B, 0.2, YF + 3.05, YB)
+    for k in range(6):                                                                 # Stufenrelief: je Stufe 1 Ziegel vor
+        w = 0.25 + 0.12 * k
+        fbox(M["band"], S, 5.55 - w / 2, 5.55 + w / 2, 0.42, 0.45, YF + 1.2 + k * 0.28, YF + 1.27 + k * 0.28)
+        fbox(M["band"], S, 5.55 - 0.05, 5.55 + 0.05, 0.42, 0.45, YF + 0.5 + k * 0.12, YF + 0.56 + k * 0.12)
+    a0, a1, a2, a3 = S(4.65, -0.02), S(6.45, -0.02), S(6.45, 0.47), S(4.65, 0.47)
+    m0, m1 = S(5.55, -0.02), S(5.55, 0.47)
+    yb, yt = YF + 3.05, YF + 3.45
     v = [(a0[0], yb, a0[1]), (a1[0], yb, a1[1]), (a2[0], yb, a2[1]), (a3[0], yb, a3[1]), (m0[0], yt, m0[1]), (m1[0], yt, m1[1])]
     add_poly_faces(M["band"], v, [[3, 2, 1, 0], [0, 4, 5, 3], [1, 2, 5, 4], [0, 1, 4], [3, 5, 2]])
-    fbox(M["wood"], S, 2.55, 3.4, 0.28, 0.68, YF + 0.42, YF + 0.47)
-    for uu in (2.62, 3.33):
-        fbox(M["steel"], S, uu - 0.03, uu + 0.03, 0.32, 0.64, YF, YF + 0.42)
-    gfw = [(uu, uu + 1.4, YF + 0.9, YF + 2.6) for uu in (5.6, 8.1, 10.6, 13.1)]
-    wall_holes(M["brick"], S, 4.5, LS, B, 0.1, BASE, YB, gfw)
+    # tiefe Bucht: Schaufenster + Bank
+    s0, s1, mh, hh = SUED_BUCHTEN[2]
+    window(S, s0 + 0.1, s1 - 0.1, YF + 0.35, YF + 2.75, mh, lights=4, recess=0.02, transom=YF + 2.3, depth=0.3)
+    bank(S, s0 + 0.4, s0 + 2.0, mh + 0.25, mh + 0.65); bank(S, s1 - 2.0, s1 - 0.4, mh + 0.25, mh + 0.65)
+    fbox(M["brick"], S, 10.75, 11.0, B, 0.2, BASE, YB)
+    # Westteil: Wand mit Hauseingang (0,4 zurück) und zwei Fenstern
+    door = (11.7, 12.6, YF, YF + 2.35); gfw = [(13.0, LS - 0.3, YF + 0.9, YF + 2.6)]
+    wall_holes(M["brick"], S, 11.0, LS, B, 0.1, BASE, YB, [door] + gfw)
+    window(S, door[0], door[1], door[2], door[3], 0.1, lights=1, recess=0.4, depth=0.26)
     for h in gfw: window(S, h[0], h[1], h[2], h[3], 0.1, lights=2, recess=0.14)
     fbox(M["band"], S, -0.35, LS, 0.08, 0.24, YB - 0.10, YB + 0.06)
     # OG nach Google Earth (2026-11-19): geschlossener Eckpfeiler, zwei vorspringende Bronze-Erker mit geschlossenem
@@ -428,7 +512,7 @@ def furniture():
     fbox(M["wood"], E, 3.55, 4.05, 0.95, 1.45, y + 0.56, y + 0.6)
     for du, dn in ((0.03, 0.03), (0.45, 0.03), (0.45, 0.45), (0.03, 0.45)):
         fbox(M["wood"], E, 3.55 + du - 0.02, 3.55 + du + 0.02, 0.95 + dn - 0.02, 0.95 + dn + 0.02, y, y + 0.56)
-    for sgn in (-1, 1):                              # Kundenstopper: zwei geneigte Tafeln (je 2 cm dick)
+    for sgn in ():                                   # Kundenstopper entfernt (Nutzerwunsch 24.11.2026: Schild vor der Tür weg)
         for d, mtl in ((0.0, M["board"]),):
             u0, u1 = 4.7, 5.3; nb, nt = 0.95 + sgn * 0.22, 0.95 + sgn * 0.015
             c = [E(u0, nb), E(u1, nb), E(u1, nt), E(u0, nt)]

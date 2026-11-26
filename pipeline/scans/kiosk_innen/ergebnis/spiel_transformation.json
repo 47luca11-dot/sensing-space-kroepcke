@@ -1,0 +1,52 @@
+{
+ "beschreibung": "K (Meter, Z oben, Ursprung vordere linke Innenecke Verkaufsraum) -> Spiel (Meter, Y oben, Ursprung Kröpcke-Uhr, +X Ost, -Z Nord); p_spiel = M @ [x,y,z,1]",
+ "M": [
+  [
+   -0.502668,
+   -0.864479,
+   0,
+   -434.864896
+  ],
+  [
+   0,
+   0,
+   1,
+   -1.879
+  ],
+  [
+   -0.864479,
+   0.502668,
+   0,
+   353.630365
+  ],
+  [
+   0,
+   0,
+   0,
+   1
+  ]
+ ],
+ "YF_boden_spiel": -1.879,
+ "nischen_rueckwand_n": -2.2,
+ "u_start": 1.14,
+ "uE": [
+  -0.5026684607745354,
+  -0.8644792759474106
+ ],
+ "nE": [
+  0.8644792759474106,
+  -0.5026684607745354
+ ],
+ "anteil_im_lod2_grundriss_prozent": {
+  "Verkaufsraum": 97.4,
+  "Lager": 100,
+  "WC": 100,
+  "Werkstatt": 100
+ },
+ "sicherheit": {
+  "verkaufsraum_front": "Annahme (Tür/Glasfront nicht eindeutig im Scan gefunden)",
+  "nebenraeume": "Vorschlag ohne Scan-Überlappung",
+  "hoehe": "Boden = Gehweg an der Nische (YF), Stufe nicht gemessen"
+ },
+ "anpassung": "Hauptsession 2026-11-22: um 0,85 m entlang der Holzmarkt-Fassade nach Norden verschoben (u_start 0,29 -> 1,14), damit der Verkaufsraum nicht durch die Südfassade ragt; Original in spiel_transformation_agent.json"
+}

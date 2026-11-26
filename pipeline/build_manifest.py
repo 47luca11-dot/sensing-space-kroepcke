@@ -15,7 +15,8 @@ for sub, raw, group in (('detail', 'detail_raw', 'detail'), ('landmarks', 'landm
         src = os.path.join(R, 'data', 'detail_final', name + '.glb') if group == 'detail' else ''
         if not os.path.isfile(src): src = os.path.join(R, 'data', raw, name + '.glb')
         b, t = bounds_of(src)
-        files.append({'url': f'{sub}/{name}.glb', 'kind': 'visual' if name in VISUAL_ONLY else 'both', 'group': group, 'bounds': b, 'tris': t})
+        kind = 'visual' if name in VISUAL_ONLY else 'collision' if name.endswith('_kollision') else 'both'   # *_kollision: nur Kollision/Verdecker (z. B. Gottfried-Innenraum)
+        files.append({'url': f'{sub}/{name}.glb', 'kind': kind, 'group': group, 'bounds': b, 'tris': t})
 def bl(bd):
     if isinstance(bd, dict) and 'min' in bd: return [round(float(v), 2) for v in list(bd['min']) + list(bd['max'])]
     return bd

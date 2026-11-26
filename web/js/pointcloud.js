@@ -27,9 +27,11 @@ const VERT = /* glsl */`
 attribute vec3 pos; attribute vec4 col; attribute vec2 oct;
 uniform vec3 uOrigin, uQuant, uPlayer, uCam;
 uniform float uOff, uN, uSpacing, uPx;
+uniform float uFineW;
 uniform float uNear, uPow, uFloor, uFar, uEnd, uSizeK, uCull, uBaked, uMaxPx, uExpo, uSat, uGamma, uNoiseLo, uNoiseAmp, uDup;
 uniform vec3 uScanO; uniform float uScanR, uScanAge, uScanHold, uScanMax, uScanOn;
 uniform samplerCube uScanCube;
+uniform vec3 uHideMin, uHideMax;   // feine Scan-Punkte in dieser Box verwerfen (Kiosk innen: dort echte Splats)
 varying vec3 vCol; varying float vA; varying float vRing; varying float vSize;
 vec3 octDec(vec2 e){ e = e * 2.0 - 1.0; vec3 n = vec3(e, 1.0 - abs(e.x) - abs(e.y)); if (n.z < 0.0) n.xy = (1.0 - abs(n.yx)) * sign(n.xy); return normalize(n); }
 float frac(float d){
@@ -45,6 +47,7 @@ void main(){
   bool emis = mod(floor(flags / 2.0), 2.0) >= 1.0;
   bool glass = mod(floor(flags / 4.0), 2.0) >= 1.0;
   bool fine = mod(floor(flags / 8.0), 2.0) >= 1.0;
+  if (fine && all(greaterThan(wp, uHideMin)) && all(lessThan(wp, uHideMax))) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; return; }
   vec3 n = octDec(oct);
   // Verdichtung im Nahbereich: Durchgang uDup>0 zeichnet jeden Punkt versetzt in seiner Tangentialebene nochmal
   if (uDup > 0.5) {
@@ -52,7 +55,7 @@ void main(){
     float hd2 = fract(hd * 57.13 + uDup * 0.37);
     vec3 t1 = normalize(abs(n.y) < 0.9 ? cross(n, vec3(0.0, 1.0, 0.0)) : cross(n, vec3(1.0, 0.0, 0.0)));
     vec3 t2 = cross(n, t1);
-    wp += (t1 * (hd - 0.5) + t2 * (hd2 - 0.5)) * uSpacing * 0.95;
+    wp += (t1 * (hd - 0.5) + t2 * (hd2 - 0.5)) * (fine ? uFineW : uSpacing) * 0.95;   // feine Scans nur um ihren eigenen Abstand
     if (length(wp.xz - uPlayer.xz) > uEnd + 0.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; return; }
   }
   vec3 V = uCam - wp; float dc = length(V); V /= max(dc, 1e-4);
@@ -87,14 +90,14 @@ void main(){
     if (!emis) {
       vec3 L = normalize(vec3(-0.45, 0.8, 0.38));
       c *= (0.66 + 0.40 * max(dot(n, L), 0.0) + 0.14 * (n.y * 0.5 + 0.5)) * 1.15;
-    } else c *= 1.6;
-  } else if (emis) c *= 1.4;
+    } else c *= fine ? 1.0 : 1.6;
+  } else if (emis && !fine) c *= 1.4;
   c *= uExpo;
   if (glass) c = mix(c, vec3(0.20, 0.26, 0.30), 0.5);
   // Sensorrauschen wie bei einem echten Scan: Helligkeit/Farbe pro Punkt leicht streuen
   float h = fract(sin((uOff + float(gl_VertexID) + uDup * 7.31) * 12.9898 + uOrigin.x * 0.137 + uOrigin.z * 0.071) * 43758.5453);
   float h2 = fract(h * 91.7 + 0.31);
-  c *= uNoiseLo + uNoiseAmp * h * h * 1.6;
+  c *= fine ? 0.92 + 0.16 * h : uNoiseLo + uNoiseAmp * h * h * 1.6;   // feine Scans (Fotofarben): kaum Rauschen, sonst Glitzern
   c *= vec3(1.0 + 0.06 * (h2 - 0.5), 1.0, 1.0 - 0.06 * (h2 - 0.5));
   // Scan: begehbarer Boden in Blau, schräg Gelb, steil Rot (wie der alte Gelände-Scan), Rest heller
   if (scanK > 0.0) {
@@ -113,9 +116,10 @@ void main(){
   c *= fall;
   // Tonkurve wie bei der Referenz (Scan-Foto): Sättigung runter, Kontrast hoch, weiche Schulter, kein ACES
   float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
-  c = mix(vec3(lum), c, uSat);
-  c = pow(max(c, 0.0), vec3(uGamma));
+  c = mix(vec3(lum), c, fine ? max(uSat, 0.85) : uSat);
+  c = pow(max(c, 0.0), vec3(fine ? 1.0 : uGamma));
   c = c / (1.0 + 0.18 * c);
+  if (fine) c = min(c, vec3(0.62));        // Innenraum nicht überstrahlen (Glühen setzt darüber ein)
   vCol = c;
   vec4 mv = viewMatrix * vec4(wp, 1.0);
   gl_Position = projectionMatrix * mv;
@@ -123,8 +127,9 @@ void main(){
   float wsize = uSpacing * uSizeK;
   float edge = clamp((f - rank) / (0.18 * f + 1e-5), 0.0, 1.0);
   float px = wsize * uPx / max(-mv.z, 0.05) * (0.45 + 0.55 * edge);
-  if (fine) px *= 0.7;
-  if (emis) px *= 1.5;
+  if (fine) px = min(uFineW * uPx / max(-mv.z, 0.05) * (0.45 + 0.55 * edge), 9.0);
+  if (fine && -mv.z < 0.6) px = 0.0;        // Scanpunkte direkt vor der Linse (Kamera zwischen Regalen) weglassen   // feine Scans: eigene Weltgröße (~2 cm), sonst verschwimmen die dichten Punkte
+  if (emis && !fine) px *= 1.5;          // feine Scanpunkte (z. B. Kiosk innen) bleiben fein
   gl_PointSize = clamp(px, 1.0, emis ? uMaxPx * 1.5 : uMaxPx);
   vSize = gl_PointSize;
   vA = 1.0;
@@ -164,9 +169,10 @@ export class PointCloud {
     this.u = {
       uPlayer: { value: new THREE.Vector3() }, uCam: { value: new THREE.Vector3() }, uPx: { value: 800 },
       uNear: { value: PC.near }, uPow: { value: PC.pow }, uFloor: { value: PC.floor }, uFar: { value: PC.far }, uEnd: { value: PC.end },
-      uSizeK: { value: PC.sizeK }, uCull: { value: 1 }, uBaked: { value: 0 }, uMaxPx: { value: PC.maxPx }, uExpo: { value: 1.7 }, uSat: { value: 0.32 }, uGamma: { value: 1.3 }, uNoiseLo: { value: 0.45 }, uNoiseAmp: { value: 0.8 }, uDup: { value: 0 },   // per Histogramm-Abgleich mit der Referenz
+      uSizeK: { value: PC.sizeK }, uFineW: { value: 0.02 }, uCull: { value: 1 }, uBaked: { value: 0 }, uMaxPx: { value: PC.maxPx }, uExpo: { value: 1.7 }, uSat: { value: 0.32 }, uGamma: { value: 1.3 }, uNoiseLo: { value: 0.45 }, uNoiseAmp: { value: 0.8 }, uDup: { value: 0 },   // per Histogramm-Abgleich mit der Referenz
       uScanO: { value: new THREE.Vector3() }, uScanR: { value: 0 }, uScanAge: { value: 99 }, uScanHold: { value: SCAN_HOLD },
       uScanMax: { value: SCAN_MAX }, uScanOn: { value: 0 }, uScanCube: { value: null },
+      uHideMin: { value: new THREE.Vector3(1e9, 1e9, 1e9) }, uHideMax: { value: new THREE.Vector3(-1e9, -1e9, -1e9) },   // leer = nichts verbergen
     };
     // Scan-Cubemap
     this.cubeRT = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, generateMipmaps: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
@@ -276,7 +282,7 @@ export class PointCloud {
     tile['_ld' + which] = true; this.loading++;
     fetch(`${this.base}t_${tile.i}_${tile.j}_${which}.bin`).then((r) => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
       .then((buf) => { if (tile.want[which]) this._makePart(tile, which, buf); })
-      .catch(() => {}).finally(() => { this.loading--; tile['_ld' + which] = false; });
+      .catch(() => {}).finally(() => { this.loading--; tile['_ld' + which] = false; this._dirty = true; });
   }
   _unload(tile, which) {
     const p = tile.parts[which]; if (!p) return;
@@ -307,10 +313,17 @@ export class PointCloud {
     }
     const scanning = this.scanT >= 0;
     const so = this.scanOrigin;
+    // Kachel-Durchlauf nur, wenn sich etwas geändert hat (Bewegung > 15 cm, Scan, fertig geladene Kachel, Sichtweite) – sonst höchstens alle 10 Bilder
+    const mv = Math.hypot(playerPos.x - this._lpx, playerPos.z - this._lpz);
+    if (!scanning && !this._wasScan && !this._dirty && mv < 0.15 && this._lview === u.uEnd.value && ++this._skip < 10) {
+      for (let k = 0; k < 4 && this.warmQ.length; k++) this._warm(this.warmQ.shift());
+      return;
+    }
+    this._skip = 0; this._lpx = playerPos.x; this._lpz = playerPos.z; this._dirty = false; this._wasScan = scanning; this._lview = u.uEnd.value;
     const cand = [];
     let drawn = 0;
     const view = u.uEnd.value;
-    this.farVis = [];                               // sichtbare Objekte außerhalb der Sichtweite (nur Scan) -> ohne Verdichtung
+    const farVis = this.farVis || (this.farVis = []); farVis.length = 0;                               // sichtbare Objekte außerhalb der Sichtweite (nur Scan) -> ohne Verdichtung
     for (const t of this.tiles) {
       const dx = Math.max(t.box.min.x - playerPos.x, 0, playerPos.x - t.box.max.x);
       const dz = Math.max(t.box.min.z - playerPos.z, 0, playerPos.z - t.box.max.z);
@@ -324,26 +337,26 @@ export class PointCloud {
       }
       t.want.a = d < PC.coarseDist || ds < SCAN_MAX;
       t.want.b = d < PC.fineDist;              // Scan nutzt in der Ferne nur die grobe Stufe (kein Nachladen beim Scan)
-      for (const w of ['a', 'b']) {
-        if (t.want[w] && !t.parts[w]) cand.push([w === 'a' ? d : d * 0.8 - 20, t, w]);
-        if (!t.want[w] && t.parts[w] && d > (w === 'a' ? PC.coarseDist + 60 : PC.fineDist + 40)) this._unload(t, w);
-      }
+      if (t.want.a && !t.parts.a) cand.push([d, t, 'a']);
+      if (t.want.b && !t.parts.b) cand.push([d * 0.8 - 20, t, 'b']);
+      if (!t.want.a && t.parts.a && d > PC.coarseDist + 60) this._unload(t, 'a');
+      if (!t.want.b && t.parts.b && d > PC.fineDist + 40) this._unload(t, 'b');
       const pa = t.parts.a, pb = t.parts.b;
       if (!pa && !pb) continue;
-      const hide = () => { for (const q of [pa, pb]) if (q) for (const o of q.objs) o.obj.visible = false; };
       if (d > view + 1) {
         // Kachel ganz außerhalb der Sichtweite: höchstens als Ganzes (grobe Stufe) für den Scan, keine Zell-Objekte
-        hide();
+        if (pa) for (const o of pa.objs) o.obj.visible = false;
+        if (pb) for (const o of pb.objs) o.obj.visible = false;
         if (pa && pa.whole) {
           const on = scanning && ds < SCAN_MAX;
           pa.whole.visible = on;
-          if (on) { drawn += pa.n; this.farVis.push(pa.whole); }
+          if (on) { drawn += pa.n; farVis.push(pa.whole); }
         }
         continue;
       }
       if (pa && pa.whole) pa.whole.visible = false;
       // je Zelle: Anteil nach Zellabstand, a = die ersten na Punkte, b = Rest
-      for (const q of [pa, pb]) if (q) for (const o of q.objs) {
+      for (let qi = 0; qi < 2; qi++) { const q = qi ? pb : pa; if (!q) continue; for (const o of q.objs) {
         const c = o.cell, b = c.box;
         const dc = Math.hypot(Math.max(b.min.x - playerPos.x, 0, playerPos.x - b.max.x), Math.max(b.min.z - playerPos.z, 0, playerPos.z - b.max.z));
         let fc = this.frac(dc);
@@ -354,8 +367,8 @@ export class PointCloud {
         const need = Math.ceil((c.na + c.nb) * Math.min(1, fc * 1.02));
         const cnt = q === pa ? Math.min(c.na, need) : Math.max(0, Math.min(c.nb, need - c.na));
         o.obj.geometry.drawRange.count = cnt; o.obj.visible = cnt > 0; drawn += cnt;
-        if (cnt > 0 && dc > view + 0.5) this.farVis.push(o.obj);
-      }
+        if (cnt > 0 && dc > view + 0.5) farVis.push(o.obj);
+      } }
     }
     this.drawnPts = drawn;
     for (let k = 0; k < 4 && this.warmQ.length; k++) this._warm(this.warmQ.shift());

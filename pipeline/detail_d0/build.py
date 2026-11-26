@@ -642,7 +642,7 @@ def main():
     if "--check" in sys.argv:
         subprocess.run([sys.executable, os.path.join(HERE, "check.py")])
     if "--previews" in sys.argv:
-        blender = r"C:/Program Files/Blender Foundation/Blender 5.0/blender.exe"
+        blender = r"C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
         for st in ("after", "before"):
             subprocess.run([blender, "-b", "--factory-startup", "-P", os.path.join(HERE, "preview.py"), "--", st, "all"])
     log("done %.1fs" % (time.time() - t0))

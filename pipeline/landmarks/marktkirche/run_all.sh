@@ -5,7 +5,7 @@
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="C:/Users/luca/Documents/Sensing Space/Claude Code/output/hannover"
-BL="C:/Program Files/Blender Foundation/Blender 5.0/blender.exe"
+BL="C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
 PY="${PY:-C:/Users/luca/AppData/Local/Temp/claude/86a9b6371061b51e/b8a76d7d-27b8-490e-b6de-334a309ea42a/scratchpad/work/.venv/Scripts/python.exe}"
 RAW="$ROOT/data/landmarks_raw/marktkirche.glb"
 WEB="$ROOT/web/assets/city/landmarks/marktkirche.glb"

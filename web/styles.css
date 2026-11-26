@@ -20,6 +20,8 @@ kbd {
 
 /* ---------- HUD ---------- */
 #hud { position: fixed; inset: 0; pointer-events: none; transition: opacity .6s; text-shadow: 0 1px 2px rgba(0, 0, 0, .45); }
+#hud > * { zoom: var(--uiz, 1); }   /* kleine Fenster: ganze Anzeige proportional kleiner (Wert aus main.js layout) */
+#start > .panel, #pause > .panel { zoom: var(--uiz, 1); }   /* Start-/Pausebild ebenso (sonst bei Browser-Zoom übergroß mit Scrollbalken) */
 
 #compass {
   position: absolute; top: 18px; left: 50%; width: min(440px, 70vw); height: 34px; transform: translateX(-50%);
@@ -67,13 +69,14 @@ kbd {
 #mode { min-height: 18px; margin-top: 12px; font-size: 13px; letter-spacing: .25em; color: var(--accent); }
 
 #hint {
-  position: absolute; left: 18px; bottom: 18px; padding: 10px 14px 8px; max-width: 330px;
-  background: var(--glass); border-left: 2px solid var(--accent); transition: opacity 1.5s; font-size: 13.5px;
+  position: absolute; left: 18px; bottom: 18px; padding: 9px 13px 7px; max-width: 360px;
+  background: var(--glass); border-left: 2px solid var(--accent); transition: opacity 1.5s; font-size: 12.5px; line-height: 1.45;
 }
+#hint kbd { font-size: 11px; padding: 0 4px; }
 #hint h3 { margin: 0 0 6px; font-size: 12px; letter-spacing: .3em; color: var(--accent); }
 #hint ul { margin: 0; padding: 0; list-style: none; }
 #hint li { margin: 2px 0; color: var(--fg); }
-@media (max-width: 1100px) { #hint { max-width: 260px; font-size: 12px; } }
+@media (max-width: 1100px), (max-height: 700px) { #hint { max-width: 300px; font-size: 11.5px; } }
 #hint.off { opacity: 0; }
 
 #toast {
@@ -89,7 +92,7 @@ kbd {
 
 /* ---------- Start / Pause ---------- */
 #start, #pause {
-  position: fixed; inset: 0; display: grid; place-items: center; transition: opacity .7s;
+  position: fixed; inset: 0; display: grid; place-items: center; transition: opacity .7s; overflow-y: auto;
   background: radial-gradient(ellipse at 50% 60%, rgba(20, 28, 36, .35), rgba(10, 14, 18, .82));
 }
 #pause { background: rgba(4, 6, 8, .72); }
@@ -112,12 +115,12 @@ kbd {
 .opt.check { grid-template-columns: 1fr auto; }
 .opt.check input { width: 18px; height: 18px; accent-color: var(--accent); }
 @media (max-width: 480px) { .opt { grid-template-columns: 1fr 110px 48px; } }
-.panel { text-align: center; padding: 30px 40px; }
+.panel { text-align: center; padding: clamp(14px, 3vh, 30px) 40px; }
 .kicker { font-size: 13px; letter-spacing: .5em; color: var(--accent); }
-h1 { margin: 6px 0 0; font-size: clamp(54px, 9vw, 112px); font-weight: 700; letter-spacing: .22em; line-height: 1; padding-left: .22em; }
+h1 { margin: 6px 0 0; font-size: clamp(36px, min(9vw, 11vh), 112px); font-weight: 700; letter-spacing: .22em; line-height: 1; padding-left: .22em; }
 h2 { margin: 0; font-size: 54px; letter-spacing: .3em; padding-left: .3em; }
-.sub { font-size: 20px; letter-spacing: .14em; color: var(--dim); margin-top: 8px; }
-#status { margin: 34px auto 18px; width: 320px; font-size: 14px; letter-spacing: .12em; color: var(--dim); }
+.sub { font-size: clamp(14px, 2.4vh, 20px); letter-spacing: .14em; color: var(--dim); margin-top: 8px; }
+#status { margin: clamp(14px, 4vh, 34px) auto clamp(10px, 2vh, 18px); width: 320px; font-size: 14px; letter-spacing: .12em; color: var(--dim); }
 #status i { display: block; height: 2px; margin-bottom: 8px; background: linear-gradient(90deg, var(--accent), transparent); background-size: 200% 100%; animation: load 1.2s linear infinite; }
 #status.done i { animation: none; background: var(--accent); }
 #status.error { color: var(--bad); }
@@ -128,10 +131,16 @@ h2 { margin: 0; font-size: 54px; letter-spacing: .3em; padding-left: .3em; }
 }
 #go:disabled { opacity: .25; cursor: default; }
 #go:not(:disabled):hover { transform: scale(1.04); }
-.keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 28px; max-width: 620px; font-size: 15px; color: var(--dim); }
+.keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: clamp(12px, 3vh, 28px); max-width: 620px; font-size: 15px; color: var(--dim); }
 #source { margin-top: 18px; font-size: 12px; letter-spacing: .14em; color: var(--dim); opacity: .8; }
 
 /* Admin-Modus (Taste M): Abzeichen statt Ausdauerbalken */
 #admin { display: none; margin-top: 6px; padding: 3px 10px; font-weight: 600; font-size: 12px; letter-spacing: .18em; color: #10141a;
   background: #ffcf3f; border-radius: 2px; text-align: center; box-shadow: 0 0 12px rgba(255, 207, 63, .45); }
 #admin.on { display: inline-block; }
+
+/* Fadenkreuz: Punkt in der Bildmitte, invertiert das Bild dahinter (Strahl der Kamera trifft hier) */
+#crosshair { position: fixed; left: 50%; top: 50%; width: 4px; height: 4px; border-radius: 50%; background: #fff; mix-blend-mode: difference;
+  pointer-events: none; transform: translate(-50%, -50%); transition: transform .15s, opacity .6s; }
+#hud.off ~ #crosshair { opacity: 0; }
+#crosshair.aim { transform: translate(-50%, -50%) scale(1.8); }

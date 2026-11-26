@@ -1,0 +1,138 @@
+{
+ "description": "Kröpcke-Nahbereich: Flächen mit Original-Materialien + Cycles-Lightmaps (pipeline/kroepcke_cycles/bake_nah.py)",
+ "frame": "Spiel: Meter, Y oben, Ursprung Kröpcke-Uhr, +X Ost, -Z Nord",
+ "tile": "k_-172_172",
+ "center": [
+  -172.0,
+  172.0
+ ],
+ "box": [
+  -258.0,
+  86.0,
+  -86.0,
+  258.0
+ ],
+ "rand": 0.0,
+ "sky": {
+  "encoding": "L = (v)^2 * max, v = Pixel/255 (WebP, kein sRGB)",
+  "max": 1.25,
+  "meaning": "diffuse Irradianz/π bei gleichmäßig weißem Himmel (Radianz 1), direkt + Bounces; 1 = freie waagerechte Fläche"
+ },
+ "gi": {
+  "encoding": "G = (v)^2 * max",
+  "max": 0.6,
+  "meaning": "nur indirektes Sonnenlicht, Anteil der Sonnen-Irradianz (senkrecht = 1)"
+ },
+ "sunLM": {
+  "encoding": "S = (v)^2 * max",
+  "max": 1.1,
+  "angleDeg": 0.53,
+  "meaning": "nur DIREKTES Sonnenlicht (N·L × Sichtbarkeit, Halbschatten), Anteil der Sonnen-Irradianz (senkrecht = 1)"
+ },
+ "sunHour": 15.5,
+ "sunDir": [
+  -0.5255077123935505,
+  0.6460468884652886,
+  0.5535928667524685
+ ],
+ "atlas": 4096,
+ "samples": 160,
+ "parts": [
+  {
+   "name": "b0",
+   "glb": "nah_b0.glb",
+   "sky": "lm_b0_sky.webp",
+   "gi": "lm_b0_gi.webp",
+   "sun": "lm_b0_sun.webp",
+   "faces": 35270,
+   "area": 17955,
+   "texel": 0.07
+  },
+  {
+   "name": "b1",
+   "glb": "nah_b1.glb",
+   "sky": "lm_b1_sky.webp",
+   "gi": "lm_b1_gi.webp",
+   "sun": "lm_b1_sun.webp",
+   "faces": 26025,
+   "area": 18033,
+   "texel": 0.07
+  },
+  {
+   "name": "d0",
+   "glb": "nah_d0.glb",
+   "sky": "lm_d0_sky.webp",
+   "gi": "lm_d0_gi.webp",
+   "sun": "lm_d0_sun.webp",
+   "faces": 96490,
+   "area": 23009,
+   "texel": 0.22
+  },
+  {
+   "name": "p0",
+   "glb": "nah_p0.glb",
+   "sky": "lm_p0_sky.webp",
+   "gi": "lm_p0_gi.webp",
+   "sun": "lm_p0_sun.webp",
+   "faces": 617,
+   "area": 617,
+   "texel": 0.0424
+  },
+  {
+   "name": "w0",
+   "glb": "nah_w0.glb",
+   "sky": "lm_w0_sky.webp",
+   "gi": "lm_w0_gi.webp",
+   "sun": "lm_w0_sun.webp",
+   "faces": 463556,
+   "area": 56243,
+   "texel": 0.1348
+  },
+  {
+   "name": "w1",
+   "glb": "nah_w1.glb",
+   "sky": "lm_w1_sky.webp",
+   "gi": "lm_w1_gi.webp",
+   "sun": "lm_w1_sun.webp",
+   "faces": 507249,
+   "area": 56328,
+   "texel": 0.12
+  }
+ ],
+ "vcMaterials": [
+  "bldg_brick",
+  "bldg_glass",
+  "bldg_glow",
+  "bldg_glow_000000",
+  "bldg_glow_004477",
+  "bldg_glow_00AADD",
+  "bldg_glow_1155AA",
+  "bldg_glow_222222",
+  "bldg_glow_337733",
+  "bldg_glow_33CC66",
+  "bldg_glow_AA8855",
+  "bldg_glow_CC1133",
+  "bldg_glow_DD0011",
+  "bldg_glow_DD2222",
+  "bldg_glow_FF6600",
+  "bldg_glow_FFFFFF",
+  "bldg_glow_warm",
+  "bldg_interior",
+  "bldg_metal",
+  "bldg_panel",
+  "bldg_plaster",
+  "bldg_roof_gravel",
+  "bldg_roof_green",
+  "bldg_roof_membrane",
+  "bldg_roof_metal",
+  "bldg_roof_slate",
+  "bldg_roof_tile",
+  "bldg_shop_interior",
+  "bldg_spandrel",
+  "bldg_stone",
+  "bldg_trim"
+ ],
+ "baked": "2026-11-24 19:25",
+ "baeume": "bk1 (BlenderKit, belaubt, nah)",
+ "pbrRegeln": 24
+}

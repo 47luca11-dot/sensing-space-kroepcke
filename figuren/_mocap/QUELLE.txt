@@ -1,0 +1,14 @@
+Motion-Capture-Vorlagen (BVH)
+Quelle: CMU Graphics Lab Motion Capture Database, http://mocap.cs.cmu.edu
+"The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
+Frei nutzbar für Forschung und kommerzielle Projekte (Bedingungen siehe mocap.cs.cmu.edu/faqs.php).
+BVH-Umsetzung: B. Hahne (cgspeed), gespiegelt in github.com/meshula/cmu-mocap.
+
+Grappler (geladen 2026-11-25):
+  43_02, 43_03  Stange greifen, Körper schwingen  -> GrappleHang
+  49_21         Akrobatik, an Seilen hängen        -> GrappleHang (Seil)
+  01_03         klettern, hängen, schwingen        -> GrappleHang/Ledge
+  01_12         klettern, hochziehen               -> GrappleLedge
+  01_11         hängen, runterspringen             -> GrappleLand
+  127_23, 128_10  Hechtsprung, Abrollen            -> GrappleRoll
+Gang/Lauf (älter): 02_*, 07_*, 08_01, 16_*, 35_*

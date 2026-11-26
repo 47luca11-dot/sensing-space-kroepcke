@@ -1,0 +1,21 @@
+🔄 blenderkit: Verbose is enabled
+🔄 blenderkit: Read in JSON settings from file
+ℹ️  blenderkit: Ports reordered so first port is now 62485 (previous index was 0) [03:59:25.182, client_lib.py:125]
+BlenderMCP addon registered
+Created history step 02421d96-f6a4-453d-94f7-d38a5d3eeed1
+ℹ️  blenderkit: Created new search history step [03:59:25.327, search.py:1926]
+ℹ️  blenderkit: No temporarily enabled addons to clean up [03:59:25.328, download.py:398]
+00:02.891  blend            | Read blend: "C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\andis.blend"
+ℹ️  blenderkit: No temporarily enabled addons to clean up [03:59:25.478, download.py:398]
+[haende] Hand L: Länge 0.189 m = 0.107 H -> Faktor 1.000
+[haende] Hand R: Länge 0.189 m = 0.107 H -> Faktor 1.000
+[haende] Splats Hand L: 28669
+[haende] Splats Hand R: 29246
+[haende] fertig {'L': 1.0, 'R': 1.0}
+Info: Saved "andis.blend"
+ℹ️  blenderkit: Unregistering BlenderKit add-on [03:59:27.341, __init__.py:2696]
+ℹ️  blenderkit: No temporarily enabled addons to clean up [03:59:27.342, download.py:398]
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

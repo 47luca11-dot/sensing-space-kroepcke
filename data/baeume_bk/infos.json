@@ -1,0 +1,55 @@
+[
+ {
+  "key": "ahorn_gross",
+  "name": "European Maple Acer Campestre (BlenderKit e7032d9a)",
+  "hoehe_m": 15.23,
+  "einheitsRadius": 0.359,
+  "radiusMax": 0.49,
+  "rollen": [
+   "laub",
+   "rinde",
+   "zweig"
+  ],
+  "dreiecke_voll": 730006,
+  "lods": {
+   "nah": 383350,
+   "mittel": 94634,
+   "weit": 13534
+  }
+ },
+ {
+  "key": "ahorn_schlank",
+  "name": "European Maple Acer Campestre (BlenderKit 4c89fc98)",
+  "hoehe_m": 15.17,
+  "einheitsRadius": 0.346,
+  "radiusMax": 0.478,
+  "rollen": [
+   "laub",
+   "rinde",
+   "zweig"
+  ],
+  "dreiecke_voll": 485128,
+  "lods": {
+   "nah": 351280,
+   "mittel": 62068,
+   "weit": 9368
+  }
+ },
+ {
+  "key": "mehrstamm",
+  "name": "Multi-stem Deciduous Tree (BlenderKit 0282c2fa)",
+  "hoehe_m": 8.99,
+  "einheitsRadius": 0.412,
+  "radiusMax": 0.498,
+  "rollen": [
+   "laub",
+   "rinde"
+  ],
+  "dreiecke_voll": 230605,
+  "lods": {
+   "nah": 230605,
+   "mittel": 47644,
+   "weit": 5872
+  }
+ }
+]

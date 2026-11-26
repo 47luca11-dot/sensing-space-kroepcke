@@ -1,0 +1,27 @@
+{
+ "id": "asphalt_04",
+ "name": "Asphalt 04",
+ "autor": "Jenelle van Heerden, Sergej Majboroda",
+ "lizenz": "CC0 1.0 (Public Domain)",
+ "quelle": "https://polyhaven.com/a/asphalt_04",
+ "geladen": "2026-11-24",
+ "groesse_m": [
+  4.04,
+  4.04
+ ],
+ "albedo_mittel": [
+  0.2345,
+  0.219,
+  0.2073
+ ],
+ "rauheit_mittel": 0.931,
+ "aufloesungen_k": [
+  1
+ ],
+ "verwendung": "Asphalt hell/verwittert (Rad-/Nebenwege)",
+ "dateien": {
+  "diff": "asphalt_04_diff_{k}k.webp",
+  "nr": "asphalt_04_nr_{k}k.jpg"
+ },
+ "kodierung": "diff: sRGB-Albedo inkl. AO^0.5; nr: R,G = Normal-XY (OpenGL, 0.5 = flach), B = Rauheit (linear)"
+}

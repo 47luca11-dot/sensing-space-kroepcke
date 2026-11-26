@@ -1,0 +1,32 @@
+00:01.438  blend            | Read blend: "C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\data\kroepcke_cycles\nah_prep.blend"
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:456: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  dm = bpy.data.materials.new("KC_Standard"); dm.use_nodes = True; principled(dm).inputs["Base Color"].default_value = (0.8, 0.8, 0.8, 1)
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:132: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  return next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m and m.use_nodes else None
+[nah] 10:34:05   Orientierung: 11798 Flächen umgedreht (14958 m²), 239455 geprüft in 126s
+[nah] 10:34:11   aufgeräumt: Innenraum 4951 (14340 m²), Unterseiten 36649 (29347 m²), verdeckt 56621 (6110 m²) in 4s
+[nah] 10:34:12 Klasse B: 40711 Flächen, 8735 m² -> 1 Atlas/Atlanten
+[nah] 10:34:12 Klasse W: 1251474 Flächen, 148135 m² -> 6 Atlas/Atlanten
+[nah] 10:34:13 Klasse D: 132659 Flächen, 6460 m² -> 1 Atlas/Atlanten
+[nah] 10:34:27     NAH_B0: 11940 Inseln (4177 winzig), Texel 6.0 cm (Ziel 4.5), Versuche 6
+[nah] 10:34:27   NAH_B0: 40711 Flächen, Texel 6.0 cm, UV-Nutzung 14 % (0s)
+[nah] 10:34:27     NAH_W5: 44780 Inseln (15677 winzig), Texel 8.0 cm (Ziel 8.0), Versuche 1
+[nah] 10:34:27   NAH_W5: 137302 Flächen, Texel 8.4 cm, UV-Nutzung 21 % (1s)
+[nah] 10:34:29     NAH_W4: 65467 Inseln (23861 winzig), Texel 8.0 cm (Ziel 8.0), Versuche 1
+[nah] 10:34:29   NAH_W4: 292207 Flächen, Texel 8.3 cm, UV-Nutzung 21 % (2s)
+[nah] 10:34:30     NAH_W3: 60433 Inseln (20395 winzig), Texel 8.0 cm (Ziel 8.0), Versuche 1
+[nah] 10:34:30   NAH_W3: 179210 Flächen, Texel 8.3 cm, UV-Nutzung 21 % (1s)
+[nah] 10:34:31     NAH_W2: 47542 Inseln (22787 winzig), Texel 9.0 cm (Ziel 8.0), Versuche 3
+[nah] 10:34:31   NAH_W2: 291273 Flächen, Texel 9.3 cm, UV-Nutzung 17 % (1s)
+[nah] 10:34:32     NAH_W1: 57399 Inseln (17516 winzig), Texel 8.0 cm (Ziel 8.0), Versuche 1
+[nah] 10:34:32   NAH_W1: 215528 Flächen, Texel 8.2 cm, UV-Nutzung 22 % (1s)
+[nah] 10:34:33     NAH_W0: 33398 Inseln (9539 winzig), Texel 8.0 cm (Ziel 8.0), Versuche 1
+[nah] 10:34:33   NAH_W0: 135954 Flächen, Texel 8.1 cm, UV-Nutzung 22 % (1s)
+[nah] 10:34:34     NAH_D0: 36104 Inseln (11461 winzig), Texel 14.0 cm (Ziel 14.0), Versuche 1
+[nah] 10:34:34   NAH_D0: 132659 Flächen, Texel 13.7 cm, UV-Nutzung 2 % (1s)
+[nah] 10:34:34   NAH_P0: 6921 Flächen, Texel 4.5 cm, UV-Nutzung 23 % (0s)
+Info: Saved as "nah_uv.blend"
+[nah] 10:34:34 fertig in 155s
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

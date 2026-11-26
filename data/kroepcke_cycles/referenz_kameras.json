@@ -1,0 +1,8 @@
+{"note": "Spiel-Kameras (Spielframe, three.js: Kamera schaut -Z, oben +Y), Atmosphäre Wetter Klar, 15:30. sunCol/skyUp vorbelichtet wie im Spiel.",
+ "hour": 15.5, "res": [1920, 1080],
+ "sunCol": [4.68253, 4.15079, 3.36958], "skyUp": [0.27456, 0.38321, 0.58333], "sunDir": [-0.52551, 0.64605, 0.55359],
+ "views": {
+  "cafe": {"pos": [-1.9423, 4.5648, 0.3365], "quat": [-0.102522, -0.827896, -0.160927, 0.527428], "fov": 58, "aspect": 1.7777778},
+  "kroepcke_n": {"pos": [-5.48, 1.4288, 15.4867], "quat": [0.043619, 0, 0, 0.999048], "fov": 58, "aspect": 1.7777778},
+  "bahnhofstr": {"pos": [32.52, 0.8928, -72.0055], "quat": [-0.026177, 0, 0, 0.999657], "fov": 58, "aspect": 1.7777778}
+ }}

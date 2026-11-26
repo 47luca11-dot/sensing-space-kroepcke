@@ -1,0 +1,27 @@
+{
+ "id": "roof_slates_02",
+ "name": "Roof Slates 02",
+ "autor": "Rob Tuytel",
+ "lizenz": "CC0 1.0 (Public Domain)",
+ "quelle": "https://polyhaven.com/a/roof_slates_02",
+ "geladen": "2026-11-24",
+ "groesse_m": [
+  3.0,
+  3.0
+ ],
+ "albedo_mittel": [
+  0.2439,
+  0.2084,
+  0.1597
+ ],
+ "rauheit_mittel": 0.845,
+ "aufloesungen_k": [
+  1
+ ],
+ "verwendung": "Schieferdächer",
+ "dateien": {
+  "diff": "roof_slates_02_diff_{k}k.webp",
+  "nr": "roof_slates_02_nr_{k}k.jpg"
+ },
+ "kodierung": "diff: sRGB-Albedo inkl. AO^0.5; nr: R,G = Normal-XY (OpenGL, 0.5 = flach), B = Rauheit (linear)"
+}

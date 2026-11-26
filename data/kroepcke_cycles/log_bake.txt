@@ -1,0 +1,37 @@
+00:02.032  blend            | Read blend: "C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\data\kroepcke_cycles\nah_uv.blend"
+00:03.110  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[nah] 10:34:54 Cycles GPU OPTIX
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:132: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  return next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m and m.use_nodes else None
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:661: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m or not m.use_nodes: continue
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 10:35:05   NAH_B0: belegt 16 % (11s Geometrie)
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:575: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:594: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m or not m.use_nodes: continue
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 10:35:29     NAH_B0 sky: 25s
+[nah] 10:36:48     sky: Mittel 0.094, max 0.936, Filter 78s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 10:37:23     NAH_B0 gi: 35s
+[nah] 10:39:12     gi: Mittel 0.005, max 0.364, Filter 109s
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 10:39:29   NAH_D0: belegt 5 % (17s Geometrie)
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 10:39:57     NAH_D0 sky: 28s
+[nah] 10:41:26     sky: Mittel 0.044, max 0.930, Filter 89s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 10:41:57     NAH_D0 gi: 31s
+[nah] 10:43:11     gi: Mittel 0.008, max 0.594, Filter 73s
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 10:43:28   NAH_P0: belegt 23 % (17s Geometrie)
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 10:43:56     NAH_P0 sky: 28s
+[nah] 10:45:13     sky: Mittel 0.081, max 0.934, Filter 76s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 10:45:43     NAH_P0 gi: 30s

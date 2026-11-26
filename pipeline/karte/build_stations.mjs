@@ -21,12 +21,22 @@ function utm(lat, lon) {
 const game = (lat, lon) => { const [E, N] = utm(lat, lon); return [+(E - 550298.88).toFixed(2), +(-(N - 5802940.71)).toFixed(2)]; };
 
 // gebaute Eingänge (pipeline/ground/ubahn.py INFO; top = Oberkante Mitte, dir = Richtung hinunter, y_top = Höhe oben)
-const E = (key, station, top, dir, y_top, ref = '') => ({ key, station, ref, top, dir, y_top });
+// Eingang G = eigener Scan (pipeline/scans/kroepcke_eingang_bau.py): erst nach Scan-Treppe, Verteilerebene und zweiter Treppe
+// unten im Bahnsteig-Vorraum auslösen (s/t im Rahmen top/dir, y_max = Spielhöhe).
+const ZONE_G = { s0: 38.3, s1: 46.0, t0: -5.1, t1: 0.9, y_max: -8.34 };
+// Kröpcke A–F (generische Treppenstummel aus ubahn.py): Menü erst unten – auf den letzten Stufen/am Treppenfuß (s > 9,5) bis zum
+// Ende der Stummelhalle (hall_end), Breite = Hallenbreite, y unter y_top - 3,6 (E/F enden im Detailmodell 0,5 m über dem Hallenboden); Werte aus ubahn.pkl INFO / layout.pkl.
+const Z = (s0, s1, hw, y_max) => ({ s0, s1, t0: -hw, t1: hw, y_max });
+const ZONE_AF = { A: Z(9.5, 23.7, 4.37, -3.46), B: Z(9.5, 18.8, 4.0, -3.36), C: Z(9.5, 20.7, 4.47, -3.65),
+  D: Z(9.5, 23.7, 5.07, -3.57), E: Z(9.5, 24.0, 4.0, -4.05), F: Z(9.5, 24.0, 4.0, -4.12) };
+// H und I führen als echte Treppen in die Verteilerebene von G (kroepcke_eingang_bau.py) -> kein eigener Auslöser (menue: false).
+const E = (key, station, top, dir, y_top, ref = '') => Object.assign({ key, station, ref, top, dir, y_top },
+  station === 'Kröpcke' && ZONE_AF[ref] ? { zone: ZONE_AF[ref] } : {}, station === 'Kröpcke' && (ref === 'H' || ref === 'I') ? { menue: false } : {});
 const eingaenge = [
   E('kroepcke_A', 'Kröpcke', [-46.63, 51.65], [0.27, -0.96], 0.14, 'A'), E('kroepcke_B', 'Kröpcke', [-52.49, -12.88], [0.95, 0.30], 0.24, 'B'),
   E('kroepcke_C', 'Kröpcke', [-48.11, -28.12], [0.96, 0.29], -0.04, 'C'), E('kroepcke_D', 'Kröpcke', [18.19, 44.97], [-0.48, -0.88], 0.03, 'D'),
   E('kroepcke_E', 'Kröpcke', [101.68, 211.79], [-0.51, -0.86], -0.45, 'E'), E('kroepcke_F', 'Kröpcke', [93.38, 218.35], [-0.49, -0.87], -0.52, 'F'),
-  E('kroepcke_G', 'Kröpcke', [-64.52, 162.38], [0.26, -0.97], -0.42, 'G'), E('kroepcke_H', 'Kröpcke', [-78.22, 158.76], [0.25, -0.97], -0.52, 'H'),
+  Object.assign(E('kroepcke_G', 'Kröpcke', [-64.52, 162.38], [0.258, -0.966], -0.42, 'G'), { zone: ZONE_G }), E('kroepcke_H', 'Kröpcke', [-78.22, 158.76], [0.25, -0.97], -0.52, 'H'),
   E('kroepcke_I', 'Kröpcke', [-67.64, 117.84], [-0.25, 0.97], -0.22, 'I'),
   E('ub_299064939', 'Waterlooplatz', [-531.6, 633.53], [0.89, -0.45], -3.99), E('ub_324517470', 'Aegidientorplatz', [347.02, 570.03], [-0.23, 0.97], -1.86),
   E('ub_1274066800', 'Steintor', [-502.7, -141.57], [0.43, -0.90], -0.94), E('ub_1274066802', 'Steintor', [-390.8, -123.25], [-0.95, -0.31], -1.04),

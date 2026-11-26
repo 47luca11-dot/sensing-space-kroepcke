@@ -14,7 +14,7 @@ CACHE = os.path.join(HERE, 'cache')
 RESEARCH = os.environ.get('HANNOVER_RESEARCH', os.path.abspath(os.path.join(
     os.path.expanduser('~'), 'AppData', 'Local', 'Temp', 'claude', '86a9b6371061b51e',
     'b8a76d7d-27b8-490e-b6de-334a309ea42a', 'scratchpad', 'research')))
-BLENDER = os.environ.get('BLENDER_EXE', r'C:\Program Files\Blender Foundation\Blender 5.0\blender.exe')
+BLENDER = os.environ.get('BLENDER_EXE', r'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe')
 
 Y_OFF = 56.16                      # Z (DHHN92) der Strassenebene an der Uhr
 E0, N0 = 550298.88274216, 5802940.705715501

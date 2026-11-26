@@ -1,0 +1,28 @@
+{
+ "id": "concrete_wall_008",
+ "name": "Concrete Wall 008",
+ "autor": "Dario Barresi, Charlotte Baglioni",
+ "lizenz": "CC0 1.0 (Public Domain)",
+ "quelle": "https://polyhaven.com/a/concrete_wall_008",
+ "geladen": "2026-11-24",
+ "groesse_m": [
+  2.71,
+  2.71
+ ],
+ "albedo_mittel": [
+  0.2622,
+  0.2339,
+  0.1591
+ ],
+ "rauheit_mittel": 0.737,
+ "aufloesungen_k": [
+  1,
+  2
+ ],
+ "verwendung": "Beton / Betonfertigteile / Paneele",
+ "dateien": {
+  "diff": "concrete_wall_008_diff_{k}k.webp",
+  "nr": "concrete_wall_008_nr_{k}k.jpg"
+ },
+ "kodierung": "diff: sRGB-Albedo inkl. AO^0.5; nr: R,G = Normal-XY (OpenGL, 0.5 = flach), B = Rauheit (linear)"
+}

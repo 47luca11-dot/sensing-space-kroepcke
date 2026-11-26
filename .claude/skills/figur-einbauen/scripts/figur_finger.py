@@ -386,14 +386,14 @@ if SK_VON:
     _am = behalten & arm_maske(FP, CX) & ~in_hand(FP) & (FOP > 0.05)
     _ca = FC[_am]; _mxa = _ca.max(1); _sa = (_mxa - _ca.min(1)) / np.maximum(_mxa, 1e-6)
     _med = np.median(_ca[(_sa < np.percentile(_sa, 60))], 0); _smed = float(np.median(_sa))
-    _aus = _sa > _smed + 0.12
+    _aus = _sa > _smed + 0.18
     if _aus.any():
-        _ix = np.where(_am)[0][_aus]; _neu = 0.4 * FC[_ix] + 0.6 * _med
+        _ix = np.where(_am)[0][_aus]; _neu = 0.65 * FC[_ix] + 0.35 * _med
         fa[_ix[:, None], np.array(SW.spalten(fprops, "f_dc_0", "f_dc_1", "f_dc_2"))[None, :]] = (_neu - 0.5) / SW.SH0; FC[_ix] = _neu
         rep["arm_farbe_beruhigt"] = int(len(_ix))
     # blickabhängige Farbe (SH-Rest) auf der Armhaut dämpfen: trägt im Spiel die orangen Boden-Reflexe von unten
     _rr = np.array([fprops.index(x_) for x_ in fprops if x_.startswith("f_rest_")]); _ia = np.where(_am)[0]
-    if len(_rr): fa[_ia[:, None], _rr[None, :]] *= 0.25
+    if len(_rr): fa[_ia[:, None], _rr[None, :]] *= 0.5
 if SK_VON and "--hinterkopf_saum" in argv:
     # helle Gegenlicht-Flecken im Haar am Hinterkopf (Haut schimmert durch) zur Haarfarbe ziehen
     _at = J[("spine.005", "tail")]; _hk = behalten & (FP[:, 2] > _at.z - 0.02 * k) & (FP[:, 1] > _at.y - 0.02 * k) & (FOP > 0.05)
@@ -426,12 +426,12 @@ _dl = np.array([kd2.find(p)[2] for p in gP]) if len(gP) else np.zeros(0)
 frei = _dl > float(arg("--luecke", 0.025))
 _kopf_neu = np.zeros(len(gP), bool)
 if SK_VON:                                                             # Haar über Ohrhöhe: schon ab 1,2 cm Lücke füllen (Hinterkopf schimmert durch)
-    _kopf_neu = (gP[:, 2] > J[("spine.005", "tail")].z) & (_dl > 0.012) & ~frei; frei |= _kopf_neu
+    _kopf_neu = (gP[:, 2] > J[("spine.005", "tail")].z) & (gP[:, 1] > J[("spine.005", "tail")].y + 0.01 * k) & (_dl > 0.012) & ~frei & ("--kopf_fuellen" in argv); frei |= _kopf_neu
 GF = None
 if SK_VON and len(gP):
     # Arme: nackte Haut ist im Scan nur fleckig belegt (Lücken, dunkle Löcher) -> auf der Scan-eigenen Armform (Hülle, 3 mm nach
     # innen) schon ab 9 mm Lücke füllen; Farbe = Median der umliegenden deckenden Scan-Splats desselben Arms (helle 70 %)
-    _armg = arm_maske(gP, CX); _neu = _armg & (_dl > 0.009) & ~frei
+    _armg = arm_maske(gP, CX); _neu = _armg & (_dl > 0.016) & ~frei & ("--arm_fuellen" in argv)   # aus: deckende Füll-Scheiben wirken gemalt/fleckig (LUCA 1 hat keine)
     _src = np.where(behalten & (FOP > 0.45) & arm_maske(FP, CX))[0]
     GF = feld(gP)
     if len(_src) > 50:
@@ -523,7 +523,7 @@ if HAENDE_VON:
         if _fa.sum() > 30:                                             # Hautton der Referenzhand an den Unterarm dieses Scans angleichen
             _cf = FC[_fa]; _lf = _cf.mean(1); _ziel = np.median(_cf[_lf >= np.percentile(_lf, 30)], 0)
             _ch = SW.farbe(fprops, _as); _lh = _ch.mean(1); _quelle = np.median(_ch[_lh >= np.percentile(_lh, 30)], 0)
-            _fak = np.clip(_ziel / np.maximum(_quelle, 1e-3), 0.8, 1.25); _fak = 1 + 0.7 * (_fak - 1)   # sanft
+            _fak = np.clip(_ziel / np.maximum(_quelle, 1e-3), 0.7, 1.45); _fak = 1 + 0.9 * (_fak - 1)
             _dc = SW.spalten(fprops, "f_dc_0", "f_dc_1", "f_dc_2"); _as[:, _dc] = (np.clip(_ch * _fak, 0, 1) - 0.5) / SW.SH0
             for _c in range(3):
                 _rc = [fprops.index(f"f_rest_{i_}") for i_ in range(_c * 15, _c * 15 + 15) if f"f_rest_{i_}" in fprops]

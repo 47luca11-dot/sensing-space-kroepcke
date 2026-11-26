@@ -1,0 +1,354 @@
+{
+ "teile": [
+  {
+   "name": "Verkaufsraum_innen1_Splats",
+   "collection": "01_Verkaufsraum_Splats_innen1",
+   "typ": "punkte",
+   "pfad": "C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\pipeline\\scans\\kiosk_innen\\ergebnis\\verkaufsraum_innen1_punkte.ply"
+  },
+  {
+   "name": "Verkaufsraum_innen3_Splats",
+   "collection": "02_Verkaufsraum_Splats_innen3",
+   "typ": "punkte",
+   "pfad": "C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\pipeline\\scans\\kiosk_innen\\ergebnis\\verkaufsraum_innen3_punkte.ply"
+  },
+  {
+   "name": "Verkaufsraum_huelle",
+   "collection": "03_Verkaufsraum_Huelle",
+   "typ": "glb",
+   "pfad": "C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\pipeline\\scans\\kiosk_innen\\ergebnis\\k_verkaufsraum_huelle.glb"
+  },
+  {
+   "name": "Lager_LiDAR_scan",
+   "collection": "04_Lager_LiDAR_scene4",
+   "typ": "glb",
+   "pfad": "C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\pipeline\\scans\\kiosk_innen\\ergebnis\\k_lager_scan.glb"
+  },
+  {
+   "name": "Lager_huelle",
+   "collection": "05_Lager_Huelle",
+   "typ": "glb",
+   "pfad": "C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\pipeline\\scans\\kiosk_innen\\ergebnis\\k_lager_huelle.glb"
+  },
+  {
+   "name": "WC_LiDAR_scan",
+   "collection": "06_WC_LiDAR",
+   "typ": "glb",
+   "pfad": "C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\pipeline\\scans\\kiosk_innen\\ergebnis\\k_wc_scan.glb"
+  },
+  {
+   "name": "WC_huelle",
+   "collection": "07_WC_Huelle",
+   "typ": "glb",
+   "pfad": "C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\pipeline\\scans\\kiosk_innen\\ergebnis\\k_wc_huelle.glb"
+  },
+  {
+   "name": "Werkstatt_innen2_Splats",
+   "collection": "08_Werkstatt_Splats_innen2",
+   "typ": "punkte",
+   "pfad": "C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\pipeline\\scans\\kiosk_innen\\ergebnis\\werkstatt_innen2_punkte.ply"
+  },
+  {
+   "name": "Werkstatt_huelle",
+   "collection": "09_Werkstatt_Huelle",
+   "typ": "glb",
+   "pfad": "C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\pipeline\\scans\\kiosk_innen\\ergebnis\\k_werkstatt_huelle.glb"
+  },
+  {
+   "name": "Landmarke_Gottfried_Holzmarkt6",
+   "collection": "10_Landmarke_Gottfried_Spiel",
+   "typ": "glb",
+   "pfad": "C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\data\\landmarks_raw\\gottfried_holzmarkt6.glb",
+   "matrix": [
+    [
+     -0.5026684726767582,
+     0.8644798129006249,
+     0.0,
+     87.96343864898407
+    ],
+    [
+     -0.8644798129006248,
+     -0.5026684726767582,
+     0.0,
+     -553.6907591495079
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     1.879
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "kameras": {
+  "verkaufsraum_ecke1": {
+   "pos": [
+    0.25,
+    0.25,
+    1.65
+   ],
+   "ziel": [
+    2.41,
+    3.2,
+    0.9
+   ],
+   "fov": 100
+  },
+  "verkaufsraum_ecke2": {
+   "pos": [
+    4.57,
+    0.25,
+    1.65
+   ],
+   "ziel": [
+    2.41,
+    3.2,
+    0.9
+   ],
+   "fov": 100
+  },
+  "verkaufsraum_ecke3": {
+   "pos": [
+    4.57,
+    6.15,
+    1.65
+   ],
+   "ziel": [
+    2.41,
+    3.2,
+    0.9
+   ],
+   "fov": 100
+  },
+  "verkaufsraum_ecke4": {
+   "pos": [
+    0.25,
+    6.15,
+    1.65
+   ],
+   "ziel": [
+    2.41,
+    3.2,
+    0.9
+   ],
+   "fov": 100
+  },
+  "lager_ecke1": {
+   "pos": [
+    2.35,
+    7.3500000000000005,
+    1.65
+   ],
+   "ziel": [
+    4.0,
+    8.200000000000001,
+    0.9
+   ],
+   "fov": 100
+  },
+  "lager_ecke2": {
+   "pos": [
+    4.6,
+    7.3500000000000005,
+    1.65
+   ],
+   "ziel": [
+    2.6,
+    8.4,
+    0.9
+   ],
+   "fov": 100
+  },
+  "lager_ecke3": {
+   "pos": [
+    4.6,
+    8.700000000000001,
+    1.65
+   ],
+   "ziel": [
+    2.6,
+    7.800000000000001,
+    0.9
+   ],
+   "fov": 100
+  },
+  "lager_ecke4": {
+   "pos": [
+    2.4,
+    10.600000000000001,
+    1.65
+   ],
+   "ziel": [
+    2.9,
+    7.6000000000000005,
+    0.9
+   ],
+   "fov": 100
+  },
+  "wc_blick": {
+   "pos": [
+    5.4,
+    6.8500000000000005,
+    1.6
+   ],
+   "ziel": [
+    5.9,
+    8.9,
+    0.8
+   ],
+   "fov": 100
+  },
+  "werkstatt_ecke1": {
+   "pos": [
+    2.25,
+    11.420278611013934,
+    1.65
+   ],
+   "ziel": [
+    4.517353930014398,
+    13.273021229110036,
+    0.9
+   ],
+   "fov": 100
+  },
+  "werkstatt_ecke2": {
+   "pos": [
+    6.784707860028796,
+    11.420278611013934,
+    1.65
+   ],
+   "ziel": [
+    4.517353930014398,
+    13.273021229110036,
+    0.9
+   ],
+   "fov": 100
+  },
+  "werkstatt_ecke3": {
+   "pos": [
+    6.784707860028796,
+    15.125763847206137,
+    1.65
+   ],
+   "ziel": [
+    4.517353930014398,
+    13.273021229110036,
+    0.9
+   ],
+   "fov": 100
+  },
+  "werkstatt_ecke4": {
+   "pos": [
+    2.25,
+    15.125763847206137,
+    1.65
+   ],
+   "ziel": [
+    4.517353930014398,
+    13.273021229110036,
+    0.9
+   ],
+   "fov": 100
+  },
+  "oben_gesamt": {
+   "pos": [
+    4.0,
+    8.2,
+    30
+   ],
+   "ziel": [
+    4.0,
+    8.200999999999999,
+    0
+   ],
+   "ortho": 18.5,
+   "clip": 24.0
+  },
+  "schraeg_1": {
+   "pos": [
+    -8.0,
+    -3.8000000000000007,
+    11
+   ],
+   "ziel": [
+    4.0,
+    8.2,
+    0.5
+   ],
+   "fov": 50
+  },
+  "schraeg_2": {
+   "pos": [
+    16.0,
+    -3.8000000000000007,
+    11
+   ],
+   "ziel": [
+    4.0,
+    8.2,
+    0.5
+   ],
+   "fov": 50
+  },
+  "schraeg_3": {
+   "pos": [
+    16.0,
+    20.2,
+    11
+   ],
+   "ziel": [
+    4.0,
+    8.2,
+    0.5
+   ],
+   "fov": 50
+  },
+  "schraeg_4": {
+   "pos": [
+    -8.0,
+    20.2,
+    11
+   ],
+   "ziel": [
+    4.0,
+    8.2,
+    0.5
+   ],
+   "fov": 50
+  },
+  "landmarke_aussen": {
+   "pos": [
+    2.4,
+    -14.0,
+    6.0
+   ],
+   "ziel": [
+    2.4,
+    4.0,
+    1.5
+   ],
+   "fov": 60
+  },
+  "landmarke_oben": {
+   "pos": [
+    4.0,
+    6.0,
+    40
+   ],
+   "ziel": [
+    4.0,
+    6.001,
+    0
+   ],
+   "ortho": 34.0,
+   "clip": 37.3
+  }
+ }
+}

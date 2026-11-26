@@ -1,0 +1,36 @@
+00:01.500  blend            | Read blend: "C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\data\kroepcke_cycles\kroepcke_bake.blend"
+00:02.421  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[nah] 16:32:58 Cycles GPU OPTIX
+bake_nah:142: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+16:32:59 | INFO: Data are loaded, start creating Blender stuff
+16:32:59 | INFO: Blender create Mesh node var0_mittel_laub
+16:32:59 | INFO: Blender create Mesh node var0_mittel_rinde
+16:32:59 | INFO: Blender create Mesh node var0_nah_laub
+16:33:00 | INFO: Blender create Mesh node var0_nah_rinde
+16:33:00 | INFO: Blender create Mesh node var0_nah_zweig
+16:33:00 | INFO: Blender create Mesh node var0_weit_laub
+16:33:01 | INFO: Blender create Mesh node var0_weit_rinde
+16:33:01 | INFO: Blender create Mesh node var1_mittel_laub
+16:33:01 | INFO: Blender create Mesh node var1_mittel_rinde
+16:33:01 | INFO: Blender create Mesh node var1_nah_laub
+16:33:02 | INFO: Blender create Mesh node var1_nah_rinde
+16:33:02 | INFO: Blender create Mesh node var1_nah_zweig
+16:33:02 | INFO: Blender create Mesh node var1_weit_laub
+16:33:02 | INFO: Blender create Mesh node var1_weit_rinde
+16:33:02 | INFO: Blender create Mesh node var2_mittel_laub
+16:33:02 | INFO: Blender create Mesh node var2_mittel_rinde
+16:33:02 | INFO: Blender create Mesh node var2_nah_laub
+16:33:03 | INFO: Blender create Mesh node var2_nah_rinde
+16:33:03 | INFO: Blender create Mesh node var2_weit_laub
+16:33:03 | INFO: Blender create Mesh node var2_weit_rinde
+16:33:03 | INFO: glTF import finished in 4.44s
+[nah] 16:33:03   Bäume (nah): 71 Bäume, 202 Teile
+bake_nah:810: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+[nah] 16:33:03   PBR für den Bake (eigene Zuordnung, Modus ersetzen): 17 Materialien, 161 Plätze
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\referenz_render.py:25: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("REF_Himmel"); w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
+00:29.734  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\screenshots_2026-11-23\wegA_blender_kroepcke_n.jpg'
+[nah] 16:33:26 Referenz kroepcke_n: 22s
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

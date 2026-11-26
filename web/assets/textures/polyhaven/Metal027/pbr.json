@@ -1,0 +1,27 @@
+{
+ "id": "Metal027",
+ "name": "Metal 027",
+ "autor": "ambientCG (Lennart Demes)",
+ "lizenz": "CC0 1.0 (Public Domain)",
+ "quelle": "https://ambientcg.com/a/Metal027",
+ "geladen": "2026-11-26",
+ "groesse_m": [
+  1.0,
+  1.0
+ ],
+ "albedo_mittel": [
+  0.0276,
+  0.0264,
+  0.0354
+ ],
+ "rauheit_mittel": 0.649,
+ "aufloesungen_k": [
+  1
+ ],
+ "verwendung": "pulverbeschichtetes/lackiertes Metall: Fensterrahmen, Türen, Brüstungspaneele, Portale",
+ "dateien": {
+  "diff": "Metal027_diff_{k}k.webp",
+  "nr": "Metal027_nr_{k}k.jpg"
+ },
+ "kodierung": "diff: sRGB-Albedo inkl. AO^0.5; nr: R,G = Normal-XY (OpenGL, 0.5 = flach), B = Rauheit (linear)"
+}

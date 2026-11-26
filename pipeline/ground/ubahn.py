@@ -355,5 +355,7 @@ for M in DET.meshes:
     if M['file'] == 'street_furniture':
         near = np.hypot(M["C"][:, 0] + 41.7, M["C"][:, 2] - 30.85) < 1.1
         if near.sum() > 3: log('  WARN lift Kr.80A near street_furniture', M['mat'], int(near.sum()))
-pickle.dump({'parts': parts, 'coll': coll, 'walk': walk, 'info': INFO, 'replace': REPLACE, 'mats': DET.mats}, open(CACHE + 'ubahn.pkl', 'wb'))
+pickle.dump({'parts': parts, 'coll': coll, 'walk': walk, 'info': INFO, 'replace': REPLACE, 'mats': DET.mats}, open(CACHE + 'ubahn_base.pkl', 'wb'))
+# Eingang G nach eigenem Scan (Treppe, Verteilerebene, zweite Treppe zur Ebene -2): liest ubahn_base.pkl, schreibt ubahn.pkl
+sys.path.insert(0, ROOT + 'pipeline/scans'); import kroepcke_eingang_bau; kroepcke_eingang_bau.anwenden()
 log('done: entrances', len(SPECS), 'tris', G.tri_count(parts), 'collision', G.tri_count(coll), 'detail materials', list(DET.mats))

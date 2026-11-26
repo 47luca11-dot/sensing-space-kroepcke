@@ -1,0 +1,27 @@
+{
+ "id": "Fabric061",
+ "name": "Fabric 061",
+ "autor": "ambientCG (Lennart Demes)",
+ "lizenz": "CC0 1.0 (Public Domain)",
+ "quelle": "https://ambientcg.com/a/Fabric061",
+ "geladen": "2026-11-26",
+ "groesse_m": [
+  0.4,
+  0.4
+ ],
+ "albedo_mittel": [
+  0.2533,
+  0.2313,
+  0.2089
+ ],
+ "rauheit_mittel": 0.839,
+ "aufloesungen_k": [
+  1
+ ],
+ "verwendung": "Markisenstoff/Textil (Acryl-Markisen, Stoffbahnen)",
+ "dateien": {
+  "diff": "Fabric061_diff_{k}k.webp",
+  "nr": "Fabric061_nr_{k}k.jpg"
+ },
+ "kodierung": "diff: sRGB-Albedo inkl. AO^0.5; nr: R,G = Normal-XY (OpenGL, 0.5 = flach), B = Rauheit (linear)"
+}

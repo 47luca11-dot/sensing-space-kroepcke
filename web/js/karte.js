@@ -278,7 +278,15 @@ export class Karte {
     for (const e of this.stat.eingaenge) {
       const dx = pos.x - e.top[0], dz = pos.z - e.top[1];
       const s = dx * e.dir[0] + dz * e.dir[1], t = dx * -e.dir[1] + dz * e.dir[0];
-      if (s > 2.0 && s < 9 && Math.abs(t) < 3.2 && pos.y < e.y_top - 0.7) return { art: 'eingang', e, station: e.station };
+      if (e.menue === false) continue;               // Kröpcke H/I: Treppen laufen in die Verteilerebene von G weiter
+      if (e.zone) {                                  // eigener Auslösebereich (G: unten im Vorraum der Ebene -2; A–F: Fuß des Treppenstummels)
+        const Z = e.zone;
+        if (s > Z.s0 && s < Z.s1 && t > Z.t0 && t < Z.t1 && pos.y < Z.y_max) return { art: 'eingang', e, station: e.station };
+        continue;
+      }
+      if (s > 2.0 && s < 9 && Math.abs(t) < 3.2 && pos.y < e.y_top - 0.7) {
+        return { art: 'eingang', e, station: e.station };
+      }
     }
     const P = this.stat.passerelle, dx = pos.x - P.origin[0], dz = pos.z - P.origin[1];
     const s = dx * P.axis[0] + dz * P.axis[1], t = dx * P.normal[0] + dz * P.normal[1];

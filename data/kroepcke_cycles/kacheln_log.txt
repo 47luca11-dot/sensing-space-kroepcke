@@ -1,0 +1,31 @@
+k_-172_-172 fertig in 5021 s: 118 Logzeilen, 37M
+k_0_-172 fertig in 433 s: 36 Logzeilen, 
+k_-172_-172 schon gebacken (NEU=1 erzwingt)
+k_0_-172 fertig in 3449 s: 119 Logzeilen, 45M
+k_172_-172 fertig in 2140 s: 102 Logzeilen, 39M
+=== Weg A + belaubte Bäume gestartet 2026-11-24 16:33:55
+kroepcke neu gebacken (sky+gi+sun, Bäume) in 146 s: 0 Atlanten, 62M
+Referenzbilder fertig in 13 s
+k_0_-172 neu gebacken (sky+gi+sun, Bäume) in 13 s: 0 Atlanten, 45M
+(vorheriger Start abgebrochen: Kronenbreiten in baeume.json korrigiert)
+=== Weg A + belaubte Bäume gestartet 2026-11-24 16:37:15
+kroepcke neu gebacken (sky+gi+sun, Bäume) in 2647 s: 10 Atlanten, 65M
+Referenzbilder fertig in 144 s
+(k_0_-172 abgebrochen und Kette entkoppelt neu gestartet, damit sie unabh�ngig vom Agenten weiterl�uft)
+=== Weg A + belaubte Bäume gestartet 2026-11-24 17:24:42
+kroepcke: schon mit neuen Bäumen gebacken
+Referenzbilder fertig in 183 s
+k_0_-172 neu gebacken (sky+gi+sun, Bäume) in 1766 s: 6 Atlanten, 48M
+k_-172_-172 neu gebacken (sky+gi+sun, Bäume) in 1003 s: 6 Atlanten, 39M
+k_172_-172 neu gebacken (sky+gi+sun, Bäume) in 665 s: 5 Atlanten, 41M
+k_-172_0 neu gebacken (sky+gi+sun, Bäume) in 1072 s: 7 Atlanten, 49M
+k_172_0 vollständig gebacken in 1148 s: 5 Atlanten, 39M
+k_-172_172 vollständig gebacken in 1438 s: 6 Atlanten, 45M
+k_0_172 vollständig gebacken in 892 s: 5 Atlanten, 36M
+k_172_172 vollständig gebacken in 850 s: 5 Atlanten, 28M
+k_172_-344 vollständig gebacken in 478 s: 4 Atlanten, 14M
+=== Weg A + belaubte Bäume fertig 2026-11-24 20:02:58
+=== KC-Fassade (ohne Kollisionshülle) gestartet 2026-11-25 03:38:41
+kroepcke vollständig gebacken in 3086 s
+k_0_172 vollständig gebacken in 1124 s
+=== KC-Fassade fertig 2026-11-25 04:48:52

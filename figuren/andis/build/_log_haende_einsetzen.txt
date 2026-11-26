@@ -1,0 +1,27 @@
+🔄 blenderkit: Verbose is enabled
+🔄 blenderkit: Read in JSON settings from file
+ℹ️  blenderkit: Ports reordered so first port is now 62485 (previous index was 0) [04:01:15.265, client_lib.py:125]
+BlenderMCP addon registered
+Created history step 3bac38e5-93a0-4380-b5e8-5caa692d9da6
+ℹ️  blenderkit: Created new search history step [04:01:15.384, search.py:1926]
+ℹ️  blenderkit: No temporarily enabled addons to clean up [04:01:15.384, download.py:398]
+00:02.000  blend            | Read blend: "C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\andis.blend"
+ℹ️  blenderkit: No temporarily enabled addons to clean up [04:01:15.515, download.py:398]
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+04:01:16 | INFO: Starting glTF 2.0 export
+04:01:16 | WARNING: Mesh andis_mesh is not valid, and may be exported wrongly
+04:01:16 | INFO: Extracting primitive: andis_mesh
+04:01:17 | INFO: Primitives created: 1
+04:01:17 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+04:01:22 | INFO: Finished glTF 2.0 export in 5.571934700012207 s
+
+Info: Saved "andis.blend"
+REPORT {"L": {"neue_splats": 8328, "scan_hand_aus": 28481, "haut": [0.261, 0.27, 0.275]}, "R": {"neue_splats": 8880, "scan_hand_aus": 28649, "haut": [0.269, 0.276, 0.282]}, "fuellmesh_hand_weg": 1862, "glb_gelenke_gleich": true}
+Info: Saved "andis.blend"
+ℹ️  blenderkit: Unregistering BlenderKit add-on [04:01:22.686, __init__.py:2696]
+ℹ️  blenderkit: No temporarily enabled addons to clean up [04:01:22.687, download.py:398]
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

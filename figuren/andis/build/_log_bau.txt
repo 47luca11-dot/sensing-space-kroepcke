@@ -1,0 +1,54 @@
+[     0s] 1 Körper aus den Splats
+[     1s]   grob geschlossen (Arme, dünne Stellen): +683578 Voxel
+[    32s] Körper {'punkte': 412396, 'dreiecke': 825144, 'offene_kanten': 0, 'nicht_mannigfaltig': 0, 'groesse_m': 1.79, 'voxel_mm': 4.0, 'schwebeteile': 170}
+[    32s] 2 Skelett
+[    32s] Skelett-Proportionen von bv9 {'schulter_x': 0.1156, 'oa': 0.1771, 'ua': 0.14, 'hand_tip': 0.1023}
+[    32s]   Hand: verschmolzener Ast (2.3 cm breit) in 4 Finger geteilt
+[    32s]   Hand: 5 Finger, Schwimmhäute bei [0.233, 0.255, 0.255, 0.255, 0.255] m, Längen [0.208, 0.095, 0.1, 0.105, 0.087]
+[    33s]   Hand L: Finger unplausibel [0.208, 0.095, 0.1, 0.105, 0.087], Ansatz 0.131 -> Vorlage
+[    33s]   Hand L: Finger nicht erkannt -> Vorlage
+[    33s]   Hand: verschmolzener Ast (3.1 cm breit) in 4 Finger geteilt
+[    33s]   Hand: 5 Finger, Schwimmhäute bei [0.25, 0.249, 0.249, 0.249, 0.249] m, Längen [0.112, 0.081, 0.048, 0.049, 0.066]
+[    33s]   Hand R: Finger unplausibel [0.112, 0.081, 0.048, 0.049, 0.066], Ansatz 0.174 -> Vorlage
+[    33s]   Hand R: Finger nicht erkannt -> Vorlage
+[    33s] 3 Füll-Mesh + Gewichte
+[    45s]   Hand-Gewichte geometrisch gesetzt: 783 Punkte
+Info: 74923 vertex weights limited
+[    45s] 4 Splats auf das Mesh legen
+[   216s] Aufgeräumt {'bodenreflex_orange': 17, 'nadeln': 6676, 'saum_hinterkopf': 0, 'vereinzelt_0': 981, 'vereinzelt_1': 233}
+[   244s] Splats {'gesamt': 808391, 'behalten': 790317, 'unveraendert': True} {'haende': 0, 'luecken': 12967}
+[   244s] 5 Finger entspannen
+[   245s] 6 Animationen
+03:59:08 | INFO: Data are loaded, start creating Blender stuff
+03:59:08 | INFO: Blender create Mesh node bv9_mesh
+03:59:08 | INFO: glTF import finished in 0.69s
+[   248s] 7 Export
+Info: Saved copy as "andis.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+03:59:11 | INFO: Starting glTF 2.0 export
+03:59:11 | INFO: Extracting primitive: andis_mesh
+03:59:11 | INFO: Primitives created: 1
+03:59:14 | INFO: Finished glTF 2.0 export in 3.689995527267456 s
+
+[   256s] 8 Testbilder
+04:20.000  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\_test\andis_Walk_00_v.png'
+04:20.032  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\_test\andis_Walk_00_s.png'
+04:20.094  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\_test\andis_Walk_07_v.png'
+04:20.125  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\_test\andis_Walk_07_s.png'
+04:20.172  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\_test\andis_Walk_14_v.png'
+04:20.204  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\_test\andis_Walk_14_s.png'
+04:20.235  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\_test\andis_Run_00_v.png'
+04:20.266  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\_test\andis_Run_00_s.png'
+04:20.297  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\_test\andis_Run_05_v.png'
+04:20.313  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\_test\andis_Run_05_s.png'
+04:20.344  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\_test\andis_Run_09_v.png'
+04:20.375  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\_test\andis_Run_09_s.png'
+04:20.407  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\_test\andis_Stumble_12_v.png'
+04:20.454  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\_test\andis_Stumble_12_s.png'
+04:20.469  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\_test\hand_L.png'
+04:20.500  render           | Saved: 'C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\_test\hand_R.png'
+REPORT {"id": "andis", "art": "splats_finger", "koerper": {"punkte": 412396, "dreiecke": 825144, "offene_kanten": 0, "nicht_mannigfaltig": 0, "groesse_m": 1.79, "voxel_mm": 4.0, "schwebeteile": 170}, "vorlage": {"schulter_x": 0.1156, "oa": 0.1771, "ua": 0.14, "hand_tip": 0.1023}, "skelett": {"knochen": 61, "schritt_z": 0.832, "arm_achse": {"L": {"neigung_grad": 81.1}, "R": {"neigung_grad": 71.3}}, "schulter_z": 1.434, "schulter_oben": 1.481, "schulter_x": 0.207, "arm_L": {"laenge": 0.706, "handgelenk_bei": 0.534}, "arm_R": {"laenge": 0.695, "handgelenk_bei": 0.526}, "finger": {"L": false, "R": false}}, "hand_gewichte": 783, "fuellmesh": {"punkte": 39824, "dreiecke": 80000, "offene_kanten": 0, "nicht_mannigfaltig": 0, "nachgetragen": 0, "jacke_entkoppelt": 7357}, "scan_entfernt": {"bodenreflex_orange": 17, "nadeln": 6676, "saum_hinterkopf": 0, "vereinzelt_0": 981, "vereinzelt_1": 233}, "arm_farbe_beruhigt": 26590, "scan_splats": {"gesamt": 808391, "behalten": 790317, "unveraendert": true}, "arm_fuellung": 1545, "neue_splats": {"haende": 0, "luecken": 12967}, "arm_rumpf_getrennt": 367988, "finger_entspannt": true, "animationen": ["andis_Crouch", "andis_HeadTilt_L", "andis_HeadTilt_R", "andis_Idle_Breathing", "andis_Jump", "andis_RailHop_L", "andis_RailHop_R", "andis_RailSit_L", "andis_RailSit_R", "andis_Run", "andis_Slide", "andis_Sneak", "andis_Stumble", "andis_Walk"], "glb": {"mb": 3.3, "knochen": 61, "clips": 14}, "splats": {"anzahl": 803284, "teile": [790317, 0, 12967], "mb": 199.2}}
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

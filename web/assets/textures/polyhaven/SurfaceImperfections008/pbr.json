@@ -1,0 +1,27 @@
+{
+ "id": "SurfaceImperfections008",
+ "name": "Surface Imperfections 008",
+ "autor": "ambientCG (Lennart Demes)",
+ "lizenz": "CC0 1.0 (Public Domain)",
+ "quelle": "https://ambientcg.com/a/SurfaceImperfections008",
+ "geladen": "2026-11-26",
+ "groesse_m": [
+  1.5,
+  1.5
+ ],
+ "albedo_mittel": [
+  0.1089,
+  0.1089,
+  0.1089
+ ],
+ "rauheit_mittel": 0.351,
+ "aufloesungen_k": [
+  1
+ ],
+ "verwendung": "Glas: Schlieren/Wischspuren in Rauheit und Normale (Schaufenster, Fenster, Vordächer)",
+ "dateien": {
+  "diff": "SurfaceImperfections008_diff_{k}k.webp",
+  "nr": "SurfaceImperfections008_nr_{k}k.jpg"
+ },
+ "kodierung": "diff: sRGB-Albedo inkl. AO^0.5; nr: R,G = Normal-XY (OpenGL, 0.5 = flach), B = Rauheit (linear)"
+}

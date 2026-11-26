@@ -18,7 +18,6 @@ export class Input {
       if (['Space', 'Tab', 'KeyF', 'KeyQ', 'KeyE', 'ShiftLeft', 'ShiftRight', 'F3', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown'].includes(e.code)) e.preventDefault();
       if (!e.repeat) this.edges.add(e.code);
       this.keys.add(e.code);
-      if (e.code === 'KeyC' && !e.repeat) this.careful = !this.careful;
     });
     addEventListener('keyup', (e) => this.keys.delete(e.code));
     addEventListener('blur', () => { this.keys.clear(); this.mouseL = this.mouseR = false; });
@@ -34,7 +33,7 @@ export class Input {
     });
     document.addEventListener('mouseleave', () => { this.inside = false; });
     addEventListener('mouseout', (e) => { if (!e.relatedTarget) this.inside = false; });
-    addEventListener('mousedown', (e) => { if (!this.active) return; if (e.button === 0) this.mouseL = true; if (e.button === 2) this.mouseR = true; });
+    addEventListener('mousedown', (e) => { if (!this.active) return; if (e.button === 0) { this.mouseL = true; this.edges.add('Mouse0'); } if (e.button === 2) this.mouseR = true; });
     addEventListener('mouseup', (e) => { if (e.button === 0) this.mouseL = false; if (e.button === 2) this.mouseR = false; });
     addEventListener('contextmenu', (e) => e.preventDefault());
     addEventListener('wheel', (e) => { if (this.active) this.wheel += e.deltaY; }, { passive: true });
@@ -52,16 +51,25 @@ export class Input {
   // aktueller Steuerzustand; edge = einmalige Tastendrücke seit dem letzten Aufruf
   state() {
     const s = this.script;
+    const aim = this.k('KeyG') || (this.locked && this.mouseR) || !!s.aim;
     const st = {
       forward: this.k('KeyW', 'ArrowUp') || !!s.forward,
       back: this.k('KeyS', 'ArrowDown') || !!s.back,
       left: this.k('KeyA') || !!s.left,
       right: this.k('KeyD') || !!s.right,
       run: this.k('ShiftLeft', 'ShiftRight') || !!s.run,
-      careful: this.careful || !!s.careful,
+      careful: !!s.careful,                                   // Schleichen schaltet der Spieler um (C, siehe crouchTap)
+      crouchTap: this.edges.has('KeyC') || !!s.crouchTap,     // C: Schleichen an/aus, beim Sprinten Rutschen
+      cover: this.edges.has('KeyX') || !!s.cover,             // X: Deckung an einer Wand
       // Maustasten nur bei gefangener Maus fürs Gleichgewicht (im Ersatzmodus dient Ziehen dem Drehen)
-      balL: this.k('KeyQ') || (this.locked && this.mouseL) || !!s.balL,
-      balR: this.k('KeyE') || (this.locked && this.mouseR) || !!s.balR,
+      balL: this.k('KeyQ') || (this.locked && this.mouseL && !aim) || !!s.balL,
+      balR: this.k('KeyE') || !!s.balR,                      // rechte Maustaste = Grappler zielen
+      // Grappler: G / rechte Maustaste halten = zielen, dabei linke Maustaste oder R = Haken abschießen; R ohne Zielen = Seil lösen;
+      // Umschalt am Seil = einholen, C halten = nachlassen
+      aim,
+      fire: this.edges.has('KeyR') || (aim && this.edges.has('Mouse0')) || !!s.fire,
+      reel: !!s.reel,
+      lower: this.k('KeyC') || !!s.lower,
       jump: this.edges.has('Space') || !!s.jump,
       scan: this.edges.has('KeyF') || !!s.scan,
       swap: this.edges.has('KeyV'),
@@ -70,7 +78,7 @@ export class Input {
       karte: this.edges.has('KeyM'),
       debug: this.edges.has('F3') || this.edges.has('Backquote'),
     };
-    s.jump = false; s.scan = false; s.admin = false;     // Skript-Impulse nur einmal
+    s.jump = false; s.scan = false; s.admin = false; s.crouchTap = false; s.cover = false; s.fire = false;     // Skript-Impulse nur einmal
     this.edges.clear();
     return st;
   }

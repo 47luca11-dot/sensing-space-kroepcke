@@ -35,15 +35,15 @@ const CHARACTERS = [
   { id: 'bv12', sh: 3, name: 'CARLOS', role: 'PLÜNDERER', x: 2.50, timeOffset: 1.1,
     stats: { AUSDAUER: 6, GESUNDHEIT: 7, GESCHWINDIGKEIT: 5, WILLE: 9 },
     bio: 'Langer Mantel, grauer Schal, Handschuhe. Kennt jeden Keller zwischen Bothfeld und Vahrenheide und bleibt ruhig, wenn alles brennt.' },
+  { id: 'andis', sh: 3, name: 'ANDIS', role: 'ÜBERLEBENDER', x: 3.30, timeOffset: 1.7,     // neuer Scan 23.11.2026 (SplatKing + Spirula), figuren/andis/BAU.md
+    stats: { AUSDAUER: 8, GESUNDHEIT: 5, GESCHWINDIGKEIT: 7, WILLE: 6 },
+    bio: 'Schreckhaft, aber zäh. Dreht sich bei jedem Knall um – und läuft trotzdem als Erster los.' },
 ];
 /* eslint-disable no-unused-vars */
-const WEITERE_FIGUREN = [   // vorerst aus der Auswahl gestrichen
+const WEITERE_FIGUREN = [   // vorerst aus der Auswahl gestrichen; Dateien liegen in archiv/figuren_alt/ (zum Reaktivieren zurück nach assets/ kopieren)
   { id: 'person1', name: 'CARLOS (ALT)', role: 'PLÜNDERER', x: -0.70, timeOffset: 0.0,
     stats: { AUSDAUER: 6, GESUNDHEIT: 7, GESCHWINDIGKEIT: 4, WILLE: 9 },
     bio: 'Kennt jeden Keller zwischen Bothfeld und Vahrenheide. Bleibt ruhig, wenn alles brennt, und hört selten auf Befehle.' },
-  { id: 'andis', name: 'ANDIS', role: 'ÜBERLEBENDER', x: 0.10, timeOffset: 1.7,
-    stats: { AUSDAUER: 8, GESUNDHEIT: 5, GESCHWINDIGKEIT: 7, WILLE: 6 },
-    bio: 'Schreckhaft, aber zäh. Dreht sich bei jedem Knall um – und läuft trotzdem als Erster los.' },
   { id: 'luca', name: 'LUCA', role: 'STRATEGE', x: 0.90, timeOffset: 0.0, lookScale: 0.3,
     stats: { AUSDAUER: 5, GESUNDHEIT: 4, GESCHWINDIGKEIT: 6, WILLE: 8 },
     bio: 'Hat immer Tabak und Papers dabei. Dreht sich in jeder Feuerpause in aller Ruhe eine – und plant dabei schon den nächsten Zug.' },
@@ -146,7 +146,8 @@ selRing.rotation.x = -Math.PI / 2; selRing.position.y = 0.004; scene.add(selRing
 const figures = {};
 const loader = new GLTFLoader();
 let loadedCount = 0;
-const BASE_TINT = new THREE.Color(1, 1, 1);            // Originalfarben der Scans unverändert
+// Figuren in dieselbe Stimmung wie der Hintergrund (kalter, grauer Winterabend): kühl, etwas dunkler, warme Haut gedämpft
+const BASE_TINT = new THREE.Color(0.86, 0.9, 0.98);   // zusammen mit dem CSS-Filter auf #gl (ui.css)
 
 async function loadFigure(c, index) {
   // c.mesh: Figur ist ein texturiertes Mesh ohne Splats (nur <id>.glb)
@@ -164,7 +165,7 @@ async function loadFigure(c, index) {
     // Füllung wie die Splats: unbeleuchtet, ohne Tonemapping, gleiche Tönung -> keine Farbsprünge in Lücken
     o.material = c.mesh
       ? new THREE.MeshBasicMaterial({ map: o.material.map, toneMapped: false })      // Scan-Textur (Licht ist eingebacken)
-      : new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
+      : new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, side: THREE.DoubleSide });   // beidseitig: keine Löcher durch umgedrehte Dreiecke (2026-11-26)
     o.material.color.copy(BASE_TINT);
     if (o.isSkinnedMesh) skinned = o;
   });
@@ -586,7 +587,7 @@ $('btn-ready').addEventListener('click', startGame);
 
 // Spiel starten: spielbar sind Figuren mit Geh-/Lauf-Animationen (Carlos, Mohammad, Daunenjacke).
 // Läuft der Startbildschirm über den Spiel-Server (/startbildschirm/), geht es relativ zurück, sonst zum Spiel-Port 5177.
-const PLAYABLE = ['bv9', 'bv10', 'bv11', 'bv12'];
+const PLAYABLE = ['bv9', 'bv10', 'bv11', 'bv12', 'andis'];
 const GAME_URL = location.pathname.startsWith('/startbildschirm') ? '/' : `${location.protocol}//${location.hostname}:5177/`;
 function startGame() {
   const c = CHARACTERS[selected];

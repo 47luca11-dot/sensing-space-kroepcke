@@ -1,6 +1,6 @@
 # waits until >= 5 GB RAM are free, then renders the given preview views with headless Blender
 param([string]$Tag = "-", [string]$Views = "rathenaustr_nah karmarschstr_nah", [int]$MaxMin = 40)
-$blender = "C:/Program Files/Blender Foundation/Blender 5.0/blender.exe"
+$blender = "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
 $script = "C:/Users/luca/Documents/Sensing Space/Claude Code/output/hannover/pipeline/detail_signage/preview_blender.py"
 $sign = "C:/Users/luca/Documents/Sensing Space/Claude Code/output/hannover/data/detail_raw/signage.glb"
 $t0 = Get-Date

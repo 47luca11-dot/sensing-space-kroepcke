@@ -1,0 +1,28 @@
+{
+ "id": "concrete_pavement_02",
+ "name": "Concrete Pavement 02",
+ "autor": "Charlotte Baglioni",
+ "lizenz": "CC0 1.0 (Public Domain)",
+ "quelle": "https://polyhaven.com/a/concrete_pavement_02",
+ "geladen": "2026-11-24",
+ "groesse_m": [
+  1.8,
+  1.8
+ ],
+ "albedo_mittel": [
+  0.2308,
+  0.1915,
+  0.1532
+ ],
+ "rauheit_mittel": 0.784,
+ "aufloesungen_k": [
+  1,
+  2
+ ],
+ "verwendung": "Fußgängerzone/Gehweg: helle Betonplatten",
+ "dateien": {
+  "diff": "concrete_pavement_02_diff_{k}k.webp",
+  "nr": "concrete_pavement_02_nr_{k}k.jpg"
+ },
+ "kodierung": "diff: sRGB-Albedo inkl. AO^0.5; nr: R,G = Normal-XY (OpenGL, 0.5 = flach), B = Rauheit (linear)"
+}

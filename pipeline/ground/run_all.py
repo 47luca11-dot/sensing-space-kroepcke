@@ -10,7 +10,7 @@ import subprocess, sys, os, time, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 STEPS = ['terrain.py', 'layout.py', 'textures.py', 'textures2.py', 'terrain_mesh.py', 'structures.py', 'ubahn.py', 'shoptex.py',
          'promenade.py', 'transit.py', 'altstadt.py', 'furniture.py', 'export.py']
-BLENDER = r'C:/Program Files/Blender Foundation/Blender 5.0/blender.exe'
+BLENDER = r'C:/Program Files/Blender Foundation/Blender 5.3/blender.exe'
 t0 = time.time()
 start = STEPS.index(sys.argv[sys.argv.index('--from') + 1]) if '--from' in sys.argv else 0
 for s in STEPS[start:]:

@@ -1,0 +1,161 @@
+🔄 blenderkit: Verbose is enabled
+🔄 blenderkit: Read in JSON settings from file
+ℹ️  blenderkit: Ports reordered so first port is now 62485 (previous index was 0) [03:59:30.254, client_lib.py:125]
+BlenderMCP addon registered
+Created history step 0633e09b-e7a7-45ba-81fa-1649ac334f5d
+ℹ️  blenderkit: Created new search history step [03:59:30.391, search.py:1926]
+ℹ️  blenderkit: No temporarily enabled addons to clean up [03:59:30.391, download.py:398]
+00:02.625  blend            | Read blend: "C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\andis.blend"
+ℹ️  blenderkit: No temporarily enabled addons to clean up [03:59:30.526, download.py:398]
+[gang] Höhe 1.763  Bein 0.874  Oberarm 0.273  Unterarm 0.237  Fuß→Ballen 0.169
+[gang] Becken walk: -0.4 .. -0.4 cm
+[gang] Becken run: -0.8 .. -0.4 cm
+	parsing bvh 'C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\figuren\\_mocap\\07_01.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0167
+	importing to blender...Done in 0.0626
+
+	parsing bvh 'C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\figuren\\_mocap\\07_01.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0074
+	importing to blender...Done in 0.0827
+
+[gang] Mocap 07_01.bvh: Zyklus Bild 70-201 (1.09 s), Maßstab 0.0610, Tempo 1.48 m/s
+[gang] Mocap walk: upper_arm.L Achsdrehung +44° ausgeglichen
+[gang] Mocap walk: forearm.L Achsdrehung +44° ausgeglichen
+[gang] Mocap walk: hand.L Achsdrehung +29° ausgeglichen
+[gang] Mocap walk: upper_arm.R Achsdrehung -21° ausgeglichen
+[gang] Mocap walk: forearm.R Achsdrehung -33° ausgeglichen
+[gang] Mocap walk: hand.R Achsdrehung -12° ausgeglichen
+[gang] Mocap-Mittel walk: 1 Aufnahmen, Zyklus 1.09 s, Tempo 1.48 m/s
+[gang] Knie-Streckung um den Fersenaufsatz: max 17°
+[gang] Mocap walk: 26 Bilder, Boden-Korrektur -6.4..-1.0 cm
+	parsing bvh 'C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\figuren\\_mocap\\35_17.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0113
+	importing to blender...Done in 0.0349
+
+	parsing bvh 'C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\figuren\\_mocap\\35_18.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0163
+	importing to blender...Done in 0.0344
+
+	parsing bvh 'C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\figuren\\_mocap\\35_19.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0192
+	importing to blender...Done in 0.0602
+
+	parsing bvh 'C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\figuren\\_mocap\\35_20.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0171
+	importing to blender...Done in 0.0381
+
+	parsing bvh 'C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\figuren\\_mocap\\35_17.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0056
+	importing to blender...Done in 0.0399
+
+[gang] Mocap 35_17.bvh: Zyklus Bild 34-125 (0.76 s), Maßstab 0.0570, Tempo 3.19 m/s
+[gang] Mocap run: upper_arm.L Achsdrehung +64° ausgeglichen
+[gang] Mocap run: forearm.L Achsdrehung +43° ausgeglichen
+[gang] Mocap run: hand.L Achsdrehung +7° ausgeglichen
+[gang] Mocap run: upper_arm.R Achsdrehung -37° ausgeglichen
+[gang] Mocap run: forearm.R Achsdrehung -40° ausgeglichen
+[gang] Mocap run: hand.R Achsdrehung +55° ausgeglichen
+	parsing bvh 'C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\figuren\\_mocap\\35_18.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0044
+	importing to blender...Done in 0.0368
+
+[gang] Mocap 35_18.bvh: Zyklus Bild 30-123 (0.78 s), Maßstab 0.0570, Tempo 3.17 m/s
+[gang] Mocap run: upper_arm.L Achsdrehung +61° ausgeglichen
+[gang] Mocap run: forearm.L Achsdrehung +39° ausgeglichen
+[gang] Mocap run: hand.L Achsdrehung -4° ausgeglichen
+[gang] Mocap run: upper_arm.R Achsdrehung -34° ausgeglichen
+[gang] Mocap run: forearm.R Achsdrehung -38° ausgeglichen
+[gang] Mocap run: hand.R Achsdrehung +60° ausgeglichen
+	parsing bvh 'C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\figuren\\_mocap\\35_19.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0092
+	importing to blender...Done in 0.0491
+
+[gang] Mocap 35_19.bvh: Zyklus Bild 33-122 (0.74 s), Maßstab 0.0570, Tempo 3.38 m/s
+[gang] Mocap run: upper_arm.L Achsdrehung +66° ausgeglichen
+[gang] Mocap run: forearm.L Achsdrehung +41° ausgeglichen
+[gang] Mocap run: hand.L Achsdrehung -16° ausgeglichen
+[gang] Mocap run: upper_arm.R Achsdrehung -38° ausgeglichen
+[gang] Mocap run: forearm.R Achsdrehung -38° ausgeglichen
+[gang] Mocap run: hand.R Achsdrehung +64° ausgeglichen
+	parsing bvh 'C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\figuren\\_mocap\\35_20.bvh'...	zero length node found: Hips
+	zero length node found: Spine1
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0046
+	importing to blender...Done in 0.0594
+
+[gang] Mocap 35_20.bvh: Zyklus Bild 36-124 (0.73 s), Maßstab 0.0570, Tempo 3.44 m/s
+[gang] Mocap run: upper_arm.L Achsdrehung +58° ausgeglichen
+[gang] Mocap run: forearm.L Achsdrehung +37° ausgeglichen
+[gang] Mocap run: hand.L Achsdrehung -1° ausgeglichen
+[gang] Mocap run: upper_arm.R Achsdrehung -31° ausgeglichen
+[gang] Mocap run: forearm.R Achsdrehung -36° ausgeglichen
+[gang] Mocap run: hand.R Achsdrehung +56° ausgeglichen
+[gang] Mocap-Mittel run: 4 Aufnahmen, Zyklus 0.75 s, Tempo 3.29 m/s
+[gang] Mocap run: 18 Bilder, Boden-Korrektur -2.2..-2.2 cm
+[gang] Pole L: Bein 90°, Arm 180°
+[gang] Pole R: Bein 90°, Arm -90°
+[gang] andis_Walk: 26 Bilder (1.08 s)
+[gang] andis_Run: 18 Bilder (0.75 s)
+[gang] andis_Idle_Breathing: 96 Bilder (4.00 s)
+[gang] andis_HeadTilt_L: 62 Bilder (2.58 s)
+[gang] andis_HeadTilt_R: 62 Bilder (2.58 s)
+[gang] andis_Jump: 30 Bilder (1.25 s)
+[gang] andis_Slide: 30 Bilder (1.25 s)
+[gang] andis_Sneak: 32 Bilder (1.33 s)
+[gang] andis_Crouch: 48 Bilder (2.00 s)
+[gang] andis_RailHop_R: 14 Bilder (0.58 s)
+[gang] andis_RailHop_L: 14 Bilder (0.58 s)
+[gang] andis_RailSit_R: 48 Bilder (2.00 s)
+[gang] andis_RailSit_L: 48 Bilder (2.00 s)
+[gang] andis_GrappleAim: 48 Bilder (2.00 s)
+[gang] andis_GrappleFire: 8 Bilder (0.33 s)
+[gang] andis_GrappleHang: 40 Bilder (1.67 s)
+[gang] andis_GrappleReel: 24 Bilder (1.00 s)
+[gang] andis_GrappleRelease: 29 Bilder (1.21 s)
+[gang] andis_GrappleFlip: 22 Bilder (0.92 s)
+[gang] andis_GrappleLand: 17 Bilder (0.71 s)
+[gang] andis_GrappleRoll: 22 Bilder (0.92 s)
+[gang] andis_GrappleLedge: 38 Bilder (1.58 s)
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+03:59:54 | INFO: Starting glTF 2.0 export
+03:59:54 | INFO: Extracting primitive: andis_mesh
+03:59:54 | INFO: Primitives created: 1
+04:00:00 | INFO: Finished glTF 2.0 export in 5.910823106765747 s
+
+REPORT {"id": "andis", "clips": ["andis_Crouch", "andis_GrappleAim", "andis_GrappleFire", "andis_GrappleFlip", "andis_GrappleHang", "andis_GrappleLand", "andis_GrappleLedge", "andis_GrappleReel", "andis_GrappleRelease", "andis_GrappleRoll", "andis_HeadTilt_L", "andis_HeadTilt_R", "andis_Idle_Breathing", "andis_Jump", "andis_RailHop_L", "andis_RailHop_R", "andis_RailSit_L", "andis_RailSit_R", "andis_Run", "andis_Slide", "andis_Sneak", "andis_Stumble", "andis_Walk"], "gelenke_gleich": true, "mb": 3.7}
+Info: Saved "andis.blend"
+ℹ️  blenderkit: Unregistering BlenderKit add-on [04:00:00.449, __init__.py:2696]
+ℹ️  blenderkit: No temporarily enabled addons to clean up [04:00:00.450, download.py:398]
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

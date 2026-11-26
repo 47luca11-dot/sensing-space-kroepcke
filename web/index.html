@@ -37,17 +37,13 @@
   <div id="hint">
     <h3>STEUERUNG</h3>
     <ul>
-      <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> gehen</li>
-      <li><kbd>Umschalt</kbd> laufen</li>
-      <li><kbd>C</kbd> vorsichtig gehen (an/aus)</li>
-      <li><kbd>Q</kbd> / <kbd>E</kbd> oder linke / rechte Maustaste: Gleichgewicht links / rechts halten</li>
-      <li><kbd>Q</kbd>+<kbd>E</kbd> stabilisieren</li>
-      <li><kbd>Leertaste</kbd> kleiner Sprung</li>
-      <li><kbd>F</kbd> Scan: alles frei Sichtbare wird erfasst und 10 s lang dicht gezeigt</li>
-      <li><kbd>P</kbd> Punktwolke / Mesh-Ansicht · <kbd>O</kbd> Verdeckung an/aus · <kbd>B</kbd> Rückseiten an/aus</li>
-      <li><kbd>M</kbd> Karte (zeigt, was du gescannt hast)</li>
-      <li>Maus: Kamera drehen (ohne Mausfang: Maus an den Bildrand) · <kbd>←</kbd> / <kbd>→</kbd> Kamera drehen · <kbd>Bild↑</kbd> / <kbd>Bild↓</kbd> neigen · Mausrad: Zoom · <kbd>V</kbd> Schulter wechseln</li>
-      <li><kbd>H</kbd> Hilfe · <kbd>Esc</kbd> Maus freigeben</li>
+      <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> gehen · <kbd>Umschalt</kbd> laufen · <kbd>Leertaste</kbd> springen</li>
+      <li><kbd>C</kbd> schleichen / beim Sprinten rutschen · <kbd>X</kbd> Deckung</li>
+      <li><kbd>Q</kbd>/<kbd>E</kbd> Gleichgewicht · beide: stabilisieren</li>
+      <li><kbd>G</kbd> / rechte Maus: Grappler zielen · Klick/<kbd>R</kbd> Haken · <kbd>Leertaste</kbd> lösen</li>
+      <li><kbd>F</kbd> Scan · <kbd>N</kbd> Scan-Brille (Atmosphäre) · <kbd>M</kbd> Karte · <kbd>P</kbd> Ansicht · <kbd>V</kbd> Schulter</li>
+      <li>Maus / <kbd>←</kbd><kbd>→</kbd> Kamera · <kbd>Bild↑</kbd><kbd>Bild↓</kbd> neigen · Rad Zoom</li>
+      <li><kbd>H</kbd> Hilfe ein/aus · <kbd>Esc</kbd> Menü</li>
     </ul>
   </div>
 
@@ -57,6 +53,8 @@
   <div id="stream"></div>
   <div id="attrib"></div>
 </div>
+<!-- außerhalb von #hud, damit mix-blend-mode gegen das Spielbild invertiert -->
+<div id="crosshair" aria-hidden="true"></div>
 
 <div id="start">
   <div class="panel">
@@ -66,8 +64,8 @@
     <div id="status"><i></i><span>Lade …</span></div>
     <button id="go" disabled>KLICKEN ZUM STARTEN</button>
     <div class="keys">
-      <span><kbd>WASD</kbd> gehen</span><span><kbd>Umschalt</kbd> laufen</span><span><kbd>C</kbd> vorsichtig</span>
-      <span><kbd>Q</kbd>/<kbd>E</kbd> Gleichgewicht</span><span><kbd>Maus</kbd>/<kbd>←</kbd><kbd>→</kbd> Kamera drehen</span><span><kbd>F</kbd> Scan</span><span><kbd>M</kbd> Karte</span><span><kbd>Esc</kbd> Pause</span>
+      <span><kbd>WASD</kbd> gehen</span><span><kbd>Umschalt</kbd> laufen</span><span><kbd>C</kbd> schleichen / rutschen</span><span><kbd>X</kbd> Deckung</span>
+      <span><kbd>Q</kbd>/<kbd>E</kbd> Gleichgewicht</span><span><kbd>Maus</kbd>/<kbd>←</kbd><kbd>→</kbd> Kamera drehen</span><span><kbd>F</kbd> Scan</span><span><kbd>N</kbd> Scan-Brille</span><span><kbd>M</kbd> Karte</span><span><kbd>Esc</kbd> Pause</span>
     </div>
     <div id="source"></div>
   </div>
@@ -80,6 +78,7 @@
     <div class="menu-section">Optionen</div>
     <div id="opts"></div>
     <label class="opt check"><span>Steuerungshilfe anzeigen</span><input type="checkbox" id="opt-hint"></label>
+    <label class="opt check" id="opt-brille-row"><span>Scan-Brille: Punktwolke als Overlay (Taste N, nur Atmosphäre / Cycles-Punkte)</span><input type="checkbox" id="opt-brille"></label>
     <label class="opt check"><span>Admin-Modus (keine Ausdauer, kein Stolpern, sehr schnell)</span><input type="checkbox" id="opt-admin"></label>
     <div class="menu-row">
       <button id="opt-mesh" class="menu-btn small">Mesh-Ansicht</button>

@@ -115,3 +115,7 @@ canvas { position: absolute; left: 0; top: 0; width: 1588px; height: 991px; poin
 
 #prev { left: 410px; }
 #next { left: 740px; }
+
+/* Figuren in die Stimmung des Hintergrunds holen (kalter, grauer Winterabend): weniger Farbe, etwas flacher und dunkler.
+   Nur die Figuren-Ebene – das Hintergrundbild liegt darunter und bleibt unverändert. */
+#gl { filter: saturate(0.62) contrast(0.92) brightness(0.93); }

@@ -1,0 +1,28 @@
+{
+ "id": "cobblestone_floor_03",
+ "name": "Cobblestone Floor 03",
+ "autor": "Rob Tuytel",
+ "lizenz": "CC0 1.0 (Public Domain)",
+ "quelle": "https://polyhaven.com/a/cobblestone_floor_03",
+ "geladen": "2026-11-24",
+ "groesse_m": [
+  2.4,
+  2.4
+ ],
+ "albedo_mittel": [
+  0.1825,
+  0.1623,
+  0.1194
+ ],
+ "rauheit_mittel": 0.972,
+ "aufloesungen_k": [
+  1,
+  2
+ ],
+ "verwendung": "Kleinpflaster / Großpflaster (Fahrbahn, Rinne)",
+ "dateien": {
+  "diff": "cobblestone_floor_03_diff_{k}k.webp",
+  "nr": "cobblestone_floor_03_nr_{k}k.jpg"
+ },
+ "kodierung": "diff: sRGB-Albedo inkl. AO^0.5; nr: R,G = Normal-XY (OpenGL, 0.5 = flach), B = Rauheit (linear)"
+}

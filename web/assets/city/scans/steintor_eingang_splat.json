@@ -1,0 +1,11 @@
+{
+ "ply": "steintor_eingang_splat.ply",
+ "ursprung": [
+  -394.4,
+  -1.26,
+  -122.73
+ ],
+ "splats": 571566,
+ "name": "U-Bahn-Eingang Steintor (Scan)",
+ "hinweis": "Positionen relativ zu ursprung (Spielframe), y oben; im Spiel SplatMesh.position = ursprung, keine Drehung"
+}

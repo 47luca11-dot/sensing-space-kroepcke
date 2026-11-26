@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 
 export const P = {
-  walk: 1.5, run: 4.5, careful: 0.8,
+  walk: 1.5, run: 4.5, careful: 1.05,                              // careful = Schleichen (C)
   accelWalk: 2.0, accelRun: 1.7, decel: 3.0, decelHard: 5.5,     // m/s²
   turnStand: 4.2, turnWalk: 3.0, turnRun: 1.7,                     // rad/s
   gravity: 13.5, stepUp: 0.27, snapDown: 0.42, radius: 0.3, height: 1.85,
@@ -11,6 +11,12 @@ export const P = {
   hopV: 3.1,
   staminaRun: 0.10, staminaRegenWalk: 0.10, staminaRegenStand: 0.2, runMin: 0.22,
   stumbleDur: 1.42, recoverDur: 0.6,
+  // Sprung (wie in Shootern: kurzes Einfedern, kräftiger Absprung, beim Laufen weiter nach vorn), Landung federt nach Aufprall ab
+  jumpV: 3.9, jumpPrep: 0.09, jumpRunBoost: 0.9, landDur: 0.32,
+  // Schleichen (C) und Rutschen über den Boden (C beim Sprinten)
+  sneak: 1.05, slideDur: 0.95, slideFric: 3.4, slideMin: 2.4,
+  // Deckung (X): Wand suchen, entlang gleiten, an der Kante herausschauen
+  coverReach: 1.15, coverGap: 0.34, coverSpeed: 1.2,
 };
 // Admin-Modus: keine Ausdauer, kein Stolpern, sehr schnell (Taste M schaltet um)
 export const PA = {
@@ -49,13 +55,84 @@ export class Player {
     this.events = [];             // 'stumble', 'land', 'step' … (vom Hauptprogramm abgeholt)
     this.rand = rng(77);
     this._g = {}; this._s = [{}, {}, {}, {}, {}];
+    // Bewegungs-Zustände für Animation/Kamera
+    this.hocke = 0;               // 0..1 geduckt (Schleichen, niedrige Deckung)
+    this.slideT = -1; this.slideV = 0; this.slideYaw = 0;    // Boden-Rutschen
+    this.jumpPrep = -1;           // Einfedern vor dem Absprung (s)
+    this.landT = 9; this.landAmt = 0;                         // Abfedern nach der Landung
+    this.cover = null;            // { n: Wandnormale (von der Wand weg), low, peek, dir }
+    this.camOff = new THREE.Vector3();                        // Kamera-Versatz (Herausschauen)
+    this.grapple = null;          // Grappler-Zustand für Figur/Kamera (js/grappler.js, Schnittstelle in pipeline/grappler/BEWEGUNG.md)
+    this.grappler = null;         // Grappler-Mechanik (setzt main.js)
+  }
+  get sneaking() { return this.careful; }
+  get sliding2() { return this.slideT >= 0; }
+  get landDip() { return this.landT < P.landDur ? this.landAmt * Math.sin(Math.PI * Math.min(1, this.landT / P.landDur)) : 0; }
+
+  // Wand für Deckung suchen: Strahlen in Hüft- und Brusthöhe in Blick-/Laufrichtung; Normale aus zwei Nachbarstrahlen
+  findCover(dirYaw) {
+    const w = this.world, o = new THREE.Vector3(), d = new THREE.Vector3();
+    for (const off of [0, 0.5, -0.5, 1.0, -1.0, Math.PI]) {
+      const a = dirYaw + off; d.set(Math.sin(a), 0, Math.cos(a));
+      o.set(this.pos.x, this.pos.y + 0.75, this.pos.z);
+      const h0 = w.raycast(o, d, P.coverReach);
+      if (!(h0 < P.coverReach)) continue;
+      const side = new THREE.Vector3(d.z, 0, -d.x);
+      const pa = o.clone().addScaledVector(side, 0.18), pb = o.clone().addScaledVector(side, -0.18);
+      const ha = w.raycast(pa, d, P.coverReach + 0.4), hb = w.raycast(pb, d, P.coverReach + 0.4);
+      if (!(ha < 9) || !(hb < 9)) continue;
+      const A = pa.addScaledVector(d, ha), B = pb.addScaledVector(d, hb);
+      const t = B.clone().sub(A).setY(0).normalize();
+      const n = new THREE.Vector3(-t.z, 0, t.x); if (n.dot(d) > 0) n.negate();          // zeigt von der Wand weg
+      if (Math.abs(n.dot(d)) < 0.5) continue;                                              // zu schräg
+      const hoch = w.raycast(o.clone().setY(this.pos.y + 1.5), d, h0 + 0.35);
+      const hit = o.clone().addScaledVector(d, h0); hit.y = this.pos.y;
+      return { n, p: hit, low: !(hoch < h0 + 0.3), peek: 0, dir: 1, edge: 0 };
+    }
+    return null;
+  }
+
+  // Deckung: an der Wand entlang (A/D relativ zur Kamera), an Kanten stoppen und herausschauen
+  updateCover(dt, inp, camYaw) {
+    const c = this.cover, w = this.world;
+    const ix = (inp.right ? 1 : 0) - (inp.left ? 1 : 0), iz = (inp.forward ? 1 : 0) - (inp.back ? 1 : 0);
+    const fx = -Math.sin(camYaw), fz = -Math.cos(camYaw), rx = Math.cos(camYaw), rz = -Math.sin(camYaw);
+    const mx = fx * iz + rx * ix, mz = fz * iz + rz * ix;
+    const t = new THREE.Vector3(c.n.z, 0, -c.n.x);                                      // entlang der Wand
+    const along = mx * t.x + mz * t.z, away = mx * c.n.x + mz * c.n.z;
+    c.weg = away > 0.75 ? (c.weg || 0) + dt : 0;                                       // erst nach 0,35 s Wegdrücken raus (nicht zappelig)
+    if (inp.cover || inp.jump || c.weg > 0.35) { this.cover = null; this.events.push({ type: 'cover_aus' }); return; }
+    let move = Math.abs(along) > 0.3 ? Math.sign(along) : 0;
+    if (move) c.dir = move;
+    // Kante voraus? Strahl zur Wand von einer Stelle 0,4 m weiter
+    let edge = 0;
+    if (move) {
+      const probe = new THREE.Vector3(this.pos.x + t.x * move * 0.4, this.pos.y + 0.75, this.pos.z + t.z * move * 0.4);
+      const hd = w.raycast(probe, c.n.clone().negate(), P.coverGap + 0.45);
+      if (!(hd < P.coverGap + 0.4)) { edge = move; move = 0; }
+    }
+    c.peek += ((edge ? 1 : 0) - c.peek) * Math.min(1, dt * 7); c.edge = edge || (c.peek > 0.05 ? c.edge : 0);
+    const v = move * P.coverSpeed * (c.low ? 0.85 : 1);
+    this.pos.x += t.x * v * dt; this.pos.z += t.z * v * dt;
+    // an die Wand ziehen (Abstand halten), Wandnormale nachführen
+    const o = new THREE.Vector3(this.pos.x, this.pos.y + 0.75, this.pos.z);
+    const hd = w.raycast(o, c.n.clone().negate(), 1.2);
+    if (hd < 1.2) { const k = Math.min(1, dt * 10); this.pos.x += c.n.x * (P.coverGap - hd) * k; this.pos.z += c.n.z * (P.coverGap - hd) * k; }
+    w.collideCapsule(this.pos, P.radius * 0.8, P.stepUp + P.radius, P.height - P.radius);
+    const g = w.groundAt(this.pos.x, this.pos.z, this.pos.y + P.stepUp + 0.35, 4, this._g); if (g) this.pos.y = g.y;
+    // Blick: seitlich an der Wand entlang, Rücken zur Wand
+    this.yaw = Math.atan2(t.x * c.dir, t.z * c.dir) + c.dir * -0.35;
+    this.speed = 0; this.actualSpeed = damp(this.actualSpeed, Math.abs(v), 10, dt);
+    this.camOff.set(t.x * c.dir * c.peek * 0.55 + c.n.x * c.peek * 0.25, (c.low ? -0.35 : 0) + c.peek * (c.low ? 0.25 : 0), t.z * c.dir * c.peek * 0.55 + c.n.z * c.peek * 0.25);
   }
 
   spawn(x, y, z, yaw) {
-    const g = this.world.groundAt(x, z, y + 3, 400, this._g) || this.world.groundAt(x, z, y + 300, 1000, this._g);
+    const g = this.world.groundAt(x, z, y + 0.6, 400, this._g)   // knapp über y suchen: sonst landet man in Räumen auf der Decke || this.world.groundAt(x, z, y + 300, 1000, this._g);
     this.pos.set(x, g ? g.y : y, z); this.prev.copy(this.pos);
     this.visualY = this.pos.y; this.yaw = yaw; this.speed = 0; this.vy = 0; this.slide.set(0, 0, 0);
     this.grounded = true; this.bal.x = this.bal.y = this.bal.vx = this.bal.vy = 0; this.stumbleT = -1; this.recoverT = 0;
+    this.cover = null; this.slideT = -1; this.jumpPrep = -1; this.landT = 9; this.camOff.set(0, 0, 0);
+    if (this.grappler) this.grappler.reset();
   }
 
   get stumbling() { return this.stumbleT >= 0; }
@@ -77,9 +154,35 @@ export class Player {
   update(dt, inp, camYaw) {
     const w = this.world;
     this.prev.copy(this.pos);
+    // Grappler: in der Luft am Seil bzw. beim Hochziehen an der Dachkante bewegt js/grappler.js den Körper
+    if (this.grappler && this.grappler.step(this, dt, inp, camYaw)) return;
     const stumbling = this.stumbleT >= 0;
     if (stumbling) { this.stumbleT += dt; if (this.stumbleT >= P.stumbleDur) { this.stumbleT = -1; this.recoverT = P.recoverDur; } }
     if (this.recoverT > 0) this.recoverT -= dt;
+    this.landT += dt;
+    // C: beim Sprinten Rutschen, sonst Schleichen an/aus
+    if (inp.crouchTap) {
+      if (this.grounded && !stumbling && this.slideT < 0 && this.speed > P.slideMin && inp.run) { this.slideT = 0; this.slideV = this.speed * 1.12; this.slideYaw = this.yaw; this.events.push({ type: 'slide' }); }
+      else this.sneakOn = !this.sneakOn;
+    }
+    // ---------- Deckung (X) ----------
+    if (!this.cover && inp.cover && this.grounded && !stumbling && this.slideT < 0) {
+      const camFwd = Math.atan2(-Math.sin(camYaw), -Math.cos(camYaw));
+      const c = this.findCover(this.speed > 0.4 ? this.yaw : camFwd);
+      if (c) { this.cover = c; this.events.push({ type: 'cover_an', low: c.low }); inp = { ...inp, cover: false }; }
+      else this.events.push({ type: 'cover_nix' });
+    }
+    if (this.cover) {
+      this.updateCover(dt, inp, camYaw);
+      this.hocke = damp(this.hocke, this.cover && this.cover.low ? 1 : 0.15, 8, dt);
+      const ddx = this.pos.x - this.prev.x, ddz = this.pos.z - this.prev.z;
+      this.vel.set(ddx / Math.max(dt, 1e-4), 0, ddz / Math.max(dt, 1e-4)); this.visualY = damp(this.visualY, this.pos.y, 16, dt);
+      this.mode = 'cover'; this.running = false; this.grounded = true; this.vy = 0; this.slide.set(0, 0, 0);
+      this.stamina = Math.min(1, this.stamina + P.staminaRegenStand * dt); this.idleTime = 0;
+      this.bal.x = damp(this.bal.x, 0, 4, dt); this.bal.y = damp(this.bal.y, 0, 4, dt); this.bal.vx = this.bal.vy = 0;
+      return;
+    }
+    this.camOff.multiplyScalar(Math.exp(-8 * dt));
 
     // ---------- gewünschte Richtung relativ zur Kamera ----------
     const ix = (inp.right ? 1 : 0) - (inp.left ? 1 : 0), iz = (inp.forward ? 1 : 0) - (inp.back ? 1 : 0);
@@ -95,7 +198,8 @@ export class Player {
 
     // ---------- Modus ----------
     this.stabilize = inp.balL && inp.balR;
-    this.careful = inp.careful && !stumbling;
+    if (inp.run && mag > 0 && this.sneakOn) this.sneakOn = false;              // Sprinten beendet das Schleichen
+    this.careful = (this.sneakOn || inp.careful) && !stumbling && this.slideT < 0;
     const A = this.admin ? PA : P;
     if (this.admin) { this.stamina = 1; this.exhausted = false; }
     if (this.stamina <= 0.001) this.exhausted = true;
@@ -104,17 +208,28 @@ export class Player {
     let maxSpeed = this.careful ? A.careful : this.running ? A.run : A.walk;
     if (this.stabilize) maxSpeed = Math.min(maxSpeed, P.walk * 0.7);
     if (this.recoverT > 0) maxSpeed = Math.min(maxSpeed, 0.6);
-    this.mode = stumbling ? 'stumble' : !this.grounded ? 'air' : this.careful ? 'careful' : this.running ? 'run' : 'walk';
+    this.mode = stumbling ? 'stumble' : this.slideT >= 0 ? 'slide' : !this.grounded ? 'air' : this.careful ? 'careful' : this.running ? 'run' : 'walk';
 
     // ---------- Drehen (begrenzt, langsamer bei Tempo) ----------
     const prevYaw = this.yaw;
     const delta = wrap(targetYaw - this.yaw);
-    if (mag > 0) {
+    if (this.slideT >= 0) {                       // Rutschen: Richtung fast fest, nur leicht lenkbar
+      this.slideT += dt; this.slideV = Math.max(0, this.slideV - P.slideFric * dt);
+      if (mag > 0) this.slideYaw = wrap(this.slideYaw + clamp(wrap(targetYaw - this.slideYaw), -1, 1) * 0.6 * dt);
+      this.yaw = this.slideYaw;
+      if (this.slideT > P.slideDur || this.slideV < 1.0 || !this.grounded) this.slideT = -1;
+    } else if (mag > 0) {
       const s = clamp(this.speed / A.run, 0, 1);
       let rate = this.speed < 0.4 ? A.turnStand : THREE.MathUtils.lerp(A.turnWalk, A.turnRun, s);
       if (this.careful) rate *= 0.75;
       const step = Math.sign(delta) * Math.min(Math.abs(delta), rate * dt, Math.abs(delta) * 10 * dt + 0.002);
       this.yaw = wrap(this.yaw + step);
+    }
+    // Grappler zielen (am Boden): Körper dreht zur Blickrichtung der Kamera, nur langsames Gehen
+    if (this.grapple && this.grapple.aiming && this.grounded && this.slideT < 0) {
+      const cf = Math.atan2(-Math.sin(camYaw), -Math.cos(camYaw)), dA = wrap(cf - this.yaw);
+      this.yaw = wrap(this.yaw + Math.sign(dA) * Math.min(Math.abs(dA), 7 * dt, Math.abs(dA) * 12 * dt));
+      maxSpeed = Math.min(maxSpeed, A.walk);
     }
     this.yawRate = damp(this.yawRate, wrap(this.yaw - prevYaw) / Math.max(dt, 1e-4), 12, dt);
 
@@ -138,7 +253,8 @@ export class Player {
     const slopeFactor = 1 / (1 + uphill * 0.8) * (1 + Math.min(0.12, downhill * 0.35));   // Treppe (Steigung ~0,53): ~1,05 m/s bergauf
     const target = maxSpeed * mag * Math.pow(align, 1.5) * slopeFactor;
     const prevSpeed = this.speed;
-    if (target > this.speed) this.speed = Math.min(target, this.speed + (this.running ? A.accelRun : A.accelWalk) * (1 - uphill * 0.5) * dt);
+    if (this.slideT >= 0) this.speed = this.slideV;
+    else if (target > this.speed) this.speed = Math.min(target, this.speed + (this.running ? A.accelRun : A.accelWalk) * (1 - uphill * 0.5) * dt);
     else this.speed = Math.max(target, this.speed - (stumbling || Math.abs(delta) > 2.2 ? A.decelHard : A.decel) * dt);
     this.longAccel = damp(this.longAccel, (this.speed - prevSpeed) / Math.max(dt, 1e-4), 10, dt);
 
@@ -179,6 +295,7 @@ export class Player {
         const impact = -this.vy;
         this.pos.y = hit.y; this.grounded = true; this.vy = 0; this.normal.set(hit.nx, hit.ny, hit.nz);
         this.speed = Math.hypot(this.slide.x, this.slide.z) * 0.5;
+        this.landT = 0; this.landAmt = clamp(impact / 7, 0.2, 1);
         this.slide.set(0, 0, 0);
         this.events.push({ type: 'land', impact });
         if (impact > 7.2) this.triggerStumble('fall');
@@ -199,11 +316,17 @@ export class Player {
         this.slide.multiplyScalar(Math.exp(-6 * dt));
         this.sliding = this.slide.lengthSq() > 0.25;
       }
-      if (inp.jump && !stumbling && this.stamina > 0.08 && this.recoverT <= 0) {
-        this.grounded = false; this.vy = P.hopV; this.airTime = 0;
-        this.slide.x += sy * this.speed; this.slide.z += cy * this.speed; this.speed = 0;
-        this.stamina -= 0.06;
-        this.events.push({ type: 'hop' });
+      // Sprung: kurz einfedern, dann kräftig ab (beim Laufen/Rutschen mit Schwung nach vorn)
+      if (inp.jump && !stumbling && this.stamina > 0.08 && this.recoverT <= 0 && this.jumpPrep < 0) this.jumpPrep = 0;
+      if (this.jumpPrep >= 0) {
+        this.jumpPrep += dt;
+        if (this.jumpPrep >= P.jumpPrep) {
+          const lauf = clamp(this.speed / 2.5, 0, 1), fw = this.speed + P.jumpRunBoost * lauf;
+          this.grounded = false; this.vy = P.jumpV * (this.careful ? 0.8 : 1); this.airTime = 0;
+          this.slide.x += sy * fw; this.slide.z += cy * fw; this.speed = 0; this.slideT = -1; this.jumpPrep = -1;
+          this.stamina -= 0.06;
+          this.events.push({ type: 'hop' });
+        }
       }
     }
 
@@ -224,6 +347,9 @@ export class Player {
     this.stamina = clamp(this.stamina, 0, 1);
     this.idleTime = this.actualSpeed < 0.08 && this.grounded && !stumbling ? this.idleTime + dt : 0;
 
+    if (!this.grounded) this.jumpPrep = -1;
+    if (this.grappler) this.grappler.afterMove(this, dt, inp);      // am Seil mit Füßen am Boden: Seil hält / Winde hebt ab
+    this.hocke = damp(this.hocke, this.careful ? 1 : 0, 7, dt);
     this.updateBalance(dt, inp, stepJolt, stumbling);
   }
 

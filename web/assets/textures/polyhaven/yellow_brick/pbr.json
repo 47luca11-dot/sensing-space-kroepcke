@@ -1,0 +1,27 @@
+{
+ "id": "yellow_brick",
+ "name": "Yellow Brick",
+ "autor": "Rob Tuytel",
+ "lizenz": "CC0 1.0 (Public Domain)",
+ "quelle": "https://polyhaven.com/a/yellow_brick",
+ "geladen": "2026-11-24",
+ "groesse_m": [
+  2.0,
+  2.0
+ ],
+ "albedo_mittel": [
+  0.3882,
+  0.2651,
+  0.1642
+ ],
+ "rauheit_mittel": 0.841,
+ "aufloesungen_k": [
+  1
+ ],
+ "verwendung": "gelber Verblendziegel",
+ "dateien": {
+  "diff": "yellow_brick_diff_{k}k.webp",
+  "nr": "yellow_brick_nr_{k}k.jpg"
+ },
+ "kodierung": "diff: sRGB-Albedo inkl. AO^0.5; nr: R,G = Normal-XY (OpenGL, 0.5 = flach), B = Rauheit (linear)"
+}

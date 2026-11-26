@@ -231,3 +231,86 @@ Große Dateien laufen über Git LFS (`.gitattributes` deckt .glb/.ply/.bin ab). 
   gezogen (Median der Normalabstände naher Scan-Punkte derselben Körpergruppe, -2..+5 cm, geglättet; Hände bleiben wie im STL).
   figuro schätzt Proportionen – bei MO lagen vorher 12 % der Rumpf-Splats > 2 cm außerhalb und wurden mit den Schultern
   weggeschnitten (Schultern zu eng, Körperbau komisch); danach 1,2 %. Abschalten: `--ohne_anschmiegen`.
+
+## Nachbessern fertiger Figuren (Stand 2026-11-22)
+
+- **Arm/Rumpf hart trennen** (`scripts/arm_rumpf.py`, genutzt von `stoff_bv12.py`): unterhalb der Schulterkappe gehört jeder Splat ganz
+  zum Arm oder ganz zum Rumpf – gemischte Gewichte zwischen Ärmel und Mantelflanke spannen sonst eine Schwimmhaut („Arme angewachsen“).
+  Wo der Scan eine Lücke zwischen Ärmel und Flanke zeigt, trennt allein die Lücke; sonst max. 6–8,5 cm medial der Armachse.
+  Fertigen Skin nachträglich trennen: `Blender -b <ordner>/<id>.blend --python scripts/arm_nachtrennen.py -- --id <id> --out <ordner>`.
+  Mit `--mesh` auch das Füll-Mesh (wird unter den Splats gezeichnet): Gewichte hart trennen, Brücken-Dreiecke zwischen Arm und Rumpf
+  entfernen, Öffnungen getrennt schließen, GLB neu exportieren.
+- **Mantel-Flügel weg** (`scripts/fluegel_weg.py`, bv12): Mantelflanke unter den Armen auf eine gerade Mantellinie und so weit zurück,
+  dass die Ärmel in Steh-/Geh-Pose Platz haben (max. 5 cm, nicht an der Achsel). Splats/Mesh werden verschoben, nicht gelöscht (Textur bleibt).
+  Danach Armwinkel in `gang_bv12.py`: Stehen `--arm_abd_idle 0` (~10° gesamt), Gehen `--arm_abd 6`, Laufen `--arm_abd_run 16` + Unterarme
+  nach außen (`--unterarm_aus_walk 8`, `--unterarm_aus_run 22`). Reihenfolge: gang_bv12 -> fluegel_weg (braucht die neuen Clips).
+- **Nur Atmen/Kopfneigen neu** (Gehen/Laufen bleiben): `Blender -b <id>.blend --python scripts/gang.py --python-expr "import bpy; bpy.ops.wm.save_mainfile()" -- --id <id> --out <ordner> --nur_idle`
+  (bv12: `gang_bv12.py`). Atmung: 1 Atemzug je 4-s-Clip; Kopf im Stand voll stabilisiert (vorher 1 Atemzug/s + Gegennicken = wackelig).
+- **Splat-Ausreißer** (`scripts/figur_nachbessern.py <in.ply> <out.ply> --skin <id>_skin.bin --joints <id>_skin.json`): helle/hautfarbene
+  Flecken im Haar am Hinterkopf zur Haarfarbe, schwach deckende Streupunkte ohne Nachbarn ausblenden, extreme Arm-Sprenkel halb zum
+  Nachbar-Median. Splat-Anzahl bleibt (Skin passt). Angewendet auf bv10/bv11.
+- **Durchscheinende Stellen schließen** (`scripts/luecken_fuellen.py`): Körperfläche (Füll-Mesh) abtasten, wo kein deckender Scan-Splat
+  innerhalb 1,2 cm liegt, neue Splats (Farbe vom nächsten Scan-Splat, Gewichte von der Fläche) anhängen; Kopf/Hände bleiben aus.
+  Nötig, sobald das Füll-Mesh verändert wurde (Schnitt/Verschieben) – vorher hat es die dünnen Scan-Stellen (Mantelrücken) verdeckt.
+  bv12: 29 207 neue Splats. Prüfen mit `srender.py … --bg 1,1,1` (weißer Hintergrund zeigt jedes Loch).
+- Füll-Mesh-Deckel nie weiß lassen (`arm_rumpf.farben_flicken`), Splat-Größen beim Verschieben nicht verkleinern.
+- `figur_nachbessern.py` kann außerdem Kleidung: helle Reflex-Sprenkel auf Stoff halb zum Nachbar-Median (dunkle nie – schwarzes Shirt ist
+  echt dunkel) und Rückseiten je 10-cm-Band zur Vorderseite abdunkeln (Gegenlicht), nie aufhellen. Graue Flecken im `srender`-Bild auf
+  schwarzen Shirts sind Transparenz (grauer Hintergrund), im Spiel liegt das dunkle Füll-Mesh dahinter. Teilschritte mit `--ohne kopf,streu,arme,kleidung,rueckseite`.
+- **Nackte Arme wie in der Vorschau** (`figur_nachbessern.py`, Schritte `arm_sh`, `arm_kontur`, `arm_rund` + `luecken_fuellen.py --nur_arme`):
+  Hautsplats im Scan sind oft papierdünne lange Ellipsen – `srender.py` zeichnet sie als runde Scheiben (sieht gut aus), das Spiel als echte
+  Ellipsen (Schuppen, Lücken, milchig). Darum Arm-/Hand-Splats rund machen (0,8 x größte Achse, 1,5–8 mm), SH-Rest aus (orange Ränder),
+  überstehende Fransen ausblenden, Lücken in Scan-Hautfarbe füllen (ohne Hände). Angewendet auf bv10/bv11. Immer im Startbildschirm gegenprüfen,
+  nicht nur mit srender.
+
+## Saubere Hände und Arme (bv10/bv11, Stand 2026-11-22) – so prüfen: Startbildschirm, Figur bildfüllend (camera.setViewOffset), vorn/hinten
+Reihenfolge je Figur (Kopie, dann einspielen):
+1. `figur_nachbessern.py … --nur arm_sh,arm_dicke,arm_kontur,kopf` (vom Original-Scan) + `luecken_fuellen.py --nur_kopf_hinten`
+2. `stl_haende.py` (figuro-STL: ganzer Körper per ICP mit Maßstab aufs Füll-Mesh, je Hand starr nachjustiert, ab Handgelenk geschnitten,
+   kein Voxel-Remesh – das zerstört die Hand) -> `haende_einsetzen.py` (Scan-Hände aus, Haut-Splats auf STL-Hand, Hand starr am Handknochen,
+   Füll-Mesh-Hand ersetzt, GLB neu)
+3. (veraltet, Skript liegt in archiv/skripte_alt/) `knochen_dump.py` -> `arm_rohr.py` (Arm vom Ärmelsaum bis Handgelenk als geglättete Ellipsen-Querschnitte aus dem Scan, dicht mit
+   Hautsplats in Scan-Farbe, Gewichte vom Scan) -> `fuellmesh_arme_weg.py --saum_L/R` (Werte aus dem arm_rohr-Bericht): das Voxel-Füll-Mesh
+   ist an den Armen dicker/zackiger und war die eigentliche Ursache der fransigen Arm-Kontur im Spiel.
+Nicht verwenden: `arm_rund` (Finger werden Klumpen), `streu` (löscht Punkte am Rücken), Metaball-/Primitiv-Hände (`hand_bauen.py`, archiviert – sehen nicht echt aus).
+- **Stand 2026-11-22 abends (ersetzt arm_rohr):** ganze Arme aus dem figuro-STL: `stl_haende.py --saum_L/--saum_R <m>` (Schnitt ab Ärmelsaum,
+  Auswahl nur nahe der Armknochen < 8,5 cm, sonst schneidet es Rumpfteile mit) -> `arme_einsetzen.py --saum_L/R` (Haut-Splats in Scan-Farbe,
+  Gewichte Oberarm/Unterarm weich, Hand starr; Füll-Mesh ersetzt). Prüfen im Live-Blender 5.3: PLY-Splats werden nativ als Gauß-Punktwolke
+  importiert; `pose_helfer.py` (laden/posieren) posiert sie mit dem echten Skin -> `look` mit 6 Ansichten (Rig sichtbar lassen!).
+
+## Bewegungs-Clips (Stand 2026-11-23): Sprung, Geländer, Rutschen, Schleichen
+- Posen in `scripts/sprung_posen.py` (wird von gang.py/gang_bv12.py geladen): `<id>_Jump` (Laufsprung, Zeit kommt im Spiel aus dem
+  Sprungzustand: 0–0,2 Ausholen, 0,2–0,72 Flug aus vy, 0,72–1 Landung), `<id>_RailHop_R/L` + `<id>_RailSit_R/L` (Geländer: Gesäß auf
+  dem Rohr 0,6 m über der Wurzel, Rohr 12 cm zur Rohrseite, Figur schaut entlang des Rohrs; R/L = Treppe rechts/links),
+  `<id>_Slide` (Boden-Rutschen, Schleife), `<id>_Sneak` (geduckter Gang, gleiche Phase wie Walk).
+- Nur diese Clips neu aufnehmen (Gehen/Laufen/Idle bleiben):
+  `blender -b <id>.blend --python scripts/gang.py -- --id <id> --out <ordner> --nur_bewegung --ohne_mocap` (bv12: gang_bv12.py),
+  danach GLB nach `web/assets/<id>/` und `startbildschirm/assets/` kopieren.
+- Im Live-Blender per exec: nach `open_mainfile` im selben Aufruf schlägt der glTF-Export am Kontext fehl → Export in eigenem Aufruf.
+- Behobener Fehler: IK-Streckung + Matrix-Kopie im Arm-Abduktions-Wrapper schrieb Skalierung in die Knochen (Unterarme bis 2,8×);
+  jetzt `use_stretch=False` und `pb.scale` wird je Bild zurückgesetzt.
+- Spiel (`web/js/carlos.js`): genau ein Bewegungs-Clip überlagert die Fortbewegung (`clipOv`); die alten prozeduralen Ebenen
+  (Luft-Tuck, Rutsch-Pose, Hocke, applySitz) greifen nur noch, wenn die Clips fehlen.
+- **Behoben 2026-11-23 (Schleichen/Deckung/Sprung sahen bei allen Figuren verdreht aus):** (1) `E(pitch=+)` aus gang.py kippt in
+  Wahrheit nach HINTEN – sprung_posen.py nutzt jetzt `_EV` (Vorzeichen gedreht): Schleichen/Sprung lehnen vor, Rutschen/Geländer zurück.
+  (2) Blenders IK beugt Knie/Ellbogen in Richtung des winzigen Knicks der Ruhepose (Scan-Skelette: zufällig nach hinten/außen) ->
+  X-Beine. Alle Bewegungs-Clips laufen jetzt durch `ik_anwenden()` (analytische Zwei-Knochen-IK in der Ebene Gelenk–Ziel–Pol,
+  Scharnier = lokale X-Achse). (3) Neuer Clip `<id>_Crouch` (geduckt stehen); carlos.js mischt Crouch (Stand) und Sneak (Gang)
+  nach der Hocke (stehende Deckung hocke 0,15 bleibt aufrecht). Clips in fertige GLBs einsetzen ohne Mesh anzufassen: Scratchpad-
+  Muster `glbmerge.mjs` (Animationen per Knotenname aus neuer GLB übernehmen).
+- **Stand (Idle/Kopfneigen) ebenfalls analytisch (2026-11-23 nachmittags):** Blender-IK gab im Stand 15–26° Kniebeugung nach
+  hinten/außen (O-Beine, Gesäß verdreht) bei allen Figuren. gang.py/gang_bv12.py rufen jetzt `idle_ik()` (sprung_posen.py): Becken so
+  hoch, dass das stärker gebeugte Knie ~6° hat, Knie nach vorn, Ellbogen nach hinten. Neu aufnehmen mit `--nur_idle --ohne_mocap`.
+- bv9 (figur_finger, Heat-Gewichte) hatte Unterarm/Hand-Gewichte auf Hüfte/Gesäßtasche (rechts ~3000 Splats) -> Beule am Hintern beim
+  Armschwung. Behoben mit `arm_nachtrennen.py --mesh` (Splat-Skin + Füll-Mesh getrennt; Füll-Mesh danach 26 offene Kanten am Schnitt).
+
+## Grappler-Clips (Stand 2026-11-25)
+- `scripts/grappler_posen.py` (von gang.py/gang_bv12.py nach sprung_posen.py geladen): Aim, Fire, Hang (Pendelphase), Reel, Release, Flip,
+  Land, Roll, Ledge – Spezifikation und Spiel-Schnittstelle in `pipeline/grappler/BEWEGUNG.md`.
+- Nur diese Clips neu: im Live-Blender die Figuren-Blend öffnen, `gang.py -- --id <id> --nur_grappler --ohne_mocap` per Timer ausführen
+  (bv12: gang_bv12.py; Stoff läuft nicht zyklisch: erst auf Bild 0 einschwingen), Rig + Spiel-Mesh als GLB exportieren und mit
+  `node pipeline/grappler/glb_clips_einsetzen.mjs` in die fertige GLB einsetzen (Mesh/Skin/alte Clips bleiben; Ruhelage wird verglichen).
+- Bausteine: `rumpf()` verteilt Biegung über Becken + 3 Wirbel + 3 Halswirbel, `schluessel()` hebt/schiebt das Schlüsselbein,
+  `bein_w()` Beine aus Hüft-/Kniewinkeln, `am_seil()` dreht die Figur um die Faust, bis der Schwerpunkt darunter hängt, `faust()` schließt
+  die Finger (gescannte Finger 80 %), `_spline()` monotone Catmull-Rom-Kurve zwischen Schlüsselposen, Beine/Arme laufen 0,03–0,07 nach.
+- Prüfen: Splats mit `pose_helfer.py` posieren, Seil-Hilfsobjekt in Seilrichtung, `look` von 6 Seiten; Bilder `screenshots_2026-11-23/grappler_blender_*`.

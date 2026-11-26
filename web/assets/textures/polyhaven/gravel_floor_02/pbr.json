@@ -1,0 +1,27 @@
+{
+ "id": "gravel_floor_02",
+ "name": "Gravel Floor 02",
+ "autor": "Jenelle van Heerden, Dimitrios Savva",
+ "lizenz": "CC0 1.0 (Public Domain)",
+ "quelle": "https://polyhaven.com/a/gravel_floor_02",
+ "geladen": "2026-11-24",
+ "groesse_m": [
+  2.0,
+  2.0
+ ],
+ "albedo_mittel": [
+  0.3389,
+  0.3215,
+  0.2771
+ ],
+ "rauheit_mittel": 0.473,
+ "aufloesungen_k": [
+  1
+ ],
+ "verwendung": "Kies (Wege, Kiesdächer, Gleisschotter)",
+ "dateien": {
+  "diff": "gravel_floor_02_diff_{k}k.webp",
+  "nr": "gravel_floor_02_nr_{k}k.jpg"
+ },
+ "kodierung": "diff: sRGB-Albedo inkl. AO^0.5; nr: R,G = Normal-XY (OpenGL, 0.5 = flach), B = Rauheit (linear)"
+}

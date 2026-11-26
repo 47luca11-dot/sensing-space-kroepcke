@@ -168,6 +168,26 @@ def read_part(t, which, quant):
 def srgb2lin(c): return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 def lin2srgb(c): c = np.clip(c, 0, 1); return np.where(c <= 0.0031308, c * 12.92, 1.055 * np.power(c, 1 / 2.4) - 0.055)
 
+# Innenlicht (beleuchtete U-Bahn-Halle): Sonne/Himmel erreichen die Verteilerebene nicht -> fast schwarz. Für Punkte unter
+# Straßenniveau in diesen Bereichen kommt ein Deckenleuchten-Anteil dazu (Böden am hellsten, Wände mittel, Decke schwächer),
+# weich eingeblendet ab y_oben (Trogkante) bis y_voll. Bereiche = Rechtecke im lokalen Rahmen (o, d; s entlang d, t = rechts).
+# Kröpcke G/H/I (pipeline/scans/kroepcke_eingang_bau.py): Scan-Treppe G, Verteilerebene + Weststreifen, Tröge H und I,
+# zweite Treppe und Bahnsteig-Vorraum (Ebene -2).
+INNEN = [dict(o=(-64.52, 162.38), d=(0.25804321780457534, -0.9661333747185533), s=(-0.6, 46.6), t=(-16.8, 3.2), y_oben=-0.8, y_voll=-2.2)]
+INNEN_COL = np.array([1.06, 1.00, 0.90]) * 1.55
+
+def innenlicht(P, n, ao):
+    w = np.zeros(len(P), np.float32)
+    for B in INNEN:
+        d = np.asarray(B["d"], float); d /= np.linalg.norm(d); r = np.array([-d[1], d[0]])
+        q = P[:, [0, 2]] - np.asarray(B["o"], float); s = q @ d; t = q @ r
+        m = (s > B["s"][0]) & (s < B["s"][1]) & (t > B["t"][0]) & (t < B["t"][1])
+        w = np.maximum(w, m * np.clip((B["y_oben"] - P[:, 1]) / (B["y_oben"] - B["y_voll"]), 0, 1))
+    if not w.any(): return None
+    oben = np.clip(n[:, 1], -1, 1)
+    f = np.where(oben >= 0, 0.70 + 0.30 * oben, 0.70 + 0.20 * oben)      # Boden 1,0 · Wand 0,70 · Decke 0,50
+    return (w * f * (0.45 + 0.55 * ao))[:, None] * INNEN_COL
+
 def shade(part, sunv, ao, sky):
     col = part["col"]; flags = col[:, 3]
     two = (flags & 1) > 0; emis = (flags & 2) > 0
@@ -179,6 +199,8 @@ def shade(part, sunv, ao, sky):
     skyl = (sky * (0.55 + 0.45 * up) * (0.35 + 0.65 * ao))[:, None] * SKY_COL
     sunl = (sunv * ndl * (0.55 + 0.45 * ao))[:, None] * SUN_COL
     light = skyl + sunl + BOUNCE * ao[:, None]
+    inn = innenlicht(part["P"], n, ao)
+    if inn is not None: light = light + inn
     out = a * light
     out = out / (1.0 + 0.35 * out)                       # weiche Schulter, damit helle Flächen nicht ausbrennen
     out[emis] = a[emis] * 1.15

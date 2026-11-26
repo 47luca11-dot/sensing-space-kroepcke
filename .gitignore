@@ -23,3 +23,18 @@ dist-artifact/
 figuren/*/hybrid/
 figuren/_warteschlange.txt
 *.blend1
+
+# lokales Archiv, nicht committen
+archiv/
+
+# Photogrammetrie-Rohfotos (fremde Fotos, nur lokal)
+data/photogrammetrie/
+
+# Poly-Haven-Rohtexturen (pipeline/kroepcke_cycles/pbr_texturen.py lädt sie jederzeit neu)
+/data/polyhaven_raw/tex/
+
+# Referenz-Videos/Standbilder (YouTube, nur lokal zur Bewegungsanalyse, nicht veröffentlichen)
+data/grappler_referenz/
+
+# Referenzfotos für Materialien (Street View/Netz, nur lokal, nicht veröffentlichen)
+/data/referenz_fotos/

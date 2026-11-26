@@ -5727,34 +5727,32 @@
     -3
    ],
    "file": "bldg_1_-3.glb",
-   "windows": "bldg_1_-3_win.glb",
+   "windows": null,
    "bounds": {
     "min": [
-     69.53,
-     -2.47,
+     86.3,
+     -1.94,
      -354.94
     ],
     "max": [
      261.19,
-     26.68,
-     -171.23
+     9.88,
+     -201.64
     ]
    },
-   "triangles": 44263,
-   "triangles_shell": 13452,
-   "triangles_detail": 30811,
-   "instances": 1615,
-   "instanced_triangles": 206992,
-   "prototype_triangles": 11072,
-   "bytes": 436012,
-   "windows_bytes": 254608,
-   "raw_bytes": 1469048,
+   "triangles": 1070,
+   "triangles_shell": 1070,
+   "triangles_detail": 0,
+   "instances": 0,
+   "instanced_triangles": 0,
+   "prototype_triangles": 0,
+   "bytes": 10932,
+   "windows_bytes": 0,
+   "raw_bytes": 22968,
    "buildings": [
     "ID_76a128e6-97fc-314e-ba0f-ce49a5604c19",
     "ID_cef3e985-1045-3c22-b5da-cc26518df2b0",
-    "ID_600d13f4-70bf-3db0-a69f-4b9255a48bd2",
-    "ID_08ef696a-0853-3b40-9c85-316ded9957e1",
-    "ID_16759a91-7ea1-319a-834e-72125fd92ac5"
+    "ID_600d13f4-70bf-3db0-a69f-4b9255a48bd2"
    ]
   },
   {
@@ -9190,25 +9188,25 @@
  ],
  "collision": {
   "file": "collision_buildings.glb",
-  "triangles": 185676,
-  "bytes": 3826348
+  "triangles": 184422,
+  "bytes": 3800452
  },
  "totals": {
-  "triangles": 6237632,
-  "triangles_shell": 2913220,
-  "triangles_detail": 3324412,
-  "instances": 501074,
-  "instanced_triangles": 55644002,
-  "prototype_triangles": 3409374,
-  "bytes": 76890740,
-  "windows_bytes": 74276324,
-  "raw_bytes": 295967468,
-  "collision_triangles": 185676,
-  "collision_bytes": 3826348
+  "triangles": 6194439,
+  "triangles_shell": 2900838,
+  "triangles_detail": 3293601,
+  "instances": 499459,
+  "instanced_triangles": 55437010,
+  "prototype_triangles": 3398302,
+  "bytes": 76465660,
+  "windows_bytes": 74021716,
+  "raw_bytes": 294521388,
+  "collision_triangles": 184422,
+  "collision_bytes": 3800452
  },
  "styles": {
   "shed": 335,
-  "nachkrieg": 582,
+  "nachkrieg": 580,
   "modern": 251,
   "altbau": 563,
   "gothic": 8,
@@ -9219,7 +9217,7 @@
   "kaufhaus": 16,
   "tower": 1
  },
- "buildings": 1872,
+ "buildings": 1870,
  "replaced_by_landmarks": {
   "ID_8399e9b2-dacc-3280-9267-b6030e0e7c61": "gottfried",
   "ID_6388af31-4867-3e8b-b3dd-1f30ff2b3d7c": "anzeiger",
@@ -9227,9 +9225,11 @@
   "ID_0a25725c-24e1-3239-8d49-0b0bb20eb212": "kroepcke_center",
   "ID_eac4b0e4-bb4e-3389-a0e4-73efb1359670": "marktkirche",
   "ID_f11763d1-f306-3636-91b8-8805e57702b9": "cafe_kroepcke",
-  "ID_dedae90c-48f4-3b9e-9176-f04541ffbcb2": "altes_rathaus"
+  "ID_dedae90c-48f4-3b9e-9176-f04541ffbcb2": "altes_rathaus",
+  "ID_08ef696a-0853-3b40-9c85-316ded9957e1": "hauptbahnhof",
+  "ID_16759a91-7ea1-319a-834e-72125fd92ac5": "hauptbahnhof"
  },
- "shops_placed": 533,
+ "shops_placed": 530,
  "shops_placed_ids": [
   "man-kaufhof_seilwinder",
   "osm-n1003774463",
@@ -9484,7 +9484,6 @@
   "osm-n323101421",
   "osm-n323101516",
   "osm-n335729769",
-  "osm-n339037317",
   "osm-n3393462793",
   "osm-n3404992655",
   "osm-n3405000722",
@@ -9759,8 +9758,6 @@
   "osm-w25129958",
   "osm-w29178909",
   "osm-w332653414",
-  "osm-w346586276",
-  "osm-w346586277",
   "osm-w394693623",
   "osm-w394693633",
   "osm-w554334582"

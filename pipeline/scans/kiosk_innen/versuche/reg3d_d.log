@@ -1,0 +1,7 @@
+  SI = rast(X); cor = np.fft.irfftn(FT * np.conj(np.fft.rfftn(SI)), TI.shape) / (np.linalg.norm(SI) * nT + 1e-9)
+score 0.256 s 1.25 th 286.0 t [-0.26 -0.96 -0.88]
+score 0.256 s 1.35 th 290.0 t [-0.02 -0.91 -1.17]
+score 0.254 s 1.10 th 286.0 t [-0.23 -1.38 -0.58]
+score 0.252 s 1.50 th 296.0 t [-0.08 -0.31 -0.87]
+score 0.246 s 1.20 th 310.0 t [ 0.31 -0.94 -0.38]
+score 0.246 s 0.60 th 28.0 t [-2.81  1.35  0.3 ]

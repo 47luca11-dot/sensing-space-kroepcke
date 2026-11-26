@@ -1,0 +1,27 @@
+{
+ "id": "Metal009",
+ "name": "Metal 009",
+ "autor": "ambientCG (Lennart Demes)",
+ "lizenz": "CC0 1.0 (Public Domain)",
+ "quelle": "https://ambientcg.com/a/Metal009",
+ "geladen": "2026-11-26",
+ "groesse_m": [
+  1.0,
+  1.0
+ ],
+ "albedo_mittel": [
+  0.2894,
+  0.2999,
+  0.3148
+ ],
+ "rauheit_mittel": 0.469,
+ "aufloesungen_k": [
+  1
+ ],
+ "verwendung": "gebürsteter Edelstahl/Aluminium: Edelstahl-Stadtmöbel, eloxierte Bronze-Paneele",
+ "dateien": {
+  "diff": "Metal009_diff_{k}k.webp",
+  "nr": "Metal009_nr_{k}k.jpg"
+ },
+ "kodierung": "diff: sRGB-Albedo inkl. AO^0.5; nr: R,G = Normal-XY (OpenGL, 0.5 = flach), B = Rauheit (linear)"
+}

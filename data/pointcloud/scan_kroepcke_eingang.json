@@ -1,0 +1,44 @@
+{
+ "quelle": "Kröpcke Eingang.ply (Scaniverse, 56 599 Punkte xyz+RGB, Z oben, LiDAR-Maßstab) -> sources/scans/kroepcke_eingang.ply",
+ "eingang": "kroepcke_G (OSM subway_entrance 369123005 'G', Treppe 126562335)",
+ "punkte": 32705,
+ "top": [
+  -64.52,
+  162.38
+ ],
+ "dir": [
+  0.25804321780457534,
+  -0.9661333747185533
+ ],
+ "y_top": -0.416,
+ "scan_anker": [
+  17.5,
+  3.6905
+ ],
+ "scan_achse": [
+  -0.98759,
+  0.15703
+ ],
+ "z_strasse": 4.92,
+ "massstab": 1.0,
+ "treppe": {
+  "stufen": 30,
+  "steigung": 0.164,
+  "laeufe": "3 x 10, Podeste s 2.80-4.05 und 6.75-7.95",
+  "tiefe": 4.92,
+  "breite_innen": 2.43,
+  "offen_bis_s": 7.6
+ },
+ "bbox": [
+  [
+   -69.3499984741211,
+   -5.360000133514404,
+   131.30999755859375
+  ],
+  [
+   -56.02000045776367,
+   0.8999999761581421,
+   163.58999633789062
+  ]
+ ]
+}

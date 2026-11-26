@@ -1,0 +1,19 @@
+{
+ "scale": 1.55,
+ "voxel_m": 0.011,
+ "verts": 433001,
+ "tris": 866038,
+ "bounds_local_m": [
+  [
+   -1.9739999771118164,
+   -0.6980000138282776,
+   -0.14000000059604645
+  ],
+  [
+   1.906000018119812,
+   0.7070000171661377,
+   5.343999862670898
+  ]
+ ],
+ "frame": "x = Blickrichtung Pferd, y = links, z = oben, z=0 Oberkante Bronzeplatte (Platte 0,15 m dick nach unten)"
+}

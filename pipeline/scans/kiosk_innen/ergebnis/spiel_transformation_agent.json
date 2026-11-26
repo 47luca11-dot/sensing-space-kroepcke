@@ -1,0 +1,51 @@
+{
+ "beschreibung": "K (Meter, Z oben, Ursprung vordere linke Innenecke Verkaufsraum) -> Spiel (Meter, Y oben, Ursprung Kr\u00f6pcke-Uhr, +X Ost, -Z Nord); p_spiel = M @ [x,y,z,1]",
+ "M": [
+  [
+   -0.502668,
+   -0.864479,
+   0.0,
+   -434.437628
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   -1.879
+  ],
+  [
+   -0.864479,
+   0.502668,
+   0.0,
+   354.365172
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "YF_boden_spiel": -1.879,
+ "nischen_rueckwand_n": -2.2,
+ "u_start": 0.29000000000000004,
+ "uE": [
+  -0.5026684607745354,
+  -0.8644792759474106
+ ],
+ "nE": [
+  0.8644792759474106,
+  -0.5026684607745354
+ ],
+ "anteil_im_lod2_grundriss_prozent": {
+  "Verkaufsraum": 97.4,
+  "Lager": 100.0,
+  "WC": 100.0,
+  "Werkstatt": 100.0
+ },
+ "sicherheit": {
+  "verkaufsraum_front": "Annahme (T\u00fcr/Glasfront nicht eindeutig im Scan gefunden)",
+  "nebenraeume": "Vorschlag ohne Scan-\u00dcberlappung",
+  "hoehe": "Boden = Gehweg an der Nische (YF), Stufe nicht gemessen"
+ }
+}

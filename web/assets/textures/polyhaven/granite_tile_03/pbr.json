@@ -1,0 +1,28 @@
+{
+ "id": "granite_tile_03",
+ "name": "Granite Tile 03",
+ "autor": "Charlotte Baglioni",
+ "lizenz": "CC0 1.0 (Public Domain)",
+ "quelle": "https://polyhaven.com/a/granite_tile_03",
+ "geladen": "2026-11-24",
+ "groesse_m": [
+  1.802,
+  1.802
+ ],
+ "albedo_mittel": [
+  0.1252,
+  0.1015,
+  0.0825
+ ],
+ "rauheit_mittel": 0.9,
+ "aufloesungen_k": [
+  1,
+  2
+ ],
+ "verwendung": "Bordstein, Granitstufen, Naturstein-Sockel",
+ "dateien": {
+  "diff": "granite_tile_03_diff_{k}k.webp",
+  "nr": "granite_tile_03_nr_{k}k.jpg"
+ },
+ "kodierung": "diff: sRGB-Albedo inkl. AO^0.5; nr: R,G = Normal-XY (OpenGL, 0.5 = flach), B = Rauheit (linear)"
+}

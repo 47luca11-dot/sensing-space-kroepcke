@@ -330,6 +330,9 @@ def stage_name(url): return url.replace("/", "__").replace(".glb", ".npz")
 def process_file(url):
     t0 = time.time()
     clear_scene()
+    if not os.path.exists(os.path.join(CITY, url)):          # im Manifest, aber nicht (mehr) vorhanden -> leere Stufe
+        np.savez(os.path.join(STAGE, stage_name(url)), P=np.zeros((0, 3), np.float32), C=np.zeros((0, 4), np.uint8), N=np.zeros((0, 2), np.uint8))
+        return dict(area=0.0, tris=0, pts=0, missing=True)
     bpy.ops.import_scene.gltf(filepath=os.path.join(CITY, url), loglevel=50)
     CUR["mult"] = FILE_MULT.get(url, 1.0)
     out = dict(P=[], C=[], N=[]); stats = dict(area=0.0, tris=0, pts=0)

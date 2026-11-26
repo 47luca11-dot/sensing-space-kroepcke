@@ -276,6 +276,20 @@
    "tris": 263693
   },
   {
+   "url": "landmarks/ernst_august.glb",
+   "kind": "both",
+   "group": "landmark",
+   "bounds": [
+    123.18,
+    -1.81,
+    -210.04,
+    128.24,
+    8.17,
+    -204.7
+   ],
+   "tris": 119734
+  },
+  {
    "url": "landmarks/gottfried_holzmarkt6.glb",
    "kind": "both",
    "group": "landmark",
@@ -287,21 +301,35 @@
     18.87,
     361.34
    ],
-   "tris": 33680
+   "tris": 33830
+  },
+  {
+   "url": "landmarks/gottfried_innen_kollision.glb",
+   "kind": "collision",
+   "group": "landmark",
+   "bounds": [
+    -444.13,
+    -1.9,
+    347.52,
+    -435.06,
+    1.42,
+    357.68
+   ],
+   "tris": 2952
   },
   {
    "url": "landmarks/hbf_front.glb",
    "kind": "both",
    "group": "landmark",
    "bounds": [
-    141.13,
-    -2.3,
-    -218.74,
-    204.21,
-    25.2,
-    -171.0
+    69.17,
+    -2.42,
+    -296.66,
+    221.95,
+    25.93,
+    -170.83
    ],
-   "tris": 6896
+   "tris": 273220
   },
   {
    "url": "landmarks/kroepcke_center.glb",
@@ -3938,21 +3966,7 @@
    ],
    "tris": 44263
   },
-  {
-   "url": "buildings/bldg_1_-3_win.glb",
-   "kind": "visual",
-   "group": "windows",
-   "bounds": [
-    69.53,
-    -2.47,
-    -354.94,
-    261.19,
-    26.68,
-    -171.23
-   ],
-   "tris": 11072,
-   "cullDist": 230
-  },
+
   {
    "url": "buildings/bldg_1_-4.glb",
    "kind": "visual",
@@ -8292,13 +8306,13 @@
    "group": "ground",
    "bounds": [
     -103.36,
-    -5.22,
+    -9.64,
     94.03,
-    -54.77,
+    -51.78,
     3.19,
     201.33
    ],
-   "tris": 15178
+   "tris": 16442
   },
   {
    "url": "ground/ground_-1_2.glb",
@@ -10356,7 +10370,7 @@
    "kind": "collision",
    "group": "ground",
    "bounds": null,
-   "tris": 756424
+   "tris": 756812
   }
  ],
  "labels": [

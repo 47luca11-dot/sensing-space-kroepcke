@@ -1,0 +1,28 @@
+{
+ "id": "sandstone_blocks_08",
+ "name": "Sandstone Blocks 08",
+ "autor": "Rob Tuytel",
+ "lizenz": "CC0 1.0 (Public Domain)",
+ "quelle": "https://polyhaven.com/a/sandstone_blocks_08",
+ "geladen": "2026-11-24",
+ "groesse_m": [
+  3.0,
+  3.0
+ ],
+ "albedo_mittel": [
+  0.3723,
+  0.2851,
+  0.1741
+ ],
+ "rauheit_mittel": 0.506,
+ "aufloesungen_k": [
+  1,
+  2
+ ],
+ "verwendung": "Sandstein-/Werksteinfassaden",
+ "dateien": {
+  "diff": "sandstone_blocks_08_diff_{k}k.webp",
+  "nr": "sandstone_blocks_08_nr_{k}k.jpg"
+ },
+ "kodierung": "diff: sRGB-Albedo inkl. AO^0.5; nr: R,G = Normal-XY (OpenGL, 0.5 = flach), B = Rauheit (linear)"
+}

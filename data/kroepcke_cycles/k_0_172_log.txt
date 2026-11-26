@@ -1,0 +1,1455 @@
+[nah] 04:30:09 52 Dateien
+04:30:09 | INFO: Data are loaded, start creating Blender stuff
+04:30:09 | INFO: Blender create Mesh node Mesh_0
+04:30:09 | INFO: glTF import finished in 0.03s
+[nah] 04:30:09   detail/bldg_base.glb: 1 Meshes, 7064 Flächen
+04:30:09 | INFO: Data are loaded, start creating Blender stuff
+04:30:09 | INFO: Blender create Mesh node bldg_openings__Facade Joinery #3A3D40
+04:30:12 | INFO: Blender create Mesh node bldg_openings__Facade Hardware Metal v2
+04:30:12 | INFO: Blender create Mesh node bldg_openings__Facade Glass v4
+04:30:12 | INFO: glTF import finished in 2.92s
+[nah] 04:30:12   detail/bldg_openings.glb: 3 Meshes, 683196 Flächen
+04:30:12 | INFO: Data are loaded, start creating Blender stuff
+04:30:12 | INFO: Blender create Mesh node Mesh_0
+04:30:13 | INFO: Blender create Mesh node Mesh_11
+04:30:13 | INFO: Blender create Mesh node Mesh_12
+04:30:13 | INFO: Blender create Mesh node Mesh_101
+04:30:13 | INFO: Blender create Mesh node Mesh_110
+04:30:13 | INFO: Blender create Mesh node Mesh_124
+04:30:13 | INFO: Blender create Mesh node Mesh_142
+04:30:13 | INFO: Blender create Mesh node Mesh_166
+04:30:13 | INFO: Blender create Mesh node Mesh_201
+04:30:13 | INFO: Blender create Mesh node Mesh_440
+04:30:13 | INFO: glTF import finished in 0.46s
+[nah] 04:30:13   detail/bldg_roof.glb: 9 Meshes, 118541 Flächen
+04:30:13 | INFO: Data are loaded, start creating Blender stuff
+04:30:13 | INFO: Blender create Mesh node bldg_walls__Facade Plaster #C9B79C
+04:30:13 | INFO: Blender create Mesh node bldg_walls__Facade Plaster #B9A28A.001
+04:30:13 | INFO: Blender create Mesh node bldg_walls__Facade Glass Pane
+04:30:13 | INFO: Blender create Mesh node bldg_walls__Facade Post Metal
+04:30:13 | INFO: glTF import finished in 0.32s
+[nah] 04:30:13   detail/bldg_walls.glb: 4 Meshes, 91452 Flächen
+04:30:13 | INFO: Data are loaded, start creating Blender stuff
+04:30:13 | INFO: Blender create Mesh node d0_windows__Facade Blind #DCDDD8
+04:30:18 | INFO: Blender create Mesh node d0_windows__Facade Glass v4
+04:30:18 | INFO: glTF import finished in 5.15s
+[nah] 04:30:18   detail/d0_windows.glb: 2 Meshes, 1322384 Flächen
+04:30:18 | INFO: Data are loaded, start creating Blender stuff
+04:30:18 | INFO: Blender create Mesh node Mesh_0
+04:30:18 | INFO: glTF import finished in 0.01s
+[nah] 04:30:18   detail/fix.glb: 1 Meshes, 335 Flächen
+04:30:18 | INFO: Data are loaded, start creating Blender stuff
+04:30:18 | INFO: Blender create Mesh node Mesh_0
+04:30:18 | INFO: Blender create Mesh node Mesh_10
+04:30:18 | INFO: Blender create Mesh node Mesh_11
+04:30:18 | INFO: Blender create Mesh node Mesh_21
+04:30:18 | INFO: glTF import finished in 0.05s
+[nah] 04:30:18   detail/green.glb: 4 Meshes, 18253 Flächen
+04:30:18 | INFO: Data are loaded, start creating Blender stuff
+04:30:18 | INFO: Blender create Mesh node Mesh_0
+04:30:18 | INFO: Blender create Mesh node Mesh_10
+04:30:18 | INFO: Blender create Mesh node Mesh_11
+04:30:18 | INFO: Blender create Mesh node Mesh_31
+04:30:18 | INFO: Blender create Mesh node Mesh_48
+04:30:18 | INFO: Blender create Mesh node Mesh_49
+04:30:18 | INFO: Blender create Mesh node Mesh_50
+04:30:18 | INFO: Blender create Mesh node Mesh_53
+04:30:18 | INFO: Blender create Mesh node Mesh_56
+04:30:18 | INFO: glTF import finished in 0.04s
+[nah] 04:30:18   detail/ground.glb: 9 Meshes, 9799 Flächen
+04:30:18 | INFO: Data are loaded, start creating Blender stuff
+04:30:18 | INFO: Blender create Mesh node Mesh_0
+04:30:19 | INFO: glTF import finished in 0.53s
+[nah] 04:30:19   detail/kiosk.glb: 1 Meshes, 204884 Flächen
+04:30:19 | INFO: Data are loaded, start creating Blender stuff
+04:30:19 | INFO: Blender create Mesh node Mesh_0
+04:30:19 | INFO: Blender create Mesh node Mesh_3
+04:30:19 | INFO: Blender create Mesh node Mesh_6
+04:30:19 | INFO: Blender create Mesh node Mesh_7
+04:30:19 | INFO: Blender create Mesh node Mesh_11
+04:30:19 | INFO: Blender create Mesh node Mesh_13
+04:30:20 | INFO: glTF import finished in 0.59s
+[nah] 04:30:20   detail/landmark_opernhaus.glb: 6 Meshes, 223871 Flächen
+04:30:20 | INFO: Data are loaded, start creating Blender stuff
+04:30:20 | INFO: Blender create Mesh node Mesh_0
+04:30:20 | INFO: Blender create Mesh node Mesh_11
+04:30:20 | INFO: glTF import finished in 0.02s
+[nah] 04:30:20   detail/landmark_tiefgarage_pavillon.glb: 2 Meshes, 1340 Flächen
+04:30:20 | INFO: Data are loaded, start creating Blender stuff
+04:30:20 | INFO: Blender create Mesh node signage_matte_-2_-1_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_-2_0_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_-2_1_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_-2_2_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_-2_3_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_-2_4_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_-2_5_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_-1_-1_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_-1_0_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_-1_1_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_-1_2_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_-1_3_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_-1_4_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_-1_5_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_0_-1_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_0_0_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_0_1_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_0_2_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_0_3_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_0_4_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_1_-1_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_1_0_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_1_2_nocol_noshadow
+04:30:20 | INFO: Blender create Mesh node signage_matte_1_3_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_matte_1_4_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_matte_2_-1_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_matte_2_0_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_matte_3_0_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_matte_3_1_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_matte_3_2_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_-2_-1_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_-2_0_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_-2_1_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_-2_2_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_-2_3_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_-2_4_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_-2_5_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_-1_-1_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_-1_0_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_-1_1_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_-1_2_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_-1_3_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_-1_4_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_-1_5_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_0_-1_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_0_0_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_0_1_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_0_2_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_0_3_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_0_4_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_1_-1_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_1_0_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_1_2_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_1_3_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_1_4_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_2_-1_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_2_0_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_3_0_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_3_1_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_gloss_3_2_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_metal_-2_-1_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_metal_-2_0_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_metal_-2_1_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_metal_-2_2_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_metal_-2_3_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_metal_-2_4_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_metal_-2_5_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_metal_-1_-1_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_metal_-1_0_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_metal_-1_1_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_metal_-1_2_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_metal_-1_3_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_metal_-1_4_nocol_noshadow
+04:30:21 | INFO: Blender create Mesh node signage_metal_-1_5_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_metal_0_-1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_metal_0_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_metal_0_1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_metal_0_2_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_metal_0_3_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_metal_0_4_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_metal_1_-1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_metal_1_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_metal_1_2_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_metal_1_3_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_metal_1_4_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_metal_2_-1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_metal_2_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_metal_3_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_metal_3_1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_metal_3_2_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_-2_-1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_-2_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_-2_1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_-2_2_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_-2_3_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_-2_4_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_-2_5_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_-1_-1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_-1_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_-1_1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_-1_2_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_-1_3_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_-1_4_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_-1_5_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_0_-1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_0_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_0_1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_0_2_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_0_3_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_0_4_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_1_-1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_1_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_1_2_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_1_3_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_1_4_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_2_-1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_2_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_3_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_3_1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_lit_3_2_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_-2_-1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_-2_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_-2_1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_-2_2_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_-2_3_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_-2_4_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_-2_5_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_-1_-1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_-1_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_-1_1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_-1_2_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_-1_3_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_-1_4_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_-1_5_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_0_-1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_0_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_0_1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_0_2_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_0_3_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_0_4_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_1_-1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_1_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_1_2_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_1_3_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_1_4_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_2_-1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_2_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_3_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_3_1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_glow_3_2_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_vitrine_-2_-1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_vitrine_-1_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_vitrine_-1_3_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_vitrine_-1_5_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_vitrine_0_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_vitrine_1_-1_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_vitrine_1_0_nocol_noshadow
+04:30:22 | INFO: Blender create Mesh node signage_vitrine_2_0_nocol_noshadow
+04:30:22 | INFO: glTF import finished in 2.47s
+[nah] 04:30:22   detail/signage.glb: 101 Meshes, 453682 Flächen
+04:30:22 | INFO: Data are loaded, start creating Blender stuff
+04:30:22 | INFO: Blender create Mesh node Mesh_0
+04:30:22 | INFO: Blender create Mesh node Mesh_20
+04:30:22 | INFO: Blender create Mesh node Mesh_21
+04:30:22 | INFO: Blender create Mesh node Mesh_28
+04:30:22 | INFO: Blender create Mesh node Mesh_42
+04:30:22 | INFO: Blender create Mesh node Mesh_45
+04:30:22 | INFO: Blender create Mesh node Mesh_46
+04:30:22 | INFO: Blender create Mesh node Mesh_47
+04:30:22 | INFO: glTF import finished in 0.21s
+[nah] 04:30:22   detail/street.glb: 8 Meshes, 76571 Flächen
+04:30:22 | INFO: Data are loaded, start creating Blender stuff
+04:30:22 | INFO: Blender create Mesh node Mesh_0
+04:30:23 | INFO: Blender create Mesh node Mesh_2
+04:30:23 | INFO: Blender create Mesh node Mesh_157
+04:30:23 | INFO: Blender create Mesh node Mesh_162
+04:30:23 | INFO: Blender create Mesh node Mesh_704
+04:30:23 | INFO: Blender create Mesh node Mesh_1000
+04:30:23 | INFO: Blender create Mesh node Mesh_1007
+04:30:23 | INFO: glTF import finished in 0.60s
+[nah] 04:30:23   detail/street_furniture.glb: 7 Meshes, 364590 Flächen
+04:30:23 | INFO: Data are loaded, start creating Blender stuff
+04:30:23 | INFO: Blender create Mesh node AR_Backstein_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Backstein19_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Backstein_Fiale_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Backstein_Giebel_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Backstein_Nische_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Backstein_innen_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Dachbahn_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Dachziegel_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Dunkel_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Eisen_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Fensterglas_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Fensterrahmen_nocol
+04:30:23 | INFO: Blender create Mesh node AR_First_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Fries_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Glasdach_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Glasur_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Granit_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Masswerk_gruen_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Masswerk_rot_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Masswerk_ziegel_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Putz_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Putz_innen_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Quader_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Rosette_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Sandstein_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Schaufenster_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Schiefer_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Schild_sparkasse_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Schild_stichnoth_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Schild_viviry_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Stahl_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Tuer_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Tuer_gruen_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Vierpass_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Wechsel_nocol
+04:30:23 | INFO: Blender create Mesh node AR_Zink_nocol
+04:30:23 | INFO: Blender create Mesh node crown_inst_nocol
+04:30:23 | INFO: Blender create Mesh node figure_inst_nocol
+04:30:23 | INFO: Blender create Mesh node frieze_inst_nocol
+04:30:23 | INFO: Blender create Mesh node rosette_inst_nocol
+04:30:23 | INFO: Blender create Mesh node col_altes_rathaus
+04:30:23 | INFO: glTF import finished in 0.60s
+[nah] 04:30:24   landmarks/altes_rathaus.glb: 0 Meshes, 0 Flächen
+04:30:24 | INFO: Data are loaded, start creating Blender stuff
+04:30:24 | INFO: Blender create Mesh node Txt_Markise
+04:30:24 | INFO: Blender create Mesh node Txt_Café K
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Kupfer
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Decke_innen
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Kupfer_Falz
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Rippen
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Paneel
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Granit
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Stahl
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Innen_Boden
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Glas
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Satinierung
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Edelstahl
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Portal_Rot
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Innen_Licht
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_LED
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Innen_Dunkel
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Innen_Unterzug
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Dach
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Markise
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Trommel_Kern
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Trommel
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Trommel_Band
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Dachtechnik
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Kuebel
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Pflanze
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Heizstrahler
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Innen_Wand
+04:30:24 | INFO: Blender create Mesh node Cafe_Kroepcke_Innen_Theke
+04:30:24 | INFO: Blender create Mesh node col_Cafe_Kroepcke_Huelle
+04:30:24 | INFO: Blender create Mesh node Leuchte_Arm_3.001
+04:30:24 | INFO: Blender create Mesh node Leuchte_Kugel_3.001
+04:30:24 | INFO: Blender create Mesh node Tisch_Platte.001
+04:30:24 | INFO: Blender create Mesh node Tisch_Fuss.001
+04:30:24 | INFO: Blender create Mesh node Stuhl_Sitz.001
+04:30:24 | INFO: Blender create Mesh node Schirm_Bespannung.001
+04:30:24 | INFO: Blender create Mesh node Innen_Tisch.001
+04:30:24 | INFO: Blender create Mesh node Innen_Pendel_Kabel.001
+04:30:24 | INFO: glTF import finished in 0.77s
+[nah] 04:30:24   landmarks/cafe_kroepcke.glb: 19 Meshes, 236293 Flächen
+04:30:24 | INFO: Data are loaded, start creating Blender stuff
+04:30:24 | INFO: Blender create Mesh node KC_Bark
+04:30:24 | INFO: Blender create Mesh node KC_Canopy_Glass
+04:30:24 | INFO: Blender create Mesh node KC_Canopy_Light
+04:30:24 | INFO: Blender create Mesh node KC_collision
+04:30:24 | INFO: Blender create Mesh node KC_Fan_Dark
+04:30:24 | INFO: Blender create Mesh node KC_Glass
+04:30:24 | INFO: Blender create Mesh node KC_Granite
+04:30:24 | INFO: Blender create Mesh node KC_Gravel
+04:30:24 | INFO: Blender create Mesh node KC_Green_Roof
+04:30:24 | INFO: Blender create Mesh node KC_Interior_Ceiling
+04:30:24 | INFO: Blender create Mesh node KC_Interior_Floor
+04:30:24 | INFO: Blender create Mesh node KC_Interior_Light
+04:30:24 | INFO: Blender create Mesh node KC_Interior_Wall
+04:30:25 | INFO: Blender create Mesh node KC_Lawn
+04:30:25 | INFO: Blender create Mesh node KC_Limestone
+04:30:25 | INFO: Blender create Mesh node KC_Limestone_Coping
+04:30:25 | INFO: Blender create Mesh node KC_Mannequin
+04:30:25 | INFO: Blender create Mesh node KC_Metal_Bronze
+04:30:25 | INFO: Blender create Mesh node KC_Pavers
+04:30:25 | INFO: Blender create Mesh node KC_Plant
+04:30:25 | INFO: Blender create Mesh node KC_Plant_Room_Metal
+04:30:25 | INFO: Blender create Mesh node KC_Roof_Membrane
+04:30:25 | INFO: Blender create Mesh node KC_Shop_Fixture
+04:30:25 | INFO: Blender create Mesh node KC_Sign_Black
+04:30:25 | INFO: Blender create Mesh node KC_Sign_Blue
+04:30:25 | INFO: Blender create Mesh node KCT_00
+04:30:25 | INFO: Blender create Mesh node KC_Sign_Red
+04:30:25 | INFO: Blender create Mesh node KC_Steel
+04:30:25 | INFO: Blender create Mesh node KC_Steel_Dark
+04:30:25 | INFO: Blender create Mesh node KC_Textile_Navy
+04:30:25 | INFO: Blender create Mesh node KC_Textile_Red
+04:30:25 | INFO: Blender create Mesh node KC_Textile_Sand
+04:30:25 | INFO: Blender create Mesh node KCM_GF_door
+04:30:25 | INFO: Blender create Mesh node KCM_GF_door_c
+04:30:25 | INFO: Blender create Mesh node KCM_GF_main
+04:30:25 | INFO: Blender create Mesh node KCM_GF_shop
+04:30:25 | INFO: Blender create Mesh node KCM_GF_shop_c
+04:30:25 | INFO: Blender create Mesh node KCM_UP22
+04:30:25 | INFO: Blender create Mesh node KCM_UP26
+04:30:25 | INFO: glTF import finished in 0.76s
+[nah] 04:30:25   landmarks/kroepcke_center.glb: 149 Meshes, 334632 Flächen
+04:30:25 | INFO: Data are loaded, start creating Blender stuff
+04:30:25 | INFO: Blender create Mesh node bldg_-1_0_shell
+04:30:25 | INFO: Blender create Mesh node bldg_-1_0_detail
+04:30:25 | INFO: glTF import finished in 0.06s
+[nah] 04:30:25   buildings/bldg_-1_0.glb: 2 Meshes, 14470 Flächen
+04:30:25 | INFO: Data are loaded, start creating Blender stuff
+04:30:25 | INFO: Blender create Mesh node proto_alt_K
+04:30:25 | INFO: Blender create Mesh node proto_dorm_2
+04:30:25 | INFO: Blender create Mesh node proto_dsp_books_back0
+04:30:25 | INFO: Blender create Mesh node proto_dsp_books_bay1
+04:30:25 | INFO: Blender create Mesh node proto_dsp_books_mid0
+04:30:25 | INFO: Blender create Mesh node proto_dsp_ceil
+04:30:25 | INFO: Blender create Mesh node proto_dsp_ceil_warm
+04:30:25 | INFO: Blender create Mesh node proto_dsp_drugstore_back0
+04:30:25 | INFO: Blender create Mesh node proto_dsp_drugstore_bay2
+04:30:25 | INFO: Blender create Mesh node proto_dsp_drugstore_mid0
+04:30:25 | INFO: Blender create Mesh node proto_dsp_fashion_back0
+04:30:25 | INFO: Blender create Mesh node proto_dsp_fashion_back1
+04:30:25 | INFO: Blender create Mesh node proto_dsp_fashion_bay1
+04:30:25 | INFO: Blender create Mesh node proto_dsp_fashion_bay2
+04:30:25 | INFO: Blender create Mesh node proto_dsp_fashion_mid0
+04:30:25 | INFO: Blender create Mesh node proto_dsp_fashion_mid1
+04:30:25 | INFO: Blender create Mesh node proto_dsp_home_back0
+04:30:25 | INFO: Blender create Mesh node proto_dsp_home_bay2
+04:30:25 | INFO: Blender create Mesh node proto_dsp_home_mid0
+04:30:25 | INFO: Blender create Mesh node proto_dsp_jewellery_back0
+04:30:25 | INFO: Blender create Mesh node proto_dsp_jewellery_back1
+04:30:25 | INFO: Blender create Mesh node proto_dsp_jewellery_bay0
+04:30:25 | INFO: Blender create Mesh node proto_dsp_jewellery_bay1
+04:30:25 | INFO: Blender create Mesh node proto_dsp_jewellery_bay2
+04:30:25 | INFO: Blender create Mesh node proto_dsp_jewellery_mid0
+04:30:25 | INFO: Blender create Mesh node proto_dsp_jewellery_mid1
+04:30:25 | INFO: Blender create Mesh node proto_dsp_shoes_back0
+04:30:25 | INFO: Blender create Mesh node proto_dsp_shoes_bay1
+04:30:25 | INFO: Blender create Mesh node proto_dsp_shoes_bay2
+04:30:25 | INFO: Blender create Mesh node proto_dsp_shoes_mid0
+04:30:25 | INFO: Blender create Mesh node proto_dsp_shoes_mid1
+04:30:25 | INFO: Blender create Mesh node proto_dsp_track
+04:30:25 | INFO: Blender create Mesh node proto_dsp_vacant_bay0
+04:30:25 | INFO: Blender create Mesh node proto_dsp_vacant_bay2
+04:30:25 | INFO: Blender create Mesh node proto_fr_bal
+04:30:25 | INFO: Blender create Mesh node proto_glass
+04:30:25 | INFO: Blender create Mesh node proto_int_blind
+04:30:25 | INFO: Blender create Mesh node proto_int_blind_low
+04:30:25 | INFO: Blender create Mesh node proto_int_curtains
+04:30:25 | INFO: Blender create Mesh node proto_int_net
+04:30:25 | INFO: Blender create Mesh node proto_int_roller
+04:30:25 | INFO: Blender create Mesh node proto_mod_2
+04:30:25 | INFO: Blender create Mesh node proto_nk_2
+04:30:25 | INFO: Blender create Mesh node proto_nk_3
+04:30:25 | INFO: Blender create Mesh node proto_rollo_25
+04:30:25 | INFO: Blender create Mesh node proto_rollo_50
+04:30:25 | INFO: Blender create Mesh node proto_rollo_80
+04:30:25 | INFO: Blender create Mesh node proto_sf_door
+04:30:25 | INFO: Blender create Mesh node proto_sf_door2
+04:30:25 | INFO: Blender create Mesh node proto_sf_fix
+04:30:25 | INFO: Blender create Mesh node proto_sf_fix_t
+04:30:25 | INFO: Blender create Mesh node proto_sill_metal
+04:30:25 | INFO: Blender create Mesh node proto_sill_stone
+04:30:25 | INFO: Blender create Mesh node proto_sur_fasche_plaster
+04:30:25 | INFO: Blender create Mesh node proto_sur_fasche_cornice_plaster
+04:30:25 | INFO: Blender create Mesh node proto_sur_fasche_key_plaster
+04:30:25 | INFO: Blender create Mesh node proto_sur_thin_plaster
+04:30:25 | INFO: glTF import finished in 0.19s
+[nah] 04:30:26   buildings/bldg_-1_0_win.glb: 466 Meshes, 61794 Flächen
+04:30:26 | INFO: Data are loaded, start creating Blender stuff
+04:30:26 | INFO: Blender create Mesh node bldg_-1_1_shell
+04:30:26 | INFO: Blender create Mesh node bldg_-1_1_detail
+04:30:26 | INFO: glTF import finished in 0.08s
+[nah] 04:30:26   buildings/bldg_-1_1.glb: 2 Meshes, 15590 Flächen
+04:30:26 | INFO: Data are loaded, start creating Blender stuff
+04:30:26 | INFO: Blender create Mesh node proto_door_nk_20
+04:30:26 | INFO: Blender create Mesh node proto_dsp_cafe_back1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_cafe_bay2
+04:30:26 | INFO: Blender create Mesh node proto_dsp_cafe_mid0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_cafe_mid1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_ceil
+04:30:26 | INFO: Blender create Mesh node proto_dsp_ceil_warm
+04:30:26 | INFO: Blender create Mesh node proto_dsp_drugstore_back0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_drugstore_back1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_drugstore_bay0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_drugstore_bay1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_drugstore_bay2
+04:30:26 | INFO: Blender create Mesh node proto_dsp_drugstore_mid0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_drugstore_mid1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_fashion_back0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_fashion_back1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_fashion_bay0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_fashion_bay1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_fashion_bay2
+04:30:26 | INFO: Blender create Mesh node proto_dsp_fashion_mid0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_fashion_mid1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_fastfood_back1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_fastfood_bay0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_fastfood_bay2
+04:30:26 | INFO: Blender create Mesh node proto_dsp_fastfood_mid0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_fastfood_mid1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_home_back1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_home_bay0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_home_mid0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_home_mid1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_kiosk_back0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_kiosk_back1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_kiosk_bay2
+04:30:26 | INFO: Blender create Mesh node proto_dsp_kiosk_mid0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_parasol
+04:30:26 | INFO: Blender create Mesh node proto_dsp_tbl_out
+04:30:26 | INFO: Blender create Mesh node proto_dsp_track
+04:30:26 | INFO: Blender create Mesh node proto_dsp_vacant_bay2
+04:30:26 | INFO: Blender create Mesh node proto_fr_bal
+04:30:26 | INFO: Blender create Mesh node proto_glass
+04:30:26 | INFO: Blender create Mesh node proto_int_blind
+04:30:26 | INFO: Blender create Mesh node proto_int_curtains
+04:30:26 | INFO: Blender create Mesh node proto_int_net
+04:30:26 | INFO: Blender create Mesh node proto_int_roller
+04:30:26 | INFO: Blender create Mesh node proto_nk_2
+04:30:26 | INFO: Blender create Mesh node proto_nk_3
+04:30:26 | INFO: Blender create Mesh node proto_rollo_25
+04:30:26 | INFO: Blender create Mesh node proto_rollo_50
+04:30:26 | INFO: Blender create Mesh node proto_rollo_80
+04:30:26 | INFO: Blender create Mesh node proto_sf_door
+04:30:26 | INFO: Blender create Mesh node proto_sf_door2
+04:30:26 | INFO: Blender create Mesh node proto_sf_fix
+04:30:26 | INFO: Blender create Mesh node proto_sill_metal
+04:30:26 | INFO: Blender create Mesh node proto_sill_stone
+04:30:26 | INFO: Blender create Mesh node proto_sur_thin_plaster
+04:30:26 | INFO: glTF import finished in 0.37s
+[nah] 04:30:26   buildings/bldg_-1_1_win.glb: 1134 Meshes, 147292 Flächen
+04:30:26 | INFO: Data are loaded, start creating Blender stuff
+04:30:26 | INFO: Blender create Mesh node bldg_-1_2_shell
+04:30:26 | INFO: Blender create Mesh node bldg_-1_2_detail
+04:30:26 | INFO: glTF import finished in 0.12s
+[nah] 04:30:26   buildings/bldg_-1_2.glb: 2 Meshes, 10253 Flächen
+04:30:26 | INFO: Data are loaded, start creating Blender stuff
+04:30:26 | INFO: Blender create Mesh node proto_door_nk_20
+04:30:26 | INFO: Blender create Mesh node proto_dsp_ceil
+04:30:26 | INFO: Blender create Mesh node proto_dsp_ceil_warm
+04:30:26 | INFO: Blender create Mesh node proto_dsp_fashion_back0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_fashion_back1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_fashion_mid0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_fashion_mid1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_jewellery_back1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_jewellery_bay0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_jewellery_bay1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_jewellery_bay2
+04:30:26 | INFO: Blender create Mesh node proto_dsp_jewellery_mid0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_jewellery_mid1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_optician_back0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_optician_mid1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_pharmacy_back1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_pharmacy_bay0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_pharmacy_mid0
+04:30:26 | INFO: Blender create Mesh node proto_dsp_pharmacy_mid1
+04:30:26 | INFO: Blender create Mesh node proto_dsp_track
+04:30:26 | INFO: Blender create Mesh node proto_fr_bal
+04:30:27 | INFO: Blender create Mesh node proto_glass
+04:30:27 | INFO: Blender create Mesh node proto_int_blind
+04:30:27 | INFO: Blender create Mesh node proto_int_curtains
+04:30:27 | INFO: Blender create Mesh node proto_int_net
+04:30:27 | INFO: Blender create Mesh node proto_int_roller
+04:30:27 | INFO: Blender create Mesh node proto_mod_1
+04:30:27 | INFO: Blender create Mesh node proto_nk_2
+04:30:27 | INFO: Blender create Mesh node proto_nk_3
+04:30:27 | INFO: Blender create Mesh node proto_rollo_25
+04:30:27 | INFO: Blender create Mesh node proto_rollo_50
+04:30:27 | INFO: Blender create Mesh node proto_rollo_80
+04:30:27 | INFO: Blender create Mesh node proto_sf_door
+04:30:27 | INFO: Blender create Mesh node proto_sf_door2
+04:30:27 | INFO: Blender create Mesh node proto_sf_fix
+04:30:27 | INFO: Blender create Mesh node proto_sill_metal
+04:30:27 | INFO: Blender create Mesh node proto_sill_stone
+04:30:27 | INFO: Blender create Mesh node proto_sur_thin_plaster
+04:30:27 | INFO: glTF import finished in 0.27s
+[nah] 04:30:27   buildings/bldg_-1_2_win.glb: 562 Meshes, 72744 Flächen
+04:30:27 | INFO: Data are loaded, start creating Blender stuff
+04:30:27 | INFO: Blender create Mesh node bldg_-2_0_shell
+04:30:27 | INFO: Blender create Mesh node bldg_-2_0_detail
+04:30:27 | INFO: glTF import finished in 0.14s
+[nah] 04:30:27   buildings/bldg_-2_0.glb: 2 Meshes, 40773 Flächen
+04:30:27 | INFO: Data are loaded, start creating Blender stuff
+04:30:27 | INFO: Blender create Mesh node proto_door_glass_20
+04:30:27 | INFO: Blender create Mesh node proto_door_nk_20
+04:30:27 | INFO: Blender create Mesh node proto_dsp_bakery_back0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_bakery_mid0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_books_back0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_books_back1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_books_bay0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_books_bay1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_books_bay2
+04:30:27 | INFO: Blender create Mesh node proto_dsp_books_mid0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_books_mid1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_cafe_back0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_cafe_back1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_cafe_bay1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_cafe_bay2
+04:30:27 | INFO: Blender create Mesh node proto_dsp_cafe_mid0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_ceil
+04:30:27 | INFO: Blender create Mesh node proto_dsp_ceil_warm
+04:30:27 | INFO: Blender create Mesh node proto_dsp_drugstore_back0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_drugstore_back1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_drugstore_bay0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_drugstore_bay2
+04:30:27 | INFO: Blender create Mesh node proto_dsp_drugstore_mid0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_drugstore_mid1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_fashion_back0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_fashion_back1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_fashion_bay0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_fashion_bay2
+04:30:27 | INFO: Blender create Mesh node proto_dsp_fashion_mid0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_fashion_mid1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_fastfood_back0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_fastfood_mid0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_fastfood_mid1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_generic_back0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_generic_back1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_generic_bay0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_generic_bay1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_generic_bay2
+04:30:27 | INFO: Blender create Mesh node proto_dsp_generic_mid0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_generic_mid1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_home_back0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_home_back1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_home_bay0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_home_bay1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_home_bay2
+04:30:27 | INFO: Blender create Mesh node proto_dsp_home_mid0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_home_mid1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_jewellery_back0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_jewellery_back1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_jewellery_bay0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_jewellery_bay1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_jewellery_bay2
+04:30:27 | INFO: Blender create Mesh node proto_dsp_jewellery_mid0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_jewellery_mid1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_kiosk_back1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_kiosk_mid1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_office_back1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_office_bay1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_office_mid0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_optician_back0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_optician_back1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_optician_bay0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_optician_bay1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_optician_bay2
+04:30:27 | INFO: Blender create Mesh node proto_dsp_optician_mid0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_optician_mid1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_shoes_back0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_shoes_back1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_shoes_bay0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_shoes_bay2
+04:30:27 | INFO: Blender create Mesh node proto_dsp_shoes_mid0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_shoes_mid1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_toys_back0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_toys_back1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_toys_bay0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_toys_bay2
+04:30:27 | INFO: Blender create Mesh node proto_dsp_toys_mid0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_toys_mid1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_track
+04:30:27 | INFO: Blender create Mesh node proto_dsp_vacant_bay0
+04:30:27 | INFO: Blender create Mesh node proto_dsp_vacant_bay1
+04:30:27 | INFO: Blender create Mesh node proto_dsp_vacant_bay2
+04:30:27 | INFO: Blender create Mesh node proto_fr_bal
+04:30:27 | INFO: Blender create Mesh node proto_glass
+04:30:28 | INFO: Blender create Mesh node proto_int_blind
+04:30:28 | INFO: Blender create Mesh node proto_int_blind_low
+04:30:28 | INFO: Blender create Mesh node proto_int_curtains
+04:30:28 | INFO: Blender create Mesh node proto_int_net
+04:30:28 | INFO: Blender create Mesh node proto_int_roller
+04:30:28 | INFO: Blender create Mesh node proto_mod_1
+04:30:28 | INFO: Blender create Mesh node proto_mod_2
+04:30:28 | INFO: Blender create Mesh node proto_nk_2
+04:30:28 | INFO: Blender create Mesh node proto_nk_3
+04:30:28 | INFO: Blender create Mesh node proto_rollo_25
+04:30:28 | INFO: Blender create Mesh node proto_rollo_50
+04:30:28 | INFO: Blender create Mesh node proto_rollo_80
+04:30:28 | INFO: Blender create Mesh node proto_sf_door
+04:30:28 | INFO: Blender create Mesh node proto_sf_door2
+04:30:28 | INFO: Blender create Mesh node proto_sf_fix
+04:30:28 | INFO: Blender create Mesh node proto_sf_fix_t
+04:30:28 | INFO: Blender create Mesh node proto_sill_metal
+04:30:28 | INFO: Blender create Mesh node proto_sill_stone
+04:30:28 | INFO: Blender create Mesh node proto_sur_thin_plaster
+04:30:28 | INFO: glTF import finished in 0.92s
+[nah] 04:30:34   buildings/bldg_-2_0_win.glb: 634 Meshes, 82496 Flächen
+04:30:35 | INFO: Data are loaded, start creating Blender stuff
+04:30:35 | INFO: Blender create Mesh node bldg_-2_1_shell
+04:30:35 | INFO: Blender create Mesh node bldg_-2_1_detail
+04:30:35 | INFO: glTF import finished in 0.16s
+[nah] 04:30:35   buildings/bldg_-2_1.glb: 2 Meshes, 32983 Flächen
+04:30:35 | INFO: Data are loaded, start creating Blender stuff
+04:30:35 | INFO: Blender create Mesh node proto_alt_K_spr
+04:30:35 | INFO: Blender create Mesh node proto_alt_T
+04:30:35 | INFO: Blender create Mesh node proto_alt_T_spr
+04:30:35 | INFO: Blender create Mesh node proto_door_nk_20
+04:30:35 | INFO: Blender create Mesh node proto_dorm_2
+04:30:35 | INFO: Blender create Mesh node proto_dsp_aframe
+04:30:35 | INFO: Blender create Mesh node proto_dsp_books_back0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_books_back1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_books_bay2
+04:30:35 | INFO: Blender create Mesh node proto_dsp_books_mid0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_books_mid1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_cafe_back0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_cafe_back1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_cafe_bay0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_cafe_bay1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_cafe_bay2
+04:30:35 | INFO: Blender create Mesh node proto_dsp_cafe_mid0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_cafe_mid1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_ceil
+04:30:35 | INFO: Blender create Mesh node proto_dsp_ceil_warm
+04:30:35 | INFO: Blender create Mesh node proto_dsp_department_bay1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_drugstore_back0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_drugstore_back1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_drugstore_bay2
+04:30:35 | INFO: Blender create Mesh node proto_dsp_drugstore_mid0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_drugstore_mid1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_fashion_back0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_fashion_back1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_fashion_bay0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_fashion_bay1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_fashion_bay2
+04:30:35 | INFO: Blender create Mesh node proto_dsp_fashion_mid0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_fashion_mid1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_generic_back0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_generic_back1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_generic_bay0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_generic_bay1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_generic_bay2
+04:30:35 | INFO: Blender create Mesh node proto_dsp_generic_mid0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_generic_mid1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_home_back1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_home_bay1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_home_bay2
+04:30:35 | INFO: Blender create Mesh node proto_dsp_home_mid0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_jewellery_back0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_jewellery_back1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_jewellery_bay0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_jewellery_bay1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_jewellery_bay2
+04:30:35 | INFO: Blender create Mesh node proto_dsp_jewellery_mid0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_jewellery_mid1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_office_back1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_office_bay0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_office_bay1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_office_mid0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_optician_back0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_optician_back1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_optician_bay0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_optician_bay1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_optician_mid1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_shoes_back0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_shoes_back1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_shoes_bay0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_shoes_bay2
+04:30:35 | INFO: Blender create Mesh node proto_dsp_shoes_mid0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_tbl_out
+04:30:35 | INFO: Blender create Mesh node proto_dsp_track
+04:30:35 | INFO: Blender create Mesh node proto_dsp_vacant_bay0
+04:30:35 | INFO: Blender create Mesh node proto_dsp_vacant_bay1
+04:30:35 | INFO: Blender create Mesh node proto_dsp_vacant_bay2
+04:30:35 | INFO: Blender create Mesh node proto_fr_bal
+04:30:35 | INFO: Blender create Mesh node proto_glass
+04:30:35 | INFO: Blender create Mesh node proto_int_blind
+04:30:35 | INFO: Blender create Mesh node proto_int_blind_low
+04:30:35 | INFO: Blender create Mesh node proto_int_curtains
+04:30:35 | INFO: Blender create Mesh node proto_int_net
+04:30:35 | INFO: Blender create Mesh node proto_int_roller
+04:30:35 | INFO: Blender create Mesh node proto_mod_1
+04:30:35 | INFO: Blender create Mesh node proto_mod_2
+04:30:35 | INFO: Blender create Mesh node proto_nk_2
+04:30:35 | INFO: Blender create Mesh node proto_nk_3
+04:30:35 | INFO: Blender create Mesh node proto_rollo_25
+04:30:35 | INFO: Blender create Mesh node proto_rollo_50
+04:30:35 | INFO: Blender create Mesh node proto_rollo_80
+04:30:35 | INFO: Blender create Mesh node proto_sf_door
+04:30:35 | INFO: Blender create Mesh node proto_sf_door2
+04:30:35 | INFO: Blender create Mesh node proto_sf_fix
+04:30:35 | INFO: Blender create Mesh node proto_sf_fix_t
+04:30:36 | INFO: Blender create Mesh node proto_sill_metal
+04:30:36 | INFO: Blender create Mesh node proto_sill_stone
+04:30:36 | INFO: Blender create Mesh node proto_sur_fasche_plaster
+04:30:36 | INFO: Blender create Mesh node proto_sur_fasche_stone
+04:30:36 | INFO: Blender create Mesh node proto_sur_fasche_cornice_plaster
+04:30:36 | INFO: Blender create Mesh node proto_sur_fasche_cornice_stone
+04:30:36 | INFO: Blender create Mesh node proto_sur_fasche_key_plaster
+04:30:36 | INFO: Blender create Mesh node proto_sur_fasche_key_stone
+04:30:36 | INFO: Blender create Mesh node proto_sur_thin_plaster
+04:30:36 | INFO: glTF import finished in 0.90s
+[nah] 04:30:38   buildings/bldg_-2_1_win.glb: 1220 Meshes, 173928 Flächen
+04:30:39 | INFO: Data are loaded, start creating Blender stuff
+04:30:39 | INFO: Blender create Mesh node bldg_-2_2_shell
+04:30:39 | INFO: Blender create Mesh node bldg_-2_2_detail
+04:30:39 | INFO: glTF import finished in 0.25s
+[nah] 04:30:39   buildings/bldg_-2_2.glb: 2 Meshes, 64532 Flächen
+04:30:39 | INFO: Data are loaded, start creating Blender stuff
+04:30:39 | INFO: Blender create Mesh node proto_alt_K
+04:30:39 | INFO: Blender create Mesh node proto_alt_K_spr
+04:30:39 | INFO: Blender create Mesh node proto_alt_T
+04:30:39 | INFO: Blender create Mesh node proto_alt_T_spr
+04:30:39 | INFO: Blender create Mesh node proto_cw_1
+04:30:39 | INFO: Blender create Mesh node proto_door_nk_20
+04:30:39 | INFO: Blender create Mesh node proto_dorm_2
+04:30:39 | INFO: Blender create Mesh node proto_dsp_aframe
+04:30:39 | INFO: Blender create Mesh node proto_dsp_bakery_back1
+04:30:39 | INFO: Blender create Mesh node proto_dsp_bakery_bay2
+04:30:39 | INFO: Blender create Mesh node proto_dsp_bakery_mid0
+04:30:39 | INFO: Blender create Mesh node proto_dsp_books_back0
+04:30:39 | INFO: Blender create Mesh node proto_dsp_books_back1
+04:30:39 | INFO: Blender create Mesh node proto_dsp_books_bay1
+04:30:39 | INFO: Blender create Mesh node proto_dsp_books_bay2
+04:30:39 | INFO: Blender create Mesh node proto_dsp_books_mid0
+04:30:39 | INFO: Blender create Mesh node proto_dsp_books_mid1
+04:30:39 | INFO: Blender create Mesh node proto_dsp_cafe_back0
+04:30:39 | INFO: Blender create Mesh node proto_dsp_cafe_back1
+04:30:39 | INFO: Blender create Mesh node proto_dsp_cafe_bay0
+04:30:39 | INFO: Blender create Mesh node proto_dsp_cafe_bay1
+04:30:39 | INFO: Blender create Mesh node proto_dsp_cafe_mid0
+04:30:39 | INFO: Blender create Mesh node proto_dsp_cafe_mid1
+04:30:39 | INFO: Blender create Mesh node proto_dsp_ceil
+04:30:39 | INFO: Blender create Mesh node proto_dsp_ceil_warm
+04:30:39 | INFO: Blender create Mesh node proto_dsp_drugstore_back0
+04:30:39 | INFO: Blender create Mesh node proto_dsp_drugstore_back1
+04:30:39 | INFO: Blender create Mesh node proto_dsp_drugstore_bay0
+04:30:39 | INFO: Blender create Mesh node proto_dsp_drugstore_bay1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_drugstore_bay2
+04:30:40 | INFO: Blender create Mesh node proto_dsp_drugstore_mid0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_drugstore_mid1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_fashion_back0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_fashion_back1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_fashion_bay1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_fashion_bay2
+04:30:40 | INFO: Blender create Mesh node proto_dsp_fashion_mid0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_fashion_mid1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_fastfood_back0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_fastfood_back1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_fastfood_bay2
+04:30:40 | INFO: Blender create Mesh node proto_dsp_fastfood_mid0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_fastfood_mid1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_generic_back0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_generic_bay0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_generic_mid1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_home_back0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_home_back1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_home_bay0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_home_bay1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_home_bay2
+04:30:40 | INFO: Blender create Mesh node proto_dsp_home_mid0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_home_mid1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_jewellery_back0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_jewellery_back1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_jewellery_bay0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_jewellery_bay1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_jewellery_bay2
+04:30:40 | INFO: Blender create Mesh node proto_dsp_jewellery_mid0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_jewellery_mid1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_lobby_back0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_lobby_back1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_lobby_bay0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_lobby_bay2
+04:30:40 | INFO: Blender create Mesh node proto_dsp_lobby_mid0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_lobby_mid1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_office_back0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_office_back1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_office_bay0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_office_bay1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_office_bay2
+04:30:40 | INFO: Blender create Mesh node proto_dsp_office_mid0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_office_mid1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_optician_back0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_optician_back1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_optician_bay1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_optician_bay2
+04:30:40 | INFO: Blender create Mesh node proto_dsp_optician_mid0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_optician_mid1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_parasol
+04:30:40 | INFO: Blender create Mesh node proto_dsp_salon_back0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_salon_bay0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_salon_mid0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_salon_mid1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_shoes_back0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_shoes_back1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_shoes_bay0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_shoes_bay1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_shoes_bay2
+04:30:40 | INFO: Blender create Mesh node proto_dsp_shoes_mid0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_shoes_mid1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_sports_back1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_sports_bay1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_sports_mid1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_supermarket_back0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_supermarket_back1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_supermarket_bay1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_supermarket_bay2
+04:30:40 | INFO: Blender create Mesh node proto_dsp_supermarket_mid0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_supermarket_mid1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_tbl_out
+04:30:40 | INFO: Blender create Mesh node proto_dsp_toys_back1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_toys_bay1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_toys_bay2
+04:30:40 | INFO: Blender create Mesh node proto_dsp_toys_mid0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_track
+04:30:40 | INFO: Blender create Mesh node proto_dsp_vacant_bay0
+04:30:40 | INFO: Blender create Mesh node proto_dsp_vacant_bay1
+04:30:40 | INFO: Blender create Mesh node proto_dsp_vacant_bay2
+04:30:40 | INFO: Blender create Mesh node proto_fr_bal
+04:30:40 | INFO: Blender create Mesh node proto_glass
+04:30:40 | INFO: Blender create Mesh node proto_int_blind
+04:30:40 | INFO: Blender create Mesh node proto_int_blind_low
+04:30:40 | INFO: Blender create Mesh node proto_int_curtains
+04:30:41 | INFO: Blender create Mesh node proto_int_net
+04:30:41 | INFO: Blender create Mesh node proto_int_roller
+04:30:41 | INFO: Blender create Mesh node proto_mod_1
+04:30:41 | INFO: Blender create Mesh node proto_mod_2
+04:30:41 | INFO: Blender create Mesh node proto_nk_2
+04:30:41 | INFO: Blender create Mesh node proto_nk_3
+04:30:41 | INFO: Blender create Mesh node proto_rib_1
+04:30:41 | INFO: Blender create Mesh node proto_rollo_25
+04:30:41 | INFO: Blender create Mesh node proto_rollo_50
+04:30:41 | INFO: Blender create Mesh node proto_rollo_80
+04:30:41 | INFO: Blender create Mesh node proto_sf_door
+04:30:41 | INFO: Blender create Mesh node proto_sf_door2
+04:30:41 | INFO: Blender create Mesh node proto_sf_fix
+04:30:41 | INFO: Blender create Mesh node proto_sf_fix_t
+04:30:41 | INFO: Blender create Mesh node proto_sill_metal
+04:30:41 | INFO: Blender create Mesh node proto_sill_stone
+04:30:41 | INFO: Blender create Mesh node proto_sur_fasche_plaster
+04:30:41 | INFO: Blender create Mesh node proto_sur_fasche_stone
+04:30:41 | INFO: Blender create Mesh node proto_sur_fasche_cornice_plaster
+04:30:41 | INFO: Blender create Mesh node proto_sur_fasche_cornice_stone
+04:30:41 | INFO: Blender create Mesh node proto_sur_fasche_key_plaster
+04:30:41 | INFO: Blender create Mesh node proto_sur_fasche_key_stone
+04:30:41 | INFO: Blender create Mesh node proto_sur_fasche_pediment_plaster
+04:30:41 | INFO: Blender create Mesh node proto_sur_thin_plaster
+04:30:41 | INFO: glTF import finished in 2.06s
+[nah] 04:30:50   buildings/bldg_-2_2_win.glb: 1386 Meshes, 160268 Flächen
+04:30:50 | INFO: Data are loaded, start creating Blender stuff
+04:30:50 | INFO: Blender create Mesh node bldg_-2_3_shell
+04:30:50 | INFO: Blender create Mesh node bldg_-2_3_detail
+04:30:51 | INFO: glTF import finished in 0.20s
+[nah] 04:30:51   buildings/bldg_-2_3.glb: 2 Meshes, 20357 Flächen
+04:30:51 | INFO: Data are loaded, start creating Blender stuff
+04:30:51 | INFO: Blender create Mesh node proto_cw_1
+04:30:51 | INFO: Blender create Mesh node proto_door_glass_20
+04:30:51 | INFO: Blender create Mesh node proto_door_nk_20
+04:30:51 | INFO: Blender create Mesh node proto_dsp_books_back0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_books_bay0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_books_bay2
+04:30:51 | INFO: Blender create Mesh node proto_dsp_books_mid0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_books_mid1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_cafe_back0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_cafe_back1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_cafe_bay0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_cafe_bay1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_cafe_bay2
+04:30:51 | INFO: Blender create Mesh node proto_dsp_cafe_mid0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_cafe_mid1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_ceil
+04:30:51 | INFO: Blender create Mesh node proto_dsp_ceil_warm
+04:30:51 | INFO: Blender create Mesh node proto_dsp_drugstore_back1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_drugstore_bay0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_drugstore_bay2
+04:30:51 | INFO: Blender create Mesh node proto_dsp_drugstore_mid0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_drugstore_mid1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_fashion_back0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_fashion_back1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_fashion_bay0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_fashion_bay1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_fashion_bay2
+04:30:51 | INFO: Blender create Mesh node proto_dsp_fashion_mid0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_fashion_mid1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_generic_back0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_generic_bay2
+04:30:51 | INFO: Blender create Mesh node proto_dsp_generic_mid0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_generic_mid1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_home_back0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_home_back1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_home_bay0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_home_bay1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_home_mid0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_jewellery_back0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_jewellery_back1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_jewellery_bay2
+04:30:51 | INFO: Blender create Mesh node proto_dsp_jewellery_mid0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_jewellery_mid1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_office_back0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_office_back1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_office_bay0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_office_bay1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_office_bay2
+04:30:51 | INFO: Blender create Mesh node proto_dsp_office_mid0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_office_mid1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_optician_back0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_optician_bay2
+04:30:51 | INFO: Blender create Mesh node proto_dsp_optician_mid0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_shoes_back0
+04:30:51 | INFO: Blender create Mesh node proto_dsp_shoes_back1
+04:30:51 | INFO: Blender create Mesh node proto_dsp_shoes_bay1
+04:30:52 | INFO: Blender create Mesh node proto_dsp_shoes_bay2
+04:30:52 | INFO: Blender create Mesh node proto_dsp_shoes_mid0
+04:30:52 | INFO: Blender create Mesh node proto_dsp_shoes_mid1
+04:30:52 | INFO: Blender create Mesh node proto_dsp_tbl_out
+04:30:52 | INFO: Blender create Mesh node proto_dsp_track
+04:30:52 | INFO: Blender create Mesh node proto_dsp_vacant_bay0
+04:30:52 | INFO: Blender create Mesh node proto_dsp_vacant_bay2
+04:30:52 | INFO: Blender create Mesh node proto_glass
+04:30:52 | INFO: Blender create Mesh node proto_int_blind
+04:30:52 | INFO: Blender create Mesh node proto_int_blind_low
+04:30:52 | INFO: Blender create Mesh node proto_int_curtains
+04:30:52 | INFO: Blender create Mesh node proto_int_net
+04:30:52 | INFO: Blender create Mesh node proto_int_roller
+04:30:52 | INFO: Blender create Mesh node proto_mod_1
+04:30:52 | INFO: Blender create Mesh node proto_nk_2
+04:30:52 | INFO: Blender create Mesh node proto_nk_3
+04:30:52 | INFO: Blender create Mesh node proto_rib_1
+04:30:52 | INFO: Blender create Mesh node proto_rollo_25
+04:30:52 | INFO: Blender create Mesh node proto_rollo_50
+04:30:52 | INFO: Blender create Mesh node proto_rollo_80
+04:30:52 | INFO: Blender create Mesh node proto_sf_door
+04:30:52 | INFO: Blender create Mesh node proto_sf_door2
+04:30:52 | INFO: Blender create Mesh node proto_sf_fix
+04:30:52 | INFO: Blender create Mesh node proto_sf_fix_t
+04:30:52 | INFO: Blender create Mesh node proto_sill_metal
+04:30:52 | INFO: Blender create Mesh node proto_sill_stone
+04:30:52 | INFO: Blender create Mesh node proto_sur_thin_plaster
+04:30:52 | INFO: Blender create Mesh node proto_sur_thin_stone
+04:30:52 | INFO: glTF import finished in 1.31s
+[nah] 04:31:00   buildings/bldg_-2_3_win.glb: 28 Meshes, 3064 Flächen
+04:31:00 | INFO: Data are loaded, start creating Blender stuff
+04:31:00 | INFO: Blender create Mesh node bldg_0_2_shell
+04:31:00 | INFO: Blender create Mesh node bldg_0_2_detail
+04:31:00 | INFO: glTF import finished in 0.20s
+[nah] 04:31:00   buildings/bldg_0_2.glb: 2 Meshes, 479 Flächen
+04:31:00 | INFO: Data are loaded, start creating Blender stuff
+04:31:00 | INFO: Blender create Mesh node proto_glass
+04:31:00 | INFO: Blender create Mesh node proto_mod_1
+04:31:00 | INFO: Blender create Mesh node proto_sill_metal
+04:31:01 | INFO: glTF import finished in 0.25s
+[nah] 04:31:01   buildings/bldg_0_2_win.glb: 9 Meshes, 702 Flächen
+04:31:01 | INFO: Data are loaded, start creating Blender stuff
+04:31:01 | INFO: Blender create Mesh node bldg_0_3_shell
+04:31:01 | INFO: Blender create Mesh node bldg_0_3_detail
+04:31:01 | INFO: glTF import finished in 0.24s
+[nah] 04:31:01   buildings/bldg_0_3.glb: 2 Meshes, 44246 Flächen
+04:31:01 | INFO: Data are loaded, start creating Blender stuff
+04:31:01 | INFO: Blender create Mesh node proto_alt_T
+04:31:01 | INFO: Blender create Mesh node proto_alt_T_spr
+04:31:01 | INFO: Blender create Mesh node proto_door_glass_20
+04:31:01 | INFO: Blender create Mesh node proto_door_nk_20
+04:31:01 | INFO: Blender create Mesh node proto_dorm_2
+04:31:01 | INFO: Blender create Mesh node proto_dsp_aframe
+04:31:01 | INFO: Blender create Mesh node proto_dsp_cafe_back0
+04:31:01 | INFO: Blender create Mesh node proto_dsp_cafe_back1
+04:31:01 | INFO: Blender create Mesh node proto_dsp_cafe_bay0
+04:31:01 | INFO: Blender create Mesh node proto_dsp_cafe_bay1
+04:31:01 | INFO: Blender create Mesh node proto_dsp_cafe_bay2
+04:31:01 | INFO: Blender create Mesh node proto_dsp_cafe_mid0
+04:31:01 | INFO: Blender create Mesh node proto_dsp_cafe_mid1
+04:31:01 | INFO: Blender create Mesh node proto_dsp_ceil
+04:31:01 | INFO: Blender create Mesh node proto_dsp_ceil_warm
+04:31:01 | INFO: Blender create Mesh node proto_dsp_fashion_back0
+04:31:01 | INFO: Blender create Mesh node proto_dsp_fashion_back1
+04:31:01 | INFO: Blender create Mesh node proto_dsp_fashion_bay1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_fashion_bay2
+04:31:02 | INFO: Blender create Mesh node proto_dsp_fashion_mid0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_fashion_mid1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_generic_back0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_generic_back1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_generic_bay0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_generic_bay1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_generic_mid0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_generic_mid1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_home_back0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_home_back1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_home_bay0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_home_bay1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_home_mid0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_home_mid1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_jewellery_back0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_jewellery_bay0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_jewellery_bay1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_jewellery_mid0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_lobby_back1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_lobby_mid1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_office_back1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_office_bay2
+04:31:02 | INFO: Blender create Mesh node proto_dsp_office_mid0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_office_mid1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_optician_back0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_optician_back1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_optician_bay1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_optician_mid0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_optician_mid1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_parasol
+04:31:02 | INFO: Blender create Mesh node proto_dsp_shoes_back0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_shoes_back1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_shoes_bay0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_shoes_bay1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_shoes_bay2
+04:31:02 | INFO: Blender create Mesh node proto_dsp_shoes_mid0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_shoes_mid1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_sports_back0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_sports_back1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_sports_bay0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_sports_bay2
+04:31:02 | INFO: Blender create Mesh node proto_dsp_sports_mid0
+04:31:02 | INFO: Blender create Mesh node proto_dsp_sports_mid1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_tbl_out
+04:31:02 | INFO: Blender create Mesh node proto_dsp_track
+04:31:02 | INFO: Blender create Mesh node proto_dsp_vacant_bay1
+04:31:02 | INFO: Blender create Mesh node proto_dsp_vacant_bay2
+04:31:02 | INFO: Blender create Mesh node proto_fr_bal
+04:31:02 | INFO: Blender create Mesh node proto_glass
+04:31:02 | INFO: Blender create Mesh node proto_int_blind
+04:31:02 | INFO: Blender create Mesh node proto_int_blind_low
+04:31:02 | INFO: Blender create Mesh node proto_int_curtains
+04:31:02 | INFO: Blender create Mesh node proto_int_net
+04:31:02 | INFO: Blender create Mesh node proto_int_roller
+04:31:02 | INFO: Blender create Mesh node proto_mod_1
+04:31:02 | INFO: Blender create Mesh node proto_mod_2
+04:31:02 | INFO: Blender create Mesh node proto_nk_2
+04:31:02 | INFO: Blender create Mesh node proto_nk_3
+04:31:02 | INFO: Blender create Mesh node proto_rib_1
+04:31:03 | INFO: Blender create Mesh node proto_rollo_25
+04:31:03 | INFO: Blender create Mesh node proto_rollo_50
+04:31:03 | INFO: Blender create Mesh node proto_rollo_80
+04:31:03 | INFO: Blender create Mesh node proto_sf_door
+04:31:03 | INFO: Blender create Mesh node proto_sf_door2
+04:31:03 | INFO: Blender create Mesh node proto_sf_fix
+04:31:03 | INFO: Blender create Mesh node proto_sf_fix_t
+04:31:03 | INFO: Blender create Mesh node proto_sill_metal
+04:31:03 | INFO: Blender create Mesh node proto_sill_stone
+04:31:03 | INFO: Blender create Mesh node proto_sur_fasche_plaster
+04:31:03 | INFO: Blender create Mesh node proto_sur_fasche_cornice_plaster
+04:31:03 | INFO: Blender create Mesh node proto_sur_fasche_key_plaster
+04:31:03 | INFO: Blender create Mesh node proto_sur_thin_plaster
+04:31:03 | INFO: glTF import finished in 1.95s
+[nah] 04:31:17   buildings/bldg_0_3_win.glb: 280 Meshes, 31110 Flächen
+04:31:18 | INFO: Data are loaded, start creating Blender stuff
+04:31:18 | INFO: Blender create Mesh node bldg_1_3_shell
+04:31:18 | INFO: Blender create Mesh node bldg_1_3_detail
+04:31:18 | INFO: glTF import finished in 0.32s
+[nah] 04:31:18   buildings/bldg_1_3.glb: 2 Meshes, 37085 Flächen
+04:31:18 | INFO: Data are loaded, start creating Blender stuff
+04:31:18 | INFO: Blender create Mesh node proto_alt_K_spr
+04:31:18 | INFO: Blender create Mesh node proto_door_glass_20
+04:31:18 | INFO: Blender create Mesh node proto_door_nk_20
+04:31:18 | INFO: Blender create Mesh node proto_dsp_books_back0
+04:31:18 | INFO: Blender create Mesh node proto_dsp_books_bay1
+04:31:18 | INFO: Blender create Mesh node proto_dsp_books_mid0
+04:31:18 | INFO: Blender create Mesh node proto_dsp_cafe_back0
+04:31:18 | INFO: Blender create Mesh node proto_dsp_cafe_back1
+04:31:18 | INFO: Blender create Mesh node proto_dsp_cafe_bay0
+04:31:18 | INFO: Blender create Mesh node proto_dsp_cafe_bay1
+04:31:18 | INFO: Blender create Mesh node proto_dsp_cafe_bay2
+04:31:18 | INFO: Blender create Mesh node proto_dsp_cafe_mid0
+04:31:18 | INFO: Blender create Mesh node proto_dsp_cafe_mid1
+04:31:18 | INFO: Blender create Mesh node proto_dsp_ceil
+04:31:19 | INFO: Blender create Mesh node proto_dsp_ceil_warm
+04:31:19 | INFO: Blender create Mesh node proto_dsp_fashion_back0
+04:31:19 | INFO: Blender create Mesh node proto_dsp_fashion_back1
+04:31:19 | INFO: Blender create Mesh node proto_dsp_fashion_bay0
+04:31:19 | INFO: Blender create Mesh node proto_dsp_fashion_bay1
+04:31:19 | INFO: Blender create Mesh node proto_dsp_fashion_bay2
+04:31:19 | INFO: Blender create Mesh node proto_dsp_fashion_mid0
+04:31:19 | INFO: Blender create Mesh node proto_dsp_fashion_mid1
+04:31:19 | INFO: Blender create Mesh node proto_dsp_jewellery_back1
+04:31:19 | INFO: Blender create Mesh node proto_dsp_jewellery_bay1
+04:31:19 | INFO: Blender create Mesh node proto_dsp_jewellery_bay2
+04:31:19 | INFO: Blender create Mesh node proto_dsp_jewellery_mid1
+04:31:19 | INFO: Blender create Mesh node proto_dsp_lobby_back0
+04:31:19 | INFO: Blender create Mesh node proto_dsp_lobby_bay0
+04:31:19 | INFO: Blender create Mesh node proto_dsp_lobby_mid0
+04:31:19 | INFO: Blender create Mesh node proto_dsp_office_back0
+04:31:19 | INFO: Blender create Mesh node proto_dsp_office_back1
+04:31:19 | INFO: Blender create Mesh node proto_dsp_office_bay0
+04:31:19 | INFO: Blender create Mesh node proto_dsp_office_bay1
+04:31:19 | INFO: Blender create Mesh node proto_dsp_office_mid0
+04:31:19 | INFO: Blender create Mesh node proto_dsp_office_mid1
+04:31:19 | INFO: Blender create Mesh node proto_dsp_optician_back0
+04:31:19 | INFO: Blender create Mesh node proto_dsp_optician_back1
+04:31:19 | INFO: Blender create Mesh node proto_dsp_optician_bay0
+04:31:19 | INFO: Blender create Mesh node proto_dsp_optician_bay1
+04:31:19 | INFO: Blender create Mesh node proto_dsp_optician_bay2
+04:31:19 | INFO: Blender create Mesh node proto_dsp_optician_mid0
+04:31:19 | INFO: Blender create Mesh node proto_dsp_optician_mid1
+04:31:19 | INFO: Blender create Mesh node proto_dsp_shoes_back0
+04:31:19 | INFO: Blender create Mesh node proto_dsp_shoes_bay0
+04:31:19 | INFO: Blender create Mesh node proto_dsp_shoes_bay1
+04:31:19 | INFO: Blender create Mesh node proto_dsp_shoes_mid0
+04:31:19 | INFO: Blender create Mesh node proto_dsp_tbl_out
+04:31:19 | INFO: Blender create Mesh node proto_dsp_track
+04:31:19 | INFO: Blender create Mesh node proto_dsp_vacant_bay0
+04:31:19 | INFO: Blender create Mesh node proto_dsp_vacant_bay1
+04:31:19 | INFO: Blender create Mesh node proto_dsp_vacant_bay2
+04:31:19 | INFO: Blender create Mesh node proto_fr_bal
+04:31:19 | INFO: Blender create Mesh node proto_glass
+04:31:19 | INFO: Blender create Mesh node proto_int_blind
+04:31:19 | INFO: Blender create Mesh node proto_int_blind_low
+04:31:19 | INFO: Blender create Mesh node proto_int_curtains
+04:31:19 | INFO: Blender create Mesh node proto_int_net
+04:31:19 | INFO: Blender create Mesh node proto_int_roller
+04:31:19 | INFO: Blender create Mesh node proto_mod_1
+04:31:19 | INFO: Blender create Mesh node proto_nk_2
+04:31:19 | INFO: Blender create Mesh node proto_nk_3
+04:31:19 | INFO: Blender create Mesh node proto_rib_1
+04:31:19 | INFO: Blender create Mesh node proto_rollo_25
+04:31:19 | INFO: Blender create Mesh node proto_rollo_50
+04:31:19 | INFO: Blender create Mesh node proto_rollo_80
+04:31:19 | INFO: Blender create Mesh node proto_sf_door
+04:31:19 | INFO: Blender create Mesh node proto_sf_door2
+04:31:19 | INFO: Blender create Mesh node proto_sf_fix
+04:31:19 | INFO: Blender create Mesh node proto_sf_fix_t
+04:31:19 | INFO: Blender create Mesh node proto_sill_metal
+04:31:19 | INFO: Blender create Mesh node proto_sill_stone
+04:31:20 | INFO: Blender create Mesh node proto_sur_fasche_plaster
+04:31:20 | INFO: Blender create Mesh node proto_sur_fasche_cornice_plaster
+04:31:20 | INFO: Blender create Mesh node proto_sur_fasche_key_plaster
+04:31:20 | INFO: glTF import finished in 1.72s
+[nah] 04:31:35   buildings/bldg_1_3_win.glb: 93 Meshes, 15540 Flächen
+04:31:35 | INFO: Data are loaded, start creating Blender stuff
+04:31:35 | INFO: Blender create Mesh node ground_-2_0
+04:31:36 | INFO: glTF import finished in 0.26s
+[nah] 04:31:36   ground/ground_-2_0.glb: 1 Meshes, 3024 Flächen
+04:31:36 | INFO: Data are loaded, start creating Blender stuff
+04:31:36 | INFO: Blender create Mesh node ground_-2_1
+04:31:36 | INFO: glTF import finished in 0.24s
+[nah] 04:31:36   ground/ground_-2_1.glb: 1 Meshes, 2722 Flächen
+04:31:36 | INFO: Data are loaded, start creating Blender stuff
+04:31:36 | INFO: Blender create Mesh node ground_-2_2
+04:31:37 | INFO: glTF import finished in 0.28s
+[nah] 04:31:37   ground/ground_-2_2.glb: 1 Meshes, 8540 Flächen
+04:31:37 | INFO: Data are loaded, start creating Blender stuff
+04:31:37 | INFO: Blender create Mesh node ground_-2_3
+04:31:37 | INFO: glTF import finished in 0.27s
+[nah] 04:31:37   ground/ground_-2_3.glb: 1 Meshes, 8636 Flächen
+04:31:37 | INFO: Data are loaded, start creating Blender stuff
+04:31:37 | INFO: Blender create Mesh node ground_-1_0
+04:31:38 | INFO: glTF import finished in 0.40s
+[nah] 04:31:38   ground/ground_-1_0.glb: 1 Meshes, 9597 Flächen
+04:31:38 | INFO: Data are loaded, start creating Blender stuff
+04:31:38 | INFO: Blender create Mesh node ground_-1_1
+04:31:38 | INFO: glTF import finished in 0.39s
+[nah] 04:31:38   ground/ground_-1_1.glb: 1 Meshes, 16442 Flächen
+04:31:39 | INFO: Data are loaded, start creating Blender stuff
+04:31:39 | INFO: Blender create Mesh node ground_-1_2
+04:31:39 | INFO: glTF import finished in 0.28s
+[nah] 04:31:39   ground/ground_-1_2.glb: 1 Meshes, 6943 Flächen
+04:31:39 | INFO: Data are loaded, start creating Blender stuff
+04:31:39 | INFO: Blender create Mesh node ground_-1_3
+04:31:39 | INFO: glTF import finished in 0.31s
+[nah] 04:31:39   ground/ground_-1_3.glb: 1 Meshes, 5807 Flächen
+04:31:40 | INFO: Data are loaded, start creating Blender stuff
+04:31:40 | INFO: Blender create Mesh node ground_0_0
+04:31:40 | INFO: glTF import finished in 0.32s
+[nah] 04:31:40   ground/ground_0_0.glb: 1 Meshes, 7330 Flächen
+04:31:40 | INFO: Data are loaded, start creating Blender stuff
+04:31:40 | INFO: Blender create Mesh node ground_0_1
+04:31:41 | INFO: glTF import finished in 0.28s
+[nah] 04:31:41   ground/ground_0_1.glb: 1 Meshes, 407 Flächen
+04:31:41 | INFO: Data are loaded, start creating Blender stuff
+04:31:41 | INFO: Blender create Mesh node ground_0_2
+04:31:41 | INFO: glTF import finished in 0.38s
+[nah] 04:31:41   ground/ground_0_2.glb: 1 Meshes, 10252 Flächen
+04:31:41 | INFO: Data are loaded, start creating Blender stuff
+04:31:41 | INFO: Blender create Mesh node ground_0_3
+04:31:42 | INFO: glTF import finished in 0.25s
+[nah] 04:31:42   ground/ground_0_3.glb: 1 Meshes, 3747 Flächen
+04:31:42 | INFO: Data are loaded, start creating Blender stuff
+04:31:42 | INFO: Blender create Mesh node ground_1_2
+04:31:42 | INFO: glTF import finished in 0.32s
+[nah] 04:31:42   ground/ground_1_2.glb: 1 Meshes, 5573 Flächen
+04:31:42 | INFO: Data are loaded, start creating Blender stuff
+04:31:42 | INFO: Blender create Mesh node ground_1_3
+04:31:43 | INFO: glTF import finished in 0.36s
+[nah] 04:31:43   ground/ground_1_3.glb: 1 Meshes, 14607 Flächen
+04:31:43 | INFO: Data are loaded, start creating Blender stuff
+04:31:43 | INFO: Blender create Mesh node tree_b
+04:31:43 | INFO: Blender create Mesh node tree_a
+04:31:43 | INFO: Blender create Mesh node lamp_lantern
+04:31:43 | INFO: Blender create Mesh node lamp_mast
+04:31:43 | INFO: Blender create Mesh node bollard
+04:31:44 | INFO: Blender create Mesh node postbox
+04:31:44 | INFO: Blender create Mesh node stop_sign
+04:31:44 | INFO: Blender create Mesh node shelter
+04:31:44 | INFO: Blender create Mesh node bike_stand
+04:31:44 | INFO: Blender create Mesh node litfass
+04:31:44 | INFO: Blender create Mesh node flagpole
+04:31:44 | INFO: Blender create Mesh node bench
+04:31:44 | INFO: Blender create Mesh node bin
+04:31:44 | INFO: Blender create Mesh node cabinet
+04:31:44 | INFO: Blender create Mesh node signal
+04:31:44 | INFO: glTF import finished in 1.44s
+[nah] 04:32:18   ground/furniture.glb: 33 Meshes, 4382 Flächen
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:126: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m or not m.use_nodes: return ("none", m.name if m else "")
+[nah] 04:32:20 194 verschiedene Materialien
+[nah] 04:33:14 Nahbereich 1090065 Flächen, Kontext 1641058
+[nah] 04:33:15 Höhenraster: 16983 bedeckte Quads entfernt, 12601 bleiben
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:149: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new("KC_Platz_Granit"); m.use_nodes = True
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:145: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  return next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m and m.use_nodes else None
+04:33:15 | INFO: Data are loaded, start creating Blender stuff
+04:33:15 | INFO: Blender create Mesh node collision_buildings
+04:33:15 | INFO: glTF import finished in 0.10s
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:297: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  gm = bpy.data.materials.new("KC_Fern"); gm.use_nodes = True; principled(gm).inputs["Base Color"].default_value = (0.3, 0.29, 0.27, 1)
+Warning: No mesh data to join
+[nah] 04:33:15 Fern-Verdecker 27715 Flächen
+Info: Saved as "k_0_172_prep.blend"
+[nah] 04:33:16 NAH: 1090065 Flächen, 182606 m², Materialien 194
+[nah] 04:33:16 PLATZ: 12601 Flächen, 13036 m², Materialien 1
+[nah] 04:33:16 KONTEXT: 1641058 Flächen, 260682 m², Materialien 194
+[nah] 04:33:16 FERN: 27715 Flächen, 644452 m², Materialien 1
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:482: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  dm = bpy.data.materials.new("KC_Standard"); dm.use_nodes = True; principled(dm).inputs["Base Color"].default_value = (0.8, 0.8, 0.8, 1)
+[nah] 04:33:57   Orientierung: 17556 Flächen umgedreht (9941 m²), 196473 geprüft in 41s
+[nah] 04:34:00   aufgeräumt: Innenraum 7389 (12401 m²), Unterseiten 13170 (987 m²), verdeckt 30445 (3567 m²) in 2s
+[nah] 04:34:01 Klasse B: 93662 Flächen, 22605 m² -> 1 Atlas/Atlanten
+[nah] 04:34:01 Klasse W: 885065 Flächen, 124215 m² -> 2 Atlas/Atlanten
+[nah] 04:34:01 Klasse D: 60362 Flächen, 18846 m² -> 1 Atlas/Atlanten
+[nah] 04:34:06     NAH_B0: 18479 Inseln (11502 winzig), Texel 7.9 cm (Ziel 7.0), Versuche 3
+[nah] 04:34:06   NAH_B0: 93662 Flächen, Texel 7.8 cm, UV-Nutzung 22 % (0s)
+[nah] 04:34:09     NAH_W1: 111406 Inseln (46879 winzig), Texel 12.0 cm (Ziel 12.0), Versuche 1
+[nah] 04:34:09   NAH_W1: 571071 Flächen, Texel 12.4 cm, UV-Nutzung 24 % (3s)
+[nah] 04:34:11     NAH_W0: 102785 Inseln (51446 winzig), Texel 12.0 cm (Ziel 12.0), Versuche 1
+[nah] 04:34:11   NAH_W0: 313994 Flächen, Texel 12.6 cm, UV-Nutzung 23 % (1s)
+[nah] 04:34:11     NAH_D0: 17923 Inseln (6835 winzig), Texel 22.0 cm (Ziel 22.0), Versuche 1
+[nah] 04:34:11   NAH_D0: 60362 Flächen, Texel 21.8 cm, UV-Nutzung 2 % (0s)
+[nah] 04:34:11   NAH_P0: 12601 Flächen, Texel 4.3 cm, UV-Nutzung 42 % (0s)
+04:03.969  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Saved as "k_0_172_uv.blend"
+[nah] 04:34:12 Cycles GPU OPTIX
+04:34:12 | INFO: Data are loaded, start creating Blender stuff
+04:34:12 | INFO: Blender create Mesh node var0_mittel_laub
+04:34:12 | INFO: Blender create Mesh node var0_mittel_rinde
+04:34:12 | INFO: Blender create Mesh node var0_nah_laub
+04:34:13 | INFO: Blender create Mesh node var0_nah_rinde
+04:34:13 | INFO: Blender create Mesh node var0_nah_zweig
+04:34:13 | INFO: Blender create Mesh node var0_weit_laub
+04:34:13 | INFO: Blender create Mesh node var0_weit_rinde
+04:34:13 | INFO: Blender create Mesh node var1_mittel_laub
+04:34:13 | INFO: Blender create Mesh node var1_mittel_rinde
+04:34:13 | INFO: Blender create Mesh node var1_nah_laub
+04:34:14 | INFO: Blender create Mesh node var1_nah_rinde
+04:34:14 | INFO: Blender create Mesh node var1_nah_zweig
+04:34:14 | INFO: Blender create Mesh node var1_weit_laub
+04:34:14 | INFO: Blender create Mesh node var1_weit_rinde
+04:34:14 | INFO: Blender create Mesh node var2_mittel_laub
+04:34:14 | INFO: Blender create Mesh node var2_mittel_rinde
+04:34:14 | INFO: Blender create Mesh node var2_nah_laub
+04:34:14 | INFO: Blender create Mesh node var2_nah_rinde
+04:34:14 | INFO: Blender create Mesh node var2_weit_laub
+04:34:14 | INFO: Blender create Mesh node var2_weit_rinde
+04:34:14 | INFO: glTF import finished in 2.41s
+[nah] 04:34:14   Bäume (nah): 41 Bäume, 115 Teile
+PBR: 102 Materialien ersetzt: Cafe_Edelstahl->metal_plate_02, Cafe_Granit->granite_tile_03, Cafe_Kupfer_Falz->metal_plate_02, Cafe_Kupfer_Patina->metal_plate_02, Cafe_Stahl_Deckleiste->metal_plate_02, Cafe_Stahl_Dunkel->metal_plate_02, Ground asphalt 3019aa0c->asphalt_02, Ground asphalt 5cceef0e->asphalt_02, Ground asphalt 61feabfb->asphalt_02, Ground colour #3C3D3F->concrete_wall_007, Ground colour #5B6671->concrete_wall_007, Ground colour #9C978F->concrete_wall_007, Ground colour #9C9D9C->concrete_wall_007, Ground colour #B3AA98->concrete_wall_007, Ground plain ab6ad4c1->concrete_wall_007, Ground plain aee9afcd->concrete_wall_007, Ground setts 39b1f728->cobblestone_floor_03, Ground setts 84d7cf54->cobblestone_floor_03, Ground setts b698f512->cobblestone_floor_03, Ground setts e5a0df7b->cobblestone_floor_03, Ground slabs 3b6841b3->brick_pavement_02, Ground slabs 9cf4e093->brick_pavement_02, Ground slabs b23c554f->brick_pavement_02, Ground slabs f833e41b->brick_pavement_02, KC Granite->granite_tile_03, KC Gravel->gravel_floor_02, KC Limestone->sandstone_blocks_08, KC Limestone Coping->sandstone_blocks_08, KC Pavers->pavement_04, KC Roof Membrane->bitumen, KC Steel->metal_plate_02, KC Steel Dark->metal_plate_02, KC_Platz_Granit->brick_pavement_02, PaletteMaterial001->plaster_grey_04, PaletteMaterial001.001->plaster_grey_04, PaletteMaterial001.002->plaster_grey_04, PaletteMaterial001.003->plaster_grey_04, PaletteMaterial001.004->plaster_grey_04, PaletteMaterial001.005->plaster_grey_04, PaletteMaterial001.006->plaster_grey_04, PaletteMaterial001.007->plaster_grey_04, PaletteMaterial001.008->plaster_grey_04, PaletteMaterial002->plaster_grey_04, PaletteMaterial002.001->plaster_grey_04, PaletteMaterial002.002->plaster_grey_04, PaletteMaterial002.003->plaster_grey_04, PaletteMaterial002.004->plaster_grey_04, PaletteMaterial002.005->plaster_grey_04, PaletteMaterial002.006->plaster_grey_04, PaletteMaterial003->plaster_grey_04, PaletteMaterial003.001->plaster_grey_04, PaletteMaterial003.002->plaster_grey_04, PaletteMaterial003.003->plaster_grey_04, PaletteMaterial003.004->plaster_grey_04, PaletteMaterial004->plaster_grey_04, PaletteMaterial004.001->plaster_grey_04, PaletteMaterial004.002->plaster_grey_04, PaletteMaterial004.003->plaster_grey_04, PaletteMaterial005->plaster_grey_04, PaletteMaterial005.001->plaster_grey_04, PaletteMaterial006->plaster_grey_04, Roof Bitumen R2 v3 relief->bitumen, Roof Copper R2 v4 relief->metal_plate_02, Roof Gravel R2 v3 relief->gravel_floor_02, Roof Membrane R2 v3 relief->bitumen, asphalt->asphalt_02, asphalt2->asphalt_04, asphalt_red->asphalt_04, bldg_brick->red_brick, bldg_metal->metal_plate_02, bldg_panel->concrete_wall_007, bldg_plaster->plaster_grey_04, bldg_roof_gravel->gravel_floor_02, bldg_roof_membrane->bitumen, bldg_roof_metal->metal_plate_02, bldg_roof_slate->roof_slates_02, bldg_roof_tile->clay_roof_tiles_02, bldg_stone->sandstone_blocks_08, bldg_trim->plastered_wall, clinker->red_brick, concrete->concrete_wall_007, d_ground_asphalt_5cceef0e->asphalt_02, d_ground_setts_84d7cf54->cobblestone_floor_03, d_ground_slabs_3b6841b3->brick_pavement_02, d_ground_slabs_b23c554f->brick_pavement_02, d_ground_slabs_f833e41b->brick_pavement_02, granite->granite_tile, granite_dark->granite_tile_03, granite_step->granite_tile_03, kerb->granite_tile_03, paint_dark->metal_plate_02, paint_green->metal_plate_02, pavers->pavement_04, setts_arc->patterned_cobblestone, setts_road->cobblestone_floor_03, setts_small->cobblestone_floor_03, slabs_ped->concrete_pavement_02, slats->weathered_planks, stainless->metal_plate_02, steel->metal_plate_02, steel_dark->metal_plate_02, wallstone->granite_tile
+[nah] 04:34:23   PBR für den Bake: materialien_blender.apply (relief=False)
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:696: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m or not m.use_nodes: continue
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:34:33   NAH_B0: belegt 24 % (9s Geometrie)
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:609: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:628: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m or not m.use_nodes: continue
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:34:57     NAH_B0 sky: 25s
+[nah] 04:35:50     sky: Mittel 0.357, max 0.941, Filter 53s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:36:34     NAH_B0 gi: 43s
+[nah] 04:37:18     gi: Mittel 0.014, max 0.241, Filter 43s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:37:41     NAH_B0 sun: 22s
+[nah] 04:37:52     sun: Mittel 0.182, max 0.996, Filter 11s
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:38:01   NAH_D0: belegt 4 % (9s Geometrie)
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:38:11     NAH_D0 sky: 10s
+[nah] 04:38:40     sky: Mittel 0.483, max 1.000, Filter 29s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:38:51     NAH_D0 gi: 11s
+[nah] 04:39:20     gi: Mittel 0.009, max 0.234, Filter 28s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:39:32     NAH_D0 sun: 12s
+[nah] 04:39:43     sun: Mittel 0.310, max 0.995, Filter 11s
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:39:50   NAH_P0: belegt 42 % (8s Geometrie)
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:40:20     NAH_P0 sky: 30s
+[nah] 04:40:49     sky: Mittel 0.026, max 0.892, Filter 29s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:41:22     NAH_P0 gi: 32s
+[nah] 04:41:51     gi: Mittel 0.001, max 0.101, Filter 29s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:42:14     NAH_P0 sun: 24s
+[nah] 04:42:26     sun: Mittel 0.009, max 0.977, Filter 11s
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:42:33   NAH_W0: belegt 32 % (8s Geometrie)
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:43:09     NAH_W0 sky: 35s
+[nah] 04:43:38     sky: Mittel 0.090, max 0.785, Filter 29s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:44:18     NAH_W0 gi: 40s
+[nah] 04:44:47     gi: Mittel 0.011, max 0.300, Filter 29s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:45:15     NAH_W0 sun: 28s
+[nah] 04:45:26     sun: Mittel 0.054, max 0.999, Filter 11s
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:45:34   NAH_W1: belegt 34 % (8s Geometrie)
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:46:12     NAH_W1 sky: 38s
+[nah] 04:46:41     sky: Mittel 0.122, max 0.958, Filter 29s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:47:24     NAH_W1 gi: 42s
+[nah] 04:47:54     gi: Mittel 0.017, max 0.344, Filter 30s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 04:48:23     NAH_W1 sun: 30s
+[nah] 04:48:34     sun: Mittel 0.043, max 0.999, Filter 11s
+[nah] 04:48:35   PBR zurückgesetzt (materialien_blender.restore)
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:142: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  return bool(m and m.use_nodes and any(n.type in ("VERTEX_COLOR",) or (n.type == "ATTRIBUTE") for n in m.node_tree.nodes))
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:927: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes and m.node_tree.nodes.get("NAH_LM"): m.node_tree.nodes.remove(m.node_tree.nodes["NAH_LM"])
+Info: Saved as "k_0_172_bake.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+04:48:36 | INFO: Starting glTF 2.0 export
+04:48:36 | INFO: Extracting primitive: Mesh_0.011
+04:48:36 | WARNING: We are not managing this case for now (Vertex Color alpha without color)
+04:48:36 | INFO: Primitives created: 81
+04:48:36 | INFO: Finished glTF 2.0 export in 0.43916749954223633 s
+
+[nah] 04:48:40   export NAH_B0 -> C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\data\kroepcke_cycles\k_0_172_nah_b0_raw.glb
+04:48:40 | INFO: Starting glTF 2.0 export
+04:48:40 | INFO: Extracting primitive: Mesh_0
+04:48:40 | INFO: Primitives created: 38
+04:48:40 | INFO: Finished glTF 2.0 export in 0.18229961395263672 s
+
+[nah] 04:48:42   export NAH_D0 -> C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\data\kroepcke_cycles\k_0_172_nah_d0_raw.glb
+04:48:42 | INFO: Starting glTF 2.0 export
+04:48:42 | INFO: Extracting primitive: PLATZ
+04:48:42 | INFO: Primitives created: 1
+04:48:42 | INFO: Finished glTF 2.0 export in 0.15592384338378906 s
+
+[nah] 04:48:44   export NAH_P0 -> C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\data\kroepcke_cycles\k_0_172_nah_p0_raw.glb
+04:48:44 | INFO: Starting glTF 2.0 export
+04:48:44 | INFO: Extracting primitive: Mesh_0.012
+04:48:44 | INFO: Primitives created: 40
+04:48:44 | INFO: Finished glTF 2.0 export in 0.6479971408843994 s
+
+[nah] 04:48:47   export NAH_W0 -> C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\data\kroepcke_cycles\k_0_172_nah_w0_raw.glb
+04:48:47 | INFO: Starting glTF 2.0 export
+04:48:47 | INFO: Extracting primitive: Mesh_0.013
+04:48:47 | WARNING: We are not managing this case for now (Vertex Color alpha without color)
+04:48:48 | INFO: Primitives created: 99
+04:48:48 | INFO: Finished glTF 2.0 export in 1.2064158916473389 s
+
+[nah] 04:48:51   export NAH_W1 -> C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\data\kroepcke_cycles\k_0_172_nah_w1_raw.glb
+[nah] 04:48:51 fertig in 1122s
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

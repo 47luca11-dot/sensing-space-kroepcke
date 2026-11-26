@@ -14,6 +14,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshBVH } from 'three-mesh-bvh';
 import { buildPlaceholder } from './placeholder.js';
 import { patchScanMaterial } from './scan.js';
+import { releaseAfterUpload, reloadOnContextRestore } from './speicher.js';
 
 const JSDELIVR = 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/libs/';
 // Knoten-Namenskonventionen (Groß-/Kleinschreibung egal):
@@ -63,6 +64,7 @@ export class World {
     this._ray = new THREE.Ray(); this._seg = new THREE.Line3(); this._box = new THREE.Box3();
     this._tp = new THREE.Vector3(); this._cp = new THREE.Vector3(); this._d = new THREE.Vector3();
     this._matCache = new Map();
+    reloadOnContextRestore(renderer);   // Sicht-Geometrie wird nach dem Upload freigegeben (js/speicher.js)
   }
 
   loader() {
@@ -335,6 +337,9 @@ export class World {
         : group === 'buildings' ? (dens > 6 ? DETAIL_FAR : Infinity)
         : dens > 6 ? DETAIL_NEAR : dens > 1 ? DETAIL_FAR : Infinity;
       meshes.push({ mesh: o, sphere: s, maxDist, shadowDist: dens > 6 && group !== 'landmark' ? SHADOW_DIST_DETAIL : SHADOW_DIST });
+      // Sicht-Geometrie wird nach dem Hochladen nur noch auf der GPU gebraucht (Kollision hat eigene Kopien): CPU-Kopie freigeben.
+      // Atmosphäre: nahbereich.js liest Hüllquader/Leuchten-Positionen beim Übernehmen (_adoptWorld) – das passiert vor dem ersten Zeichnen.
+      releaseAfterUpload(o.geometry);
     });
     const b = box ? box.clone() : new THREE.Box3().setFromObject(root);
     this.chunks.push({ root, box: b, group, meshes, cull: cullDist });
@@ -422,7 +427,7 @@ export class World {
       if (!vis) continue;
       for (const m of c.meshes) {
         const s = m.sphere, dd = Math.hypot(s.center.x - pos.x, s.center.z - pos.z) - s.radius;
-        const show = dd < m.maxDist;
+        const show = dd < m.maxDist && !m.mesh.userData.aus;   // userData.aus: von außen gezielt ausgeblendet (z. B. Kiosk-Innenhülle, kiosk.js)
         if (m.mesh.visible !== show) m.mesh.visible = show;
         m.mesh.castShadow = m.mesh.userData.castShadow && dd < m.shadowDist;
       }

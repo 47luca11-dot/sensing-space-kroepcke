@@ -1,0 +1,28 @@
+00:03.641  blend            | Read blend: "C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\data\kroepcke_cycles\nah_uv.blend"
+00:05.438  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[nah] 10:24:02 Cycles GPU OPTIX
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:132: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  return next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m and m.use_nodes else None
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:603: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m or not m.use_nodes: continue
+Info: No active image found in material slot (132) for object "NAH_W0"
+Info: Baking map saved to internal image, save it externally or pack it
+Info: No active image found in material slot (132) for object "NAH_W0"
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 10:24:29   NAH_W0: belegt 27 % (28s Geometrie)
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:517: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:536: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m or not m.use_nodes: continue
+Info: No active image found in material slot (132) for object "NAH_W0"
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 10:24:59     NAH_W0 sky: 29s
+[nah] 10:26:19     sky: Mittel 0.083, max 1.015, Filter 80s
+Info: No active image found in material slot (132) for object "NAH_W0"
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 10:26:41     NAH_W0 gi: 22s
+[nah] 10:27:39     gi: Mittel 0.015, max 0.540, Filter 57s
+[nah] 10:27:39 fertig in 219s
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

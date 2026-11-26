@@ -8,12 +8,20 @@ import { CameraRig } from './js/camera.js';
 import { Input } from './js/input.js';
 import { Hud } from './js/hud.js';
 import { Scan, scanUniforms } from './js/scan.js';
-import { Dust, Sfx } from './js/fx.js';
+import { Sfx } from './js/fx.js';
 import { loadScans } from './js/scans.js';
 import { PointCloud, makeOccluderMaterial, PC, SCAN_HOLD } from './js/pointcloud.js';
 import { PostFX } from './js/post.js';
+import { Grain } from './js/grain.js';
+import { AtmoCloud, Atmosphere, WEATHER, fmtTime, ATMO, GRADE, hfOccluder } from './js/atmo.js';
+import { Nahbereich } from './js/nahbereich.js';
+import { NahPunkte } from './js/nahpunkte.js';   // Modus „Cycles-Punkte“ (?atmo&bakepunkte)
 import { Karte } from './js/karte.js';
 import { Gelaender } from './js/gelaender.js';
+import { Kiosk } from './js/kiosk.js';
+import { Grappler, GR } from './js/grappler.js';
+import { Drohnen } from './js/drohnen.js';         // fliegende Späh-Drohnen (Lichtkegel, Erkennung, Alarm); ?keinedrohnen = aus
+import { ScanBrille } from './js/scanbrille.js';   // Taste N: digitaler Punktwolken-Look als Overlay + VR-Brille (nur Atmo-Modi)
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -32,6 +40,7 @@ renderer.autoClear = false;
 const FOG = new THREE.Color(0xbfc6cc);
 // Look: Stadt als Punktwolke in schwarzem Raum (?mesh = alte Mesh-Ansicht; Taste P schaltet um)
 let POINTS = !params.has('mesh');
+const ATMO_MODE = POINTS && params.has('atmo');      // dritter Modus: atmosphärische Punktwolke (js/atmo.js)
 let hudNote = '';
 const VOID = new THREE.Color(0x030405);
 renderer.setClearColor(POINTS ? VOID : FOG, 1);
@@ -95,13 +104,22 @@ const world = new World(scene, renderer, camera);
 const input = new Input(canvas);
 const hud = new Hud();
 const scan = new Scan();
-const pc = new PointCloud(scene, renderer, camera);
+const pc = ATMO_MODE ? new AtmoCloud(scene, renderer, camera) : new PointCloud(scene, renderer, camera);
+const atmo = ATMO_MODE ? new Atmosphere(renderer, pc) : null;
+// Atmosphäre als fotorealistische Stadt: Flächen mit Cycles-Lightmaps (gebackene Kacheln) + übrige Sicht-Meshes (js/nahbereich.js); ?nonah = nur Punkte
+const nah = atmo && !params.has('nonah') ? new Nahbereich(renderer, pc, atmo) : null;
+if (atmo) atmo._camera = camera;
+// Cycles-Punkte: gebackene Kacheln zusätzlich als dichte Punktwolke (js/nahpunkte.js), Farbe aus dem Atmo-Bild
+const bakeP = nah && params.has('bakepunkte') ? new NahPunkte(renderer, nah, atmo) : null;
+if (nah) { pc.noPoints = true; atmo.lock(15.5); }   // Weg A: Licht inkl. direkter Sonne gebacken -> Tageszeit fest 15:30 (= Bake-Zeit)   // Atmosphäre = nur Flächen + Splats, keine Punktwolke (Nutzerwunsch 2026-11-23)
 const occMat = makeOccluderMaterial();
+const grain = new Grain(renderer);   // Filmkorn über allem (letzter Durchgang, alle Darstellungen)
 const post = new PostFX(renderer);   // Glühen + digitales Rauschen (nur Punktwolken-Ansicht)
 let OCCLUDE = !params.has('noocc');
-const dust = new Dust(scene);
 const sfx = new Sfx();
-let player = null, carlos = null, rig = null, karte = null, gel = null;
+let player = null, carlos = null, rig = null, karte = null, gel = null, kiosk = null, grappler = null;
+let brille = null;   // js/scanbrille.js
+let drohnen = null;  // js/drohnen.js
 const state = { ready: false, playing: false, test: false, simPaused: false, ui: false };
 let quality = 1, maxPR = Math.min(devicePixelRatio || 1, 1.5);
 
@@ -112,6 +130,8 @@ function layout() {
   renderer.setPixelRatio(maxPR * quality);
   renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  // Oberfläche mitskalieren: ausgelegt für ~1400×850 CSS-px; in kleinen/gezoomten Fenstern alles proportional kleiner (2026-11-25)
+  document.documentElement.style.setProperty('--uiz', Math.max(0.5, Math.min(1, innerWidth / 1400, innerHeight / 850)).toFixed(3));
 }
 addEventListener('resize', layout);
 layout();
@@ -125,13 +145,16 @@ async function boot() {
       try { setStatus('Lade Punktwolke …'); await pc.init(); }
       catch (e) { console.warn(e); POINTS = false; hudNote = 'Punktwolke fehlt – Mesh-Ansicht (erzeugen: pipeline/pointcloud/run_headless.py)'; }
     }
-    await world.load(setStatus, { simplify: LOW_POWER, base: params.get('city') || 'assets/city/', collisionOnly: POINTS });
-    if (POINTS) { pc.setOccluders(world.colliders, occMat); const s = world.meta.spawn || [0, 0, 0]; pc.prewarmScan(new THREE.Vector3(s[0], (s[1] || 0) + 1.5, s[2])); }
+    await world.load(setStatus, { simplify: LOW_POWER, base: params.get('city') || 'assets/city/', collisionOnly: POINTS && !nah });   // Atmosphäre: Sicht-Meshes als Flächen (js/nahbereich.js)
+    if (POINTS) { pc.setOccluders(atmo && world.hf ? [...world.colliders, hfOccluder(world.hf)] : world.colliders, occMat); const s = world.meta.spawn || [0, 0, 0]; pc.prewarmScan(new THREE.Vector3(s[0], (s[1] || 0) + 1.5, s[2])); }
     applyLook();
+    if (atmo) { atmo.apply(); atmo.syncLights(scene); }
+    if (nah && POINTS) { nah.attachWorld(world); atmo.nah = nah; nah.load(new THREE.Vector3(...(world.meta.spawn || [0, 0, 0]))).catch((e) => console.warn('Nahbereich:', e)); nah.loadTrees().catch((e) => console.warn('Bäume:', e)); nah.loadSplats(scene).catch((e) => console.warn('Scan-Splats:', e)); }
     world.updateStreaming(new THREE.Vector3(...(world.meta.spawn || [0, 0, 0])));
     const scansP = loadScans(scene, params.get('city') || 'assets/city/');   // eigene Splat-Scans aus dem Manifest
     setStatus('Lade Carlos …');
     carlos = await carlosP;
+    if (atmo) { atmo.setFigure(carlos, world, sun); atmo.syncLights(scene); }
     window.__scans = await scansP;
     player = new Player(world);
     setStatus('Lade Karte …');
@@ -139,12 +162,25 @@ async function boot() {
     catch (e) { console.warn('Karte fehlt', e); karte = null; }
     try { gel = new Gelaender({ world, scene, camera, hud, base: params.get('city') || 'assets/city/' }); await gel.load(); setupGelaender(); }
     catch (e) { console.warn('Geländer fehlen', e); gel = null; }
+    kiosk = new Kiosk({ scene, pc: POINTS ? pc : null, base: params.get('city') || 'assets/city/' });   // Kiosk innen: Splats + Ego-Perspektive
+    kiosk.load().catch((e) => { console.warn('Kiosk innen fehlt', e); kiosk = null; });
+    if (atmo) { brille = new ScanBrille({ renderer, scene, camera, world, pcMain: pc, occMat, hud, atmo }); brille.attach(carlos); }   // Scan-Brille (Taste N)
+    if (!params.has('keinedrohnen')) {
+      const dr = new Drohnen({ scene, world, hud, sfx, renderer });
+      dr.load().then(() => { drohnen = dr; }).catch((e) => console.warn('Drohnen fehlen', e));
+    }
     initAdmin();
     rig = new CameraRig(camera, world);
+    grappler = new Grappler({ world, scene, camera, hud, sfx }); player.grappler = grappler;
     respawn();
+    // Startort per URL: &ort=kiosk (Gottfrieds Feinkiosk innen) oder &spawn=x,z[,blickGrad]; Boden von 1 m abwärts gesucht (Innenräume)
+    {
+      const ORTE = { kiosk: [-439.4, 352.7, 210] };
+      const sp = params.get('spawn') ? params.get('spawn').split(',').map(Number) : ORTE[params.get('ort')];
+      if (sp && sp.length >= 2 && sp.every(Number.isFinite)) reiseAn(sp[0], sp[1], sp[2] ?? 0, 1);
+    }
     carlos.onStep = (side, v) => {
       sfx.step(v, player.careful);
-      if (v > 1.2 || player.rough > 0.06) { const p = carlos.footWorld(side, _v); p.y = player.pos.y; dust.emit(p, v > 3 ? 4 : 2, Math.min(1.5, v / 3), player.vel.x * 0.1, player.vel.z * 0.1); }
     };
     state.ready = true;
     statusEl.classList.add('done');
@@ -178,28 +214,30 @@ function applyLook() {
   sky.visible = !POINTS;
   pc.group.visible = POINTS;
   sun.castShadow = !POINTS;
-  dust.points.layers.set(0);
 }
 addEventListener('keydown', (e) => {
   if (e.repeat || !state.ready) return;
   if (e.code === 'KeyP') toggleMeshView();
   if (e.code === 'KeyO' && POINTS) { OCCLUDE = !OCCLUDE; hud.toast(OCCLUDE ? 'VERDECKUNG AN' : 'VERDECKUNG AUS (DURCHSICHT)', 1.6); }
+  if (e.code === 'KeyN') { if (brille) brille.toggle(); else hud.toast('SCAN-BRILLE NUR IN ATMOSPHÄRE / CYCLES-PUNKTE', 1.6); }
   if (e.code === 'KeyB' && POINTS) { pc.u.uCull.value = 1 - pc.u.uCull.value; hud.toast(pc.u.uCull.value ? 'RÜCKSEITEN AUS' : 'RÜCKSEITEN AN', 1.6); }
 });
 
 // Mesh-Ansicht braucht die Sicht-Meshes, die im Punktmodus nicht geladen werden -> Seite mit/ohne ?mesh neu laden
-function toggleMeshView() {
+function toggleMeshView() {     // zyklisch: Mesh -> Punktwolke -> Atmosphäre -> Cycles-Punkte -> Mesh
   const p = new URLSearchParams(location.search);
-  if (p.has('mesh')) p.delete('mesh'); else p.set('mesh', '1');
+  if (p.has('mesh')) { p.delete('mesh'); p.delete('atmo'); p.delete('bakepunkte'); } else if (p.has('atmo') && !p.has('bakepunkte')) p.set('bakepunkte', '1');
+  else if (p.has('atmo')) { p.delete('atmo'); p.delete('bakepunkte'); p.set('mesh', '1'); } else p.set('atmo', '1');
   location.search = p.toString();
 }
 
 // ---------------- Escape-Menü (Optionen) ----------------
 const OPT_KEY = 'hannover.optionen';
+let dupWunsch = PC.dup;                     // im Optionsmenü gewählte Verdichtung (Obergrenze für die Automatik)
 const OPTS = [
   { id: 'opt-view', label: 'Sichtweite', min: 6, max: 20, step: 0.5, unit: ' m', def: PC.end,
     apply: (v) => { pc.u.uEnd.value = v; pc.u.uFar.value = pc.u.uNear.value = v * 0.65; } },
-  { id: 'opt-dup', label: 'Punktdichte (Verdichtung)', min: 1, max: 4, step: 1, unit: '×', def: PC.dup, apply: (v) => { PC.dup = v; } },
+  { id: 'opt-dup', label: 'Punktdichte (Verdichtung)', min: 1, max: 4, step: 1, unit: '×', def: PC.dup, apply: (v) => { PC.dup = dupWunsch = v; } },
   { id: 'opt-size', label: 'Punktgröße', min: 1, max: 4, step: 0.5, unit: ' px', def: PC.maxPx, apply: (v) => { pc.u.uMaxPx.value = v; } },
   { id: 'opt-expo', label: 'Belichtung', min: 0.8, max: 2.8, step: 0.1, unit: '', def: 1.7, apply: (v) => { pc.u.uExpo.value = v; } },
   { id: 'opt-glow', label: 'Glühen', min: 0, max: 2.5, step: 0.1, unit: '', def: 1, apply: (v) => { post.comp.uniforms.uGlow.value = v; } },
@@ -208,6 +246,20 @@ const OPTS = [
   { id: 'opt-res', label: 'Auflösung', min: 50, max: 100, step: 5, unit: ' %', def: 100,
     apply: (v) => { maxPR = Math.min(devicePixelRatio || 1, 1.5) * v / 100; layout(); } },
 ];
+if (ATMO_MODE) OPTS.splice(0, OPTS.length,
+  nah ? { id: 'atmo-time', label: 'Tageszeit (fest, gebackenes Licht)', min: 15.5, max: 15.5, step: 0.25, unit: '', def: 15.5, fmt: fmtTime, apply: () => {} }
+      : { id: 'atmo-time', label: 'Tageszeit', min: 4, max: 23.5, step: 0.25, unit: '', def: 17.6, fmt: fmtTime, apply: (v) => atmo.set('time', v) },
+  { id: 'atmo-weather', label: 'Wetter', min: 0, max: WEATHER.length - 1, step: 1, unit: '', def: 0, fmt: (v) => WEATHER[v].name, apply: (v) => { atmo.set('weather', v); atmo.syncLights(scene); } },
+  { id: 'atmo-fog', label: 'Nebeldichte', min: 0, max: 3, step: 0.1, unit: '×', def: 1, apply: (v) => atmo.set('fog', v) },
+  { id: 'atmo-ev', label: 'Belichtung', min: -2, max: 2, step: 0.1, unit: ' EV', def: 0, apply: (v) => atmo.set('ev', v) },
+  { id: 'atmo-con', label: 'Kontrast', min: 0.8, max: 1.5, step: 0.02, unit: '×', def: GRADE.con, apply: (v) => { atmo.mComp.uniforms.uCon.value = v; } },
+  { id: 'atmo-clar', label: 'Lokalkontrast', min: 0, max: 0.6, step: 0.02, unit: '', def: GRADE.clar, apply: (v) => { atmo.mComp.uniforms.uClar.value = v; } },
+  { id: 'atmo-dust', label: 'Staub in der Luft', min: 0, max: 2, step: 0.1, unit: '', def: 1, apply: (v) => atmo.set('dust', v) },
+  { id: 'atmo-view', label: 'Sichtweite', min: 300, max: 2000, step: 50, unit: ' m', def: 1500, apply: (v) => { pc.au.uEnd.value = v; pc._dirty = true; } },
+  { id: 'atmo-kpx3', label: 'Punktabstand fern', min: 2, max: 9, step: 0.25, unit: ' px', def: ATMO.kpx, apply: (v) => { pc.au.uKpx.value = v; pc._dirty = true; } },
+  { id: 'atmo-size3', label: 'Punktgröße', min: 0.7, max: 2.6, step: 0.05, unit: '×', def: ATMO.sizeK, apply: (v) => { pc.au.uSizeK.value = v; } },
+  OPTS.find((o) => o.id === 'opt-dup'), OPTS.find((o) => o.id === 'opt-res'));
+OPTS.push({ id: 'opt-grain', label: 'Filmkorn', min: 0, max: 0.2, step: 0.01, unit: '', def: 0.07, apply: (v) => { grain.amount = v; } });
 function loadOpts() { try { return JSON.parse(localStorage.getItem(OPT_KEY) || '{}'); } catch { return {}; } }
 function saveOpts(o) { try { localStorage.setItem(OPT_KEY, JSON.stringify(o)); } catch { /* ohne Speicher weiter */ } }
 function setupMenu() {
@@ -217,16 +269,18 @@ function setupMenu() {
     const row = document.createElement('label'); row.className = 'opt';
     const name = document.createElement('span'); name.textContent = o.label;
     const inp = document.createElement('input'); Object.assign(inp, { type: 'range', id: o.id, min: o.min, max: o.max, step: o.step, value: v });
-    const out = document.createElement('output'); out.textContent = v + o.unit;
+    const out = document.createElement('output'); const fmt = (x) => (o.fmt ? o.fmt(x) : x + o.unit); out.textContent = fmt(+v);
     row.append(name, inp, out); box.appendChild(row);
-    inp.addEventListener('input', () => { const x = +inp.value; out.textContent = x + o.unit; o.apply(x); const s = loadOpts(); s[o.id] = x; saveOpts(s); });
+    inp.addEventListener('input', () => { const x = +inp.value; out.textContent = fmt(x); o.apply(x); const s = loadOpts(); s[o.id] = x; saveOpts(s); });
     o.apply(+v);
   }
   $('opt-admin').addEventListener('change', (e) => setAdmin(e.target.checked));
+  $('opt-brille').addEventListener('change', (e) => { if (brille && brille.on !== e.target.checked) brille.toggle(); else if (!brille) e.target.checked = false; });
   const hintBox = $('opt-hint');
   hintBox.checked = !$('hint').classList.contains('off');
   hintBox.addEventListener('change', () => { if (hintBox.checked === $('hint').classList.contains('off')) hud.toggleHint(); });
-  $('opt-mesh').textContent = params.has('mesh') ? 'Punktwolken-Ansicht (lädt neu)' : 'Mesh-Ansicht (lädt neu)';
+  $('opt-mesh').textContent = params.has('mesh') ? 'Punktwolken-Ansicht (lädt neu)' : ATMO_MODE ? (bakeP || !nah ? 'Mesh-Ansicht (lädt neu)' : 'Cycles-Punkte-Ansicht (lädt neu)') : 'Atmosphäre-Ansicht (lädt neu)';
+  if (atmo) for (const [k, id] of [['zeit', 'atmo-time'], ['wetter', 'atmo-weather'], ['nebel', 'atmo-fog']]) if (params.has(k)) { const i = $(id); i.value = params.get(k); i.dispatchEvent(new Event('input')); }
   $('opt-mesh').addEventListener('click', toggleMeshView);
   $('opt-reset').addEventListener('click', () => { saveOpts({}); for (const o of OPTS) { const i = $(o.id); i.value = o.def; i.dispatchEvent(new Event('input')); } });
   $('to-start').addEventListener('click', () => { location.href = 'startbildschirm/'; });
@@ -239,8 +293,8 @@ function karteAuf(modus, zone) {
   input.keys.clear(); if (document.pointerLockElement) document.exitPointerLock();
   karte.oeffnen(modus, zone ? zone.station : null);
 }
-function reiseAn(x, z, yawDeg) {
-  const y = (world.groundAt(x, z, 500, 2000) || { y: 0 }).y;
+function reiseAn(x, z, yawDeg, yVon = 500) {        // yVon: Boden von dieser Höhe abwärts suchen (unterirdische Ankunft)
+  const y = (world.groundAt(x, z, yVon, yVon > 100 ? 2000 : 8) || { y: 0 }).y;
   player.spawn(x, y, z, THREE.MathUtils.degToRad(yawDeg));
   rig.snap(player.pos, player.yaw); carlos.setTransform(player.pos.x, player.visualY, player.pos.z, player.yaw);
   world.updateStreaming(player.pos);
@@ -268,7 +322,7 @@ let gelZiel = null, rutschVorher = false;
 function setupGelaender() {
   canvas.addEventListener('mousedown', (e) => {
     if (e.button !== 0 || !state.playing || state.ui || !gel || gel.aktiv) return;
-    if (gelZiel && gel.starten(gelZiel)) { hud.toast('GELÄNDER!', 1.0); sfx.thud(0.3); }
+    if (gelZiel && gel.starten(gelZiel, player.pos)) { player.cover = null; player.slideT = -1; hud.toast('GELÄNDER!', 1.0); sfx.thud(0.3); }
   });
 }
 // Rückgabe true = Figur wird vom Rutschen gesteuert (normale Bewegung aussetzen)
@@ -283,14 +337,15 @@ function rutschen(dt) {
   }
   hud.setPrompt && hud.setPrompt('');
   rutschVorher = true;
-  if (r.ende) {
-    const y = (world.groundAt(r.pos.x, r.pos.z, r.pos.y + 2, 10) || { y: r.pos.y }).y;
-    player.spawn(r.pos.x, y, r.pos.z, r.yaw); player.speed = Math.min(3, r.v * 0.5);
-    carlos.sitz = 0; rig.shake = Math.max(rig.shake, 0.35); sfx.thud(0.6); dust.emit(player.pos, 6, 1.0);
+  if (r.ende) {                                   // unten: Absprung mit Schwung nach vorn, Landung federt über die normale Landung ab
+    player.pos.copy(r.pos); player.prev.copy(r.pos); player.visualY = r.pos.y; player.yaw = r.yaw;
+    player.grounded = false; player.vy = 1.9; player.airTime = 0; player.speed = 0;
+    player.slide.set(r.dir.x * Math.min(4.5, r.v * 0.8 + 0.8), 0, r.dir.z * Math.min(4.5, r.v * 0.8 + 0.8));
+    carlos.sitz = 0; carlos.sitzGriff = 0; sfx.thud(0.3);
     return false;
   }
   player.pos.copy(r.pos); player.prev.copy(r.pos); player.visualY = r.pos.y; player.yaw = r.yaw; player.speed = 0; player.vy = 0;
-  carlos.sitz = r.sitz; carlos.sitzWack = r.wack || 0;
+  carlos.sitz = r.sitz; carlos.sitzWack = r.wack || 0; carlos.sitzSeite = r.seite || 1; carlos.sitzGriff = r.griff || 0;
   return true;
 }
 
@@ -342,8 +397,7 @@ function initAdmin() {
 
 // ---------------- Simulation ----------------
 let T = 0;
-const stepped = { inp: null };
-const NO_INPUT = Object.freeze({ forward: false, back: false, left: false, right: false, run: false, careful: false, balL: false, balR: false, jump: false, scan: false, swap: false, help: false, debug: false });
+const NO_INPUT = Object.freeze({ forward: false, back: false, left: false, right: false, run: false, careful: false, balL: false, balR: false, jump: false, scan: false, swap: false, help: false, debug: false, crouchTap: false, cover: false });
 function tick(dt) {
   T += dt;
   const active = state.playing && (input.active || state.test);
@@ -351,7 +405,6 @@ function tick(dt) {
   if (!active) input.edges.clear();
   const look = input.consumeLook(dt, rig.sens);
   if (!active) { look.dx = look.dy = look.wheel = 0; }
-  stepped.inp = inp;
   if (inp.help) hud.toggleHint();
   if (inp.debug) hud.toggleDebug();
   if (inp.swap) rig.side *= -1;
@@ -360,17 +413,33 @@ function tick(dt) {
 
   const wasStumbling = player.stumbling;
   const gleitet = rutschen(dt);
+  if (gleitet && grappler.state) grappler.reset();
+  if (!gleitet) grappler.pre(dt, inp, player);       // Grappler: zielen, Haken abschießen/fliegen, lösen
   if (!gleitet) player.update(dt, inp, rig.yaw);
+  grappler.publish(player, inp);                      // -> player.grapple (Schnittstelle zur Figur)
+  for (const e of grappler.events) {
+    if (e.type === 'fire') sfx.thud(0.08);
+    if (e.type === 'hook') { sfx.thud(0.18); rig.shake = Math.max(rig.shake, 0.08); }
+    if (e.type === 'jerk') rig.shake = Math.max(rig.shake, 0.25 * e.k);
+    if (e.type === 'miss') hud.toast('KEIN HALT', 0.9);
+    if (e.type === 'blocked') hud.toast('SEIL BLOCKIERT', 1.0);
+    if (e.type === 'ledge') sfx.thud(0.15);
+  }
+  grappler.events.length = 0;
   for (const e of player.events) {
-    if (e.type === 'stumble') { hud.toast(e.reason === 'fall' ? 'HARTE LANDUNG' : 'GESTOLPERT'); rig.shake = 1; sfx.thud(1); dust.emit(player.pos, 10, 1.4); }
-    if (e.type === 'land' && e.impact > 2.5) { rig.shake = Math.max(rig.shake, Math.min(1, e.impact / 8)); sfx.thud(e.impact / 8); dust.emit(player.pos, 6, Math.min(1.5, e.impact / 5)); }
+    if (e.type === 'stumble') { hud.toast(e.reason === 'fall' ? 'HARTE LANDUNG' : 'GESTOLPERT'); rig.shake = 1; sfx.thud(1); }
+    if (e.type === 'land' && e.impact > 2.5) { rig.shake = Math.max(rig.shake, Math.min(1, e.impact / 8)); sfx.thud(e.impact / 8); }
     if (e.type === 'respawn') { respawn(); hud.toast('ZURÜCKGESETZT'); }
+    if (e.type === 'slide') { sfx.thud(0.25); rig.shake = Math.max(rig.shake, 0.2); }
+    if (e.type === 'hop') sfx.thud(0.12);
+    if (e.type === 'cover_an') { hud.toast(e.low ? 'DECKUNG (GEDUCKT)' : 'DECKUNG', 1.0); sfx.thud(0.2); }
+    if (e.type === 'cover_nix') hud.toast('KEINE WAND IN DER NÄHE', 0.9);
   }
   player.events.length = 0;
   if (!player.admin && inp.run && player.exhausted && !wasStumbling && T - (tick.lastExh || -9) > 4) { hud.toast('ERSCHÖPFT', 1.4); tick.lastExh = T; }
 
   if (inp.scan) {
-    if (POINTS && pc.ready) { if (!pc.scanning || pc.scanT > 1.5) { pc.scan(_v.set(player.pos.x, player.pos.y + 1.55, player.pos.z)); if (karte) karte.scan(_v); if (gel) gel.gescannt(_v.clone(), T); hud.scanFlash(); sfx.scan(); hud.toast('SCAN · ' + SCAN_HOLD + ' S IM GEDÄCHTNIS', 1.6); } }
+    if (POINTS && pc.ready) { if (!pc.scanning || pc.scanT > 1.5) { pc.scan(_v.set(player.pos.x, player.pos.y + 1.55, player.pos.z)); if (brille) brille.scan(_v); if (karte) karte.scan(_v); if (gel) gel.gescannt(_v.clone(), T); hud.scanFlash(); sfx.scan(); hud.toast('SCAN · ' + SCAN_HOLD + ' S IM GEDÄCHTNIS', 1.6); } }
     else if (!scan.active) { scan.trigger(player.pos); hud.scanFlash(); sfx.scan(); }
   }
 
@@ -383,11 +452,18 @@ function tick(dt) {
     speed: player.actualSpeed, careful: player.careful, running: player.running, stumbling: player.stumbling,
     idleTime: player.idleTime, grounded: player.grounded, bal: player.bal, yawRate: player.yawRate,
     longAccel: player.longAccel, grade: player.grade, stabilize: player.stabilize,
+    hocke: player.hocke, sliding: player.slideT >= 0, prep: player.jumpPrep >= 0 ? Math.min(1, player.jumpPrep / 0.09) : 0,
+    vy: player.vy, landDip: player.landDip, landT: player.landT, peek: player.cover ? player.cover.peek : 0, peekSeite: player.cover ? player.cover.dir : 1,
+    grapple: player.grapple,
   });
+  if (kiosk) rig.firstPerson = kiosk.update(player);
+  if (brille) brille.update(dt, player);
   rig.update(dt, look, player);
+  if (drohnen) drohnen.update(dt, player, camera);
+  grappler.draw(dt, player, carlos.gripWorld);       // Seil von der tatsächlichen Hand (carlos.gripWorld) bis zum Haken
+  carlos.root.visible = rig.fpS < 0.5;   // Ego-Perspektive: Figur (Splats, Füll-Mesh, Schatten) ausblenden
   scan.update(dt, camera);
   if (POINTS) pc.update(dt, player.pos, camera, renderer);
-  dust.update(dt, renderer, camera);
   sfx.setWind(player.actualSpeed);
   followShadow();
   if ((tick.stream = (tick.stream || 0) - dt) <= 0) { tick.stream = 0.5; world.updateStreaming(player.pos); }
@@ -401,10 +477,11 @@ function tick(dt) {
 }
 
 // Schattenkamera folgt dem Spieler, auf Texel gerastert (kein Flimmern)
-const _lm = new THREE.Matrix4(), _li = new THREE.Matrix4(), _c = new THREE.Vector3();
+// Sonnenrichtung ist fest -> Lichtmatrix einmal berechnen; in der Punktwolken-Ansicht gibt es keine Schatten
+const _lm = new THREE.Matrix4().lookAt(new THREE.Vector3(), SUN_DIR.clone().negate(), new THREE.Vector3(0, 1, 0));
+const _li = _lm.clone().invert(), _c = new THREE.Vector3();
 function followShadow() {
-  _lm.lookAt(new THREE.Vector3(), SUN_DIR.clone().negate(), new THREE.Vector3(0, 1, 0));
-  _li.copy(_lm).invert();
+  if (POINTS) return;
   _c.copy(player.pos).applyMatrix4(_li);
   const texel = (2 * SH) / sun.shadow.mapSize.x;
   _c.x = Math.round(_c.x / texel) * texel; _c.y = Math.round(_c.y / texel) * texel;
@@ -419,31 +496,41 @@ function followShadow() {
 // Durchgang 2: Splats mit Tiefentest gegen Durchgang 1 (kein clearDepth) -> Gebäude verdecken Carlos korrekt.
 // Schattenkarte nur jedes zweite Bild neu (statische Stadt; nur Carlos' Schatten hinkt max. ein Bild nach)
 let frameNo = 0;
+const SHADOW60 = params.has('shadow60');      // Mesh-Ansicht: Schattenkarte jedes Bild statt jedes zweite
 renderer.shadowMap.autoUpdate = false;
 function renderPoints() {
   renderer.info.reset();
-  if (post.enabled) post.begin(); else renderer.clear();
+  if (atmo) atmo.begin(); else if (post.enabled) post.begin(); else renderer.clear();
   camera.updateMatrixWorld();
+  if (atmo) atmo.drawSky(camera, T);
   // 1) unsichtbare Stadt-Meshes nur als Tiefe (leicht nach hinten versetzt) -> Punkte hinter Wänden verdeckt
   if (OCCLUDE) renderer.render(pc.occScene, camera);
+  if (atmo && atmo.nah) atmo.nah.draw(camera);   // Kröpcke-Nahbereich: echte Flächen (vor den Punkten, deren Tiefe verwirft Punkte darauf)
+  if (bakeP) bakeP.draw(camera);                 // Cycles-Punkte über den Flächen (js/nahpunkte.js)
   // 2) Punktwolke
   camera.layers.set(3); pc.render(renderer, scene, camera);
+  if (atmo) atmo.drawParticles(camera, T);
   // 3) Figur (Füll-Mesh / Mesh-Figur), Staub – ohne Stadt-Meshes
+  if (atmo && atmo.fig) renderer.shadowMap.needsUpdate = atmo.pc.au.uFigOn.value > 0;   // Eigenschatten der Figur (nur sie wirft hier)
   world.root.visible = false; camera.layers.set(0); renderer.render(scene, camera); world.root.visible = true;
   // 4) Splats
   camera.layers.set(1); renderer.render(scene, camera);
   camera.layers.set(0);
-  if (post.enabled) post.end(performance.now() / 1000);
+  if (atmo) { world.root.visible = false; atmo.figureLightPass(scene, camera); world.root.visible = true; }
+  if (atmo) atmo.end(camera, T); else if (post.enabled) post.end(performance.now() / 1000);
+  if (brille) brille.draw(camera, T, rig ? rig.fpS : 0);   // Scan-Overlay über dem fertigen Bild (inkl. Figur)
+  grain.draw(performance.now() / 1000);
 }
 function render() {
   if (POINTS) return renderPoints();
-  if ((frameNo++ & 1) === 0 || params.has('shadow60')) renderer.shadowMap.needsUpdate = true;
+  if ((frameNo++ & 1) === 0 || SHADOW60) renderer.shadowMap.needsUpdate = true;
   renderer.info.reset();
   renderer.clear();
   camera.layers.set(0); renderer.render(scene, camera);
   renderer.shadowMap.needsUpdate = false;
   camera.layers.set(1); renderer.render(scene, camera);
   camera.layers.set(0);
+  grain.draw(performance.now() / 1000);
 }
 renderer.info.autoReset = false;
 
@@ -454,8 +541,14 @@ function adapt(rawDt) {
   perf.acc += rawDt; perf.n++;
   if (perf.acc < 2) return;
   const avg = perf.acc / perf.n; perf.acc = perf.n = 0;
-  if (avg > 0.021 && quality > 0.6) { quality = Math.max(0.6, quality - 0.1); layout(); }
-  else if (avg < 0.0145 && quality < 1) { quality = Math.min(1, quality + 0.05); layout(); }
+  // Punktwolke ist auf schwachen GPUs durch die Punktzahl begrenzt (nicht die Auflösung): zuerst Verdichtungs-Durchgänge sparen
+  if (avg > 0.021) {
+    if (POINTS && PC.dup > Math.min(2, dupWunsch)) PC.dup--;
+    else if (quality > 0.6) { quality = Math.max(0.6, quality - 0.1); layout(); }
+  } else if (avg < 0.0145) {
+    if (quality < 1) { quality = Math.min(1, quality + 0.05); layout(); }
+    else if (POINTS && PC.dup < dupWunsch) PC.dup++;
+  }
 }
 function debugText() {
   if (!hud.debug) return '';
@@ -535,9 +628,44 @@ window.__game = {
     if (dist !== undefined) { rig.dist = dist; rig.cur = dist; }
   },
   setQuality(q) { quality = q; layout(); },
+  // Grappler-Testzugang (feste Zustände für Screenshots); Eingaben per setInput({ aim, fire, reel, lower, jump, forward … })
+  grapple: {
+    get g() { return grappler; }, GR,
+    info() {
+      const g = player.grapple, r = (v) => v ? v.toArray().map((x) => +x.toFixed(2)) : null;
+      return g ? { state: g.state, t: +g.t.toFixed(2), aimValid: g.aimValid, target: r(g.target), anchor: r(g.anchor), hook: r(g.hook), grip: r(g.grip), bodyUp: r(g.bodyUp), speed: +g.speed.toFixed(2), taut: +g.taut.toFixed(2), reel: +g.reel.toFixed(2), swing: +g.swing.toFixed(2), ledge: g.ledge ? { k: +g.ledge.k.toFixed(2) } : null, wall: g.wall, ropeLen: +g.ropeLen.toFixed(2), pos: r(player.pos), grounded: player.grounded, why: grappler.aim.why }
+        : { state: null, pos: r(player.pos), grounded: player.grounded, hookMode: grappler.hookMode };
+    },
+    // Kamera so drehen, dass die Bildmitte auf (x,y,z) zeigt (für Ziel-Tests)
+    aimAt(x, y, z) {
+      const t = new THREE.Vector3(x, y, z), p = camera.position;
+      for (let i = 0; i < 4; i++) {     // Kamera-Pivot verschiebt sich mit der Drehung -> ein paar Runden
+        const d = t.clone().sub(p).normalize();
+        rig.yaw = Math.atan2(-d.x, -d.z); rig.pitch = -Math.asin(THREE.MathUtils.clamp(d.y, -1, 1));
+        rig.update(0, { dx: 0, dy: 0, wheel: 0 }, player);
+      }
+    },
+    // am festen Anker hängen: Körper im Abstand len unter dem Anker, um angDeg zur Senkrechten ausgelenkt (Richtung yawDeg)
+    hangAt(ax, ay, az, len = 8, angDeg = 0, yawDeg = 0, { vel = [0, 0, 0], nrm = null } = {}) {
+      if (!state.test) startTest();
+      const a = new THREE.Vector3(ax, ay, az), an = THREE.MathUtils.degToRad(angDeg), yw = THREE.MathUtils.degToRad(yawDeg);
+      const Lc = len + GR.gripH - GR.comH;
+      const C = a.clone().add(new THREE.Vector3(Math.sin(an) * Math.sin(yw), -Math.cos(an), Math.sin(an) * Math.cos(yw)).multiplyScalar(Lc));
+      grappler.reset(); player.grounded = false; player.vel.fromArray(vel);
+      player.pos.copy(C).y -= GR.comH;
+      grappler.attach(player, a, nrm ? new THREE.Vector3(...nrm) : new THREE.Vector3(0, 0, 1), null);
+      grappler.owned = true; grappler.C.copy(C); grappler.v.fromArray(vel); grappler.Lc = Lc;
+      grappler.u.copy(a).sub(C).normalize(); player.pos.copy(C).addScaledVector(grappler.u, -GR.comH);
+      grappler.publish(player, {}); grappler.ringT = 9;
+      return this.info();
+    },
+    shoot() { input.script.fire = true; },
+    release() { input.script.jump = true; },
+  },
   perf: () => ({ fps: perf.fps, ms: perf.ms, quality, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }),
-  get player() { return player; }, get carlos() { return carlos; }, get rig() { return rig; }, get karte() { return karte; }, get gel() { return gel; },
+  get player() { return player; }, get carlos() { return carlos; }, get rig() { return rig; }, get karte() { return karte; }, get gel() { return gel; }, get kiosk() { return kiosk; },
   karteAuf, reiseAn,
   world, scene, camera, renderer, spark, P, fillerPush, scanUniforms, hud, input, pc, PC, post,
+  get atmo() { return atmo; }, get brille() { return brille; }, get drohnen() { return drohnen; }, get nah() { return nah; }, get bakeP() { return bakeP; },
   setLook(p) { POINTS = !!p; applyLook(); }, setOcclude(o) { OCCLUDE = !!o; },
 };

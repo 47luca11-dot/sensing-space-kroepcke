@@ -1,0 +1,141 @@
+00:01.438  blend            | Read blend: "C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\data\kroepcke_cycles\k_172_-172_uv.blend"
+00:02.141  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[nah] 18:13:56 Cycles GPU OPTIX
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:142: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  return next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m and m.use_nodes else None
+18:13:56 | INFO: Data are loaded, start creating Blender stuff
+18:13:56 | INFO: Blender create Mesh node var0_mittel_laub
+18:13:57 | INFO: Blender create Mesh node var0_mittel_rinde
+18:13:57 | INFO: Blender create Mesh node var0_nah_laub
+18:13:57 | INFO: Blender create Mesh node var0_nah_rinde
+18:13:57 | INFO: Blender create Mesh node var0_nah_zweig
+18:13:57 | INFO: Blender create Mesh node var0_weit_laub
+18:13:57 | INFO: Blender create Mesh node var0_weit_rinde
+18:13:57 | INFO: Blender create Mesh node var1_mittel_laub
+18:13:57 | INFO: Blender create Mesh node var1_mittel_rinde
+18:13:57 | INFO: Blender create Mesh node var1_nah_laub
+18:13:58 | INFO: Blender create Mesh node var1_nah_rinde
+18:13:58 | INFO: Blender create Mesh node var1_nah_zweig
+18:13:58 | INFO: Blender create Mesh node var1_weit_laub
+18:13:58 | INFO: Blender create Mesh node var1_weit_rinde
+18:13:58 | INFO: Blender create Mesh node var2_mittel_laub
+18:13:58 | INFO: Blender create Mesh node var2_mittel_rinde
+18:13:58 | INFO: Blender create Mesh node var2_nah_laub
+18:13:59 | INFO: Blender create Mesh node var2_nah_rinde
+18:13:59 | INFO: Blender create Mesh node var2_weit_laub
+18:13:59 | INFO: Blender create Mesh node var2_weit_rinde
+18:13:59 | INFO: glTF import finished in 2.25s
+[nah] 18:13:59   Bäume (nah): 56 Bäume, 168 Teile
+PBR: 36 Materialien ersetzt: HBF2_zink->metal_plate_02, KC_Platz_Granit->granite_tile, Roof Gravel R2 v3 relief->gravel_floor_02, asphalt->asphalt_02, asphalt2->asphalt_04, ballast->gravel_floor_02, bin_grey->metal_plate_02, bldg_brick->red_brick, bldg_metal->metal_plate_02, bldg_panel->concrete_wall_007, bldg_plaster->plaster_grey_04, bldg_roof_gravel->gravel_floor_02, bldg_roof_membrane->bitumen, bldg_roof_metal->metal_plate_02, bldg_roof_tile->clay_roof_tiles_02, bldg_stone->sandstone_blocks_08, bldg_trim->plastered_wall, concrete->concrete_wall_007, concrete_panel->concrete_wall_007, granite->granite_tile, granite_dark->granite_tile_03, granite_step->granite_tile_03, kerb->granite_tile_03, paint_dark->metal_plate_02, paint_grey->metal_plate_02, pavers->pavement_04, setts_road->cobblestone_floor_03, setts_small->cobblestone_floor_03, slabs_ped->concrete_pavement_02, slats->weathered_planks, slats_dark->weathered_planks, stainless->metal_plate_02, steel->metal_plate_02, steel_dark->metal_plate_02, stone_light->granite_tile_03, wood->weathered_planks
+[nah] 18:14:01   PBR für den Bake: materialien_blender.apply (relief=False)
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:693: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m or not m.use_nodes: continue
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:14:08   NAH_B0: belegt 30 % (7s Geometrie)
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:606: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:625: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m or not m.use_nodes: continue
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:14:31     NAH_B0 sky: 22s
+[nah] 18:14:59     sky: Mittel 0.406, max 0.972, Filter 29s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:15:24     NAH_B0 gi: 24s
+[nah] 18:15:52     gi: Mittel 0.009, max 0.348, Filter 29s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:16:11     NAH_B0 sun: 19s
+[nah] 18:16:22     sun: Mittel 0.247, max 0.958, Filter 11s
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:16:29   NAH_D0: belegt 3 % (7s Geometrie)
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:16:38     NAH_D0 sky: 9s
+[nah] 18:17:06     sky: Mittel 0.403, max 1.000, Filter 28s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:17:15     NAH_D0 gi: 9s
+[nah] 18:17:43     gi: Mittel 0.012, max 0.716, Filter 28s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:17:51     NAH_D0 sun: 8s
+[nah] 18:18:02     sun: Mittel 0.252, max 0.996, Filter 10s
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:18:08   NAH_P0: belegt 3 % (6s Geometrie)
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:18:15     NAH_P0 sky: 7s
+[nah] 18:18:43     sky: Mittel 0.058, max 0.884, Filter 28s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:18:50     NAH_P0 gi: 7s
+[nah] 18:19:18     gi: Mittel 0.004, max 0.109, Filter 28s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:19:24     NAH_P0 sun: 6s
+[nah] 18:19:36     sun: Mittel 0.034, max 0.999, Filter 12s
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:19:42   NAH_W0: belegt 19 % (7s Geometrie)
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:20:11     NAH_W0 sky: 29s
+[nah] 18:20:40     sky: Mittel 0.117, max 0.962, Filter 29s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:21:14     NAH_W0 gi: 33s
+[nah] 18:21:42     gi: Mittel 0.018, max 0.722, Filter 29s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:22:02     NAH_W0 sun: 20s
+[nah] 18:22:13     sun: Mittel 0.058, max 0.997, Filter 11s
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:22:20   NAH_W1: belegt 19 % (7s Geometrie)
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:22:47     NAH_W1 sky: 27s
+[nah] 18:23:15     sky: Mittel 0.165, max 0.975, Filter 29s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:23:46     NAH_W1 gi: 31s
+[nah] 18:24:15     gi: Mittel 0.019, max 0.592, Filter 29s
+Info: Baking map saved to internal image, save it externally or pack it
+[nah] 18:24:35     NAH_W1 sun: 19s
+[nah] 18:24:46     sun: Mittel 0.071, max 1.000, Filter 11s
+[nah] 18:24:46   PBR zurückgesetzt (materialien_blender.restore)
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:139: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  return bool(m and m.use_nodes and any(n.type in ("VERTEX_COLOR",) or (n.type == "ATTRIBUTE") for n in m.node_tree.nodes))
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\pipeline\kroepcke_cycles\bake_nah.py:924: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes and m.node_tree.nodes.get("NAH_LM"): m.node_tree.nodes.remove(m.node_tree.nodes["NAH_LM"])
+Info: Saved as "k_172_-172_bake.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+18:24:46 | INFO: Starting glTF 2.0 export
+18:24:46 | INFO: Extracting primitive: Mesh_0.003
+18:24:46 | WARNING: We are not managing this case for now (Vertex Color alpha without color)
+18:24:46 | INFO: Primitives created: 71
+18:24:46 | INFO: Finished glTF 2.0 export in 0.31815552711486816 s
+
+[nah] 18:24:49   export NAH_B0 -> C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\data\kroepcke_cycles\k_172_-172_nah_b0_raw.glb
+18:24:49 | INFO: Starting glTF 2.0 export
+18:24:49 | INFO: Extracting primitive: Mesh_0
+18:24:49 | INFO: Primitives created: 27
+18:24:49 | INFO: Finished glTF 2.0 export in 0.23824644088745117 s
+
+[nah] 18:24:51   export NAH_D0 -> C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\data\kroepcke_cycles\k_172_-172_nah_d0_raw.glb
+18:24:51 | INFO: Starting glTF 2.0 export
+18:24:51 | INFO: Extracting primitive: PLATZ
+18:24:51 | INFO: Primitives created: 1
+18:24:51 | INFO: Finished glTF 2.0 export in 0.11658334732055664 s
+
+[nah] 18:24:53   export NAH_P0 -> C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\data\kroepcke_cycles\k_172_-172_nah_p0_raw.glb
+18:24:53 | INFO: Starting glTF 2.0 export
+18:24:53 | INFO: Extracting primitive: Mesh_0.004
+18:24:53 | WARNING: We are not managing this case for now (Vertex Color alpha without color)
+18:24:54 | INFO: Primitives created: 85
+18:24:54 | INFO: Finished glTF 2.0 export in 0.9169788360595703 s
+
+[nah] 18:24:56   export NAH_W0 -> C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\data\kroepcke_cycles\k_172_-172_nah_w0_raw.glb
+18:24:56 | INFO: Starting glTF 2.0 export
+18:24:56 | INFO: Extracting primitive: Mesh_0.005
+18:24:57 | WARNING: We are not managing this case for now (Vertex Color alpha without color)
+18:24:57 | INFO: Primitives created: 47
+18:24:57 | INFO: Finished glTF 2.0 export in 0.5119481086730957 s
+
+[nah] 18:24:59   export NAH_W1 -> C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\data\kroepcke_cycles\k_172_-172_nah_w1_raw.glb
+[nah] 18:24:59 fertig in 664s
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

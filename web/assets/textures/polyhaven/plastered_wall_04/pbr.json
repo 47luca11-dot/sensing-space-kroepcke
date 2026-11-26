@@ -1,0 +1,28 @@
+{
+ "id": "plastered_wall_04",
+ "name": "Plastered Wall 04",
+ "autor": "Rob Tuytel",
+ "lizenz": "CC0 1.0 (Public Domain)",
+ "quelle": "https://polyhaven.com/a/plastered_wall_04",
+ "geladen": "2026-11-24",
+ "groesse_m": [
+  3.2,
+  3.2
+ ],
+ "albedo_mittel": [
+  0.2668,
+  0.2558,
+  0.2449
+ ],
+ "rauheit_mittel": 0.932,
+ "aufloesungen_k": [
+  1,
+  2
+ ],
+ "verwendung": "Putzfassaden (eingefärbt mit der Stadtmodell-Farbe)",
+ "dateien": {
+  "diff": "plastered_wall_04_diff_{k}k.webp",
+  "nr": "plastered_wall_04_nr_{k}k.jpg"
+ },
+ "kodierung": "diff: sRGB-Albedo inkl. AO^0.5; nr: R,G = Normal-XY (OpenGL, 0.5 = flach), B = Rauheit (linear)"
+}

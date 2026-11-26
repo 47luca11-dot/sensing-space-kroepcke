@@ -1,0 +1,26 @@
+🔄 blenderkit: Verbose is enabled
+🔄 blenderkit: Read in JSON settings from file
+ℹ️  blenderkit: Ports reordered so first port is now 62485 (previous index was 0) [04:00:02.857, client_lib.py:125]
+BlenderMCP addon registered
+Created history step b494f2c3-116f-422e-b7c8-34602708d977
+ℹ️  blenderkit: Created new search history step [04:00:03.021, search.py:1926]
+ℹ️  blenderkit: No temporarily enabled addons to clean up [04:00:03.022, download.py:398]
+00:02.219  blend            | Read blend: "C:\Users\luca\Documents\Sensing Space\Claude Code\pipeline\scans\andis_lidar_20261123\08_figur\build5\andis.blend"
+ℹ️  blenderkit: No temporarily enabled addons to clean up [04:00:03.137, download.py:398]
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+04:00:13 | INFO: Starting glTF 2.0 export
+04:00:13 | INFO: Extracting primitive: andis_mesh
+04:00:13 | INFO: Primitives created: 1
+04:00:13 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+04:00:18 | INFO: Finished glTF 2.0 export in 5.265729904174805 s
+
+Info: Saved "andis.blend"
+REPORT {"id": "andis", "splats": 803284, "arm_getrennt": 57149, "luecke_anteil": {"L": 0.54, "R": 0.55}, "mesh_arm_getrennt": 14950, "mesh": {"bruecke_entfernt": 986, "deckel_dreiecke": 942, "rest_gemischt": 0, "offene_kanten": 46, "deckel_gefaerbt": 36}, "glb_gelenke_gleich": true, "glb_clips": ["andis_Crouch", "andis_GrappleAim", "andis_GrappleFire", "andis_GrappleFlip", "andis_GrappleHang", "andis_GrappleLand", "andis_GrappleLedge", "andis_GrappleReel", "andis_GrappleRelease", "andis_GrappleRoll", "andis_HeadTilt_L", "andis_HeadTilt_R", "andis_Idle_Breathing", "andis_Jump", "andis_RailHop_L", "andis_RailHop_R", "andis_RailSit_L", "andis_RailSit_R", "andis_Run", "andis_Slide", "andis_Sneak", "andis_Stumble", "andis_Walk"]}
+Info: Saved "andis.blend"
+ℹ️  blenderkit: Unregistering BlenderKit add-on [04:00:18.717, __init__.py:2696]
+ℹ️  blenderkit: No temporarily enabled addons to clean up [04:00:18.718, download.py:398]
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

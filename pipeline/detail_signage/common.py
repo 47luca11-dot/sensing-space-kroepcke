@@ -20,7 +20,7 @@ RAW_OUT = os.path.join(DATA, "detail_raw", "signage.glb")
 WEB_OUT = os.path.join(ROOT, "web", "assets", "city", "detail", "signage.glb")
 PREV_DIR = os.path.join(ROOT, "blender", "previews")
 PY = sys.executable
-BLENDER = r"C:/Program Files/Blender Foundation/Blender 5.0/blender.exe"
+BLENDER = r"C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
 os.makedirs(CACHE, exist_ok=True)
 
 UP = np.array([0.0, 1.0, 0.0])

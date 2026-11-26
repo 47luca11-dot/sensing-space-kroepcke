@@ -44,3 +44,25 @@ Spiel-Koordinaten: Südostecke x = −432,4, z = 353,5; Kiosk-Nische ca. x = −
 - Innenraum des Kiosks – folgt als echter Scan (Nischen-Rückwand hat dafür hinter dem Glas nur eine dunkle Fläche).
 - Temporäres: „KIOSK"-Mast mit Luftballons, Fahrräder, Baustellengerüst.
 - Rück-/Hofseiten (West, Nord) sind schlichter Klinker ohne Fenster.
+
+## Stand 22.11.2026 – Innenraum eingebaut
+
+- Innenraum-Scans (pipeline/scans/kiosk_innen, Bericht dort) sind begehbar: Erdgeschoss-Baukörper ist bis YF + 3,30 ausgehöhlt
+  (`INNEN_A/INNEN_B/INNEN_H` in build_gottfried.py), Ladentür steht offen nach innen, Seitenteil verglast, keine dunkle Platzhalterfläche mehr.
+- Lage: Rahmen K -> Spiel per `ergebnis/spiel_transformation.json` (0,85 m weiter nördlich als der erste Vorschlag, sonst ragte der
+  Verkaufsraum durch die Südfassade). Kollision: `spiel_einbau_bl.py` -> `landmarks/gottfried_innen_kollision.glb` (Manifest-Art "collision").
+  Punkte: `spiel_punkte.py` -> `data/pointcloud/stage/scan__gottfried_innen.npz` (leuchtend, gedämpft), dann run_headless.py.
+- Annahmen, die Fotos/Scans klären müssten: welche Wand die Ladenfront ist, Maßstab der Splat-Räume (aus Getränkekisten),
+  Türlagen Verkaufsraum–Lager–WC–Werkstatt (keine Verbindungsscans).
+
+## Stand 23.11.2026 – Nische, Südfassade, Innenraum neu
+
+- Street View (Panos an Schloßstraße/Holzmarkt): Nische schmal (u 1,25–3,2), tief bis n −2,2, Glastür hinten, gefaltetes
+  Blechornament oben an der rechten Kante, Logo rechts daneben auf dem Eckblock. Südseite EG: Eckpfeiler, blinde Einbuchtung
+  im Eckblock, zurückgesetzte Glastür „KIOSK", Pfeiler mit abgetrepptem Ziegelrelief + Satteldach, tiefe Einbuchtung mit
+  Schaufenster + Bänken (`SUED_BUCHTEN`, auch aus dem Baukörper geschnitten).
+- Innenraum: Nutzer hat die Scans in Blender relativ zueinander angeordnet (`kiosk_nutzer_platzierung.blend`); im Haus um 180°
+  gedreht, damit der Splat-Verkaufsraum hinter der Ladentür liegt und Lager/WC dahinter (`puzzle/lage_im_haus.json`).
+  Kette: `innen_wolke.py` (bereinigen, Doppelungen je 25-cm-Würfel weg, Splats -> feine Punkte) -> `innen_grundriss.py`
+  (Grundriss, Kollision) -> build_gottfried.py (EG minus Grundriss, exakter Boolean) -> run_headless.py.
+- Offen: echte Türlagen zwischen Laden, Lager, WC; ob die Südfenster in den Laden blicken.

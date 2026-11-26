@@ -59,10 +59,10 @@ export class Gelaender {
   }
   // nächster Punkt auf einem Handlauf zu p (Welt), Rückgabe {rail, u (0..len), dist, q}
   naechster(p) {
-    let best = null; const q = new THREE.Vector3(), ab = new THREE.Vector3();
+    let best = null; const q = new THREE.Vector3(), ab = new THREE.Vector3(), ap = new THREE.Vector3();
     for (const r of this.rails) for (let i = 1; i < r.pts.length; i++) {
       const a = r.pts[i - 1], b = r.pts[i]; ab.copy(b).sub(a); const l2 = ab.lengthSq();
-      const t = l2 > 0 ? THREE.MathUtils.clamp(p.clone().sub(a).dot(ab) / l2, 0, 1) : 0;
+      const t = l2 > 0 ? THREE.MathUtils.clamp(ap.copy(p).sub(a).dot(ab) / l2, 0, 1) : 0;
       q.copy(a).addScaledVector(ab, t); const d = q.distanceTo(p);
       if (!best || d < best.dist) best = { rail: r, u: r.cum[i - 1] + t * Math.sqrt(l2), dist: d, q: q.clone() };
     }
@@ -71,9 +71,11 @@ export class Gelaender {
   // Ziel unter dem Fadenkreuz: Strahl aus der Kamera, Handlauf in Reichweite der Figur
   zielen(player) {
     if (!this.rails.length) return null;
-    const ray = new THREE.Ray(this.camera.position.clone(), new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.quaternion));
-    const hip = player.pos.clone().setY(player.pos.y + 0.9);
-    let best = null; const ps = new THREE.Vector3(), pr = new THREE.Vector3();
+    // läuft jedes Bild: Hilfsobjekte wiederverwenden
+    const S = this._z || (this._z = { ray: new THREE.Ray(), hip: new THREE.Vector3(), ps: new THREE.Vector3(), pr: new THREE.Vector3() });
+    const ray = S.ray; ray.origin.copy(this.camera.position); ray.direction.set(0, 0, -1).applyQuaternion(this.camera.quaternion);
+    const hip = S.hip.copy(player.pos); hip.y += 0.9;
+    let best = null; const ps = S.ps, pr = S.pr;
     for (const r of this.rails) for (let i = 1; i < r.pts.length; i++) {
       const a = r.pts[i - 1], b = r.pts[i];
       const d2 = ray.distanceSqToSegment(a, b, ps, pr);
@@ -94,10 +96,14 @@ export class Gelaender {
       if (frei) r.scanT = T + dist / 42;                                     // erreicht, wenn die Scanwelle ankommt
     }
   }
-  starten(z) {
+  // Ablauf wie im Referenzvideo: Hand greift (0,18 s), Sprung im Bogen aufs Rohr (bis 0,45 s), seitlich sitzend hinunter, unten Absprung
+  starten(z, start) {
     if (!z || this.aktiv) return false;
     const r = z.rail, u = THREE.MathUtils.clamp(z.u, 0.1, r.len - 1.0);
-    this.aktiv = { rail: r, u, v: 0.6, t: 0 };
+    const q = new THREE.Vector3(), tan = new THREE.Vector3(); this.punktBei(r, u, q, tan);
+    const sp = start ? start.clone() : q.clone().setY(q.y - 0.9);
+    const vx = sp.x - q.x, vz = sp.z - q.z, seite = Math.sign(tan.z * vx - tan.x * vz) || 1;     // Treppe liegt auf der Seite des Spielers
+    this.aktiv = { rail: r, u, v: 0.6, t: 0, start: sp, seite };
     this.hervorheben(null);
     return true;
   }
@@ -117,21 +123,26 @@ export class Gelaender {
     this.punktBei(r, A.u, q, tan);
     const sinA = Math.max(0, -tan.y);                                // Neigung des aktuellen Abschnitts (Podest = flach)
     A.t += dt;
-    const auf = Math.min(1, A.t / 0.28);                             // aufsitzen
-    if (auf >= 1) { A.v += (G * sinA - REIBUNG * G * Math.sqrt(1 - sinA * sinA)) * dt; A.v = Math.min(MAX_V, Math.max(0.6, A.v)); A.u += A.v * dt; }
+    const GRIFF = 0.18, SPRUNG = 0.45;
+    const auf = A.t < GRIFF ? 0 : Math.min(1, (A.t - GRIFF) / (SPRUNG - GRIFF));
+    if (A.t >= SPRUNG) { A.v += (G * sinA - REIBUNG * G * Math.sqrt(1 - sinA * sinA)) * dt; A.v = Math.min(MAX_V, Math.max(0.6, A.v)); A.u += A.v * dt; }
     this.punktBei(r, A.u, q, tan);
-    const yaw = Math.atan2(tan.x, tan.z);
-    // Figur sitzt auf dem Rohr: Gesäß auf dem Rohr, Füße hängen ~0,6 m darunter (Wurzel = Füße)
-    const pos = q.clone(); pos.y = q.y - 0.6;
+    const yawRohr = Math.atan2(tan.x, tan.z), yaw = yawRohr;      // Figur schaut entlang des Rohrs (Drehung zur Treppe steckt im Clip RailSit)
+    // Figur sitzt auf dem Rohr: Gesäß auf dem Rohr (leicht zur Treppe versetzt), Füße hängen ~0,6 m darunter (Wurzel = Füße)
+    const quer = new THREE.Vector3(-tan.z, 0, tan.x).normalize().multiplyScalar(A.seite);
+    const sitzPos = q.clone().addScaledVector(quer, 0.12); sitzPos.y = q.y - 0.6;   // Rohr unter der Gesäßhälfte (ROHR_QUER im Clip)
+    const f = auf * auf * (3 - 2 * auf);
+    const pos = A.t < SPRUNG ? A.start.clone().lerp(sitzPos, f) : sitzPos;
+    if (A.t < SPRUNG) pos.y += Math.sin(Math.PI * f) * 0.32;                          // Sprungbogen aufs Rohr
+    const griff = A.t < GRIFF ? A.t / GRIFF : Math.max(0, 1 - (A.t - GRIFF) / 0.15);
     const wack = Math.sin(A.t * 13) * 0.02 * Math.min(1, A.v / 3);
     this.funke.visible = auf >= 1 && A.v > 1.2; this.funke.position.copy(q).setY(q.y + 0.03);
     this.funke.scale.setScalar(0.6 + 0.6 * Math.random() * Math.min(1, A.v / 4));
     if (A.u >= r.len) {                                              // unten: abspringen
       this.aktiv = null; this.funke.visible = false;
       const flach = tan.clone().setY(0).normalize();
-      const land = r.b.clone().addScaledVector(flach, 0.9); land.y = r.b.y - 1.0;
-      return { pos: land, yaw, sitz: 0, ende: true, v: A.v };
+      return { pos, yaw: yawRohr, sitz: 0, ende: true, v: A.v, dir: flach };              // Absprung: Schwung nach vorn, Landung federt ab
     }
-    return { pos, yaw, sitz: auf, ende: false, wack, v: A.v };
+    return { pos, yaw, sitz: f, ende: false, wack, v: A.v, seite: A.seite, griff };
   }
 }

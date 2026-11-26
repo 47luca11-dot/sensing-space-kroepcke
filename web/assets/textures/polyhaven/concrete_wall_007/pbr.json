@@ -1,0 +1,28 @@
+{
+ "id": "concrete_wall_007",
+ "name": "Concrete Wall 007",
+ "autor": "Dario Barresi, Rico Cilliers, Charlotte Baglioni",
+ "lizenz": "CC0 1.0 (Public Domain)",
+ "quelle": "https://polyhaven.com/a/concrete_wall_007",
+ "geladen": "2026-11-24",
+ "groesse_m": [
+  2.16,
+  2.16
+ ],
+ "albedo_mittel": [
+  0.2526,
+  0.2207,
+  0.154
+ ],
+ "rauheit_mittel": 0.774,
+ "aufloesungen_k": [
+  1,
+  2
+ ],
+ "verwendung": "Sichtbeton/Paneele mit Schalungsfugen und Flecken (v2)",
+ "dateien": {
+  "diff": "concrete_wall_007_diff_{k}k.webp",
+  "nr": "concrete_wall_007_nr_{k}k.jpg"
+ },
+ "kodierung": "diff: sRGB-Albedo inkl. AO^0.5; nr: R,G = Normal-XY (OpenGL, 0.5 = flach), B = Rauheit (linear)"
+}

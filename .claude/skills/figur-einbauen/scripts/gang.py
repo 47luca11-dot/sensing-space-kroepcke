@@ -63,7 +63,7 @@ foot_rest_rot = {s: REST["foot." + s].to_3x3().normalized() for s in "LR"}
 
 def add_ik(bone, target, pole, chain):
     c = rig.pose.bones[bone].constraints.new('IK'); c.target = target; c.pole_target = pole; c.chain_count = chain
-    c.use_tail = True; c.iterations = 200; return c
+    c.use_tail = True; c.iterations = 200; c.use_stretch = False; return c                 # nie strecken (Knochenlängen fest)
 IK = {}
 for s in "LR":
     IK["leg" + s] = add_ik("shin." + s, T_foot[s], P_knee[s], 2)
@@ -288,11 +288,18 @@ if "--ohne_mocap" not in argv:
         MOCAP[art_] = tab
         log(f"Mocap {art_}: {n_} Bilder, Boden-Korrektur {dz.min() * 100:.1f}..{dz.max() * 100:.1f} cm")
 
+# Sprung-/Geländer-Clips (sprung_posen.py, gleicher Namensraum)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else SKRIPTE, "sprung_posen.py"), encoding="utf-8").read(), globals())
+# Grappler-Clips (grappler_posen.py, gleicher Namensraum; pipeline/grappler/BEWEGUNG.md)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else SKRIPTE, "grappler_posen.py"), encoding="utf-8").read(), globals())
+
 def pose_bild(art, p):
     sg2 = 2 * math.pi * p
     for pb in rig.pose.bones:
-        pb.rotation_quaternion = (1, 0, 0, 0); pb.location = (0, 0, 0)
+        pb.rotation_quaternion = (1, 0, 0, 0); pb.location = (0, 0, 0); pb.scale = (1, 1, 1)   # Skalierung auch zurück (IK-Streckung sonst bleibt hängen)
     bpy.context.view_layer.update()
+    if art in BEWEGUNG:
+        BEWEGUNG[art](p); return
     if art in MOCAP:
         tab = MOCAP[art]; i = int(round(p * tab["frames"])) % tab["frames"]
         for c in ALLE_C: c.mute = True
@@ -315,7 +322,7 @@ def pose_bild(art, p):
         fn = laufen
     else:  # idle (+ Kopfneigen tiltL/tiltR): natürlicher Stand – Gewicht auf dem linken Bein (Kontrapost), rechtes Knie locker,
         # Becken zur Standseite verschoben und auf der Spielbeinseite gesenkt, Schultern gegengleich, Arme hängen locker
-        breath = math.sin(sg2 * 4) if art == "idle" else math.sin(sg2 * 1.5)
+        breath = math.sin(sg2) if art == "idle" else math.sin(sg2 * 1.5)   # Ruheatmung: 1 Atemzug je Clip (~4 s), nicht 1/s
         shift = 0.35 * math.sin(sg2) if art == "idle" else 0.0            # nur ganz leichte Gewichtsverlagerung
         bob = -0.006 * k + 0.002 * k * breath; sway = 0.008 * k * shift; yaw = 1.0 * shift; roll = -0.8 * shift; lean = 0.5
         rumpf_yaw = -2.0 * shift
@@ -330,10 +337,11 @@ def pose_bild(art, p):
         rot_um_gelenk("spine.001", E(pitch=lean * 0.25, roll=-roll * 0.5)); rot_um_gelenk("spine.002", E(pitch=lean * 0.2, yaw=(rumpf_yaw - yaw) * 0.45))
         rot_um_gelenk("spine.003", E(pitch=lean * 0.15, yaw=(rumpf_yaw - yaw) * 0.55, roll=-roll * 0.3))
     # Kopf: Welt-Ausrichtung zurück auf geradeaus (Blickstabilisierung wie in Spielen)
-    for n, anteil in (("spine.004", 0.35), ("spine.005", 0.35), ("spine.006", 0.3)):
+    # Stand: Kopf am Ende ganz stabilisiert (sonst nickt er gegen die Brustatmung = wackelig); Gehen/Laufen: teilweise
+    for n, anteil in (("spine.004", 0.35), ("spine.005", 0.35), ("spine.006", 1.0 if IDLE else 0.3)):
         Mcur = (MW @ rig.pose.bones[n].matrix).to_3x3().normalized(); Mrest = REST[n].to_3x3().normalized()
         Rfix = (Mrest @ Mcur.inverted()).to_quaternion(); Rpart = Quaternion().slerp(Rfix, anteil)
-        rot_um_gelenk(n, Rpart.to_matrix() @ (E(pitch=-0.8 * breath, roll=1.5) if IDLE and n == "spine.006" else Matrix.Identity(3)))
+        rot_um_gelenk(n, Rpart.to_matrix() @ (E(roll=1.5) if IDLE and n == "spine.006" else Matrix.Identity(3)))
     if art in ("tiltL", "tiltR"):                                    # Kopf zur Seite neigen und etwas drehen, dann zurück
         env = math.sin(math.pi * p) ** 2; sgn = 1 if art == "tiltL" else -1
         rot_um_gelenk("spine.005", E(roll=sgn * 4 * env, yaw=sgn * 6 * env)); rot_um_gelenk("spine.006", E(roll=sgn * 7 * env, yaw=sgn * 10 * env, pitch=3 * env))
@@ -371,7 +379,7 @@ def pose_bild(art, p):
             tgt, pole = arm_ziel(s, schwung, beuge, abd=1.5 if art == "walk" else 3.0, innen=(0.06 * k * max(0.0, phase) if art == "run" else 0.0))
         set_empty(T_hand[s], tgt); set_empty(P_elb[s], pole)
     if art in ("idle", "tiltL", "tiltR"):
-        arm_ik_backen()
+        idle_ik()                                                   # analytische IK + Becken so hoch, dass die Knie ~6° gebeugt sind (sprung_posen.py)
         for s in "LR": hand_ausrichten(s, 1.0, rueck=0.15)
     finger_locker(FINGER_K * (1.15 if art in ("idle", "tiltL", "tiltR") else 1.0))
 
@@ -394,7 +402,7 @@ STOFF = sorted(b.name for b in rig.data.bones if b.name.startswith(("mantel.", "
 KETTEN = {}
 for n_ in STOFF: KETTEN.setdefault(n_.rsplit(".", 1)[0], []).append(n_)
 for k_ in KETTEN: KETTEN[k_].sort(key=lambda n_: int(n_.rsplit(".", 1)[1]))
-TEMPO = {"walk": 1.5, "run": 4.2}
+TEMPO = {"walk": 1.5, "run": 4.2, "jump": 4.2, "railhop_R": 2.0, "railhop_L": 2.0, "rail_R": 3.5, "rail_L": 3.5, "slide": 4.0, "sneak": 1.0, "crouch": 0.0}
 # Federn außerhalb der Doppelschritt-Frequenz (~1 Hz): Mantel ~1,3 Hz, zeta ~0,45; Schal ~0,9 Hz
 STOFF_P = {"mantel": dict(k=70.0, d=7.0, wind=0.9, g=0.5, coll="beine"), "schal": dict(k=30.0, d=3.0, wind=1.6, g=0.5, coll="brust")}
 WIND_RUN = 2.5
@@ -517,11 +525,11 @@ def stoff_anwenden(sim_f):
             rot_um_gelenk(b, a_.rotation_difference(z_).to_matrix())
 
 # ------------------------------------------------------------------ Aufnehmen -> Aktionen
-def aufnehmen(art, name, frames):
+def aufnehmen(art, name, frames, offen=False):
     rows = []
     sim = stoff_sim(art, frames) if STOFF else None
     for f in range(frames + 1):
-        pose_bild(art, (f % frames) / frames)
+        pose_bild(art, f / frames if offen else (f % frames) / frames)   # offen: Parameter-Clip, letztes Bild = p 1
         if sim is not None: stoff_anwenden(sim[f % frames])
         rows.append({pb.name: (rig.convert_space(pose_bone=pb, matrix=pb.matrix, from_space='POSE', to_space='LOCAL')) for pb in rig.pose.bones})
     old = bpy.data.actions.get(name)
@@ -543,10 +551,19 @@ def aufnehmen(art, name, frames):
     log(f"{name}: {frames} Bilder ({frames / FPS:.2f} s)")
     return act
 
-acts = [aufnehmen("walk", ID + "_Walk", MOCAP["walk"]["frames"] if "walk" in MOCAP else 24),
-        aufnehmen("run", ID + "_Run", MOCAP["run"]["frames"] if "run" in MOCAP else 17),
-        aufnehmen("idle", ID + "_Idle_Breathing", 96),
-        aufnehmen("tiltL", ID + "_HeadTilt_L", int(2.6 * FPS)), aufnehmen("tiltR", ID + "_HeadTilt_R", int(2.6 * FPS))]
+_NUR_IDLE = "--nur_idle" in argv                                   # nur Atmen + Kopfneigen neu, Gehen/Laufen bleiben
+if "--nur_grappler" in argv:                                        # nur die Grappler-Clips neu (grappler_posen.py)
+    _gn = arg("--grappler_nur")                                       # z. B. g_hang,g_reel: nur diese Grappler-Clips
+    acts = [aufnehmen(a_, ID + suf_, n_, offen=(a_ != "g_aim")) for a_, suf_, n_ in GRAPPLER_CLIPS if not _gn or a_ in _gn.split(",")]
+elif "--nur_bewegung" in argv:                                        # nur Sprung/Geländer neu, alle anderen Clips bleiben
+    acts = [aufnehmen(a_, ID + suf_, n_) for a_, suf_, n_ in BEWEGUNG_CLIPS]
+else:
+    acts = ([] if _NUR_IDLE else [aufnehmen("walk", ID + "_Walk", MOCAP["walk"]["frames"] if "walk" in MOCAP else 24),
+            aufnehmen("run", ID + "_Run", MOCAP["run"]["frames"] if "run" in MOCAP else 17)]) + [
+            aufnehmen("idle", ID + "_Idle_Breathing", 96),
+            aufnehmen("tiltL", ID + "_HeadTilt_L", int(2.6 * FPS)), aufnehmen("tiltR", ID + "_HeadTilt_R", int(2.6 * FPS))]
+    acts += [aufnehmen(a_, ID + suf_, n_) for a_, suf_, n_ in BEWEGUNG_CLIPS]
+    acts += [aufnehmen(a_, ID + suf_, n_, offen=(a_ != "g_aim")) for a_, suf_, n_ in GRAPPLER_CLIPS]
 _tasche = bpy.data.actions.get(ID + "_Pockets")                      # Carlos' Hände-in-die-Taschen passt nicht zu freien Scan-Armen
 if _tasche: bpy.data.actions.remove(_tasche)
 
