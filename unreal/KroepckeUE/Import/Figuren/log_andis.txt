@@ -1,0 +1,21 @@
+Splats 807525 1.8s
+Hand-Mesh 112110 Ecken 223992 Dreiecke
+fremde Hände eingesetzt: 14034 Ecken
+rumpf Splats 414711 Gitter (np.int64(281), np.int64(181), np.int64(375)) Ecken 242918 Dreiecke 485832 27.1s
+armL Splats 65613 Gitter (np.int64(143), np.int64(124), np.int64(271)) Ecken 68264 Dreiecke 136528 30.2s
+armR Splats 45270 Gitter (np.int64(117), np.int64(149), np.int64(263)) Ecken 65294 Dreiecke 130584 33.1s
+beinL Splats 90298 Gitter (np.int64(127), np.int64(162), np.int64(350)) Ecken 135444 Dreiecke 270888 38.0s
+beinR Splats 107397 Gitter (np.int64(116), np.int64(148), np.int64(355)) Ecken 117468 Dreiecke 234936 42.1s
+FERTIG B2 Ecken 643422 Dreiecke 1286672 42.3s
+UV fertig 28.4s
+FERTIG C 34.2s
+Texel belegt 80.7%
+zusammengesetzt 175.9s Deckung Median 0.298, <0.5: 62.6%
+2. Durchgang 433.1s, Texel mit Rest 2998874, davon KNN 668268
+FERTIG D 434.4s
+FERTIG E C:/Users/luca/Documents/Sensing Space/Claude Code/unreal/KroepckeUE/Import/Figuren/andis\SK_Andis.fbx 22007 KB
+FERTIG PrÃ¼fbild C:/Users/luca/Documents/Sensing Space/Claude Code/unreal/KroepckeUE/Import/Figuren/andis/pruef_andis.png
+Walk Tempo 1.59 m/s Dauer 1.08 s
+Run Tempo 3.21 m/s Dauer 0.75 s
+Sneak Tempo 0.75 m/s Dauer 1.33 s
+KETTE FERTIG andis

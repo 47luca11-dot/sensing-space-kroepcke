@@ -1,0 +1,162 @@
+{
+ "L000.obj": {
+  "layer": "Kiosk Opernplatz::Außenwände",
+  "tris": 1178
+ },
+ "L001.obj": {
+  "layer": "Kiosk Opernplatz::Bodenplatte",
+  "tris": 8
+ },
+ "L002.obj": {
+  "layer": "Kiosk Opernplatz::Dach Fläche",
+  "tris": 32
+ },
+ "L003.obj": {
+  "layer": "Kiosk Opernplatz::Dachaufbau",
+  "tris": 1474
+ },
+ "L004.obj": {
+  "layer": "Kiosk Opernplatz::Dachaufbau::Konterlattung",
+  "tris": 2870
+ },
+ "L005.obj": {
+  "layer": "Kiosk Opernplatz::Dachaufbau::Stehfalz",
+  "tris": 6802
+ },
+ "L006.obj": {
+  "layer": "Kiosk Opernplatz::Dachaufbau::Verkleidung Dach und Ringbalken",
+  "tris": 1220
+ },
+ "L007.obj": {
+  "layer": "Kiosk Opernplatz::Dachaufbau::sichtbare Sparren",
+  "tris": 1520
+ },
+ "L008.obj": {
+  "layer": "Kiosk Opernplatz::Eckstützen",
+  "tris": 44342
+ },
+ "L009.obj": {
+  "layer": "Kiosk Opernplatz::Entwässerung",
+  "tris": 737
+ },
+ "L010.obj": {
+  "layer": "Kiosk Opernplatz::Fenster::Fensterbänke",
+  "tris": 616
+ },
+ "L011.obj": {
+  "layer": "Kiosk Opernplatz::Fenster::Fenstergriffe vorne",
+  "tris": 30354
+ },
+ "L012.obj": {
+  "layer": "Kiosk Opernplatz::Fenster::Fensterrahmen hinten",
+  "tris": 192
+ },
+ "L013.obj": {
+  "layer": "Kiosk Opernplatz::Fenster::Fensterrahmen hinten::Fenstergriffe",
+  "tris": 240
+ },
+ "L014.obj": {
+  "layer": "Kiosk Opernplatz::Fenster::Hauptrahmen",
+  "tris": 192
+ },
+ "L015.obj": {
+  "layer": "Kiosk Opernplatz::Fenster::obere Fensterrahmen",
+  "tris": 224
+ },
+ "L016.obj": {
+  "layer": "Kiosk Opernplatz::Fenster::untere Fensterrahmen",
+  "tris": 224
+ },
+ "L017.obj": {
+  "layer": "Kiosk Opernplatz::Gitter 90°",
+  "tris": 80528
+ },
+ "L018.obj": {
+  "layer": "Kiosk Opernplatz::Innenwände",
+  "tris": 802
+ },
+ "L019.obj": {
+  "layer": "Kiosk Opernplatz::LAMELLEN::h_Lamellen hinten",
+  "tris": 4050
+ },
+ "L020.obj": {
+  "layer": "Kiosk Opernplatz::LAMELLEN::l_Lamellen links",
+  "tris": 3630
+ },
+ "L021.obj": {
+  "layer": "Kiosk Opernplatz::LAMELLEN::r_Lamellen rechts",
+  "tris": 20848
+ },
+ "L022.obj": {
+  "layer": "Kiosk Opernplatz::LAMELLEN::v_Lamellen vorn",
+  "tris": 58136
+ },
+ "L023.obj": {
+  "layer": "Kiosk Opernplatz::Mittelregalstütze",
+  "tris": 7516
+ },
+ "L024.obj": {
+  "layer": "Kiosk Opernplatz::Ohne Ebene",
+  "tris": 2996
+ },
+ "L025.obj": {
+  "layer": "Kiosk Opernplatz::Rahmen",
+  "tris": 1456
+ },
+ "L026.obj": {
+  "layer": "Kiosk Opernplatz::Rahmen::Fenster",
+  "tris": 96
+ },
+ "L027.obj": {
+  "layer": "Kiosk Opernplatz::Rahmen::OSB hinten",
+  "tris": 220
+ },
+ "L028.obj": {
+  "layer": "Kiosk Opernplatz::Rahmen::OSB unten",
+  "tris": 166
+ },
+ "L029.obj": {
+  "layer": "Kiosk Opernplatz::Regale unter Tresen::Regalbretter",
+  "tris": 1456
+ },
+ "L030.obj": {
+  "layer": "Kiosk Opernplatz::Regale unter Tresen::Schienen",
+  "tris": 420
+ },
+ "L031.obj": {
+  "layer": "Kiosk Opernplatz::Regale unter Tresen::Vertikale Bretter",
+  "tris": 116
+ },
+ "L032.obj": {
+  "layer": "Kiosk Opernplatz::Ringbalken",
+  "tris": 624
+ },
+ "L033.obj": {
+  "layer": "Kiosk Opernplatz::Sockel/Boden",
+  "tris": 252
+ },
+ "L034.obj": {
+  "layer": "Kiosk Opernplatz::TRESEN::Abklopfer",
+  "tris": 13756
+ },
+ "L035.obj": {
+  "layer": "Kiosk Opernplatz::TRESEN::Kaffeemaschine",
+  "tris": 2097678
+ },
+ "L036.obj": {
+  "layer": "Kiosk Opernplatz::TRESEN::Tamping Matte",
+  "tris": 2104
+ },
+ "L037.obj": {
+  "layer": "Kiosk Opernplatz::TRESEN::Tresenplatte",
+  "tris": 668
+ },
+ "L038.obj": {
+  "layer": "Kiosk Opernplatz::TRESEN::Waage",
+  "tris": 776
+ },
+ "L039.obj": {
+  "layer": "Kiosk Opernplatz::Verkleidung Wände",
+  "tris": 38
+ }
+}

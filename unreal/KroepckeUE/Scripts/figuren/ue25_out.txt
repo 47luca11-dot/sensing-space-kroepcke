@@ -1,0 +1,21 @@
+<string>:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\unreal\\KroepckeUE\\Scripts\\figuren\\ue_10_import.py' mode='r' encoding='utf-8'>
+Luca1 importiert: ['/Game/Figuren/Luca1/SK_Luca1.SK_Luca1'] ...
+Luca1 Skeletal Mesh /Game/Figuren/Luca1/SK_Luca1.SK_Luca1 Skelett /Game/Figuren/Luca1/SK_Luca1_Skeleton.SK_Luca1_Skeleton Physik /Game/Figuren/Luca1/SK_Luca1_PhysicsAsset.SK_Luca1_PhysicsAsset Clips 23 Grenzen <Struct 'Vector' (0x000001318172B658) {x: 52.264185, y: 18.521480, z: 90.746897}>
+Luca2 importiert: ['/Game/Figuren/Luca2/SK_Luca2.SK_Luca2'] ...
+Luca2 Skeletal Mesh /Game/Figuren/Luca2/SK_Luca2.SK_Luca2 Skelett /Game/Figuren/Luca2/SK_Luca2_Skeleton.SK_Luca2_Skeleton Physik /Game/Figuren/Luca2/SK_Luca2_PhysicsAsset.SK_Luca2_PhysicsAsset Clips 23 Grenzen <Struct 'Vector' (0x0000012FB4F11858) {x: 61.400169, y: 17.573901, z: 90.680200}>
+Mo importiert: ['/Game/Figuren/Mo/SK_Mo.SK_Mo'] ...
+Mo Skeletal Mesh /Game/Figuren/Mo/SK_Mo.SK_Mo Skelett /Game/Figuren/Mo/SK_Mo_Skeleton.SK_Mo_Skeleton Physik /Game/Figuren/Mo/SK_Mo_PhysicsAsset.SK_Mo_PhysicsAsset Clips 23 Grenzen <Struct 'Vector' (0x00000132005A3518) {x: 64.312878, y: 17.111588, z: 89.613521}>
+Andis importiert: ['/Game/Figuren/Andis/SK_Andis.SK_Andis'] ...
+Andis Skeletal Mesh /Game/Figuren/Andis/SK_Andis.SK_Andis Skelett /Game/Figuren/Andis/SK_Andis_Skeleton.SK_Andis_Skeleton Physik /Game/Figuren/Andis/SK_Andis_PhysicsAsset.SK_Andis_PhysicsAsset Clips 23 Grenzen <Struct 'Vector' (0x0000012FB4E86D98) {x: 43.939648, y: 22.300800, z: 89.039768}>
+<string>:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\unreal\\KroepckeUE\\Import\\Figuren\\bv12\\tempo.json' mode='r' encoding='utf-8'>
+Carlos Blendspace 3 Samples, Raten 0.95 1.47
+<string>:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\unreal\\KroepckeUE\\Import\\Figuren\\bv9\\tempo.json' mode='r' encoding='utf-8'>
+Luca1 Blendspace 3 Samples, Raten 0.98 1.45
+<string>:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\unreal\\KroepckeUE\\Import\\Figuren\\bv10\\tempo.json' mode='r' encoding='utf-8'>
+Luca2 Blendspace 3 Samples, Raten 0.96 1.48
+<string>:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\unreal\\KroepckeUE\\Import\\Figuren\\bv11\\tempo.json' mode='r' encoding='utf-8'>
+Mo Blendspace 3 Samples, Raten 0.99 1.48
+<string>:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\unreal\\KroepckeUE\\Import\\Figuren\\andis\\tempo.json' mode='r' encoding='utf-8'>
+Andis Blendspace 3 Samples, Raten 0.94 1.40
+gespeichert True
+OK

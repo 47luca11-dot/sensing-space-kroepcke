@@ -1,0 +1,70 @@
+Carlos Graphen ['AnimGraph', 'EventGraph']
+Carlos BS-Knoten AnimationSpaces|ÜberblendungSpieler'BS_Carlos_Fortbewegung'
+Carlos ABP FEHLER Plugins\Experimental\Toolsets\EditorToolset\Content\Python\editor_toolset\toolsets\blueprint_dsl.py", line 1412, in _process_if
+    branch = self._create(_BRANCH, ctx)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\Experimental\Toolsets\EditorToolset\Content\Python\editor_toolset\toolsets\blueprint_dsl.py", line 867, in _create
+    return self._create_node(self.graph, type_id, pos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 32, in _cn
+  File "C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\Experimental\Toolsets\EditorToolset\Content\Python\editor_toolset\toolsets\blueprint.py", line 913, in create_node
+    assert isinstance(node, unreal.EdGraphNode), f'The node could not be created / {type_id} does not exist'
+AssertionError: The node could not be created / Utilities|FlowControl|Branch does not exist
+Luca1 Graphen ['AnimGraph', 'EventGraph']
+Luca1 BS-Knoten AnimationSpaces|ÜberblendungSpieler'BS_Luca1_Fortbewegung'
+Luca1 ABP FEHLER Plugins\Experimental\Toolsets\EditorToolset\Content\Python\editor_toolset\toolsets\blueprint_dsl.py", line 1412, in _process_if
+    branch = self._create(_BRANCH, ctx)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\Experimental\Toolsets\EditorToolset\Content\Python\editor_toolset\toolsets\blueprint_dsl.py", line 867, in _create
+    return self._create_node(self.graph, type_id, pos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 32, in _cn
+  File "C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\Experimental\Toolsets\EditorToolset\Content\Python\editor_toolset\toolsets\blueprint.py", line 913, in create_node
+    assert isinstance(node, unreal.EdGraphNode), f'The node could not be created / {type_id} does not exist'
+AssertionError: The node could not be created / Utilities|FlowControl|Branch does not exist
+Luca2 Graphen ['AnimGraph', 'EventGraph']
+Luca2 BS-Knoten AnimationSpaces|ÜberblendungSpieler'BS_Luca2_Fortbewegung'
+Luca2 ABP FEHLER Plugins\Experimental\Toolsets\EditorToolset\Content\Python\editor_toolset\toolsets\blueprint_dsl.py", line 1412, in _process_if
+    branch = self._create(_BRANCH, ctx)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\Experimental\Toolsets\EditorToolset\Content\Python\editor_toolset\toolsets\blueprint_dsl.py", line 867, in _create
+    return self._create_node(self.graph, type_id, pos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 32, in _cn
+  File "C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\Experimental\Toolsets\EditorToolset\Content\Python\editor_toolset\toolsets\blueprint.py", line 913, in create_node
+    assert isinstance(node, unreal.EdGraphNode), f'The node could not be created / {type_id} does not exist'
+AssertionError: The node could not be created / Utilities|FlowControl|Branch does not exist
+Mo Graphen ['AnimGraph', 'EventGraph']
+Mo BS-Knoten AnimationSpaces|ÜberblendungSpieler'BS_Mo_Fortbewegung'
+Mo ABP FEHLER Plugins\Experimental\Toolsets\EditorToolset\Content\Python\editor_toolset\toolsets\blueprint_dsl.py", line 1412, in _process_if
+    branch = self._create(_BRANCH, ctx)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\Experimental\Toolsets\EditorToolset\Content\Python\editor_toolset\toolsets\blueprint_dsl.py", line 867, in _create
+    return self._create_node(self.graph, type_id, pos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 32, in _cn
+  File "C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\Experimental\Toolsets\EditorToolset\Content\Python\editor_toolset\toolsets\blueprint.py", line 913, in create_node
+    assert isinstance(node, unreal.EdGraphNode), f'The node could not be created / {type_id} does not exist'
+AssertionError: The node could not be created / Utilities|FlowControl|Branch does not exist
+Andis Graphen ['AnimGraph', 'EventGraph']
+Andis BS-Knoten AnimationSpaces|ÜberblendungSpieler'BS_Andis_Fortbewegung'
+Andis ABP FEHLER Plugins\Experimental\Toolsets\EditorToolset\Content\Python\editor_toolset\toolsets\blueprint_dsl.py", line 1412, in _process_if
+    branch = self._create(_BRANCH, ctx)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\Experimental\Toolsets\EditorToolset\Content\Python\editor_toolset\toolsets\blueprint_dsl.py", line 867, in _create
+    return self._create_node(self.graph, type_id, pos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 32, in _cn
+  File "C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\Experimental\Toolsets\EditorToolset\Content\Python\editor_toolset\toolsets\blueprint.py", line 913, in create_node
+    assert isinstance(node, unreal.EdGraphNode), f'The node could not be created / {type_id} does not exist'
+AssertionError: The node could not be created / Utilities|FlowControl|Branch does not exist
+Subobjekte 8 ['k2_gather_subobject_data_for_blueprint', 'k2_gather_subobject_data_for_instance']
+Komponenten ['Default__BP_FigurSpieler_C', 'CollisionCylinder', 'Arrow', 'Kamera', 'CharacterMesh0', 'Kamerahalter', 'CharMoveComp']
+Mesh schaut nach 90.0 Grad -> Drehung -90.0 Knochen toe_R foot_R Beispiele ['spine', 'mantel_H1L_1', 'mantel_H1L_2', 'mantel_H1L_3', 'mantel_H1R_1']
+Getter CharacterMovement [] aus ['Hilfsmittel|Casting|CastToCharacterMovementComponent', 'Hilfsmittel|Casting|CastToCharacterMovementComponentClass', 'Charakter|BindEventtoOnCharacterMovementUpdated', 'Charakter|AssignOnCharacterMovementUpdated', 'Charakter|UnbindEventfromOnCharacterMovementUpdated', 'Charakter|UnbindallEventsfromOnCharacterMovementUpdated', 'Variablen|Charakter|CharacterMovementabrufen', 'Klasse|CharacterMovementComponent|GravityScaleabrufen']
+CHAR FEHLER Traceback (most recent call last):
+  File "<string>", line 198, in <module>
+  File "<string>", line 197, in getter
+IndexError: list index out of range
+Sprache zurück: de
+OK

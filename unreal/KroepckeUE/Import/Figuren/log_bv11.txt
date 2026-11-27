@@ -1,0 +1,20 @@
+Splats 201619 0.9s
+Hand-Mesh 14034 Ecken 27904 Dreiecke
+rumpf Splats 52067 Gitter (np.int64(203), np.int64(140), np.int64(362)) Ecken 174240 Dreiecke 348480 35.6s
+armL Splats 23013 Gitter (np.int64(208), np.int64(97), np.int64(241)) Ecken 44194 Dreiecke 88384 42.2s
+armR Splats 19494 Gitter (np.int64(188), np.int64(83), np.int64(197)) Ecken 30216 Dreiecke 60428 46.4s
+beinL Splats 32492 Gitter (np.int64(108), np.int64(145), np.int64(338)) Ecken 135648 Dreiecke 271388 55.0s
+beinR Splats 34083 Gitter (np.int64(129), np.int64(138), np.int64(330)) Ecken 130194 Dreiecke 260512 63.8s
+FERTIG B2 Ecken 528526 Dreiecke 1057096 64.1s
+UV fertig 36.8s
+FERTIG C 49.1s
+Texel belegt 73.2%
+zusammengesetzt 336.8s Deckung Median 0.739, <0.5: 26.3%
+2. Durchgang 604.6s, Texel mit Rest 2270868, davon KNN 49296
+FERTIG D 606.0s
+FERTIG E C:/Users/luca/Documents/Sensing Space/Claude Code/unreal/KroepckeUE/Import/Figuren/bv11\SK_Mo.fbx 22273 KB
+FERTIG Prüfbild C:/Users/luca/Documents/Sensing Space/Claude Code/unreal/KroepckeUE/Import/Figuren/bv11/pruef_bv11.png
+Walk Tempo 1.52 m/s Dauer 1.08 s
+Run Tempo 3.04 m/s Dauer 0.75 s
+Sneak Tempo 0.76 m/s Dauer 1.33 s
+KETTE FERTIG bv11

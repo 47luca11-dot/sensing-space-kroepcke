@@ -1,0 +1,8 @@
+Carlos ABP fertig, Pose verbunden True
+Luca1 ABP fertig, Pose verbunden True
+Luca2 ABP fertig, Pose verbunden True
+Mo ABP fertig, Pose verbunden True
+Andis ABP fertig, Pose verbunden True
+BP_FigurSpieler gespeichert, Status <BlueprintStatus.BS_UP_TO_DATE: 3>
+FEHLERLISTE []
+OK

@@ -1,0 +1,242 @@
+{
+ "L000.glb": {
+  "layer": "Kiosk Opernplatz::Außenwände",
+  "n": 14,
+  "ok": false,
+  "bytes": 0
+ },
+ "L001.glb": {
+  "layer": "Kiosk Opernplatz::Bodenplatte",
+  "n": 1,
+  "ok": false,
+  "bytes": 0
+ },
+ "L002.glb": {
+  "layer": "Kiosk Opernplatz::Dach Fläche",
+  "n": 1,
+  "ok": false,
+  "bytes": 0
+ },
+ "L003.glb": {
+  "layer": "Kiosk Opernplatz::Dachaufbau",
+  "n": 12,
+  "ok": false,
+  "bytes": 0
+ },
+ "L004.glb": {
+  "layer": "Kiosk Opernplatz::Dachaufbau::Konterlattung",
+  "n": 18,
+  "ok": false,
+  "bytes": 0
+ },
+ "L005.glb": {
+  "layer": "Kiosk Opernplatz::Dachaufbau::Stehfalz",
+  "n": 38,
+  "ok": false,
+  "bytes": 0
+ },
+ "L006.glb": {
+  "layer": "Kiosk Opernplatz::Dachaufbau::Verkleidung Dach und Ringbalken",
+  "n": 3,
+  "ok": false,
+  "bytes": 0
+ },
+ "L007.glb": {
+  "layer": "Kiosk Opernplatz::Dachaufbau::sichtbare Sparren",
+  "n": 9,
+  "ok": false,
+  "bytes": 0
+ },
+ "L008.glb": {
+  "layer": "Kiosk Opernplatz::Eckstützen",
+  "n": 46,
+  "ok": false,
+  "bytes": 0
+ },
+ "L009.glb": {
+  "layer": "Kiosk Opernplatz::Entwässerung",
+  "n": 7,
+  "ok": false,
+  "bytes": 0
+ },
+ "L010.glb": {
+  "layer": "Kiosk Opernplatz::Fenster::Fensterbänke",
+  "n": 4,
+  "ok": true,
+  "bytes": 118376
+ },
+ "L011.glb": {
+  "layer": "Kiosk Opernplatz::Fenster::Fenstergriffe vorne",
+  "n": 6,
+  "ok": true,
+  "bytes": 1961764
+ },
+ "L012.glb": {
+  "layer": "Kiosk Opernplatz::Fenster::Fensterrahmen hinten",
+  "n": 6,
+  "ok": true,
+  "bytes": 60736
+ },
+ "L013.glb": {
+  "layer": "Kiosk Opernplatz::Fenster::Fensterrahmen hinten::Fenstergriffe",
+  "n": 12,
+  "ok": true,
+  "bytes": 102036
+ },
+ "L014.glb": {
+  "layer": "Kiosk Opernplatz::Fenster::Hauptrahmen",
+  "n": 6,
+  "ok": true,
+  "bytes": 60208
+ },
+ "L015.glb": {
+  "layer": "Kiosk Opernplatz::Fenster::obere Fensterrahmen",
+  "n": 6,
+  "ok": true,
+  "bytes": 62048
+ },
+ "L016.glb": {
+  "layer": "Kiosk Opernplatz::Fenster::untere Fensterrahmen",
+  "n": 6,
+  "ok": true,
+  "bytes": 62160
+ },
+ "L017.glb": {
+  "layer": "Kiosk Opernplatz::Gitter 90°",
+  "n": 608,
+  "ok": true,
+  "bytes": 6261208
+ },
+ "L018.glb": {
+  "layer": "Kiosk Opernplatz::Innenwände",
+  "n": 6,
+  "ok": false,
+  "bytes": 0
+ },
+ "L019.glb": {
+  "layer": "Kiosk Opernplatz::LAMELLEN::h_Lamellen hinten",
+  "n": 59,
+  "ok": true,
+  "bytes": 462860
+ },
+ "L020.glb": {
+  "layer": "Kiosk Opernplatz::LAMELLEN::l_Lamellen links",
+  "n": 48,
+  "ok": true,
+  "bytes": 396832
+ },
+ "L021.glb": {
+  "layer": "Kiosk Opernplatz::LAMELLEN::r_Lamellen rechts",
+  "n": 48,
+  "ok": true,
+  "bytes": 1027760
+ },
+ "L022.glb": {
+  "layer": "Kiosk Opernplatz::LAMELLEN::v_Lamellen vorn",
+  "n": 52,
+  "ok": true,
+  "bytes": 2461940
+ },
+ "L023.glb": {
+  "layer": "Kiosk Opernplatz::Mittelregalstütze",
+  "n": 36,
+  "ok": false,
+  "bytes": 0
+ },
+ "L024.glb": {
+  "layer": "Kiosk Opernplatz::Ohne Ebene",
+  "n": 30,
+  "ok": true,
+  "bytes": 514224
+ },
+ "L025.glb": {
+  "layer": "Kiosk Opernplatz::Rahmen",
+  "n": 27,
+  "ok": false,
+  "bytes": 0
+ },
+ "L026.glb": {
+  "layer": "Kiosk Opernplatz::Rahmen::Fenster",
+  "n": 8,
+  "ok": false,
+  "bytes": 0
+ },
+ "L027.glb": {
+  "layer": "Kiosk Opernplatz::Rahmen::OSB hinten",
+  "n": 2,
+  "ok": false,
+  "bytes": 0
+ },
+ "L028.glb": {
+  "layer": "Kiosk Opernplatz::Rahmen::OSB unten",
+  "n": 2,
+  "ok": false,
+  "bytes": 0
+ },
+ "L029.glb": {
+  "layer": "Kiosk Opernplatz::Regale unter Tresen::Regalbretter",
+  "n": 11,
+  "ok": true,
+  "bytes": 152492
+ },
+ "L030.glb": {
+  "layer": "Kiosk Opernplatz::Regale unter Tresen::Schienen",
+  "n": 33,
+  "ok": true,
+  "bytes": 197580
+ },
+ "L031.glb": {
+  "layer": "Kiosk Opernplatz::Regale unter Tresen::Vertikale Bretter",
+  "n": 9,
+  "ok": true,
+  "bytes": 53204
+ },
+ "L032.glb": {
+  "layer": "Kiosk Opernplatz::Ringbalken",
+  "n": 2,
+  "ok": false,
+  "bytes": 0
+ },
+ "L033.glb": {
+  "layer": "Kiosk Opernplatz::Sockel/Boden",
+  "n": 1,
+  "ok": true,
+  "bytes": 91240
+ },
+ "L034.glb": {
+  "layer": "Kiosk Opernplatz::TRESEN::Abklopfer",
+  "n": 4,
+  "ok": false,
+  "bytes": 0
+ },
+ "L035.glb": {
+  "layer": "Kiosk Opernplatz::TRESEN::Kaffeemaschine",
+  "n": 30607,
+  "ok": false,
+  "bytes": 0
+ },
+ "L036.glb": {
+  "layer": "Kiosk Opernplatz::TRESEN::Tamping Matte",
+  "n": 1,
+  "ok": false,
+  "bytes": 0
+ },
+ "L037.glb": {
+  "layer": "Kiosk Opernplatz::TRESEN::Tresenplatte",
+  "n": 1,
+  "ok": false,
+  "bytes": 0
+ },
+ "L038.glb": {
+  "layer": "Kiosk Opernplatz::TRESEN::Waage",
+  "n": 1,
+  "ok": false,
+  "bytes": 0
+ },
+ "L039.glb": {
+  "layer": "Kiosk Opernplatz::Verkleidung Wände",
+  "n": 4,
+  "ok": false,
+  "bytes": 0
+ }
+}

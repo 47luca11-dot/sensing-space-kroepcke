@@ -1,0 +1,123 @@
+{
+ "fps": 24.0,
+ "clips": {
+  "andis_Crouch": {
+   "f0": 0,
+   "f1": 48,
+   "dauer": 2.0
+  },
+  "andis_GrappleAim": {
+   "f0": 0,
+   "f1": 48,
+   "dauer": 2.0
+  },
+  "andis_GrappleFire": {
+   "f0": 0,
+   "f1": 8,
+   "dauer": 0.3333333333333333
+  },
+  "andis_GrappleFlip": {
+   "f0": 0,
+   "f1": 22,
+   "dauer": 0.9166666666666666
+  },
+  "andis_GrappleHang": {
+   "f0": 0,
+   "f1": 40,
+   "dauer": 1.6666666666666667
+  },
+  "andis_GrappleLand": {
+   "f0": 0,
+   "f1": 17,
+   "dauer": 0.7083333333333334
+  },
+  "andis_GrappleLedge": {
+   "f0": 0,
+   "f1": 38,
+   "dauer": 1.5833333333333333
+  },
+  "andis_GrappleReel": {
+   "f0": 0,
+   "f1": 24,
+   "dauer": 1.0
+  },
+  "andis_GrappleRelease": {
+   "f0": 0,
+   "f1": 29,
+   "dauer": 1.2083333333333333
+  },
+  "andis_GrappleRoll": {
+   "f0": 0,
+   "f1": 22,
+   "dauer": 0.9166666666666666
+  },
+  "andis_HeadTilt_L": {
+   "f0": 0,
+   "f1": 62,
+   "dauer": 2.5833333333333335
+  },
+  "andis_HeadTilt_R": {
+   "f0": 0,
+   "f1": 62,
+   "dauer": 2.5833333333333335
+  },
+  "andis_Idle_Breathing": {
+   "f0": 0,
+   "f1": 96,
+   "dauer": 4.0
+  },
+  "andis_Jump": {
+   "f0": 0,
+   "f1": 30,
+   "dauer": 1.25
+  },
+  "andis_RailHop_L": {
+   "f0": 0,
+   "f1": 14,
+   "dauer": 0.5833333333333334
+  },
+  "andis_RailHop_R": {
+   "f0": 0,
+   "f1": 14,
+   "dauer": 0.5833333333333334
+  },
+  "andis_RailSit_L": {
+   "f0": 0,
+   "f1": 48,
+   "dauer": 2.0
+  },
+  "andis_RailSit_R": {
+   "f0": 0,
+   "f1": 48,
+   "dauer": 2.0
+  },
+  "andis_Run": {
+   "f0": 0,
+   "f1": 18,
+   "dauer": 0.75,
+   "tempo": 3.212343692779541
+  },
+  "andis_Slide": {
+   "f0": 0,
+   "f1": 30,
+   "dauer": 1.25
+  },
+  "andis_Sneak": {
+   "f0": 0,
+   "f1": 32,
+   "dauer": 1.3333333333333333,
+   "tempo": 0.7543821930885315
+  },
+  "andis_Stumble": {
+   "f0": 0,
+   "f1": 34,
+   "dauer": 1.4166666666666667
+  },
+  "andis_Walk": {
+   "f0": 0,
+   "f1": 26,
+   "dauer": 1.0833333333333333,
+   "tempo": 1.592461109161377
+  }
+ }
+}

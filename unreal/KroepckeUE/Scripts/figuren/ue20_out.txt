@@ -1,0 +1,41 @@
+<string>:8: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\unreal\\KroepckeUE\\Scripts\\figuren\\ue_10_import.py' mode='r' encoding='utf-8'>
+Luca1 importiert: ['/Game/Figuren/Luca1/SK_Luca1.SK_Luca1'] ...
+Luca1 Skeletal Mesh /Game/Figuren/Luca1/SK_Luca1.SK_Luca1 Skelett /Game/Figuren/Luca1/SK_Luca1_Skeleton.SK_Luca1_Skeleton Physik /Game/Figuren/Luca1/SK_Luca1_PhysicsAsset.SK_Luca1_PhysicsAsset Clips 23 Grenzen <Struct 'Vector' (0x000001CD72E29658) {x: 52.264185, y: 18.521480, z: 90.746897}>
+Luca2 importiert: ['/Game/Figuren/Luca2/SK_Luca2.SK_Luca2'] ...
+Luca2 Skeletal Mesh /Game/Figuren/Luca2/SK_Luca2.SK_Luca2 Skelett /Game/Figuren/Luca2/SK_Luca2_Skeleton.SK_Luca2_Skeleton Physik /Game/Figuren/Luca2/SK_Luca2_PhysicsAsset.SK_Luca2_PhysicsAsset Clips 23 Grenzen <Struct 'Vector' (0x000001CD21FB5558) {x: 61.400169, y: 17.573901, z: 90.680200}>
+Mo importiert: ['/Game/Figuren/Mo/SK_Mo.SK_Mo'] ...
+Mo Skeletal Mesh /Game/Figuren/Mo/SK_Mo.SK_Mo Skelett /Game/Figuren/Mo/SK_Mo_Skeleton.SK_Mo_Skeleton Physik /Game/Figuren/Mo/SK_Mo_PhysicsAsset.SK_Mo_PhysicsAsset Clips 23 Grenzen <Struct 'Vector' (0x000001CD123E9558) {x: 64.312878, y: 17.111588, z: 89.613521}>
+Andis importiert: ['/Game/Figuren/Andis/SK_Andis.SK_Andis'] ...
+Andis Skeletal Mesh /Game/Figuren/Andis/SK_Andis.SK_Andis Skelett /Game/Figuren/Andis/SK_Andis_Skeleton.SK_Andis_Skeleton Physik /Game/Figuren/Andis/SK_Andis_PhysicsAsset.SK_Andis_PhysicsAsset Clips 23 Grenzen <Struct 'Vector' (0x000001CCA7637E58) {x: 43.939648, y: 22.300800, z: 89.039768}>
+<string>:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\unreal\\KroepckeUE\\Import\\Figuren\\bv12\\tempo.json' mode='r' encoding='utf-8'>
+Carlos Blendspace 3 Samples, Raten 0.95 1.47
+<string>:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\unreal\\KroepckeUE\\Import\\Figuren\\bv9\\tempo.json' mode='r' encoding='utf-8'>
+Luca1 Blendspace 3 Samples, Raten 0.98 1.45
+<string>:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\unreal\\KroepckeUE\\Import\\Figuren\\bv10\\tempo.json' mode='r' encoding='utf-8'>
+Luca2 Blendspace 3 Samples, Raten 0.96 1.48
+<string>:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\unreal\\KroepckeUE\\Import\\Figuren\\bv11\\tempo.json' mode='r' encoding='utf-8'>
+Mo Blendspace 3 Samples, Raten 0.99 1.48
+<string>:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\unreal\\KroepckeUE\\Import\\Figuren\\andis\\tempo.json' mode='r' encoding='utf-8'>
+Andis Blendspace 3 Samples, Raten 0.94 1.40
+<string>:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\unreal\\KroepckeUE\\Scripts\\figuren\\ue_bp_tools.py' mode='r' encoding='utf-8'>
+FEHLER: Traceback (most recent call last):
+
+  File "<string>", line 39, in <module>
+
+  File "<string>", line 17, in <module>
+
+  File "<string>", line 14, in _lade
+
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+
+  File "C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\Experimental\Toolsets\EditorToolset\Content\Python\editor_toolset\toolsets\blueprint.py", line 171, in <module>
+    @unreal.uclass()
+     ^^^^^^^^^^^^^^^
+
+  File "C:\Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/PythonScriptPlugin/Content/Python\unreal_core.py", line 85, in _uclass
+    generate_class(type)
+
+Exception: generate_class: Type 'BlueprintTools' does not derive from an Unreal class type
+

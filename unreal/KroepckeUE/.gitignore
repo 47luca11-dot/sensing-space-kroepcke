@@ -1,0 +1,8 @@
+# Unreal: lokal erzeugt, nicht ins Repo
+Saved/
+Intermediate/
+DerivedDataCache/
+Binaries/
+*.blend1
+# BlenderKit-Bäume als Einzel-Assets nicht weitergeben (Lizenz, siehe web/assets/city/nah/baeume/README.md); neu erzeugen mit Scripts/bl_baeume.py
+Import/baeume/

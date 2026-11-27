@@ -1,0 +1,24 @@
+Achsentest UE-Punkte: [(100.0, 0.0, 0.0), (0.0, 0.0, 200.0), (0.0, 300.0, 0.0)]
+Achsen glTF->UE: [(1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (0.0, 1.0, 0.0)]
+Teil b0 -> ['/Game/Kroepcke/Kachel_kroepcke/b0/kroepcke_nah_b0/StaticMeshes/kroepcke_nah_b0.kroepcke_nah_b0']
+   Bounds Mitte <Struct 'Vector' (0x0000021B8F92BA90) {x: -5928.900024, y: -188.541504, z: -117.159599}> Halbe <Struct 'Vector' (0x0000021B8F92BAA8) {x: 3102.099976, y: 8919.891113, z: 367.298073}>
+Teil b1 -> ['/Game/Kroepcke/Kachel_kroepcke/b1/kroepcke_nah_b1/StaticMeshes/kroepcke_nah_b1.kroepcke_nah_b1']
+   Bounds Mitte <Struct 'Vector' (0x0000021B8A9CD940) {x: 3334.251465, y: 3179.166870, z: -152.179192}> Halbe <Struct 'Vector' (0x0000021B8A9CD958) {x: 6545.688965, y: 5512.716919, z: 402.019478}>
+Teil b2 -> ['/Game/Kroepcke/Kachel_kroepcke/b2/kroepcke_nah_b2/StaticMeshes/kroepcke_nah_b2.kroepcke_nah_b2']
+   Bounds Mitte <Struct 'Vector' (0x0000021861822EE0) {x: 2725.578369, y: -5773.174500, z: -123.303696}> Halbe <Struct 'Vector' (0x0000021861822EF8) {x: 6226.928467, y: 4152.324524, z: 372.944870}>
+Teil d0 -> ['/Game/Kroepcke/Kachel_kroepcke/d0/kroepcke_nah_d0/StaticMeshes/kroepcke_nah_d0.kroepcke_nah_d0']
+   Bounds Mitte <Struct 'Vector' (0x0000021C56458140) {x: 13.409668, y: 754.069336, z: 1718.459167}> Halbe <Struct 'Vector' (0x0000021C56458158) {x: 9506.631348, y: 10681.932617, z: 1145.640442}>
+Teil p0 -> ['/Game/Kroepcke/Kachel_kroepcke/p0/kroepcke_nah_p0/StaticMeshes/kroepcke_nah_p0.kroepcke_nah_p0']
+   Bounds Mitte <Struct 'Vector' (0x0000021C5645B040) {x: 0.000000, y: 0.000000, z: -237.341139}> Halbe <Struct 'Vector' (0x0000021C5645B058) {x: 8600.000000, y: 8600.000000, z: 285.957201}>
+Teil w0 -> ['/Game/Kroepcke/Kachel_kroepcke/w0/kroepcke_nah_w0/StaticMeshes/kroepcke_nah_w0.kroepcke_nah_w0']
+   Bounds Mitte <Struct 'Vector' (0x0000021C72FF9280) {x: 491.310547, y: 6551.293762, z: 1154.950470}> Halbe <Struct 'Vector' (0x0000021C72FF9298) {x: 9388.629883, y: 4884.708191, z: 1709.149139}>
+Teil w1 -> ['/Game/Kroepcke/Kachel_kroepcke/w1/kroepcke_nah_w1/StaticMeshes/kroepcke_nah_w1.kroepcke_nah_w1']
+   Bounds Mitte <Struct 'Vector' (0x0000021BD8BA48C0) {x: -1788.083496, y: -2356.720703, z: 1137.777985}> Halbe <Struct 'Vector' (0x0000021BD8BA48D8) {x: 8096.484863, y: 7188.429688, z: 1652.235687}>
+Teil w2 -> ['/Game/Kroepcke/Kachel_kroepcke/w2/kroepcke_nah_w2/StaticMeshes/kroepcke_nah_w2.kroepcke_nah_w2']
+   Bounds Mitte <Struct 'Vector' (0x0000021C35CC52C0) {x: 1830.561279, y: -454.674072, z: 1143.879547}> Halbe <Struct 'Vector' (0x0000021C35CC52D8) {x: 7689.479736, y: 8168.074951, z: 1658.337250}>
+Teil w3 -> ['/Game/Kroepcke/Kachel_kroepcke/w3/kroepcke_nah_w3/StaticMeshes/kroepcke_nah_w3.kroepcke_nah_w3']
+   Bounds Mitte <Struct 'Vector' (0x0000021D0CE77380) {x: 1682.397583, y: -3337.530151, z: 1152.416763}> Halbe <Struct 'Vector' (0x0000021D0CE77398) {x: 5196.511108, y: 5627.798950, z: 1649.800034}>
+Teil w4 -> ['/Game/Kroepcke/Kachel_kroepcke/w4/kroepcke_nah_w4/StaticMeshes/kroepcke_nah_w4.kroepcke_nah_w4']
+   Bounds Mitte <Struct 'Vector' (0x0000021D5C3F7BC0) {x: 5569.597290, y: -3845.435669, z: 932.969543}> Halbe <Struct 'Vector' (0x0000021D5C3F7BD8) {x: 3452.902710, y: 6084.644409, z: 1433.750183}>
+Sonne UE fwd <Struct 'Vector' (0x0000021B5A9CD4B0) {x: 0.525508, y: -0.553593, z: -0.646047}> rot <Struct 'Rotator' (0x0000021B5A9CD500) {pitch: -40.244213, yaw: -46.490869, roll: -0.000000}>
+FERTIG, Karte /Game/Maps/Kroepcke
