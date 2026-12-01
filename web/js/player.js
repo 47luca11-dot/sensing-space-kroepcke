@@ -61,6 +61,13 @@ export class Player {
     this.jumpPrep = -1;           // Einfedern vor dem Absprung (s)
     this.landT = 9; this.landAmt = 0;                         // Abfedern nach der Landung
     this.cover = null;            // { n: Wandnormale (von der Wand weg), low, peek, dir }
+    this.vault = null;            // Übersteigen: { t, dur, from, to, apex, yaw, speed, p }
+    this.vaultOk = false;         // nur Figuren mit Vault-Clip (setzt main.js)
+    this.duesen = false;          // Sprungdüsen angelegt (Inventar) -> Doppelsprung
+    this.airJump = 0;             // Düsenzündungen übrig, füllt sich am Boden
+    this.flip = null;             // Rückwärtssalto: { t, dur, p } (S + Leertaste im Stand, mit Düsen)
+    this.flipOk = false;          // nur Figuren mit Backflip-Clip (setzt main.js)
+    this.flipPending = false;
     this.camOff = new THREE.Vector3();                        // Kamera-Versatz (Herausschauen)
     this.grapple = null;          // Grappler-Zustand für Figur/Kamera (js/grappler.js, Schnittstelle in pipeline/grappler/BEWEGUNG.md)
     this.grappler = null;         // Grappler-Mechanik (setzt main.js)
@@ -126,12 +133,61 @@ export class Player {
     this.camOff.set(t.x * c.dir * c.peek * 0.55 + c.n.x * c.peek * 0.25, (c.low ? -0.35 : 0) + c.peek * (c.low ? 0.25 : 0), t.z * c.dir * c.peek * 0.55 + c.n.z * c.peek * 0.25);
   }
 
+  // ---------- Übersteigen (Vault, Sprungtaste vor niedriger Mauer/Geländer): Hindernis vermessen ----------
+  // Hüft-/Kniehöhe getroffen, darüber frei, Oberkante 0,45-1,25 m, dahinter Boden in erreichbarer Tiefe -> hinüber statt springen.
+  findVault() {
+    const w = this.world, sy = Math.sin(this.yaw), cy = Math.cos(this.yaw);
+    const d = new THREE.Vector3(sy, 0, cy);
+    const reach = clamp(0.55 + this.speed * 0.22, 0.75, 1.5);
+    const o = new THREE.Vector3(this.pos.x, this.pos.y + 0.55, this.pos.z);
+    let hd = w.raycast(o, d, reach);
+    if (!(hd < reach)) { o.y = this.pos.y + 0.95; hd = w.raycast(o, d, reach); }
+    if (!(hd < reach)) return null;
+    if (w.raycast(o.setY(this.pos.y + 1.45), d, hd + 0.75) < hd + 0.7) return null;     // oben nicht frei -> Wand, kein Zaun
+    const hx = this.pos.x + sy * (hd + 0.12), hz = this.pos.z + cy * (hd + 0.12);
+    const top = w.groundAt(hx, hz, this.pos.y + 1.42, 1.6, this._g);                     // Oberkante von oben antasten
+    if (!top) return null;
+    const topY = top.y;                                   // merken: this._g wird von der nächsten Abfrage überschrieben
+    const h = topY - this.pos.y;
+    if (h < 0.45 || h > 1.25) return null;
+    const lx = this.pos.x + sy * (hd + 1.05), lz = this.pos.z + cy * (hd + 1.05);        // Landepunkt dahinter
+    const land = w.groundAt(lx, lz, topY + 0.45, 4, this._g);
+    if (!land || land.y > this.pos.y + 0.6 || land.y < this.pos.y - 2.4) return null;
+    if (w.raycast(new THREE.Vector3(this.pos.x, topY + 0.42, this.pos.z), d, hd + 1.0) < hd + 0.95) return null;   // Weg über die Kante frei?
+    return { top: topY, dist: hd, land: new THREE.Vector3(lx, land.y, lz) };
+  }
+
+  // Übersteigen ausführen: Wurzel auf Bogenbahn (XZ gleichmäßig, Y bis Oberkante - 0,30, dann hinunter), Eingaben gesperrt
+  updateVault(dt) {
+    const v = this.vault, s = (u) => u * u * (3 - 2 * u);
+    v.t += dt;
+    const p = v.p = Math.min(1, v.t / v.dur), pa = 0.45;
+    this.pos.x = v.from.x + (v.to.x - v.from.x) * p;
+    this.pos.z = v.from.z + (v.to.z - v.from.z) * p;
+    this.pos.y = p < pa ? v.from.y + (v.apex - v.from.y) * s(p / pa) : v.apex + (v.to.y - v.apex) * s((p - pa) / (1 - pa));
+    this.yaw = v.yaw; this.visualY = this.pos.y;
+    this.grounded = true; this.vy = 0; this.slide.set(0, 0, 0); this.slideT = -1; this.jumpPrep = -1;
+    this.mode = 'vault'; this.running = false; this.careful = false;
+    this.speed = v.speed; this.actualSpeed = damp(this.actualSpeed, v.speed, 10, dt);
+    this.vel.set((this.pos.x - this.prev.x) / Math.max(dt, 1e-4), (this.pos.y - this.prev.y) / Math.max(dt, 1e-4), (this.pos.z - this.prev.z) / Math.max(dt, 1e-4));
+    this.bal.x = damp(this.bal.x, 0, 5, dt); this.bal.y = damp(this.bal.y, 0, 5, dt); this.bal.vx = this.bal.vy = 0;
+    this.hocke = damp(this.hocke, 0, 7, dt);
+    if (p >= 1) {
+      const g = this.world.groundAt(this.pos.x, this.pos.z, this.pos.y + P.stepUp + 0.3, 4, this._g);
+      if (g) { this.pos.y = g.y; this.normal.set(g.nx, g.ny, g.nz); }
+      this.vault = null; this.speed = v.speed * 0.9;
+      this.landT = 0; this.landAmt = 0.22;
+      this.events.push({ type: 'land', impact: 2.0 });
+    }
+  }
+
   spawn(x, y, z, yaw) {
     const g = this.world.groundAt(x, z, y + 0.6, 400, this._g)   // knapp über y suchen: sonst landet man in Räumen auf der Decke || this.world.groundAt(x, z, y + 300, 1000, this._g);
     this.pos.set(x, g ? g.y : y, z); this.prev.copy(this.pos);
     this.visualY = this.pos.y; this.yaw = yaw; this.speed = 0; this.vy = 0; this.slide.set(0, 0, 0);
     this.grounded = true; this.bal.x = this.bal.y = this.bal.vx = this.bal.vy = 0; this.stumbleT = -1; this.recoverT = 0;
-    this.cover = null; this.slideT = -1; this.jumpPrep = -1; this.landT = 9; this.camOff.set(0, 0, 0);
+    this.cover = null; this.vault = null; this.flip = null; this.flipPending = false;
+    this.slideT = -1; this.jumpPrep = -1; this.landT = 9; this.camOff.set(0, 0, 0);
     if (this.grappler) this.grappler.reset();
   }
 
@@ -156,6 +212,7 @@ export class Player {
     this.prev.copy(this.pos);
     // Grappler: in der Luft am Seil bzw. beim Hochziehen an der Dachkante bewegt js/grappler.js den Körper
     if (this.grappler && this.grappler.step(this, dt, inp, camYaw)) return;
+    if (this.vault) { this.updateVault(dt); return; }
     const stumbling = this.stumbleT >= 0;
     if (stumbling) { this.stumbleT += dt; if (this.stumbleT >= P.stumbleDur) { this.stumbleT = -1; this.recoverT = P.recoverDur; } }
     if (this.recoverT > 0) this.recoverT -= dt;
@@ -287,6 +344,16 @@ export class Player {
     // ---------- Luft ----------
     if (!this.grounded) {
       this.airTime += dt;
+      // Rückwärtssalto: Clip-Zeit folgt dem Flug-Fortschritt
+      if (this.flip) { this.flip.t += dt; this.flip.p = Math.min(1, this.flip.t / this.flip.dur); }
+      // Sprungdüsen (Inventar): in der Luft noch einmal springen -> Zündung mit Schub nach vorn (nicht mitten im Salto)
+      if (this.duesen && !this.flip && inp.jump && this.airJump > 0 && this.airTime > 0.12 && this.stamina > 0.05) {
+        this.airJump--; this.stamina = Math.max(0, this.stamina - 0.05);
+        this.vy = Math.max(this.vy * 0.25, 0) + P.jumpV * 1.0;
+        const jy = Math.sin(this.yaw), jc = Math.cos(this.yaw);
+        this.slide.x += jy * 0.9; this.slide.z += jc * 0.9;
+        this.events.push({ type: 'duese' });
+      }
       this.vy -= P.gravity * dt;
       this.pos.y += this.vy * dt;
       this.slide.multiplyScalar(Math.exp(-0.3 * dt));
@@ -294,15 +361,19 @@ export class Player {
       if (hit && this.pos.y <= hit.y && this.vy <= 0) {
         const impact = -this.vy;
         this.pos.y = hit.y; this.grounded = true; this.vy = 0; this.normal.set(hit.nx, hit.ny, hit.nz);
-        this.speed = Math.hypot(this.slide.x, this.slide.z) * 0.5;
+        const hsL = Math.hypot(this.slide.x, this.slide.z);
+        this.speed = hsL * 0.5;
         this.landT = 0; this.landAmt = clamp(impact / 7, 0.2, 1);
-        this.slide.set(0, 0, 0);
+        // schnelle Landung (Flug nach dem Grappler): Schwung läuft über ~0,3 s aus (Abrollen/Auslaufen) statt hartem Stopp von 12 auf 4 m/s
+        if (hsL > 6.5) { this.slide.multiplyScalar(0.5); this.carryT = 0.7; } else this.slide.set(0, 0, 0);
+        this.flip = null;
         this.events.push({ type: 'land', impact });
         if (impact > 7.2) this.triggerStumble('fall');
         else if (impact > 3.2) { this.bal.vy += impact * 0.12; this.bal.vx += (this.rand() - 0.5) * impact * 0.16; }
       }
       if (this.pos.y < (w.minY ?? -100)) { this.events.push({ type: 'respawn' }); return; }
     } else {
+      this.airJump = 1;                           // am Boden: Düsenzündung wieder bereit
       // Rutschen an Steilhängen
       const ny = this.normal.y;
       if (ny < P.slideStart) {
@@ -314,18 +385,44 @@ export class Player {
         this.sliding = true;
       } else {
         this.slide.multiplyScalar(Math.exp(-6 * dt));
-        this.sliding = this.slide.lengthSq() > 0.25;
+        if (this.carryT > 0) this.carryT -= dt;
+        this.sliding = !(this.carryT > 0) && this.slide.lengthSq() > 0.25;   // Auslauf-Schwung nach der Landung zählt nicht als Rutschen
       }
-      // Sprung: kurz einfedern, dann kräftig ab (beim Laufen/Rutschen mit Schwung nach vorn)
-      if (inp.jump && !stumbling && this.stamina > 0.08 && this.recoverT <= 0 && this.jumpPrep < 0) this.jumpPrep = 0;
+      // Sprung: kurz einfedern, dann kräftig ab (beim Laufen/Rutschen mit Schwung nach vorn).
+      // Vor einem niedrigen Hindernis in Laufrichtung wird daraus das Übersteigen (Vault).
+      const flipWunsch = this.flipOk && !this.careful && (inp.flip || (inp.jump && inp.back && !inp.forward && this.speed < 1.2));
+      if ((inp.jump || flipWunsch) && !stumbling && this.stamina > 0.08 && this.recoverT <= 0 && this.jumpPrep < 0) {
+        const vf = !flipWunsch && this.vaultOk && this.speed > 0.6 && !this.careful ? this.findVault() : null;
+        if (vf) {
+          const dur = clamp((vf.dist + 1.05) / Math.max(this.speed * 1.15, 2.2), 0.55, 0.85);
+          this.vault = { t: 0, dur, from: this.pos.clone(), to: vf.land, apex: Math.max(vf.top - 0.30, this.pos.y + 0.25), yaw: this.yaw, speed: Math.max(this.speed, 2.0), p: 0 };
+          this.slideT = -1; this.stamina = Math.max(0, this.stamina - 0.05);
+          this.events.push({ type: 'vault', h: vf.top - this.pos.y });
+        } else {
+          this.jumpPrep = 0;
+          // Taste T (oder S + Leertaste im Stand): aus dem Sprung wird ein Rückwärtssalto
+          this.flipPending = flipWunsch;
+        }
+      }
       if (this.jumpPrep >= 0) {
         this.jumpPrep += dt;
         if (this.jumpPrep >= P.jumpPrep) {
-          const lauf = clamp(this.speed / 2.5, 0, 1), fw = this.speed + P.jumpRunBoost * lauf;
-          this.grounded = false; this.vy = P.jumpV * (this.careful ? 0.8 : 1); this.airTime = 0;
-          this.slide.x += sy * fw; this.slide.z += cy * fw; this.speed = 0; this.slideT = -1; this.jumpPrep = -1;
-          this.stamina -= 0.06;
-          this.events.push({ type: 'hop' });
+          if (this.flipPending) {
+            // Rückwärtssalto: Düsen geben extra Höhe, Drehung läuft im Clip (Dauer = Flugzeit)
+            this.flipPending = false;
+            this.grounded = false; this.vy = P.jumpV * 1.26; this.airTime = 0;
+            this.slide.x -= sy * 0.7; this.slide.z -= cy * 0.7;      // leicht nach hinten
+            this.speed = 0; this.slideT = -1; this.jumpPrep = -1;
+            this.stamina = Math.max(0, this.stamina - 0.09);
+            this.flip = { t: 0, dur: (2 * this.vy / P.gravity) * 0.97, p: 0 };
+            this.events.push({ type: 'flip' });
+          } else {
+            const lauf = clamp(this.speed / 2.5, 0, 1), fw = this.speed + P.jumpRunBoost * lauf;
+            this.grounded = false; this.vy = P.jumpV * (this.careful ? 0.8 : 1); this.airTime = 0;
+            this.slide.x += sy * fw; this.slide.z += cy * fw; this.speed = 0; this.slideT = -1; this.jumpPrep = -1;
+            this.stamina -= 0.06;
+            this.events.push({ type: 'hop' });
+          }
         }
       }
     }

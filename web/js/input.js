@@ -71,6 +71,7 @@ export class Input {
       reel: !!s.reel,
       lower: this.k('KeyC') || !!s.lower,
       jump: this.edges.has('Space') || !!s.jump,
+      flip: this.edges.has('KeyT') || !!s.flip,                // T: Rückwärtssalto (nur Mech)
       scan: this.edges.has('KeyF') || !!s.scan,
       swap: this.edges.has('KeyV'),
       help: this.edges.has('KeyH'),
@@ -78,7 +79,7 @@ export class Input {
       karte: this.edges.has('KeyM'),
       debug: this.edges.has('F3') || this.edges.has('Backquote'),
     };
-    s.jump = false; s.scan = false; s.admin = false; s.crouchTap = false; s.cover = false; s.fire = false;     // Skript-Impulse nur einmal
+    s.jump = false; s.flip = false; s.scan = false; s.admin = false; s.crouchTap = false; s.cover = false; s.fire = false;     // Skript-Impulse nur einmal
     this.edges.clear();
     return st;
   }

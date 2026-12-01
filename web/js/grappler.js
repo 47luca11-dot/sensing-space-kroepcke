@@ -516,7 +516,14 @@ export class Grappler {
         C.x = tmp.x; C.z = tmp.z; wall = true;
       }
       // Körperachse: am straffen Seil zum Anker, sonst langsam aufrichten
-      if (taut) { tmp.subVectors(a, C).normalize(); this.u.lerp(tmp, 1 - Math.exp(-30 * h)).normalize(); }
+      if (taut) {
+        tmp.subVectors(a, C).normalize();
+        // Neigung begrenzen: beim Einholen höchstens ~55° (schräg-aufrecht, Beine voraus wie Arc Raiders, statt waagrecht
+        // „Superman“ knapp über dem Boden), beim Pendeln ~80°. Beim Einholen weicher eindrehen (Abheben ohne Ruck).
+        const ein = this.reelV > 0.5 || reel, maxT = ein ? 0.96 : 1.4, cT = Math.cos(maxT);
+        if (tmp.y < cT) { const hl = Math.hypot(tmp.x, tmp.z) || 1, sT = Math.sin(maxT); tmp.set(tmp.x / hl * sT, cT, tmp.z / hl * sT); }
+        this.u.lerp(tmp, 1 - Math.exp(-(ein ? 9 : 16) * h)).normalize();
+      }
       else this.u.lerp(UP, 1 - Math.exp(-2.2 * h)).normalize();
       // Füße am Boden / Kopf an der Decke
       const fx = C.x - this.u.x * GR.comH, fy = C.y - this.u.y * GR.comH, fz = C.z - this.u.z * GR.comH;
@@ -583,7 +590,9 @@ export class Grappler {
     if (this.ledge && reel) {
       const G = this._v1.copy(pos).addScaledVector(this.u, GR.gripH);
       const hd = Math.hypot(pos.x - this.ledge.point.x, pos.z - this.ledge.point.z);
-      if ((G.distanceTo(a) < 1.2 || (pos.y > this.ledge.roofY - 1.3 && hd < 2.2)) && pos.y < this.ledge.roofY + 0.6) this.startLedge(pl);
+      // früh genug übernehmen (bis 2,4 m vor dem Anker): die Kurve in startLedge trägt das Tempo weiter, statt erst an Vorsprüngen
+      // der Fassade abzuprallen
+      if ((G.distanceTo(a) < 2.4 || (pos.y > this.ledge.roofY - 1.3 && hd < 2.6)) && pos.y < this.ledge.roofY + 0.6) this.startLedge(pl);
     }
   }
 
@@ -598,8 +607,36 @@ export class Grappler {
     L.k = 0; L.p0.copy(pl.pos); L.standY = g.y;
     // Ablauf: A) Seilzug an der Wand bis Hände an der Kante (<= ~5,5 m/s), B) Klimmzug ~0,9 s (letzte ~2 m), C) nach innen aufs Dach
     L.hang = new THREE.Vector3(L.point.x + L.normal.x * 0.36, L.point.y - GR.gripH + 0.05, L.point.z + L.normal.z * 0.36);
-    L.tA = clamp(L.p0.distanceTo(L.hang) / 4.0, 0.12, 1.4); L.tB = 0.55; L.tC = 0; L.t = 0;   // Agent B: B = Vault-Bogen (0,55 s), Landung macht die Figur
-    L.top = Math.max(L.roofY, L.standY, L.lip || -1e9);   // Seilzug Ø 4 m/s (Spitze ~6 m/s)
+    L.tC = 0; L.t = 0;                                    // B = Vault-Bogen, Landung macht die Figur
+    L.top = Math.max(L.roofY, L.standY, L.lip || -1e9);
+    // Phase A als Hermite-Kurve: startet mit dem Ankunftstempo (kein harter Stopp an der Wand), endet mit Steigtempo vUp nach oben,
+    // das Phase B nahtlos übernimmt. Tempo in die Wand begrenzt die Dauer so, dass die Kurve nicht in die Wand überschwingt.
+    const n = L.normal, vUp = 3.2;
+    L.v0 = this.v.clone(); if (L.v0.length() > 7) L.v0.setLength(7);
+    // kommt der Körper schon auf Hanghöhe oder höher an: Hände greifen entsprechend höher (sonst sackt er erst ab und steigt wieder)
+    L.hang.y = Math.max(L.hang.y, Math.min(L.point.y - GR.gripH + 0.5, L.p0.y + 0.25 + Math.max(0, L.v0.y) * 0.12));
+    L.v1 = new THREE.Vector3(0, vUp, 0);
+    const D = (L.p0.x - L.hang.x) * n.x + (L.p0.z - L.hang.z) * n.z;        // Abstand vor der Hängeposition (nach außen +)
+    const vin = -(L.v0.x * n.x + L.v0.z * n.z);                               // Tempo Richtung Wand
+    if (D < 0.08 && vin > 0) L.v0.addScaledVector(n, vin);                    // schon an der Wand: Anteil in die Wand weg
+    let tA = clamp(L.p0.distanceTo(L.hang) / 4.5, 0.15, 1.2);
+    if (D >= 0.08 && vin > 0.1) tA = Math.min(tA, Math.max(0.12, 3 * D / vin));
+    L.tA = tA;
+    // Phase B: waagrecht erst über die Kante, wenn die Füße hoch genug sind (x = Glättung ab 35 %), senkrecht Bézier mit
+    // Starttempo vUp; Kontrollhöhe Y2 so, dass die Füße über der Kante/Attika mindestens 15 cm Luft haben.
+    // Zeit wird umgebogen (Steigung 1,5 am Anfang, 0,5 am Ende): Füße setzen mit wenig Tempo auf, das die Landehocke übernimmt
+    // Dauer nach Steighöhe (bisher fest 0,55 s -> bis 11 m/s Spitze, wirkte wie ein Katapult)
+    L.tB = clamp(0.42 + 0.13 * (L.top + 0.15 - L.hang.y), 0.55, 0.85);
+    const y0 = L.hang.y, y3 = L.standY, Y1 = y0 + vUp * L.tB / (3 * 1.5);
+    const xf = (s) => -0.36 + 1.06 * smooth((s - 0.35) / 0.65);              // Füße relativ zur Kante (−n = nach innen +)
+    const yb = (s, Y2) => { const r = 1 - s; return r * r * r * y0 + 3 * r * r * s * Y1 + 3 * r * s * s * Y2 + s * s * s * y3; };
+    let Y2 = L.top;
+    for (let it = 0; it < 60; it++) {
+      let ok = true;
+      for (let i = 0; i <= 24 && ok; i++) { const s = i / 24; const x = xf(s); if (x > -0.12 && x < 0.32 && yb(s, Y2) < L.top + 0.15) ok = false; }
+      if (ok) break; Y2 += 0.1;
+    }
+    L.Y1 = Y1; L.Y2 = Y2;
     L.dur = L.tA + L.tB + L.tC;
     this.v.set(0, 0, 0); this.reelV = 0;
     // Hände greifen die Kante: Haken löst sich und wird eingezogen
@@ -616,28 +653,31 @@ export class Grappler {
     L.k = Math.min(1, L.t / (L.dur || GR.ledgeDur));
     if (this.hookMode === 'stuck') {                                    // Agent B: Seil straff bis die Hände an der Kante sind
       if (pl.pos.y + GR.gripH >= L.point.y - 0.1) { this.hookMode = 'none'; this.rope.init = false; }
-      else this.payout = this.gripPoint(pl, this._v2).distanceTo(this.hook);
+      else {
+        this.payout = this.gripPoint(pl, this._v2).distanceTo(this.hook);
+      }
     }
     const k = L.k, n = L.normal;
     const wallX = L.hang.x, wallZ = L.hang.z;
     const top = Math.max(L.roofY, L.standY, L.lip || -1e9) + 0.08;   // über die Attika hinweg
     const prev = this._v3.copy(pl.pos);
-    if (L.t < L.tA) {                       // A: Seilzug an der Wand hoch, bis die Hände an der Kante sind
-      pl.pos.lerpVectors(L.p0, L.hang, smooth(L.t / L.tA));
-    } else {                                // B (Agent B): Zip-up + Vault – Parabel von der Wand über Kante/Attika auf den Stehplatz
-      const s = Math.min(1, (L.t - L.tA) / L.tB), e = s * s * (3 - 2 * s);
-      const ix = L.point.x - n.x * 0.7, iz = L.point.z - n.z * 0.7, y0 = L.hang.y, y1 = L.standY;
-      // Kontrollhöhe so, dass die Füße über der Kante (e ~ 0,34) und über der Attika-Innenseite (e ~ 0,6) mind. 15 cm Luft haben
-      const q = (ss) => [(1 - ss) * (1 - ss), 2 * ss * (1 - ss), ss * ss];
-      let yc = y1 + 1;
-      for (const sx of [0.40, 0.55]) { const [a0, a1, a2] = q(sx); yc = Math.max(yc, (L.top + 0.15 - a0 * y0 - a2 * y1) / a1); }
-      const [b0, b1, b2] = q(s);
-      pl.pos.set(wallX + (ix - wallX) * e, b0 * y0 + b1 * yc + b2 * y1, wallZ + (iz - wallZ) * e);
+    if (L.t < L.tA) {                       // A: Seilzug an der Wand hoch (Hermite: Ankunftstempo -> Steigtempo), bis die Hände an der Kante sind
+      const s = L.t / L.tA, s2 = s * s, s3 = s2 * s, T = L.tA;
+      const h00 = 2 * s3 - 3 * s2 + 1, h10 = s3 - 2 * s2 + s, h01 = -2 * s3 + 3 * s2, h11 = s3 - s2;
+      pl.pos.set(0, 0, 0).addScaledVector(L.p0, h00).addScaledVector(L.v0, h10 * T).addScaledVector(L.hang, h01).addScaledVector(L.v1, h11 * T);
+    } else {                                // B: Zip-up + Vault – von der Wand über Kante/Attika auf den Stehplatz, Tempo stetig aus A
+      const s0 = Math.min(1, (L.t - L.tA) / L.tB), s = 0.5 * s0 + 0.5 * (1 - (1 - s0) * (1 - s0)), r = 1 - s;   // Anfang ×1,5, Ende ×0,5
+      const e = (0.36 + (-0.36 + 1.06 * smooth((s - 0.35) / 0.65))) / 1.06;      // waagrechter Anteil 0..1 (wie xf in startLedge)
+      const ix = L.point.x - n.x * 0.7, iz = L.point.z - n.z * 0.7;
+      const y = r * r * r * L.hang.y + 3 * r * r * s * L.Y1 + 3 * r * s * s * L.Y2 + s * s * s * L.standY;
+      pl.pos.set(wallX + (ix - wallX) * e, y, wallZ + (iz - wallZ) * e);
       L.k = Math.min(1, L.t / L.dur);
     }
     this.u.lerp(UP, 1 - Math.exp(-6 * dt)).normalize();
+    this.C.copy(pl.pos).addScaledVector(this.u, GR.comH);
+    if (this.hookMode === 'stuck') this.Lc = this.anchor.distanceTo(this.C);   // Seil zieht noch -> straff zeichnen
     pl.vel.subVectors(pl.pos, prev).divideScalar(Math.max(dt, 1e-4)); this.v.copy(pl.vel);
-    pl.yaw = Math.atan2(-n.x, -n.z); pl.visualY = pl.pos.y; pl.grounded = false; pl.mode = 'grapple'; pl.vy = pl.vel.y;
+    pl.yaw = wrap(pl.yaw + wrap(Math.atan2(-n.x, -n.z) - pl.yaw) * (1 - Math.exp(-10 * dt))); pl.visualY = pl.pos.y;   // weich zur Wand drehen (vorher Sprung) pl.grounded = false; pl.mode = 'grapple'; pl.vy = pl.vel.y;
     if (k >= 1) {
       pl.pos.y = L.standY; pl.grounded = true; pl.vy = 0; pl.speed = 0; pl.slide.set(0, 0, 0); pl.vel.set(0, 0, 0); pl.visualY = pl.pos.y;
       pl.landT = 0; pl.landAmt = 0.25; pl.mode = 'walk';
@@ -665,6 +705,24 @@ export class Grappler {
     g.taut = this.attached ? this.taut : 0; g.reel = this.attached ? clamp(this.reelV / GR.reelMax, 0, 1) : 0;
     g.wall = this.wall && this.owned;
     g.ropeLen = this.attached ? Math.max(0, this.Lc - (GR.gripH - GR.comH)) : this.payout;
+    // Wand vor den Füßen (für das Abstützen, carlos.wandStuetze): zwei Strahlen auf Hüftbreite, ~0,5 m unter der Hüfte, Richtung
+    // Fassade (Anker-Normale; bei Ankern an Decken/Dachflächen waagrecht zum Anker). Nur am Seil in der Luft.
+    g.wand = null;
+    if (this.attached && this.owned && this.state !== 'ledge') {
+      const d = this._v1.set(-this.anchorN.x, 0, -this.anchorN.z);
+      if (Math.abs(this.anchorN.y) > 0.55 || d.lengthSq() < 1e-4) d.set(this.anchor.x - this.C.x, 0, this.anchor.z - this.C.z);
+      if (d.lengthSq() > 1e-4) {
+        d.normalize();
+        const W = this._wand || (this._wand = { L: new THREE.Vector3(), R: new THREE.Vector3(), n: new THREE.Vector3(), dist: 0 });
+        let ok = 0, dist = 0;
+        for (const [k, sg] of [['L', 1], ['R', -1]]) {
+          const o = this._v2.copy(pl.pos).addScaledVector(this.u, 0.92); o.x += d.z * 0.15 * sg; o.z -= d.x * 0.15 * sg; o.y -= 0.5;
+          const h = rayHit(this.world, o, d, 1.3, this._h);
+          if (h && Math.abs(h.normal.y) < 0.5) { W[k].copy(h.point); if (ok) W.n.add(h.normal); else W.n.copy(h.normal); dist += h.dist; ok++; }
+        }
+        if (ok === 2) { W.n.normalize(); W.dist = dist / 2; g.wand = W; }
+      }
+    }
     // Pendelphase: Winkel des Seils zur Senkrechten, Vorzeichen: Körper vor (+) / hinter (−) dem Anker in Flugrichtung
     if (this.attached && this.owned) {
       const C = this.C, ox = C.x - this.anchor.x, oz = C.z - this.anchor.z, oy = this.anchor.y - C.y;

@@ -17,6 +17,7 @@ import { AtmoCloud, Atmosphere, WEATHER, fmtTime, ATMO, GRADE, hfOccluder } from
 import { Nahbereich } from './js/nahbereich.js';
 import { NahPunkte } from './js/nahpunkte.js';   // Modus „Cycles-Punkte“ (?atmo&bakepunkte)
 import { Karte } from './js/karte.js';
+import { Inventar } from './js/inventar.js';
 import { Gelaender } from './js/gelaender.js';
 import { Kiosk } from './js/kiosk.js';
 import { Grappler, GR } from './js/grappler.js';
@@ -103,6 +104,8 @@ if (!LOW_POWER) {
 const world = new World(scene, renderer, camera);
 const input = new Input(canvas);
 const hud = new Hud();
+const inventar = new Inventar(hud);              // Ausrüstung (Taste I): Brille, Grappler, Sprungdüsen
+inventar.onClose = () => { state.ui = false; input.edges.clear(); };
 const scan = new Scan();
 const pc = ATMO_MODE ? new AtmoCloud(scene, renderer, camera) : new PointCloud(scene, renderer, camera);
 const atmo = ATMO_MODE ? new Atmosphere(renderer, pc) : null;
@@ -157,6 +160,9 @@ async function boot() {
     if (atmo) { atmo.setFigure(carlos, world, sun); atmo.syncLights(scene); }
     window.__scans = await scansP;
     player = new Player(world);
+    player.vaultOk = !!carlos.vaultA;            // Übersteigen nur für Figuren mit Vault-Clip (z. B. Mech)
+    player.flipOk = !!carlos.backflipA;          // Rückwärtssalto nur für Figuren mit Backflip-Clip
+    if (!carlos.mechMats || !carlos.mechMats.Mech_Duesenglut) inventar.sperren('duesen');   // Sprungdüsen sind nur am Mech verbaut
     setStatus('Lade Karte …');
     try { karte = new Karte({ world, hud, base: params.get('city') || 'assets/city/' }); await karte.load(); setupKarte(); }
     catch (e) { console.warn('Karte fehlt', e); karte = null; }
@@ -219,7 +225,15 @@ addEventListener('keydown', (e) => {
   if (e.repeat || !state.ready) return;
   if (e.code === 'KeyP') toggleMeshView();
   if (e.code === 'KeyO' && POINTS) { OCCLUDE = !OCCLUDE; hud.toast(OCCLUDE ? 'VERDECKUNG AN' : 'VERDECKUNG AUS (DURCHSICHT)', 1.6); }
-  if (e.code === 'KeyN') { if (brille) brille.toggle(); else hud.toast('SCAN-BRILLE NUR IN ATMOSPHÄRE / CYCLES-PUNKTE', 1.6); }
+  if (e.code === 'KeyN') {
+    if (!inventar.hat('brille')) hud.toast('SCAN-BRILLE NICHT ANGELEGT · I = AUSRÜSTUNG', 1.6);
+    else if (brille) brille.toggle(); else hud.toast('SCAN-BRILLE NUR IN ATMOSPHÄRE / CYCLES-PUNKTE', 1.6);
+  }
+  if (e.code === 'KeyI' && state.playing) {
+    if (inventar.offen) inventar.schliessen();
+    else if (!state.ui) { state.ui = true; input.keys.clear(); if (document.pointerLockElement) document.exitPointerLock(); inventar.oeffnen(); }
+  }
+  if (e.code === 'Escape' && inventar.offen) inventar.schliessen();
   if (e.code === 'KeyB' && POINTS) { pc.u.uCull.value = 1 - pc.u.uCull.value; hud.toast(pc.u.uCull.value ? 'RÜCKSEITEN AUS' : 'RÜCKSEITEN AN', 1.6); }
 });
 
@@ -397,11 +411,16 @@ function initAdmin() {
 
 // ---------------- Simulation ----------------
 let T = 0;
-const NO_INPUT = Object.freeze({ forward: false, back: false, left: false, right: false, run: false, careful: false, balL: false, balR: false, jump: false, scan: false, swap: false, help: false, debug: false, crouchTap: false, cover: false });
+const NO_INPUT = Object.freeze({ forward: false, back: false, left: false, right: false, run: false, careful: false, balL: false, balR: false, jump: false, flip: false, scan: false, swap: false, help: false, debug: false, crouchTap: false, cover: false });
 function tick(dt) {
   T += dt;
   const active = state.playing && (input.active || state.test);
-  const inp = active ? input.state() : NO_INPUT;
+  let inp = active ? input.state() : NO_INPUT;
+  if ((inp.aim || inp.fire) && !inventar.hat('grappler')) {        // Grappler abgelegt -> Zielen/Schießen aus
+    inp = { ...inp, aim: false, fire: false };
+    if ((tick.grHinweis || 0) < T) { tick.grHinweis = T + 4; hud.toast('GRAPPLER NICHT ANGELEGT · I = AUSRÜSTUNG', 1.6); }
+  }
+  player.duesen = inventar.hat('duesen');
   if (!active) input.edges.clear();
   const look = input.consumeLook(dt, rig.sens);
   if (!active) { look.dx = look.dy = look.wheel = 0; }
@@ -431,6 +450,9 @@ function tick(dt) {
     if (e.type === 'land' && e.impact > 2.5) { rig.shake = Math.max(rig.shake, Math.min(1, e.impact / 8)); sfx.thud(e.impact / 8); }
     if (e.type === 'respawn') { respawn(); hud.toast('ZURÜCKGESETZT'); }
     if (e.type === 'slide') { sfx.thud(0.25); rig.shake = Math.max(rig.shake, 0.2); }
+    if (e.type === 'vault') { sfx.thud(0.2); rig.shake = Math.max(rig.shake, 0.12); }
+    if (e.type === 'flip') { sfx.thud(0.22); if (carlos.duese) carlos.duese(); rig.shake = Math.max(rig.shake, 0.1); }
+    if (e.type === 'duese') { sfx.thud(0.18); if (carlos.duese) carlos.duese(); rig.shake = Math.max(rig.shake, 0.1); }
     if (e.type === 'hop') sfx.thud(0.12);
     if (e.type === 'cover_an') { hud.toast(e.low ? 'DECKUNG (GEDUCKT)' : 'DECKUNG', 1.0); sfx.thud(0.2); }
     if (e.type === 'cover_nix') hud.toast('KEINE WAND IN DER NÄHE', 0.9);
@@ -439,8 +461,8 @@ function tick(dt) {
   if (!player.admin && inp.run && player.exhausted && !wasStumbling && T - (tick.lastExh || -9) > 4) { hud.toast('ERSCHÖPFT', 1.4); tick.lastExh = T; }
 
   if (inp.scan) {
-    if (POINTS && pc.ready) { if (!pc.scanning || pc.scanT > 1.5) { pc.scan(_v.set(player.pos.x, player.pos.y + 1.55, player.pos.z)); if (brille) brille.scan(_v); if (karte) karte.scan(_v); if (gel) gel.gescannt(_v.clone(), T); hud.scanFlash(); sfx.scan(); hud.toast('SCAN · ' + SCAN_HOLD + ' S IM GEDÄCHTNIS', 1.6); } }
-    else if (!scan.active) { scan.trigger(player.pos); hud.scanFlash(); sfx.scan(); }
+    if (POINTS && pc.ready) { if (!pc.scanning || pc.scanT > 1.5) { pc.scan(_v.set(player.pos.x, player.pos.y + 1.55, player.pos.z)); if (brille) brille.scan(_v); if (karte) karte.scan(_v); if (gel) gel.gescannt(_v.clone(), T); hud.scanFlash(); sfx.scan(); carlos.augeBlitz(); hud.toast('SCAN · ' + SCAN_HOLD + ' S IM GEDÄCHTNIS', 1.6); } }
+    else if (!scan.active) { scan.trigger(player.pos); hud.scanFlash(); sfx.scan(); carlos.augeBlitz(); }
   }
 
   if (karte && !state.ui) {
@@ -454,7 +476,7 @@ function tick(dt) {
     longAccel: player.longAccel, grade: player.grade, stabilize: player.stabilize,
     hocke: player.hocke, sliding: player.slideT >= 0, prep: player.jumpPrep >= 0 ? Math.min(1, player.jumpPrep / 0.09) : 0,
     vy: player.vy, landDip: player.landDip, landT: player.landT, peek: player.cover ? player.cover.peek : 0, peekSeite: player.cover ? player.cover.dir : 1,
-    grapple: player.grapple,
+    grapple: player.grapple, vault: player.vault ? player.vault.p : -1, flip: player.flip ? player.flip.p : -1, stamina: player.stamina,
   });
   if (kiosk) rig.firstPerson = kiosk.update(player);
   if (brille) brille.update(dt, player);
@@ -585,6 +607,7 @@ boot();
 // ---------------- Test-Schnittstelle ----------------
 window.__game = {
   get world() { return world; },
+  get inventar() { return inventar; },
   get ready() { return state.ready; },
   setAdmin(on) { setAdmin(on); return player && player.admin; },
   start: startTest,

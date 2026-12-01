@@ -10,7 +10,10 @@ import { SplatMesh, SplatSkinning } from '@sparkjsdev/spark';
 // mesh: texturiertes Mesh ohne Splats (nur <id>.glb)
 const FIGS = {   // ältere Testfiguren (person1, mohammad, daunenjacke, trainingsjacke, jackemesh) liegen in archiv/figuren_alt/
   bv9: { base: 'assets/bv9/', sh: 3 }, bv10: { base: 'assets/bv10/', sh: 3 }, bv11: { base: 'assets/bv11/', sh: 3 }, bv12: { base: 'assets/bv12/', sh: 3 },
-  andis: { base: 'assets/andis/', sh: 3, pushHead: 0.10 } };   // andis = SplatKing-LiDAR-Scan 23.11.2026, Spirula-Splat, figur_finger.py wie LUCA 1 (figuren/andis/BAU.md)   // bv12 = Carlos (Mantel + Schal mit Stoff-Knochen)   // Bothfeld-Vahrenheide 9-11: Skelett mit Fingern (figur_finger.py)
+  andis: { base: 'assets/andis/', sh: 3, pushHead: 0.10 },
+  // mech = Roboter aus festen Panzerteilen auf dem LUCA-1-Skelett (figuren/mech/bau_mech.py), eigene PBR-Materialien mit Szenenlicht
+  // rutschPhasen [Einstieg-Ende, Gleitschleifen-Ende, Clip-Ende] in s: Slide-Clip mit Einstieg -> Gleitschleife -> Aufstehen (figuren/mech/rutschen_mech.py)
+  mech: { base: 'assets/mech/', mesh: true, pbr: true, lockereArme: true, rutschPhasen: [0.25, 0.75, 1.25] } };   // andis = SplatKing-LiDAR-Scan 23.11.2026, Spirula-Splat, figur_finger.py wie LUCA 1 (figuren/andis/BAU.md)   // bv12 = Carlos (Mantel + Schal mit Stoff-Knochen)   // Bothfeld-Vahrenheide 9-11: Skelett mit Fingern (figur_finger.py)
 const wanted = new URLSearchParams(location.search).get('figur');
 const ID = FIGS[wanted] ? wanted : 'bv9', BASE = FIGS[ID].base;              // Standard: Luca 1
 export const FIGURE = { id: ID, ...FIGS[ID] };
@@ -75,9 +78,15 @@ class Character {
     this.tilt = new THREE.Group(); this.root.add(this.tilt);
     this.model = gltf.scene; this.tilt.add(this.model);
     let skinned = null;
+    this.mechMats = {};                          // PBR-Figur: Materialien nach Namen (Mech_Auge, Mech_Leuchten, Mech_Duesenglut …) für Mechaniken
     this.model.traverse((o) => {
       if (!o.isMesh) return;
       o.castShadow = true; o.receiveShadow = false; o.frustumCulled = false;
+      if (FIGURE.pbr) {                          // eigene Materialien aus der GLB behalten, Szenenlicht (Sonne + Himmel) wirkt
+        this.mechMats[o.material.name] = o.material;
+        if (o.isSkinnedMesh && (!skinned || o.material.name === 'Mech_Panzer')) skinned = o;   // Panzer-Teil enthält den Helm (Scan-Brille sucht Kopf-Vertices)
+        return;
+      }
       o.material = FIGURE.mesh ? new THREE.MeshBasicMaterial({ map: o.material.map, color: new THREE.Color(FIG_DARK, FIG_DARK, FIG_DARK), toneMapped: false }) : fillerMaterial();   // Mesh-Figur: Scan-Textur, Licht eingebacken
       if (o.isSkinnedMesh) skinned = o;
     });
@@ -124,6 +133,8 @@ class Character {
     this.railA = { 1: mk(clip('RailSit_R')), '-1': mk(clip('RailSit_L')) };
     this.hopA = { 1: mk(clip('RailHop_R')), '-1': mk(clip('RailHop_L')) };
     this.slideA = mk(clip('Slide'));
+    this.vaultA = mk(clip('Vault'));             // Übersteigen (nur Figuren mit diesem Clip, z. B. Mech); Zeit = Bahn-Fortschritt
+    this.backflipA = mk(clip('Backflip'));       // Rückwärtssalto (Mech); Zeit = Flug-Fortschritt
     this.sneakA = mk(clip('Sneak'));
     this.crouchA = mk(clip('Crouch'));          // geduckt stehen (Schleichen ohne Tempo, niedrige Deckung)
     // Grappler-Clips (grappler_posen.py, pipeline/grappler/BEWEGUNG.md). Aim/Fire nur Oberkörper-Spuren (überlagern Stehen/Gehen),
@@ -136,9 +147,13 @@ class Character {
     this.gr = { aim: mk(oben(clip('GrappleAim'))), fire: mk(oben(clip('GrappleFire'))), hang: mk(clip('GrappleHang')), reel: mk(clip('GrappleReel')),
       rel: mk(clip('GrappleRelease')), flip: mk(clip('GrappleFlip')), ledge: mk(clip('GrappleLedge')), land: mk(clip('GrappleLand')), roll: mk(clip('GrappleRoll')) };
     this.grActs = new Set(Object.values(this.gr).filter(Boolean));
+    // Hüft-Spur des Ledge-Clips: deren Wurzelbewegung wird in applyGrapple mit genau dem Clip-Gewicht abgezogen
+    const lTr = this.gr.ledge && this.gr.ledge.getClip().tracks.find((t) => t.name === this.bones?.spine?.name + '.position');
+    this._ledgePelv = lTr ? lTr.createInterpolant() : null;
     this.G = { w: { aim: 0, fire: 0, hang: 0, reel: 0, rel: 0, flip: 0, ledge: 0, land: 0, roll: 0 }, s: 0, relT: 0, flug: false, flip: false,
       landT: -1, landRoll: false, vyAir: 0, prevUp: new THREE.Vector3(0, 1, 0), om: 0, lag: 0, lagV: 0, last: null, tq: new THREE.Quaternion(), tp: new THREE.Vector3(), aktiv: 0 };
     this.model.updateMatrixWorld(true);
+    this._spineRestL = this.bones.spine.position.clone();                    // Hüftknochen lokal in Ruhe
     this._pelvRest = new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().copy(this.model.matrixWorld).invert().multiply(this.bones.spine.matrixWorld));   // Becken in Ruhe (Modellraum)
     this.gripWorld = null;                      // tatsächliche Position der Seilhand (Faust), solange der Grappler benutzt wird
     this.gripH = GRIP_H;                         // Faust über dem Fußpunkt in den Hänge-Clips (Mechanik: grip = pos + bodyUp * gripH)
@@ -196,7 +211,34 @@ class Character {
   }
 
   // st: { speed, mode, careful, running, stumbling, idleTime, grounded, bal:{x,y}, yawRate, longAccel, grade, stabilize }
+  // Sprungdüsen gezündet (Doppelsprung): Glut in Rücken-/Wadendüsen hell aufleuchten lassen, klingt in update ab
+  duese() { this.glut = 1; }
+  // Scan (F): Scanner-Auge blitzt hell auf
+  augeBlitz() { this.blitz = 1; }
+
+  // Mech-Leuchtteile an die Mechanik koppeln: Düsenglut (Doppelsprung), Auge (Scan-Blitz + Ruhe-Puls),
+  // Leuchtstreifen = Ausdauer-Anzeige (dunkler bei leerem Konto, Flackern kurz vor Erschöpfung)
+  mechLicht(dt, st) {
+    const MM = this.mechMats; if (!MM) return;
+    const t = (this._mlT = (this._mlT || 0) + dt);
+    const basis = (m) => { if (m.userData.basisEI === undefined) m.userData.basisEI = m.emissiveIntensity ?? 1; return m.userData.basisEI; };
+    const glut = MM.Mech_Duesenglut;
+    if (glut) { this.glut = Math.max(0, (this.glut || 0) - dt * 2.4); glut.emissiveIntensity = basis(glut) * (1 + this.glut * 5); }
+    const auge = MM.Mech_Auge;
+    if (auge) {
+      this.blitz = Math.max(0, (this.blitz || 0) - dt * 1.7);
+      const puls = st.speed < 0.3 ? 0.14 * Math.sin(t * 1.8) : 0;
+      auge.emissiveIntensity = basis(auge) * (1 + puls + this.blitz * 2.4);
+    }
+    const str = MM.Mech_Leuchten;
+    if (str && st.stamina !== undefined) {
+      const flacker = st.stamina < 0.25 ? 0.3 * (0.5 + 0.5 * Math.sin(t * 13)) : 0;   // fast leer: nervöses Flackern
+      str.emissiveIntensity = basis(str) * (0.25 + 0.75 * st.stamina + flacker);
+    }
+  }
+
   update(dt, st) {
+    this.mechLicht(dt, st);
     const v = st.speed;
     const W = this.loco.walk, R = this.loco.run;
     const walkRef = W ? W.speed : 1.4, runRef = R ? R.speed : 4.0;
@@ -278,13 +320,47 @@ class Character {
     // --- Boden-Rutschen (Slide-Clip, Schleife) ---
     const RU = this.rut;
     if (this.slideA) {
-      const an = st.sliding && st.grounded;
-      RU.w = damp(RU.w, an ? 1 : 0, an ? 16 : 8, dt);
-      const sd = this.slideA.getClip().duration; RU.t = (RU.t + dt) % sd; this.slideA.time = RU.t;
+      const an = st.sliding && st.grounded, ph = FIGURE.rutschPhasen;
+      if (ph) {
+        // Drei Phasen: Einstieg 0..a einmal, Gleiten a..b als Schleife, Aufstehen b..ende einmal (läuft nach dem Rutschen zu Ende)
+        const [a, b, ende] = ph;
+        if (an && !RU.an) RU.t = 0;
+        if (an) { RU.t += dt; if (RU.t >= b) RU.t = a + ((RU.t - a) % (b - a)); }
+        else if (RU.t > 0) { if (RU.t < b) RU.t = b; RU.t = Math.min(ende, RU.t + dt); }
+        RU.an = an;
+        const steht_auf = !an && RU.t > 0 && RU.t < ende - 1e-3;
+        RU.w = damp(RU.w, an || steht_auf ? 1 : 0, an || steht_auf ? 20 : 10, dt);
+        if (!an && !steht_auf && RU.w < 0.02) { RU.t = 0; RU.w = 0; }   // erst zurückspulen, wenn ausgeblendet (Endpose = Laufpose)
+        this.slideA.time = Math.min(RU.t, this.slideA.getClip().duration - 1e-3);
+      } else {
+        RU.w = damp(RU.w, an ? 1 : 0, an ? 16 : 8, dt);
+        const sd = this.slideA.getClip().duration; RU.t = (RU.t + dt) % sd; this.slideA.time = RU.t;
+      }
     }
-    // genau ein Bewegungs-Clip überlagert die Fortbewegung: der stärkste gewinnt
-    const ov = Math.min(1, Math.max(SP.w, GL.w, RU.w));
-    const wJ = SP.w >= GL.w && SP.w >= RU.w ? ov : 0, wG = !wJ && GL.w >= RU.w ? ov : 0, wSl = !wJ && !wG ? ov : 0;
+    // --- Übersteigen (Vault): Clip-Zeit folgt dem Bahn-Fortschritt aus player.updateVault ---
+    const VA = this.va || (this.va = { w: 0, p: 0 });
+    if (this.vaultA) {
+      const an = st.vault !== undefined && st.vault !== null && st.vault >= 0;
+      if (an) VA.p = st.vault;
+      VA.w = damp(VA.w, an ? 1 : 0, an ? 30 : 12, dt);
+      const vd = this.vaultA.getClip().duration;
+      this.vaultA.time = Math.min(vd - 1e-3, VA.p * vd);
+    }
+    // --- Rückwärtssalto: Clip-Zeit folgt dem Flug-Fortschritt aus player.update (S + Leertaste) ---
+    const BF = this.bf || (this.bf = { w: 0, p: 0 });
+    if (this.backflipA) {
+      const an = st.flip !== undefined && st.flip !== null && st.flip >= 0;
+      if (an) BF.p = st.flip;
+      BF.w = damp(BF.w, an ? 1 : 0, an ? 35 : 10, dt);
+      const bd = this.backflipA.getClip().duration;
+      this.backflipA.time = Math.min(bd - 1e-3, BF.p * bd);
+    }
+    // genau ein Bewegungs-Clip überlagert die Fortbewegung: der stärkste gewinnt (Salto schlägt den Sprung-Clip)
+    const ov = Math.min(1, Math.max(SP.w, GL.w, RU.w, VA.w, BF.w));
+    const wB = BF.w >= SP.w && BF.w >= GL.w && BF.w >= RU.w && BF.w >= VA.w ? ov : 0;
+    const wJ = !wB && SP.w >= GL.w && SP.w >= RU.w && SP.w >= VA.w ? ov : 0;
+    const wG = !wB && !wJ && GL.w >= RU.w && GL.w >= VA.w ? ov : 0;
+    const wSl = !wB && !wJ && !wG && RU.w >= VA.w ? ov : 0, wV = !wB && !wJ && !wG && !wSl ? ov : 0;
     this.clipOv = Math.max(ov, gOv);
 
     // --- Gewichte normiert setzen (Summe 1 -> keine Bindpose-Beimischung) ---
@@ -313,6 +389,8 @@ class Character {
     for (const f of this.fidgets) f.setEffectiveWeight(f === this.fidget ? w.fidget : 0);
     if (this.jumpA) this.jumpA.setEffectiveWeight(wJ);
     if (this.slideA) this.slideA.setEffectiveWeight(wSl);
+    if (this.vaultA) this.vaultA.setEffectiveWeight(wV);
+    if (this.backflipA) this.backflipA.setEffectiveWeight(wB);
     for (const sd of [1, -1]) {
       const an = sd === seite;
       if (this.railA[sd]) this.railA[sd].setEffectiveWeight(an ? wG * (1 - GL.hop) : 0);
@@ -320,6 +398,7 @@ class Character {
     }
     this.grappleGewichte(gOv);
     this.mixer.update(dt);                       // timeScale 0: wertet nur unsere gesetzten Zeiten aus
+    if (FIGURE.lockereArme) this.lockereArme(dt, st);
 
     // --- prozedurale Ebene: Gleichgewicht (Oberkörper kippt, Arme gehen raus), Kurvenlage ---
     const L = this.lean, k = (1 - wS) * (1 - (this.clipOv || 0));
@@ -354,7 +433,7 @@ class Character {
       G.flug = true;
     } else if (zs) G.flug = false;
     if (G.flug && (st.grounded || zs === 'land')) {                     // Aufsetzen nach dem Flug
-      G.flug = false; G.landT = 0;
+      G.flug = false; G.landT = 0; G.landK = 1;
       G.landRoll = !!A.roll && (G.vyAir < -11 || (G.vyAir < -8 && spd > 7));
       if (!G.landRoll && G.vyAir > -5.5) G.landT = -1;                    // weich: normale Fortbewegung fängt ab
     }
@@ -370,24 +449,29 @@ class Character {
       if (G.landT < dt * 1.5) G.federtAus = false;
       G.landT += zs === 'land' ? 0 : dt;
       const p = G.landT / d;
-      ziel[G.landRoll ? 'roll' : 'land'] = 1 - smooth(0.6, 1.0, p);      // Aufrichten weich in die Fortbewegung (vorher Ruck aus der Hocke)
+      ziel[G.landRoll ? 'roll' : 'land'] = (1 - smooth(0.6, 1.0, p)) * (G.landK ?? 1);   // Aufrichten weich in die Fortbewegung; landK: Tiefe der Hocke
       if (p >= 0.62 && !G.federtAus) { G.federtAus = true; G.bounceT = 0; }
       this.clipT(G.landRoll ? A.roll : A.land, p);
       if (p >= 1) G.landT = -1;
     }
     if (zs === 'aim') ziel.aim = 1;
     if (zs === 'fire') { ziel.fire = 1; ziel.aim = 1; this.clipT(A.fire, (g.t || 0) / 0.33); }
-    if (zs === 'swing') ziel.hang = 1;
+    // Haken sitzt, Füße noch am Boden: normal stehen/gehen, nur der Arm hält das Seil (Oberkörper-Clip + Arm zum Anker).
+    // Vorher lief hier schon die Hängepose -> Figur sackte ein und „ging“ mit angezogenen Knien.
+    G.amBoden = zs === 'swing' && !!st.grounded;
+    if (zs === 'swing') { if (G.amBoden) ziel.aim = 1; else ziel.hang = 1; }
     if (zs === 'reel') ziel.reel = 1;
     if (zs === 'ledge' && g.ledge) {
       // Mechanik (grappler.js stepLedge): A Seilzug die Wand hoch (Zugpose am Seil + Wand-Tritte, applyGrapple), B Vault-Bogen über
       // Kante/Attika (0,55 s) -> Ledge-Clip Stütz -> Knie/Hocke drüber (0,50..0,80), danach Landung (GrappleLand) auf dem Dach.
       const B_ = g.ledge.phase === 'B', sB = B_ ? g.ledge.s : 0;
-      ziel.ledge = B_ ? 1 : 0; ziel.reel = B_ ? 0 : 1; G.reelP = 1;
+      // Hände greifen schon gegen Ende des Seilzugs (Phase A) zur Kante -> kein Umspringen der Pose beim Start des Vaults
+      const vor = B_ ? 1 : smooth(0.55, 1.0, g.ledge.s);
+      ziel.ledge = vor; ziel.reel = 1 - vor; G.reelP = damp(G.reelP || 0, 1, 7, dt);   // Zugpose weich zu Ende führen (vorher Sprung auf 1)
       G.ledgeP = B_ ? 0.50 + 0.30 * sB : 0.50;
       G.ledgeVault = sB; G.ledgeAktiv = true;
     } else if (G.ledgeAktiv) {                                            // Ende des Vaults: Landung in die Hocke mit Gewicht
-      G.ledgeAktiv = false; G.ledgeP = 0; G.landT = 0.12 * A.land.getClip().duration; G.landRoll = false; G.vyAir = -6;
+      G.ledgeAktiv = false; G.ledgeP = 0; G.landT = 0.12 * A.land.getClip().duration; G.landRoll = false; G.vyAir = -6; G.landK = 0.55;   // nach dem Vault nur halbe Hocke (Füße setzen langsam auf)
     }
     // Pendelphase gedämpft (kein Springen der Pose), Einholen: Zugpose, nahe am Anker Beine voraus
     if (g && (zs === 'swing' || zs === 'reel')) {
@@ -398,7 +482,7 @@ class Character {
       G.reelP = damp(G.reelP || 0, zs === 'reel' ? 0.55 * smooth(0, 0.35, g.t || 0) + 0.45 * nah : 0, 6, dt);
       this.clipT(A.reel, G.reelP);
     }
-    if (zs === 'ledge' && g.ledge) { this.clipT(A.ledge, G.ledgeP); this.clipT(A.reel, 1); this.clipT(A.hang, 0.5); }
+    if (zs === 'ledge' && g.ledge) { this.clipT(A.ledge, G.ledgeP); this.clipT(A.reel, G.reelP); this.clipT(A.hang, 0.5); }
     if (A.aim) { G.aimT = ((G.aimT || 0) + dt) % A.aim.getClip().duration; A.aim.time = G.aimT; }
     if (G.flug) {
       if (G.flip) this.clipT(A.flip, G.relT / A.flip.getClip().duration);
@@ -619,18 +703,63 @@ class Character {
     }
   }
 
+  // Am Seil vor einer Wand (ohne Dachkante): Füße stützen sich an der Fassade ab. Mechanik liefert g.wand (Trefferpunkte je Bein,
+  // Normale, Abstand). Füße stehen fest auf der Wand und setzen erst um, wenn der Körper zu weit gewandert ist (links früher als
+  // rechts -> Schritte statt Hüpfer, z. B. beim Einholen die Wand hoch). Zehen zeigen zur Wand, Fersen nach außen.
+  wandStuetze(dt, g, amSeil) {
+    const G = this.G, b = this.bones, W = g && g.wand;
+    const S = G.stz || (G.stz = { w: 0, L: new THREE.Vector3(), R: new THREE.Vector3(), zL: new THREE.Vector3(), zR: new THREE.Vector3(),
+      gehtL: false, gehtR: false, hat: false, n: new THREE.Vector3(1, 0, 0), P: new THREE.Vector3() });
+    let ziel = 0;
+    if (amSeil && W && g.state !== 'ledge' && b.thighL && b.shinL && b.footL) {
+      S.n.copy(W.n).setY(0).normalize(); S.P.copy(W.L).add(W.R).multiplyScalar(0.5);
+      ziel = (1 - smooth(0.6, 0.95, W.dist)) * (1 - smooth(3.5, 6.5, g.speed || 0));
+    }
+    S.w = damp(S.w, ziel, ziel > S.w ? 9 : 7, dt);
+    if (S.w < 1e-3) { S.hat = false; S.w = 0; return; }
+    const n = S.n, [, left] = this.achsen();
+    const lat = _gv[8].copy(left).addScaledVector(n, -left.dot(n)); lat.y = 0;
+    if (lat.lengthSq() < 0.04) lat.set(-n.z, 0, n.x); lat.normalize();
+    this.root.updateMatrixWorld(true);
+    const hip = b.spine.getWorldPosition(_gv[9]).clone();
+    for (const [s, sg, tief, weit] of [['L', 1, 0.34, 0.22], ['R', -1, 0.48, 0.34]]) {
+      const Z = S['z' + s].copy(hip).addScaledVector(lat, sg * 0.16); Z.y = hip.y - tief;
+      Z.addScaledVector(n, -((Z.x - S.P.x) * n.x + (Z.z - S.P.z) * n.z) + 0.15);          // Knöchel 15 cm vor der Wand (Zehen berühren)
+      const F = S[s];
+      if (!S.hat) F.copy(Z);
+      else {
+        if (F.distanceTo(Z) > weit) S['geht' + s] = true;
+        if (S['geht' + s]) { F.lerp(Z, 1 - Math.exp(-15 * dt)); if (F.distanceTo(Z) < 0.04) S['geht' + s] = false; }
+        F.addScaledVector(n, -((F.x - S.P.x) * n.x + (F.z - S.P.z) * n.z) + 0.15);          // auf der Wand halten
+      }
+      const foot = b['foot' + s], C = foot.getWorldPosition(_gv[3]).clone();
+      const T = _gv[4].copy(F); if (S['geht' + s]) T.addScaledVector(n, 0.05);            // im Schritt leicht von der Wand abheben
+      this.ik2(b['thigh' + s], b['shin' + s], foot, C.lerp(T, S.w));
+      const toe = b['toe' + s];
+      if (toe) {                                                                           // Zehen zur Wand, Ferse außen
+        const cur = toe.getWorldPosition(_gv[4]).sub(foot.getWorldPosition(_gv[3]));
+        if (cur.lengthSq() > 1e-6) this.dreheZu(foot, cur.normalize(), _gv[5].copy(n).multiplyScalar(-0.8).setY(-0.6).normalize(), S.w);
+      }
+      this.root.updateMatrixWorld(true);
+    }
+    S.hat = true;
+  }
+
   // Wurzel kippen (Hochachse = bodyUp, Faust auf grip), Pendel-Trägheit der Beine, Seilhand-IK, Zielen, gripWorld
   applyGrapple(dt, st) {
     const G = this.G, g = this._g, b = this.bones, w = G.w;
     const wSeil = (w.hang || 0) + (w.reel || 0), wK = w.ledge || 0;
-    if (!g && G.aktiv < 0.005) { this.gripWorld = null; G.tq.identity(); G.tp.set(0, 0, 0); return; }
+    if (!g && G.aktiv < 0.005) { this.gripWorld = null; G.tq.identity(); G.tp.set(0, 0, 0); if (G.stz) { G.stz.w = 0; G.stz.hat = false; } return; }
     this.root.updateMatrixWorld(true);
     const rootQ = this.root.getWorldQuaternion(_gq[2]);
     // --- Ziel-Lage des Kipp-Knotens (lokal zur Wurzel) ---
     const zq = _gq[0].identity(), zp = _gv[0].set(0, this.tilt.position.y, 0);
+    const amSeil = !!g && (g.state === 'swing' || g.state === 'reel' || g.state === 'ledge') && !G.amBoden;
     if (g && g.grip && g.bodyUp && wSeil > 1e-3) {
       const rootInv = _gq[1].copy(rootQ).invert();
-      const upL = _gv[1].copy(g.bodyUp).normalize().applyQuaternion(rootInv);
+      const upW = _gv[1].copy(g.bodyUp);
+      if (G.stz && G.stz.w > 1e-3) upW.addScaledVector(G.stz.n, -0.13 * G.stz.w);   // an der Wand abgestützt: Hüfte drückt von der Wand weg, Schulter bleibt am Seil
+      const upL = upW.normalize().applyQuaternion(rootInv);
       // Blickrichtung am Seil: beim Einholen zum Anker, beim Pendeln entlang der Schwungebene (ohne Umdrehen beim Rückschwung).
       // Vorher blieb der Blick auf player.yaw -> Figur hing seitlich/verdreht am Seil, wenn der Anker nicht vorn lag.
       const anc = g.anchor || g.hook, F = G.face || (G.face = new THREE.Vector3()), hv = G.hv || (G.hv = new THREE.Vector3());
@@ -643,9 +772,14 @@ class Character {
       const qs = _gq[1];
       if (fL.lengthSq() > 1e-4) { fL.normalize(); const lf = (G.lf || (G.lf = new THREE.Vector3())).crossVectors(upL, fL); qs.setFromRotationMatrix(this._m.makeBasis(lf, upL, fL)); }
       else qs.setFromUnitVectors(UP, upL);
-      const gl = this.root.worldToLocal(_gv[2].copy(g.grip));
-      const pS = _gv[3].set(0, GRIP_H, 0).applyQuaternion(qs); pS.subVectors(gl, pS);
-      zq.slerp(qs, Math.min(1, wSeil)); zp.lerp(pS, Math.min(1, wSeil));
+      zq.slerp(qs, Math.min(1, wSeil));
+      // Lage am Griffpunkt ausrichten nur, solange die Hand wirklich am Seil ist. Nach dem Lösen liegt grip an der Schulter:
+      // die noch ausblendende Hängepose daran auszurichten ließ den Körper im Löse-Bild ~40 cm absacken.
+      if (amSeil) {
+        const gl = this.root.worldToLocal(_gv[2].copy(g.grip));
+        const pS = _gv[3].set(0, GRIP_H, 0).applyQuaternion(qs); pS.subVectors(gl, pS);
+        zp.lerp(pS, Math.min(1, wSeil));
+      }
       // Trägheit: Winkelbeschleunigung der Körperachse um die Querachse -> Beine schleppen nach / schwingen nach (Feder)
       const om0 = Math.atan2(_gv[5].crossVectors(G.prevUp, g.bodyUp).dot(_gv[6].set(1, 0, 0).applyQuaternion(rootQ)), G.prevUp.dot(g.bodyUp)) / Math.max(dt, 1e-3);
       const om = damp(G.om, om0, 10, dt), al = clamp((om - G.om) / Math.max(dt, 1e-3), -12, 12); G.om = om; G.prevUp.copy(g.bodyUp);
@@ -657,21 +791,35 @@ class Character {
         if (fL.lengthSq() > 1e-4) zq.setFromUnitVectors(ZF, fL.normalize());
       }
     }
-    if (g && g.ledge && wK > 1e-3) {
+    // Kanten-Normale merken: der Ledge-Clip blendet nach dem Vault noch aus, wenn die Mechanik schon null liefert -> Ausgleich
+    // (Blick + abgezogene Wurzelbewegung) bis zum Schluss weiterführen, sonst springt die Hüfte im Übergabebild ~35 cm hoch
+    if (g && g.ledge) (G.ledgeN || (G.ledgeN = new THREE.Vector3())).copy(g.ledge.normal);
+    if (G.ledgeN && wK > 1e-3) {
       // Kante (Vault): Blick in die Wand (−normal), Figur folgt dem Fußpunkt der Mechanik (Parabel), Wurzelbewegung des Clips abgezogen
-      const n = _gv[1].copy(g.ledge.normal); n.y = 0;
+      const n = _gv[1].copy(G.ledgeN); n.y = 0;
       if (n.lengthSq() > 1e-6) {
         n.normalize().negate();
         const qL = _gq[1].setFromUnitVectors(ZF, n).premultiply(_gq[2].copy(rootQ).invert());
-        this._m.copy(this.model.matrixWorld).invert().multiply(b.spine.matrixWorld);
-        const d = _gv[4].setFromMatrixPosition(this._m).sub(this._pelvRest); d.x = 0;
+        // Wurzelbewegung NUR des Ledge-Clips (aus seiner Spur), nicht der gemischten Pose: die Mischung enthält sie mit Gewicht wK,
+        // der Ausgleich unten auch -> exakt aufgehoben. Vorher (gemischte Pose × wK) blieb wK·(1−wK)·Hub übrig -> Hüfte zuckte beim Ein-/Ausblenden.
+        let d;
+        if (this._ledgePelv) {
+          const pv = this._ledgePelv.evaluate(this.gr.ledge.time);
+          d = _gv[4].set(pv[0], pv[1], pv[2]).sub(this._spineRestL);
+          this._m.copy(this.model.matrixWorld).invert().multiply(b.spine.parent.matrixWorld);
+          d.applyMatrix3((this._m3 || (this._m3 = new THREE.Matrix3())).setFromMatrix4(this._m));
+        } else {
+          this._m.copy(this.model.matrixWorld).invert().multiply(b.spine.matrixWorld);
+          d = _gv[4].setFromMatrixPosition(this._m).sub(this._pelvRest);
+        }
+        d.x = 0;
         const pPos = d.applyQuaternion(qL).negate().add(_gv[5].set(0, zp.y, 0));
         zq.slerp(qL, wK); zp.lerp(pPos, wK);
         this.root.getWorldQuaternion(rootQ);
       }
     }
     // weich nachführen (Übergänge Stand <-> Seil, Lösen), am Seil fast direkt (Physik ist schon glatt)
-    const kq = wSeil > 0.5 || wK > 0.5 ? 40 : 8;
+    const kq = (amSeil && wSeil > 0.5) || wK > 0.5 ? 40 : 8;
     G.tq.slerp(zq, 1 - Math.exp(-kq * dt)); G.tp.lerp(zp, 1 - Math.exp(-kq * dt));
     this.tilt.quaternion.copy(G.tq); this.tilt.position.copy(G.tp);
     this.root.updateMatrixWorld(true);
@@ -683,6 +831,7 @@ class Character {
       for (const [s, f] of [['L', 0.6], ['R', 0.7]]) this.rotWorld(b['shin' + s], left, Math.max(0, G.lag) * f * wSeil);
       this.root.updateMatrixWorld(true);
     }
+    this.flugPose(dt, g);
     // --- Sekundärbewegung (Feder-Dämpfer aus der echten Beschleunigung), Blick, Nachfedern; Kontakte (IK) kommen danach hart darüber ---
     if (this.locker !== false) { this.federn(dt); this.blick(dt, g); this.nachfedern(dt, st); }
     // --- Zielen: Schulter->Faust auf aimDir, Rumpf dreht anteilig mit ---
@@ -690,16 +839,18 @@ class Character {
     if (g && g.aimDir && wA > 1e-3 && b.upper_armR) {
       const [fwd, , up] = this.achsen();
       const dir = _gv[1].copy(g.aimDir).normalize();
+      if (G.amBoden && g.anchor) dir.subVectors(g.anchor, b.upper_armR.getWorldPosition(_gv[3])).normalize();   // Arm entlang des Seils zum Anker
       const yaw = clamp(Math.atan2(_gv[2].crossVectors(fwd, dir).dot(up), fwd.dot(dir)), -0.7, 0.7);
       for (const n of ['spine002', 'spine003']) this.rotWorld(b[n], up, yaw * 0.22 * wA);
       this.root.updateMatrixWorld(true);
       const S = b.upper_armR.getWorldPosition(_gv[3]), F = this.faustWelt(_gv[4]);
-      this.dreheZu(b.upper_armR, F.sub(S).normalize(), dir, wA);
+      // Anker hinter dem Rücken (weggehen am Seil): Arm nicht nach hinten verdrehen, sondern locker lassen
+      this.dreheZu(b.upper_armR, F.sub(S).normalize(), dir, wA * (G.amBoden ? smooth(-0.7, 0.1, fwd.dot(dir)) : 1));
       this.root.updateMatrixWorld(true);
     }
     // --- Seilhand-IK: Faust genau auf grip (Clip setzt sie schon fast dorthin; Rest + Übergänge per IK) ---
     if (g && g.grip && (wSeil > 1e-3 || wK > 1e-3) && b.upper_armR && b.forearmR && b.handR) {
-      const wIK = Math.min(1, wSeil + (g.state === 'ledge' ? 0 : wK));
+      const wIK = amSeil ? Math.min(1, wSeil + (g.state === 'ledge' ? 0 : wK)) : 0;   // nur am Seil (sonst zöge die IK die Hand zur Schulter)
       for (let it = 0; it < 3 && wIK > 1e-3; it++) {
         const C = b.handR.getWorldPosition(_gv[7]).clone(), F = this.faustWelt(_gv[8]).clone();
         const T = C.clone().add(_gv[9].subVectors(g.grip, F)).lerp(C, 1 - wIK);
@@ -707,8 +858,40 @@ class Character {
       }
     }
     this.root.updateMatrixWorld(true);
+    this.wandStuetze(dt, g, amSeil);
     if (g && g.state === 'ledge' && g.ledge) this.wandKontakt(dt, g);
     this.gripWorld = this.faustWelt(this.gripWorld || new THREE.Vector3());
+  }
+
+  // Flug nach dem Lösen: der Release-Clip ist fast eine Standpose (beide Hände oben) und wirkte in der Luft starr. Darüber eine
+  // Schicht aus der echten Bewegung: steigend -> Körper legt sich in den Flug, Beine im Laufschritt; fallend -> Arme breit zur
+  // Balance, Füße kommen nach vorn (Landung vorbereiten). Vorzeichen: +Winkel um "left" kippt oben nach vorn / Bein nach hinten.
+  flugPose(dt, g) {
+    const G = this.G, b = this.bones, wF = G.w.rel || 0;
+    if (wF < 1e-3) { G.fk = 0; G.fh = 0; return; }
+    const hs = g && g.vel ? Math.hypot(g.vel.x, g.vel.z) : (G.fhs || 0); G.fhs = hs;
+    const k = G.fk = damp(G.fk || 0, clamp(G.vyAir / 7, -1, 1), 5, dt);          // +1 steigt, −1 fällt
+    const hN = G.fh = damp(G.fh || 0, clamp(hs / 11, 0, 1), 5, dt);
+    const dn = smooth(0.05, 0.9, -k), t = G.relT || 0, wob = Math.sin(t * 5.2), wob2 = Math.sin(t * 5.2 + 1.9);
+    const [fwd, left] = this.achsen();
+    // Rumpf: in Flugrichtung gelegt, vor der Landung leicht zurück (Füße voraus)
+    this.rotWorld(b.spine, left, (0.20 * hN * (1 - dn) - 0.13 * dn) * wF);
+    this.root.updateMatrixWorld(true);
+    // Arme: aus "oben" nach außen (Balance), im Fallen weiter runter und etwas nach vorn, leichtes gegenläufiges Rudern
+    const aus = 0.55 + 0.50 * dn;
+    for (const [sd, sg, wb] of [['R', 1, wob], ['L', -1, wob2]]) {
+      const ua = b['upper_arm' + sd]; if (!ua) continue;
+      this.rotWorld(ua, fwd, sg * (aus + 0.13 * wb) * wF);
+      this.rotWorld(ua, left, (0.10 + 0.25 * dn + 0.10 * wb) * wF);
+      if (b['forearm' + sd]) this.rotWorld(b['forearm' + sd], left, -0.25 * (1 - dn) * wF);
+    }
+    // Beine: Laufschritt in der Luft (ein Knie vor, ein Bein nach hinten), im Fallen beide Füße nach vorn-unten, Knie weich
+    const schritt = 0.42 * (1 - dn) * (0.6 + 0.4 * hN);
+    for (const [sd, sg] of [['L', 1], ['R', -1]]) {
+      this.rotWorld(b['thigh' + sd], left, (-sg * schritt - 0.42 * dn + 0.06 * wob * sg) * wF);
+      this.rotWorld(b['shin' + sd], left, ((sg > 0 ? 0.55 : 0.25) * (1 - dn) + 0.38 * dn) * wF);
+    }
+    this.root.updateMatrixWorld(true);
   }
 
   // Drehung um eine Welt-Achse auf einen Knochen anwenden: q_local' = P^-1 · R · P · q_local
@@ -820,6 +1003,61 @@ class Character {
     this.rotWorld(b['upper_arm' + hinten], left, -0.55 * s); this.rotWorld(b['upper_arm' + hinten], fwd, sg * 0.35 * s);   // stützt hinten am Rohr
     this.rotWorld(b['upper_arm' + vorn], left, 0.45 * s); this.rotWorld(b['upper_arm' + vorn], fwd, -sg * 0.6 * s);        // Balance vorn/außen
     this.root.updateMatrixWorld(true);
+  }
+
+  // ---------- Lockere Arme beim Gehen/Rennen (FIGURE.lockereArme, z. B. Mech) ----------
+  // Ersetzt die Arm-Spuren der Geh-/Lauf-Clips: Armschwung folgt gegengleich den echten Beinen (Oberschenkelwinkel), läuft aber
+  // über gedämpfte Federn -> Arme hängen locker, schwingen leicht nach (Phasenverzug), Unterarm und Hand pendeln noch etwas später.
+  // Gehen: fast gestreckt, kleiner Schwung. Rennen/Sprinten: Ellbogen ~85° gebeugt, großer Schwung, Unterarme leicht nach innen.
+  lockereArme(dt, st) {
+    const b = this.bones, w = this.w;
+    const wA = clamp((w.walk + w.run) * (1 - (this.clipOv || 0)), 0, 1);
+    const A = this.arme || (this.arme = { L: { s: 0, sv: 0, e: 0.2, ev: 0, h: 0, hv: 0 }, R: { s: 0, sv: 0, e: 0.2, ev: 0, h: 0, hv: 0 } });
+    if (!b.upper_armL || !b.thighL) return;
+    const [fwd, left, up] = this.achsen();
+    // Gangsignal aus den Beinen: + = linkes Bein vorn
+    const winkel = (th, sh) => { const d = _gv[0].subVectors(sh.getWorldPosition(_gv[1]), th.getWorldPosition(_gv[2])).normalize(); return Math.atan2(d.dot(fwd), -d.dot(up)); };
+    const g = (winkel(b.thighL, b.shinL) - winkel(b.thighR, b.shinR)) / 2;
+    const u = w.walk + w.run > 1e-3 ? w.run / (w.walk + w.run) : 0;                // 0 = Gehen, 1 = Rennen
+    const tempo = clamp(st.speed / 1.4, 0, 1);
+    const gain = lerp(0.8, 1.05, u), bias = lerp(0.04, 0.16, u) * tempo;          // Rennen: Arme insgesamt etwas vor dem Körper
+    const ellbogen = lerp(0.2, 1.45, u), ellbogenVor = lerp(0.45, 0.25, u);        // Grundbeugung + Zusatzbeugung im Vorschwung
+    const abd = lerp(0.2, 0.24, u);                                                // Abstand vom Körper (Hüftpanzer!)
+    // Federn an die Schrittfrequenz koppeln (Eigenfrequenz ~1,8x Schrittfrequenz): gleicher lockerer Nachschwung bei Gehen und Sprint,
+    // sonst kommen die Arme bei hoher Kadenz nicht mehr mit und der Schwung bricht ein
+    const dp = dt > 0 ? ((this.phase - (A.phase ?? this.phase) + 1) % 1) / dt : 0; A.phase = this.phase;
+    A.f = damp(A.f ?? 0.9, clamp(dp, 0.6, 3.5), 3, dt);
+    const kA = Math.pow(6.2832 * A.f / 0.55, 2);
+    const n = Math.max(1, Math.ceil(dt / 0.008)), hh = dt / n;
+    const feder = (o, x, v, ziel, k, z) => { const c = 2 * z * Math.sqrt(k); for (let i = 0; i < n; i++) { o[v] += (k * (ziel - o[x]) - c * o[v]) * hh; o[x] += o[v] * hh; } };
+    for (const [S, sg] of [['L', 1], ['R', -1]]) {
+      const a = A[S], ua = b['upper_arm' + S], fa = b['forearm' + S], ha = b['hand' + S], fi = b['f_middle01' + S];
+      // Arm gegengleich zum Bein derselben Seite: linker Arm vor, wenn das rechte Bein vorn ist
+      const sZiel = clamp(-sg * gain * g + bias, -0.8, 1.0);
+      feder(a, 's', 'sv', sZiel, kA, 0.4);                                          // Oberarm: weich, schwingt nach
+      feder(a, 'e', 'ev', ellbogen + ellbogenVor * Math.max(0, a.s), kA * 0.75, 0.38);   // Ellbogen: noch etwas später
+      feder(a, 'h', 'hv', -0.05 * a.sv * 0.9 / A.f, kA * 0.6, 0.35);                // Handgelenk: pendelt gegen die Schwungrichtung
+      if (wA < 1e-3) continue;
+      const out = _gv[3].copy(left).multiplyScalar(sg);                            // nach außen
+      // Oberarm: hängt leicht abgespreizt, Schwung um die Seitenachse
+      const d1 = _gv[4].copy(up).multiplyScalar(-Math.cos(abd)).addScaledVector(out, Math.sin(abd));
+      const dU = _gv[5].copy(d1).multiplyScalar(Math.cos(a.s)).addScaledVector(fwd, Math.sin(a.s)).normalize();
+      this.dreheZu(ua, _gv[6].subVectors(fa.getWorldPosition(_gv[7]), ua.getWorldPosition(_gv[8])).normalize(), dU, wA);
+      this.root.updateMatrixWorld(true);
+      // Unterarm: Ellbogen beugt nach vorn, beim Rennen leicht zur Körpermitte
+      const nV = _gv[4].copy(fwd).addScaledVector(dU, -fwd.dot(dU)).addScaledVector(out, -0.25 * u).normalize();
+      const dF = _gv[5].copy(dU).multiplyScalar(Math.cos(a.e)).addScaledVector(nV, Math.sin(a.e)).normalize();
+      this.dreheZu(fa, _gv[6].subVectors(ha.getWorldPosition(_gv[7]), fa.getWorldPosition(_gv[8])).normalize(), dF, wA);
+      this.root.updateMatrixWorld(true);
+      // Hand: locker, leicht nach innen geknickt + Nachpendeln
+      if (fi) {
+        const nH = _gv[4].copy(out).multiplyScalar(-1).addScaledVector(dF, out.dot(dF)).normalize();
+        const kn = 0.18 + a.h;
+        const dH = _gv[5].copy(dF).multiplyScalar(Math.cos(kn)).addScaledVector(nH, Math.sin(kn)).normalize();
+        this.dreheZu(ha, _gv[6].subVectors(fi.getWorldPosition(_gv[7]), ha.getWorldPosition(_gv[8])).normalize(), dH, wA);
+        this.root.updateMatrixWorld(true);
+      }
+    }
   }
 
   applyLean() {

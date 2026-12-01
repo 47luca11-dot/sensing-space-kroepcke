@@ -118,3 +118,21 @@ neu exportierte Figuren-GLBs in `web/assets/{bv9,bv10,bv11,bv12,andis}/`, und `w
 - Aufruf wie bisher (`--nur_grappler --grappler_nur g_hang,g_land,g_roll`), Clips mit glb_clips_einsetzen.mjs je Clip eingesetzt;
   bv9-GLB vorher: `archiv/grappler_vor_mocap/bv9.glb`. bv12/andis noch mit den alten Clips (startbildschirm/assets/bv9.glb unverändert).
 - Prüfbilder: `screenshots_2026-11-23/mocap_hang_*.jpg`, `mocap_roll_blatt.jpg`.
+
+## Glättung 2026-12-01 (Mech-Branch)
+Gemessen mit `__game.step` (60 Hz): Hüft-Beschleunigung je Bild; Spitzen vorher -> nachher in m/s².
+- Abheben beim Einholen (1300 -> 290): Körperachse dreht beim Einholen mit Rate 9 statt 30 ein, Neigung auf 55° begrenzt
+  (schräg-aufrecht statt waagrecht „Superman“ knapp über dem Boden).
+- Ankunft an der Wand (560, harter Stopp 10 -> 1 m/s -> weg): `startLedge` übernimmt schon 2,4 m vor dem Anker; Phase A ist eine
+  Hermite-Kurve mit dem Ankunftstempo als Start und Steigtempo 3,2 m/s als Ende, Phase B (Vault) setzt dort stetig an.
+- Vault: Dauer nach Steighöhe (0,55–0,85 s), Füße erst über die Kante, wenn sie hoch genug sind; Aufsetzen mit halbem Tempo.
+- Seil bleibt in Phase A straff (`Lc` wird nachgeführt), Blick dreht weich zur Wand.
+- Figur (`carlos.js`): Wurzelbewegung des Ledge-Clips wird aus seiner Hüft-Spur mit genau dem Clip-Gewicht abgezogen (vorher
+  gemischte Pose × Gewicht -> Hüfte zuckte bis 35 cm); Hände greifen schon am Ende von Phase A zur Kante; halbe Landehocke.
+- Lösen (1750 -> weg): Körper wird nur am Griffpunkt ausgerichtet, solange die Hand am Seil ist (`amSeil`).
+- Haken sitzt, Füße am Boden (`G.amBoden`): normal stehen/gehen, nur der Arm zeigt zum Anker (vorher Hängepose am Boden).
+- Flug nach dem Lösen (`flugPose`): Schicht aus Steig-/Falltempo über dem fast statischen Release-Clip.
+- Schnelle Landung (> 6,5 m/s waagrecht, `player.js`): die Hälfte des Schwungs läuft über `slide` aus (`carryT`, zählt nicht als Rutschen).
+- Abstützen an der Wand (`grappler.publish` -> `g.wand`, `carlos.wandStuetze`): am Seil vor einer Fassade ohne Kante zwei Strahlen
+  auf Hüftbreite; näher als ~0,6 m und langsamer als ~3,5 m/s -> Füße per IK auf die Wand (Knöchel 15 cm davor, Zehen berühren),
+  Hüfte drückt weg (Körperachse 0,13 zur Wand geneigt). Füße stehen fest und setzen ab 22/34 cm Abweichung um (Schritte).
