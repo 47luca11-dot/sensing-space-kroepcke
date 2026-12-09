@@ -43,5 +43,23 @@ export class Sfx {
       o.connect(g).connect(this.out); o.start(t); o.stop(t + d + 0.05);
     }
   }
+  // Erfolg: kurzer Ton beim Ablegen (hoch = 0..n steigt mit jedem Teil), Dreiklang aufwärts beim erfüllten Auftrag
+  ping(stufe = 0) {
+    if (!this.ctx || this.ctx.state !== 'running') return;
+    const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = 'triangle'; o.frequency.value = 660 * Math.pow(2, Math.min(stufe, 7) / 12);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.16 * this.vol * 2, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+    o.connect(g).connect(this.out); o.start(t); o.stop(t + 0.4);
+  }
+  erfolg() {
+    if (!this.ctx || this.ctx.state !== 'running') return;
+    const t0 = this.ctx.currentTime;
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      const t = t0 + i * 0.13, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.2 * this.vol * 2, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + (i === 3 ? 1.6 : 0.5));
+      o.connect(g).connect(this.out); o.start(t); o.stop(t + 1.8);
+    });
+  }
   setWind(speed) { if (this.windGain) this.windGain.gain.value = 0.04 + Math.min(0.05, speed * 0.008); }
 }

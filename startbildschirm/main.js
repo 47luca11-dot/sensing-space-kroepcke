@@ -38,6 +38,9 @@ const CHARACTERS = [
   { id: 'andis', sh: 3, name: 'ANDIS', role: 'ÜBERLEBENDER', x: 3.30, timeOffset: 1.7,     // neuer Scan 23.11.2026 (SplatKing + Spirula), figuren/andis/BAU.md
     stats: { AUSDAUER: 8, GESUNDHEIT: 5, GESCHWINDIGKEIT: 7, WILLE: 6 },
     bio: 'Schreckhaft, aber zäh. Dreht sich bei jedem Knall um – und läuft trotzdem als Erster los.' },
+  { id: 'mech', name: 'MECH', role: 'MASCHINE', x: 4.10, timeOffset: 0.5, mesh: true, pbr: true,     // Blender-Figur (figuren/mech/), eigene PBR-Materialien mit Leuchtteilen
+    stats: { AUSDAUER: 10, GESUNDHEIT: 9, GESCHWINDIGKEIT: 8, WILLE: 5 },
+    bio: 'Weißer Panzer, Scanner-Auge, Düsen am Rücken. Klettert, rutscht und springt, wo andere umdrehen – und fragt nicht, warum.' },
 ];
 /* eslint-disable no-unused-vars */
 const WEITERE_FIGUREN = [   // vorerst aus der Auswahl gestrichen; Dateien liegen in archiv/figuren_alt/ (zum Reaktivieren zurück nach assets/ kopieren)
@@ -159,9 +162,19 @@ async function loadFigure(c, index) {
   const root = gltf.scene;
   root.position.x = c.x;
   let skinned = null;
+  const pbrMats = c.pbr ? {} : null;
   root.traverse((o) => {
     if (!o.isMesh) return;
     o.castShadow = true; o.receiveShadow = false; o.frustumCulled = false;
+    if (c.pbr) {
+      // Mech: eigene PBR-Materialien behalten (Farben, Auge/Streifen leuchten); Grundfarbe fürs Abdunkeln merken.
+      // Ohne Umgebungsspiegelung wird Metall fast schwarz -> Metallanteil hier deckeln
+      o.material.metalness = Math.min(o.material.metalness, 0.2);
+      o.material.userData.basis = o.material.color.clone();
+      pbrMats[o.material.name] = o.material;
+      if (o.isSkinnedMesh && (!skinned || o.material.name === 'Mech_Panzer')) skinned = o;
+      return;
+    }
     // Füllung wie die Splats: unbeleuchtet, ohne Tonemapping, gleiche Tönung -> keine Farbsprünge in Lücken
     o.material = c.mesh
       ? new THREE.MeshBasicMaterial({ map: o.material.map, toneMapped: false })      // Scan-Textur (Licht ist eingebacken)
@@ -170,6 +183,11 @@ async function loadFigure(c, index) {
     if (o.isSkinnedMesh) skinned = o;
   });
   scene.add(root); addBlob(c.x);
+  if (c.pbr) {
+    // kleines Fülllicht nur für die PBR-Figur (die Scan-Figuren sind unbeleuchtet und bleiben unberührt)
+    const fill = new THREE.PointLight(0xe8f0ff, 2.4, 4.5, 1.8);
+    fill.position.set(c.x + 0.45, 1.75, 1.5); fill.layers.enable(1); scene.add(fill);
+  }
 
   let skin = null;
   if (!c.mesh) {
@@ -210,7 +228,7 @@ async function loadFigure(c, index) {
   });
   const byName = {};
   root.traverse((o) => { if (o.isBone) byName[o.name.replace(/\./g, '')] = o; });
-  figures[c.id] = { yaw: 0, spin: 0, rest: 0, c, index, root, mixer, bones: byName, idle, look, fidgets, skinned, splat, skin, dim: 1, meshMat: skinned.material };
+  figures[c.id] = { yaw: 0, spin: 0, rest: 0, c, index, root, mixer, bones: byName, idle, look, fidgets, skinned, splat, skin, dim: 1, meshMat: skinned.material, pbrMats: pbrMats ? Object.values(pbrMats) : null };
   if (++loadedCount === CHARACTERS.length) { $('loading').style.opacity = 0; portraitsDue = T + 0.6; }
 }
 CHARACTERS.forEach((c, i) => loadFigure(c, i).catch((e) => { console.error(e); $('loading').querySelector('span').textContent = 'FEHLER BEIM LADEN: ' + c.name; }));
@@ -587,7 +605,7 @@ $('btn-ready').addEventListener('click', startGame);
 
 // Spiel starten: spielbar sind Figuren mit Geh-/Lauf-Animationen (Carlos, Mohammad, Daunenjacke).
 // Läuft der Startbildschirm über den Spiel-Server (/startbildschirm/), geht es relativ zurück, sonst zum Spiel-Port 5177.
-const PLAYABLE = ['bv9', 'bv10', 'bv11', 'bv12', 'andis'];
+const PLAYABLE = ['bv9', 'bv10', 'bv11', 'bv12', 'andis', 'mech'];
 const GAME_URL = location.pathname.startsWith('/startbildschirm') ? '/' : `${location.protocol}//${location.hostname}:5177/`;
 function startGame() {
   const c = CHARACTERS[selected];
@@ -652,7 +670,8 @@ function tick(rawDt, scripted = false, render = true) {
     f.dim = damp(f.dim, f.index === selected ? 1 : (f.index > selected ? 0.35 : 0.55), 4, dt);   // rechts = hinter dem Panel
     _c.copy(BASE_TINT).multiplyScalar(f.dim).lerp(WARM, boomLightV * 0.18);
     if (f.splat) f.splat.recolor.copy(_c);
-    f.meshMat.color.copy(_c);
+    if (f.pbrMats) for (const m of f.pbrMats) m.color.copy(m.userData.basis).multiply(_c);   // Mech: Grundfarbe × Tönung/Abdunkeln
+    else f.meshMat.color.copy(_c);
   }
   const p0 = performance.now();
   drawBack(dt, t);

@@ -71,14 +71,18 @@ export class Input {
       reel: !!s.reel,
       lower: this.k('KeyC') || !!s.lower,
       jump: this.edges.has('Space') || !!s.jump,
+      flip: this.edges.has('KeyT') || !!s.flip,                // T: Rückwärtssalto (nur Mech)
+      schub: this.edges.has('KeyZ') || this.edges.has('KeyY') || !!s.schub,   // Y: Düsen-Schub in Bewegungsrichtung (beide Tasten: deutsche/US-Belegung)
       scan: this.edges.has('KeyF') || !!s.scan,
+      nimm: this.edges.has('KeyE') || !!s.nimm,               // E: Gegenstand aufheben (js/beute.js), sonst Gleichgewicht
+      ablegen: this.edges.has('KeyB') || !!s.ablegen,         // B: letzten Gegenstand ablegen
       swap: this.edges.has('KeyV'),
       help: this.edges.has('KeyH'),
       admin: !!s.admin,                                      // Admin-Modus nur noch über das Optionen-Menü
       karte: this.edges.has('KeyM'),
       debug: this.edges.has('F3') || this.edges.has('Backquote'),
     };
-    s.jump = false; s.scan = false; s.admin = false; s.crouchTap = false; s.cover = false; s.fire = false;     // Skript-Impulse nur einmal
+    s.nimm = false; s.ablegen = false; s.jump = false; s.flip = false; s.schub = false; s.scan = false; s.admin = false; s.crouchTap = false; s.cover = false; s.fire = false;     // Skript-Impulse nur einmal
     this.edges.clear();
     return st;
   }

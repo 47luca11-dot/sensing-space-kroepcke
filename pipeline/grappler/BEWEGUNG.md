@@ -118,3 +118,87 @@ neu exportierte Figuren-GLBs in `web/assets/{bv9,bv10,bv11,bv12,andis}/`, und `w
 - Aufruf wie bisher (`--nur_grappler --grappler_nur g_hang,g_land,g_roll`), Clips mit glb_clips_einsetzen.mjs je Clip eingesetzt;
   bv9-GLB vorher: `archiv/grappler_vor_mocap/bv9.glb`. bv12/andis noch mit den alten Clips (startbildschirm/assets/bv9.glb unverändert).
 - Prüfbilder: `screenshots_2026-11-23/mocap_hang_*.jpg`, `mocap_roll_blatt.jpg`.
+
+## Glättung 2026-12-01 (Mech-Branch)
+Gemessen mit `__game.step` (60 Hz): Hüft-Beschleunigung je Bild; Spitzen vorher -> nachher in m/s².
+- Abheben beim Einholen (1300 -> 290): Körperachse dreht beim Einholen mit Rate 9 statt 30 ein, Neigung auf 55° begrenzt
+  (schräg-aufrecht statt waagrecht „Superman“ knapp über dem Boden).
+- Ankunft an der Wand (560, harter Stopp 10 -> 1 m/s -> weg): `startLedge` übernimmt schon 2,4 m vor dem Anker; Phase A ist eine
+  Hermite-Kurve mit dem Ankunftstempo als Start und Steigtempo 3,2 m/s als Ende, Phase B (Vault) setzt dort stetig an.
+- Vault: Dauer nach Steighöhe (0,55–0,85 s), Füße erst über die Kante, wenn sie hoch genug sind; Aufsetzen mit halbem Tempo.
+- Seil bleibt in Phase A straff (`Lc` wird nachgeführt), Blick dreht weich zur Wand.
+- Figur (`carlos.js`): Wurzelbewegung des Ledge-Clips wird aus seiner Hüft-Spur mit genau dem Clip-Gewicht abgezogen (vorher
+  gemischte Pose × Gewicht -> Hüfte zuckte bis 35 cm); Hände greifen schon am Ende von Phase A zur Kante; halbe Landehocke.
+- Lösen (1750 -> weg): Körper wird nur am Griffpunkt ausgerichtet, solange die Hand am Seil ist (`amSeil`).
+- Haken sitzt, Füße am Boden (`G.amBoden`): normal stehen/gehen, nur der Arm zeigt zum Anker (vorher Hängepose am Boden).
+- Flug nach dem Lösen (`flugPose`): Schicht aus Steig-/Falltempo über dem fast statischen Release-Clip.
+- Schnelle Landung (> 6,5 m/s waagrecht, `player.js`): die Hälfte des Schwungs läuft über `slide` aus (`carryT`, zählt nicht als Rutschen).
+- Abstützen an der Wand (`grappler.publish` -> `g.wand`, `carlos.wandStuetze`): am Seil vor einer Fassade ohne Kante zwei Strahlen
+  auf Hüftbreite; näher als ~0,6 m und langsamer als ~3,5 m/s -> Füße per IK auf die Wand (Knöchel 15 cm davor, Zehen berühren),
+  Hüfte drückt weg (Körperachse 0,13 zur Wand geneigt). Füße stehen fest und setzen ab 22/34 cm Abweichung um (Schritte).
+
+## Ketten-Schwung 2026-12-01
+- Fokus (`main.js`, `fokus`/`FOKUS`): in der Luft zielen = Zeitlupe (Welt ×0,28), Kamera/Maus in Echtzeit. Akku 2,6 s echte Zeit,
+  lädt am Boden (0,7/s), +0,35 je Kettenglied; leer -> erst wieder ab 30 % oder am Boden. Nicht am Boden und nicht bei kleinen Hüpfern.
+- Haken fliegt in Echtzeit (`hookSpeed / fokus.k`).
+- Zielhilfe (`updateAim` -> `_aimEval`): in der Luft bei ungültiger Bildmitte Suche im Umkreis 2,5/5/8° (oben zuerst).
+- Am Seil kein Schuss ohne gültiges Ziel (`keinziel`): das haltende Seil bleibt.
+- Kette (`this.kette`): ab dem 2. Haken ohne Bodenkontakt +max. 2 m/s in Flugrichtung, +1,2 m/s nach oben, Anzeige „KETTE ×n“.
+- Auto-Zug (`autoZug`/`autoL`): in der Luft eingehakt und Seil länger als Ankerhöhe − Boden − 1,8 m -> Winde holt von selbst ein,
+  trägt die Schwerkraft ganz und baut Fall-/Seitentempo ab (gerader Zug), bis der Pendel-Tiefpunkt über dem Boden liegt. C bricht ab.
+- Laufende Winde nimmt loses Seil mit (vorher: schneller Anflug als 9 m/s -> Seil schlaff -> Absacken).
+- Wand voraus (Strahl 3,6 m in Flugrichtung): Tempo auf die Fassade wird auf ~3 m/s abgebremst, danach greift das Abstützen.
+
+## Parkour-Paket 2026-12-02
+- Wand-Absprung (`grappler.pre`): Leertaste am Seil mit Füßen an der Wand (`g.wand.dist < 0,95`) -> 6,2 m/s von der Wand weg,
+  +5,8 m/s nach oben, Ereignis `wandsprung`. Im freien Flug dreht die Figur in Flugrichtung (`pl.yaw` und `G.face`, 7 rad/s).
+- Hochziehen ohne Seil (`grappler.tryMantle`, `this.frei`): Wand vor der Figur, Oberkante 0,85–2,65 m über den Füßen (in der Luft
+  0,5–2,3 m) und Stehplatz dahinter -> Kanten-Ablauf ohne Haken/Seil. Auslöser: Leertaste am Boden (`player.update`, nach dem
+  Übersteigen-Test) oder in der Luft mit „vorwärts“ gegen die Wand. Eigene Bahn in Phase B: gerade hoch bis 16 cm über die Kante,
+  dann nach vorn; Dauer 0,75–1,2 s; Ledge-Clip läuft bis zum Aufrichten durch (`g.ledge.frei`).
+- Höhenausgleich des Ledge-Clips folgt sofort (`kq` 140 solange `wK > 0,01`): vorher sackte die Hüfte nach dem Hochziehen ~0,75 m ab.
+- Abrollen (`player.js`): C in der Luft (0,5 s vorher) oder gehalten -> bei Aufprall 5,6–13,5 m/s Rolle statt Stolpern
+  (`rolle`, `this.roll`: 0,75 s, ~1,7 m Rollweg, Eingaben gesperrt), `carlos.rolle()` erzwingt den Roll-Clip.
+- Düsen-Schub (`inp.schub`, Taste Y = KeyZ/KeyY): Stoß in Eingaberichtung (Boden 12,5 m/s über `slide`, Luft 6,5 m/s + Auftrieb),
+  0,9 s Abklingzeit, 0,07 Ausdauer, nur mit Düsen. Figur neigt sich in die Richtung und geht in die Knie (`st.schub`).
+- Korrigiert: in `stepLedge` standen `pl.grounded/mode/vy` seit dem 1.12. versehentlich hinter einem Kommentar.
+
+## Bewegungs-Paket 2 (2026-12-02): Abseilen, Balancieren, Rutschen, Stampfer, Wandlauf, Drohnen-Haken, Tricks
+Geprüft mit einer Regressionsliste (20 Punkte Mech, 12 Punkte LUCA 1) über `__game.step`, alle bestanden, keine Konsolenfehler.
+
+- **Abseilen** (`grappler.findDrop/startAbseil/stepAbseil`): R ohne Zielen am Dachrand (Boden endet < 1,5 m voraus, dahinter ≥ 3 m
+  tief, auch geneigte Dächer). Haken an die Kante, Kanten-Weg ohne Seil rückwärts (1,05 s) + 0,55 m ins Seil (0,4 s), dann
+  Seil-Physik (`vomDach`): C lässt nach, Umschalt zieht hoch bis aufs Dach, unten löst sich das Seil. Keine „Seil blockiert“-Prüfung.
+  Hinweis „R · ABSEILEN“ (`abseilHinweis`, alle 0,2 s).
+- **Balancieren** (`player.schmal`): links und rechts in 34 cm Abstand > 0,5 m Tiefe. Tempo max. 0,85 × Gehen, Kippeln
+  `P.stegA/stegB` (4,4 / 6,8 je m/s), bei |bal.x| > 0,9 seitlich abrutschen. Abgestimmt: ohne Gegenhalten ~1/3 Abstürze auf 10 m,
+  mit Q/E selten, mit beiden nie. Arme gehen raus (`st.schmal`).
+- **Rutschen**: Gefälle zieht (`slideV −= (slideFric + grade·11)·dt`, bis 9,5 m/s, am Hang kein Zeitlimit), flache Kapsel
+  (passt unter ~1,0 m durch, bleibt geduckt bis der Kopf frei ist: `slideEng`), Leertaste = Weitsprung (`slideV + 2,6`),
+  Gleichgewicht ruht beim Rutschen, Überschuss läuft am Ende als Schwung aus. In der Stadt gibt es kaum niedrige Hindernisse:
+  das Durchrutschen wurde an einer im Test eingefügten Schranke (Unterkante 1,0 m) geprüft.
+- **Stampfer** (`player.stampf`, X in der Luft, nur Düsen, ab 2,2 m): 0,18 s Halt, dann bis 30 m/s nach unten; Einschlag ohne
+  Stolpern, 0,45 s Hocke, Druckwelle (`druckwelle`), `drohnen.stoss(pos, 14)` macht Drohnen 5,5 s blind (`gestoert`).
+- **Wandlauf** (`player.findWandlauf/updateWandlauf`, nur Düsen): in der Luft Umschalt + vorwärts, Wand < 0,85 m seitlich und
+  höchstens ~35° schräg. Bis 1,7 s, 5,6–8,5 m/s, 32 % Schwerkraft, Abstand 0,42 m; Leertaste = Absprung (4,6 m/s weg,
+  5,65 m/s hoch). Danach erst wieder nach Bodenkontakt. Figur rollt 30° (Füße zur Wand, `st.wandlauf`).
+- **Drohnen** (`drohnen.js`: `strahl/haken/last/absturz/stoss`, Zustände `gestoert`, `gefesselt`, `absturz`, `aus`): Fadenkreuz
+  greift Drohnen (Kugel 0,95 m), Haken fliegt ihr nach. Am Boden: Umschalt 0,85 s = herunterreißen. Abspringen oder in der Luft
+  einhaken: Auto-Zug bis unter die Drohne (sie sackt unter der Last ab), Leertaste = abstoßen (+6,4 m/s hoch), Drohne stürzt ab,
+  liegt 12 s und startet neu.
+- **Tricks** (`carlos.trickClip`): Vorwärts-, Seitwärtssalto (L/R) und Schraube werden beim Laden aus `mech_Backflip` errechnet
+  (Salto-Winkel der Wurzel herausrechnen, andere Drehung einsetzen). T + Richtung relativ zur Blickrichtung der Figur wählt den Trick.
+- **Düsen federn Landungen ab**: Stolpern mit Düsen erst ab 9,6 m/s Aufprall (~3,4 m) statt 7,2 m/s.
+- **Korrigiert**: Absprung mit eingehaktem Seil übergab das Steigtempo nicht (`this.v.y = pl.vy` in `grappler.step`).
+
+## Durchsicht aller Bewegungen (2026-12-02)
+Gemessen je Bewegung (60 Hz): größte Hüft-Beschleunigung, größter Hüft-Sprung je Bild, größte Rumpf-Drehung je Bild; Mech und LUCA 1.
+- Saltos: Dreh-Sprung 60–73° in einem Bild kurz nach dem Absprung -> 12–21° (normale Drehung). Der Salto-Clip blendet schon im
+  Einfedern ein (`st.flip = 0` bei `flipPending`) und verdrängt den Sprung-Clip; früh gelandet läuft die Drehung zügig zu Ende.
+- Abseil-Einstieg: Figur sprang 180° um (Ruck 1047, 58°/Bild) -> 245, 18°/Bild. Die Wurzel dreht selbst (`g.ledge.abseil`).
+- Düsen-Schub: Tempo-Sprung in einem Bild (Ruck 780) -> 275; der Stoß baut sich über 0,07 s auf (`schubRest`).
+- Rolle: beginnt ~0,14 s vor dem Aufsetzen (`st.bodenT`, `st.rollVor`), blendet weicher ein.
+- Bewegungs-Clips (Sprung, Rutschen, Geländer, Übersteigen, Salto) werden nach dem Quadrat ihrer Gewichte überblendet statt hart
+  umgeschaltet: LUCA Rutschen -> Sprung 51 cm Hüftsprung/27° -> 23 cm/9°.
+- Zeitlupe nur noch ab 1,4 m Höhe (nicht beim kleinen Hüpfer), kein Sprung/Schub mitten in der Rolle, kein Kantengriff im Stampfer.
+- Bewusst belassen: Aufprall bei Rolle/Stampfer (Ruck 1200–1400 ist der Einschlag), die schnelle Drehung im Roll-Clip (bis ~45°/Bild).

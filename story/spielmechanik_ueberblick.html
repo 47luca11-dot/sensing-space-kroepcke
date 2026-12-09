@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Nullpunkt Hannover – Spielmechanik</title>
+<style>
+  @page { size: A4; margin: 17mm 16mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font: 10pt/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1b2027; margin: 0; }
+  h1 { font-size: 25pt; letter-spacing: .04em; margin: 0 0 2mm; line-height: 1.1; }
+  h2 { font-size: 14pt; margin: 6.5mm 0 2.5mm; padding-bottom: 1.2mm; border-bottom: 1.5pt solid #1b2027; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 5mm 0 1.5mm; break-after: avoid; }
+  p { margin: 0 0 2.5mm; }
+  .unter { color: #5a6573; font-size: 10pt; margin-bottom: 6mm; }
+  .kern { background: #f1f4f7; border-left: 3pt solid #c2410c; padding: 3mm 4mm; margin: 0 0 4mm; font-size: 11pt; }
+  table { border-collapse: collapse; width: 100%; margin: 1mm 0 4mm; font-size: 9.6pt; break-inside: avoid; }
+  th, td { text-align: left; padding: 1.2mm 2.5mm; border-bottom: .5pt solid #cdd5dd; vertical-align: top; }
+  th { background: #1b2027; color: #fff; font-weight: 600; border-bottom: none; }
+  td.z, th.z { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  kbd { font: 600 8.6pt/1 ui-monospace, Menlo, monospace; border: .7pt solid #8693a1; border-bottom-width: 1.4pt; border-radius: 2pt; padding: .7mm 1.5mm; background: #fff; white-space: nowrap; }
+  ul { margin: 0 0 3mm; padding-left: 5mm; } li { margin-bottom: 1mm; }
+  .kreis { display: flex; gap: 1.5mm; margin: 2mm 0 4mm; break-inside: avoid; }
+  .kreis div { flex: 1; border: .8pt solid #1b2027; padding: 2.2mm 2mm; font-size: 8.8pt; line-height: 1.35; position: relative; background: #fff; }
+  .kreis div b { display: block; font-size: 9.6pt; margin-bottom: .8mm; }
+  .kreis div i { font-style: normal; color: #c2410c; display: block; margin-top: 1mm; }
+  .kreis div:not(:last-child)::after { content: "›"; position: absolute; right: -2.6mm; top: 50%; transform: translateY(-55%); font-size: 13pt; font-weight: 700; z-index: 2; }
+  .bilder { display: flex; gap: 3mm; margin: 2mm 0 4mm; break-inside: avoid; }
+  figure { margin: 0; flex: 1; break-inside: avoid; }
+  figure img { width: 100%; height: 52mm; object-fit: cover; display: block; border: .5pt solid #8693a1; }
+  figure.breit img { height: auto; }
+  figcaption { font-size: 8.4pt; color: #5a6573; margin-top: 1mm; line-height: 1.35; }
+  .zwei { display: flex; gap: 6mm; } .zwei > div { flex: 1; }
+  .klein { font-size: 9pt; color: #5a6573; }
+  .neu { color: #c2410c; font-weight: 600; }
+  .seite { break-before: page; }
+  figure.anzeige { margin: 0 0 4mm; break-inside: avoid; }
+  figure.anzeige img { height: 42mm; object-fit: cover; object-position: left top; }
+</style>
+</head>
+<body>
+
+<h1>NULLPUNKT HANNOVER</h1>
+<div class="unter">Überblick über die Spielmechanik · Projekt Sensing Space · Stand 3. Dezember 2026</div>
+
+<div class="kern"><b>Die Idee in einem Satz:</b> Du siehst die Stadt nur, wenn du scannst – aber jeder Scan ist laut und lockt die Drohnen an. Die Spannung liegt in der Frage: <b>Scanne ich noch einmal?</b></div>
+
+<h2>1 · Der Spielkreislauf</h2>
+<div class="kreis">
+  <div><b>Auftrag</b>Oben links steht, was gebraucht wird.<i>klares Ziel</i></div>
+  <div><b>Suchen</b>Durch die dunkle Stadt, scannen hilft.<i>Scan = Lärm</i></div>
+  <div><b>Einsammeln</b>Ware mit E aufheben.<i>Rucksack wird schwer</i></div>
+  <div><b>Rückweg</b>Zum Kiosk, vorbei an den Drohnen.<i>langsam und gesucht</i></div>
+  <div><b>Abgeben</b>Auf den Tresen legen.<i>Erfolg</i></div>
+</div>
+<p>Leise sein ist sicher, laut sein ist schnell. Rennen, Düsen und Scannen bringen dich voran, füllen aber den Alarm. Wer erwischt wird, stirbt nicht, sondern wird „geräumt“: Er wacht am Startpunkt auf, und der Rucksack bleibt am Ort des Geschehens liegen.</p>
+
+<h2>2 · Sehen: der Scan</h2>
+<ul>
+  <li>Ohne Scan ist nur die nächste Umgebung sichtbar, der Rest der Stadt liegt im Dunkeln.</li>
+  <li><kbd>F</kbd> löst einen Scan aus: Die Stadt erscheint als Punktwolke und verblasst nach etwa 10 Sekunden.</li>
+  <li>Karte (<kbd>M</kbd>) und Minikarte zeigen nur, was schon einmal gescannt wurde.</li>
+  <li>Jeder Scan füllt den Alarm um ein halbes Feld. Zwei Scans kurz nacheinander rufen die erste Drohne. Zwischen zwei Scans liegen mindestens 1,5 Sekunden.</li>
+</ul>
+
+<h2>3 · Alarm</h2>
+<p>Die Anzeige oben links hat drei Felder. Lärm und Entdeckung füllen sie, Stille leert sie wieder.</p>
+<div class="zwei">
+<div>
+<h3>Was den Alarm füllt</h3>
+<table>
+  <tr><th>Auslöser</th><th class="z">Felder</th></tr>
+  <tr><td>Scan</td><td class="z">0,5</td></tr>
+  <tr><td>Rennen</td><td class="z">1 in ca. 30 s</td></tr>
+  <tr><td>Düsen, Salto, Wand-Absprung</td><td class="z">0,12</td></tr>
+  <tr><td>Stolpern</td><td class="z">0,1</td></tr>
+  <tr><td>Stampfer</td><td class="z">0,3</td></tr>
+  <tr><td>Drohne heruntergerissen</td><td class="z">0,4</td></tr>
+  <tr><td>Drohne erfasst dich</td><td class="z">1,0</td></tr>
+  <tr><td>… und funkt weiter (alle 3 s)</td><td class="z">0,5</td></tr>
+</table>
+</div>
+<div>
+<h3>Wie er wieder sinkt</h3>
+<ul>
+  <li>Erst nach 10 Sekunden ohne Lärm.</li>
+  <li>Dann ein Feld in etwa 33 Sekunden, beim Schleichen oder Stillstehen in 20 Sekunden.</li>
+  <li>Solange eine Drohne dich sucht oder sieht, sinkt nichts.</li>
+</ul>
+</div>
+</div>
+
+<h3>Was die Stufen bewirken</h3>
+<table>
+  <tr><th>Stufe</th><th>Drohnen, die nachsehen kommen</th><th class="z">Tempo</th><th class="z">Sichtweite</th><th class="z">Zeit bis „rot“</th></tr>
+  <tr><td>0 · Ruhig</td><td>keine, alle fliegen ihre Runde</td><td class="z">2,3 m/s</td><td class="z">17 m</td><td class="z">0,75 s</td></tr>
+  <tr><td>1 · Aufmerksam</td><td>die nächste</td><td class="z">× 1,3</td><td class="z">× 1,15</td><td class="z">0,6 s</td></tr>
+  <tr><td>2 · Gesucht</td><td>die zwei nächsten</td><td class="z">× 1,7</td><td class="z">× 1,35</td><td class="z">0,45 s</td></tr>
+  <tr><td>3 · Räumung</td><td>alle im Umkreis von 95 m</td><td class="z">× 2,1</td><td class="z">× 1,6</td><td class="z">0,34 s</td></tr>
+</table>
+<figure class="breit anzeige"><img src="mechanik_bilder/auftrag.png" alt="Anzeige oben links"><figcaption>Anzeige im Spiel: oben links der Alarm, darunter der Auftrag mit Zählern und Ziel. Im Kompass zeigt eine gelbe Raute die Richtung.</figcaption></figure>
+
+<h2>4 · Drohnen und der Fang</h2>
+<p>14 Drohnen fliegen feste Runden: neun rund um den Kröpcke, zwei auf dem Weg von der Haltestelle Markthalle zum Kiosk, drei direkt am Kiosk. Jede trägt einen Lichtkegel.</p>
+<table>
+  <tr><th>Zustand</th><th>Farbe</th><th>Was passiert</th></tr>
+  <tr><td>Runde</td><td>gelb</td><td>Fliegt ihre Strecke, der Kegel schwenkt hin und her.</td></tr>
+  <tr><td>Suchen</td><td>gelb</td><td>Hat Lärm gehört, fliegt hin und kreist mit dem Kegel über der Stelle.</td></tr>
+  <tr><td>Erfassen</td><td>gelb → rot</td><td>Du stehst im Kegel. Bleibst du drin, wird sie rot.</td></tr>
+  <tr><td>Fang</td><td>rot</td><td>Sie hält dich fest und funkt deine Position.</td></tr>
+</table>
+
+<div class="zwei">
+<div>
+<h3>Der Fang <span class="neu">(neu)</span></h3>
+<ul>
+  <li>Wird eine Drohne rot und hat dich im Kegel, erscheint ein roter Gitterkäfig. <b>Du kannst dich nicht mehr bewegen.</b></li>
+  <li>In der Bildmitte läuft ein Countdown: <b>3 Sekunden</b>.</li>
+  <li>Die Kamera dreht von selbst zur Drohne.</li>
+  <li><b>Befreien:</b> <kbd>G</kbd> halten und auf die Drohne klicken. Trifft der Haken des Grapplers, stürzt sie ab. Du bist frei, und der Alarm sinkt um ein halbes Feld.</li>
+  <li><b>Sonst:</b> Räumung. Du wachst am Kröpcke auf, der Alarm steht auf null, der Rucksack liegt dort, wo du erwischt wurdest. Danach gibt es 12 Sekunden Schonfrist.</li>
+</ul>
+</div>
+<figure><img src="mechanik_bilder/fang.jpg" alt="Fang" style="height:74mm"><figcaption>Der Fang im Spiel: roter Strahl von der Drohne, Käfig um die Figur, Countdown in der Bildmitte.</figcaption></figure>
+</div>
+
+<h3>Weitere Mittel gegen Drohnen</h3>
+<ul>
+  <li><b>Stampfer</b> (<kbd>X</kbd> in der Luft): macht alle Drohnen im Umkreis von 14 m für 5,5 Sekunden blind.</li>
+  <li><b>Grappler:</b> Drohne anhaken und herunterreißen. Sie liegt 12 Sekunden am Boden.</li>
+  <li><b>Verstecken:</b> In Gebäuden und hinter Wänden sehen sie dich nicht.</li>
+</ul>
+
+<h2>5 · Beute und Last</h2>
+<div class="zwei">
+<div>
+<table>
+  <tr><th>Gegenstand</th><th class="z">Gewicht</th></tr>
+  <tr><td>Saatgut</td><td class="z">1,5 kg</td></tr>
+  <tr><td>Kabel</td><td class="z">2,0 kg</td></tr>
+  <tr><td>Konserven</td><td class="z">3,0 kg</td></tr>
+  <tr><td>Akkuzelle</td><td class="z">4,5 kg</td></tr>
+</table>
+<ul>
+  <li><kbd>E</kbd> hebt auf, <kbd>B</kbd> legt den letzten Gegenstand wieder ab.</li>
+  <li>Der Rucksack fasst 20 kg. Ein Balken unter der Ausdauer zeigt das Gewicht.</li>
+</ul>
+</div>
+<div>
+<table>
+  <tr><th>Voller Rucksack bedeutet</th><th class="z">Wirkung</th></tr>
+  <tr><td>Lauftempo</td><td class="z">− 40 %</td></tr>
+  <tr><td>Sprunghöhe</td><td class="z">− 30 %</td></tr>
+  <tr><td>Ausdauer-Verbrauch beim Rennen</td><td class="z">× 2,2</td></tr>
+  <tr><td>Gleichgewicht kippt</td><td class="z">× 1,8 schneller</td></tr>
+</table>
+<p class="klein">Die Wirkung steigt gleichmäßig mit dem Gewicht. Wer in Not ist, wirft mit B Ballast ab und flieht.</p>
+</div>
+</div>
+
+<h2>6 · Auftrag und Abgabe</h2>
+<p>Der erste Auftrag heißt <b>„Gottfrieds Keller“</b>: 3 Saatgut und 3 Konserven am Kröpcke einsammeln und zu Gottfrieds Feinkiosk bringen (Holzmarkt, etwa 560 m vom Start).</p>
+<ul>
+  <li>Die gelbe Raute im Kompass zeigt erst auf das nächste fehlende Teil, danach auf den Tresen im Kiosk.</li>
+  <li>Auf dem Tresen liegt ein pulsierender gelber Kreis. Davor legt <kbd>B</kbd> ein Teil nach dem anderen hinein.</li>
+  <li>Jedes Teil gibt einen Ton, einen aufsteigenden Ring und zählt oben links hoch.</li>
+  <li>Beim letzten Teil: grüner Haken, „Auftrag erfüllt“, Funken und ein Dreiklang.</li>
+</ul>
+<div class="bilder">
+  <figure><img src="mechanik_bilder/aufheben.jpg" alt="Aufheben"><figcaption>Aufheben: Hinweis unter dem Fadenkreuz, unten der Rucksack-Balken.</figcaption></figure>
+  <figure><img src="mechanik_bilder/tresen.jpg" alt="Kreis auf dem Tresen"><figcaption>Der Ablagekreis auf dem Tresen im gescannten Kiosk (im Test noch grün, im Spiel gelb).</figcaption></figure>
+  <figure><img src="mechanik_bilder/erfolg.jpg" alt="Erfolg"><figcaption>Auftrag erfüllt.</figcaption></figure>
+</div>
+
+<h2>7 · Bewegung</h2>
+<table>
+  <tr><th>Taste</th><th>Wirkung</th><th>Taste</th><th>Wirkung</th></tr>
+  <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>gehen</td><td><kbd>G</kbd> + Klick</td><td>Grappler: zielen und Haken schießen</td></tr>
+  <tr><td><kbd>Umschalt</kbd></td><td>rennen (laut, kostet Ausdauer)</td><td><kbd>Leertaste</kbd> ×2</td><td>Düsen-Doppelsprung (nur Mech)</td></tr>
+  <tr><td><kbd>C</kbd></td><td>schleichen, beim Rennen rutschen</td><td><kbd>Y</kbd></td><td>Düsen-Schub (nur Mech)</td></tr>
+  <tr><td><kbd>Leertaste</kbd></td><td>springen, über Hindernisse steigen, hochziehen</td><td><kbd>X</kbd> in der Luft</td><td>Stampfer</td></tr>
+  <tr><td><kbd>Q</kbd> / <kbd>E</kbd></td><td>Gleichgewicht halten</td><td><kbd>T</kbd></td><td>Salto und Tricks (nur Mech)</td></tr>
+  <tr><td><kbd>X</kbd> am Boden</td><td>Deckung an einer Wand</td><td><kbd>I</kbd></td><td>Ausrüstung an- und ablegen</td></tr>
+</table>
+<p class="klein">Dazu kommen Wandlauf, Wand-Absprung, Abseilen, Balancieren auf schmalen Kanten, Rutschen auf Geländern und die Schnellreise über sechs U-Bahn-Haltestellen.</p>
+
+<h2>8 · Ablauf der Vorführung</h2>
+<ol style="margin:0 0 3mm;padding-left:5mm">
+  <li>Start an der Kröpcke-Uhr. Zweimal <kbd>F</kbd> mit etwa 2 Sekunden Abstand (schneller zählt nur einer): Die Stadt erscheint, der Alarm steigt, eine Drohne kommt.</li>
+  <li>Stehen bleiben: Die Drohne wird rot und hält die Figur fest. Mit <kbd>G</kbd> + Klick herunterholen.</li>
+  <li>Der Raute folgen und die sechs Teile mit <kbd>E</kbd> einsammeln. Rennen und Springen zeigen die Last.</li>
+  <li>U-Bahn-Abgang hinunter, nach Markthalle/Landtag fahren, zu Fuß zum Kiosk.</li>
+  <li>Am Tresen sechsmal <kbd>B</kbd>: Erfolg.</li>
+</ol>
+<p class="klein">Abkürzung direkt in den Kiosk: Adresse <b>localhost:5177/?figur=mech&amp;ort=kiosk</b>. Normaler Start: <b>localhost:5177/?figur=mech</b>.</p>
+
+<h2>9 · Stand und offene Punkte</h2>
+<div class="zwei">
+<div>
+<h3>Im Spiel vorhanden</h3>
+<ul>
+  <li>Stadtmodell der Innenstadt, Kiosk als Innenraum-Scan</li>
+  <li>Scan, Karte, Minikarte, Scan-Brille</li>
+  <li>Bewegung mit Parkour, Grappler und Mech</li>
+  <li>14 Drohnen, Alarm in drei Stufen, Fang und Räumung</li>
+  <li>Beute, Rucksack mit Last</li>
+  <li>Ein Auftrag mit Abgabe am Tresen</li>
+</ul>
+</div>
+<div>
+<h3>Noch nicht gebaut</h3>
+<ul>
+  <li>Akku für Scan, Düsen und Grappler</li>
+  <li>Das Dorf „Das Rauschen“ als Ort</li>
+  <li>Weitere Gegner: Räumer, Wächter, Schwarm</li>
+  <li>Speichern von Rucksack und Auftrag</li>
+  <li>Weitere Aufträge und die Geschichte in 9 Momenten</li>
+</ul>
+</div>
+</div>
+
+</body>
+</html>

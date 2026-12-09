@@ -17,9 +17,14 @@ import { AtmoCloud, Atmosphere, WEATHER, fmtTime, ATMO, GRADE, hfOccluder } from
 import { Nahbereich } from './js/nahbereich.js';
 import { NahPunkte } from './js/nahpunkte.js';   // Modus „Cycles-Punkte“ (?atmo&bakepunkte)
 import { Karte } from './js/karte.js';
+import { Inventar } from './js/inventar.js';
 import { Gelaender } from './js/gelaender.js';
 import { Kiosk } from './js/kiosk.js';
 import { Grappler, GR } from './js/grappler.js';
+import { Beute, ARTEN, fmtKg } from './js/beute.js';   // Gegenstände aufheben (E) / ablegen (B), Rucksack-Gewicht
+import { Fang } from './js/fang.js';                   // roter Käfig, wenn eine Drohne den Spieler festhält
+import { Auftrag } from './js/auftrag.js';             // Auftrag + Abgabe am U-Bahn-Abgang
+import { Alarm, AL, STUFEN } from './js/alarm.js';     // Alarmstufen: Lärm + Entdeckung -> Folgen bei den Drohnen
 import { Drohnen } from './js/drohnen.js';         // fliegende Späh-Drohnen (Lichtkegel, Erkennung, Alarm); ?keinedrohnen = aus
 import { ScanBrille } from './js/scanbrille.js';   // Taste N: digitaler Punktwolken-Look als Overlay + VR-Brille (nur Atmo-Modi)
 
@@ -103,6 +108,8 @@ if (!LOW_POWER) {
 const world = new World(scene, renderer, camera);
 const input = new Input(canvas);
 const hud = new Hud();
+const inventar = new Inventar(hud);              // Ausrüstung (Taste I): Brille, Grappler, Sprungdüsen
+inventar.onClose = () => { state.ui = false; input.edges.clear(); };
 const scan = new Scan();
 const pc = ATMO_MODE ? new AtmoCloud(scene, renderer, camera) : new PointCloud(scene, renderer, camera);
 const atmo = ATMO_MODE ? new Atmosphere(renderer, pc) : null;
@@ -120,6 +127,11 @@ const sfx = new Sfx();
 let player = null, carlos = null, rig = null, karte = null, gel = null, kiosk = null, grappler = null;
 let brille = null;   // js/scanbrille.js
 let drohnen = null;  // js/drohnen.js
+const alarm = new Alarm();
+let beute = null;    // js/beute.js
+const auftrag = new Auftrag({ hud });
+const fang = new Fang(scene);
+addEventListener('drohnen-alarm', (e) => alarm.laerm(e.detail.erst ? AL.erfasst : AL.funk, null, 'drohne'));   // Position kennt die Drohne schon selbst
 const state = { ready: false, playing: false, test: false, simPaused: false, ui: false };
 let quality = 1, maxPR = Math.min(devicePixelRatio || 1, 1.5);
 
@@ -157,6 +169,9 @@ async function boot() {
     if (atmo) { atmo.setFigure(carlos, world, sun); atmo.syncLights(scene); }
     window.__scans = await scansP;
     player = new Player(world);
+    player.vaultOk = !!carlos.vaultA;            // Übersteigen nur für Figuren mit Vault-Clip (z. B. Mech)
+    player.flipOk = !!carlos.backflipA;          // Rückwärtssalto nur für Figuren mit Backflip-Clip
+    if (!carlos.mechMats || !carlos.mechMats.Mech_Duesenglut) inventar.sperren('duesen');   // Sprungdüsen sind nur am Mech verbaut
     setStatus('Lade Karte …');
     try { karte = new Karte({ world, hud, base: params.get('city') || 'assets/city/' }); await karte.load(); setupKarte(); }
     catch (e) { console.warn('Karte fehlt', e); karte = null; }
@@ -164,14 +179,15 @@ async function boot() {
     catch (e) { console.warn('Geländer fehlen', e); gel = null; }
     kiosk = new Kiosk({ scene, pc: POINTS ? pc : null, base: params.get('city') || 'assets/city/' });   // Kiosk innen: Splats + Ego-Perspektive
     kiosk.load().catch((e) => { console.warn('Kiosk innen fehlt', e); kiosk = null; });
+    beute = new Beute({ scene, world, hud }).load();
     if (atmo) { brille = new ScanBrille({ renderer, scene, camera, world, pcMain: pc, occMat, hud, atmo }); brille.attach(carlos); }   // Scan-Brille (Taste N)
     if (!params.has('keinedrohnen')) {
       const dr = new Drohnen({ scene, world, hud, sfx, renderer });
-      dr.load().then(() => { drohnen = dr; }).catch((e) => console.warn('Drohnen fehlen', e));
+      dr.load().then(() => { drohnen = dr; if (grappler) grappler.drohnen = dr; }).catch((e) => console.warn('Drohnen fehlen', e));
     }
     initAdmin();
     rig = new CameraRig(camera, world);
-    grappler = new Grappler({ world, scene, camera, hud, sfx }); player.grappler = grappler;
+    grappler = new Grappler({ world, scene, camera, hud, sfx }); player.grappler = grappler; grappler.fokus = fokus; if (drohnen) grappler.drohnen = drohnen;
     respawn();
     // Startort per URL: &ort=kiosk (Gottfrieds Feinkiosk innen) oder &spawn=x,z[,blickGrad]; Boden von 1 m abwärts gesucht (Innenräume)
     {
@@ -219,7 +235,15 @@ addEventListener('keydown', (e) => {
   if (e.repeat || !state.ready) return;
   if (e.code === 'KeyP') toggleMeshView();
   if (e.code === 'KeyO' && POINTS) { OCCLUDE = !OCCLUDE; hud.toast(OCCLUDE ? 'VERDECKUNG AN' : 'VERDECKUNG AUS (DURCHSICHT)', 1.6); }
-  if (e.code === 'KeyN') { if (brille) brille.toggle(); else hud.toast('SCAN-BRILLE NUR IN ATMOSPHÄRE / CYCLES-PUNKTE', 1.6); }
+  if (e.code === 'KeyN') {
+    if (!inventar.hat('brille')) hud.toast('SCAN-BRILLE NICHT ANGELEGT · I = AUSRÜSTUNG', 1.6);
+    else if (brille) brille.toggle(); else hud.toast('SCAN-BRILLE NUR IN ATMOSPHÄRE / CYCLES-PUNKTE', 1.6);
+  }
+  if (e.code === 'KeyI' && state.playing) {
+    if (inventar.offen) inventar.schliessen();
+    else if (!state.ui) { state.ui = true; input.keys.clear(); if (document.pointerLockElement) document.exitPointerLock(); inventar.oeffnen(); }
+  }
+  if (e.code === 'Escape' && inventar.offen) inventar.schliessen();
   if (e.code === 'KeyB' && POINTS) { pc.u.uCull.value = 1 - pc.u.uCull.value; hud.toast(pc.u.uCull.value ? 'RÜCKSEITEN AUS' : 'RÜCKSEITEN AN', 1.6); }
 });
 
@@ -332,7 +356,7 @@ function rutschen(dt) {
   if (!r) {
     if (rutschVorher) { rutschVorher = false; carlos.sitz = 0; }
     gelZiel = state.ui ? null : gel.zielen(player); gel.hervorheben(gelZiel);
-    hud.setPrompt && hud.setPrompt(gelZiel ? 'KLICK · GELÄNDER RUNTERRUTSCHEN' : '');
+    hud.setPrompt && hud.setPrompt(gelZiel ? 'KLICK · GELÄNDER RUNTERRUTSCHEN' : (grappler && grappler.abseilHinweis && inventar.hat('grappler') ? 'R · ABSEILEN' : ''));
     return false;
   }
   hud.setPrompt && hud.setPrompt('');
@@ -397,13 +421,58 @@ function initAdmin() {
 
 // ---------------- Simulation ----------------
 let T = 0;
-const NO_INPUT = Object.freeze({ forward: false, back: false, left: false, right: false, run: false, careful: false, balL: false, balR: false, jump: false, scan: false, swap: false, help: false, debug: false, crouchTap: false, cover: false });
-function tick(dt) {
-  T += dt;
+const NO_INPUT = Object.freeze({ forward: false, back: false, left: false, right: false, run: false, careful: false, balL: false, balR: false, jump: false, flip: false, schub: false, scan: false, swap: false, help: false, debug: false, crouchTap: false, cover: false });
+// Zeit bis zum Aufsetzen (s) im freien Fall, für das Einrollen kurz vor der Landung; 9 = nicht absehbar
+const _bz = {};
+function bodenZeit() {
+  if (player.grounded || player.vy > -3 || player.mode === 'grapple') return 9;
+  const g = world.groundAt(player.pos.x + player.vel.x * 0.1, player.pos.z + player.vel.z * 0.1, player.pos.y + 0.2, 6, _bz);
+  return g ? Math.max(0, (player.pos.y - g.y) / -player.vy) : 9;
+}
+function hoeheUeberBoden() { const g = world.groundAt(player.pos.x, player.pos.z, player.pos.y + 0.2, 40, _bz); return g ? player.pos.y - g.y : 99; }
+// Druckwelle des Stampfers: zwei flache Ringe am Boden, die sich in ~0,6 s bis zum Wirkradius ausbreiten
+const wellen = [];
+function druckwelle(pos, radius) {
+  for (const [verz, hell] of [[0, 1], [0.09, 0.55]]) {
+    const m = new THREE.Mesh(new THREE.RingGeometry(0.86, 1, 96), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.7, 1.5, 2.6).multiplyScalar(hell), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, fog: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+    m.rotation.x = -Math.PI / 2; m.position.set(pos.x, pos.y + 0.06, pos.z); m.frustumCulled = false; m.renderOrder = 6; scene.add(m);
+    wellen.push({ m, t: -verz, r: radius });
+  }
+}
+function wellenUpdate(dt) {
+  for (let i = wellen.length - 1; i >= 0; i--) {
+    const wv = wellen[i]; wv.t += dt; if (wv.t < 0) continue;
+    const f = wv.t / 0.6, e = 1 - (1 - f) * (1 - f);
+    wv.m.scale.setScalar(0.3 + e * wv.r); wv.m.material.opacity = Math.max(0, 1 - f) * 0.9;
+    if (f >= 1) { scene.remove(wv.m); wv.m.geometry.dispose(); wv.m.material.dispose(); wellen.splice(i, 1); }
+  }
+}
+// Fokus: Zeitlupe, solange man in der Luft zielt (Ketten-Schwung mit dem Grappler). Akku reicht ~2,6 s echte Zeit, lädt am Boden
+// schnell und gibt bei jedem Kettenglied etwas zurück. Kamera und Maus laufen in Echtzeit weiter, nur die Welt wird langsam.
+const fokus = { k: 1, akku: 1, leer: false, an: false };
+const FOKUS = { tempo: 0.28, dauer: 2.6 };
+function tick(real) {
   const active = state.playing && (input.active || state.test);
-  const inp = active ? input.state() : NO_INPUT;
+  let inp = active ? input.state() : NO_INPUT;
+  if ((inp.aim || inp.fire) && !inventar.hat('grappler')) {        // Grappler abgelegt -> Zielen/Schießen aus
+    inp = { ...inp, aim: false, fire: false };
+    if ((tick.grHinweis || 0) < T) { tick.grHinweis = T + 4; hud.toast('GRAPPLER NICHT ANGELEGT · I = AUSRÜSTUNG', 1.6); }
+  }
+  if (alarm.faenger) inp = { ...NO_INPUT, aim: inp.aim, fire: inp.fire };     // festgehalten: nur der Grappler geht noch
+  if (beute && beute.nah && inp.balR) inp = { ...inp, balR: false };   // E hebt auf, wenn etwas in Reichweite liegt
+  player.duesen = inventar.hat('duesen');
+  {
+    const gs = grappler.state, imFlug = !player.grounded && gs !== 'ledge' && (player.mode === 'grapple' || gs === 'release' || gs === 'fire' || (player.airTime > 0.4 && inp.aim && hoeheUeberBoden() > 1.4));   // nicht beim kleinen Hüpfer
+    if (fokus.leer && (player.grounded || fokus.akku > 0.3)) fokus.leer = false;
+    fokus.an = !!inp.aim && imFlug && !fokus.leer && !state.ui;
+    if (fokus.an) { fokus.akku = Math.max(0, fokus.akku - real / FOKUS.dauer); if (fokus.akku <= 0) fokus.leer = true; }
+    else fokus.akku = Math.min(1, fokus.akku + real * (player.grounded ? 0.7 : 0.06));
+    fokus.k += ((fokus.an ? FOKUS.tempo : 1) - fokus.k) * (1 - Math.exp(-(fokus.an ? 14 : 6) * real));
+  }
+  const dt = real * fokus.k;
+  T += dt;
   if (!active) input.edges.clear();
-  const look = input.consumeLook(dt, rig.sens);
+  const look = input.consumeLook(real, rig.sens);
   if (!active) { look.dx = look.dy = look.wheel = 0; }
   if (inp.help) hud.toggleHint();
   if (inp.debug) hud.toggleDebug();
@@ -422,16 +491,52 @@ function tick(dt) {
     if (e.type === 'hook') { sfx.thud(0.18); rig.shake = Math.max(rig.shake, 0.08); }
     if (e.type === 'jerk') rig.shake = Math.max(rig.shake, 0.25 * e.k);
     if (e.type === 'miss') hud.toast('KEIN HALT', 0.9);
+    if (e.type === 'keinziel') hud.toast('KEIN ZIEL · SEIL BLEIBT', 0.8);
+    if (e.type === 'kette') { fokus.akku = Math.min(1, fokus.akku + 0.35); fokus.leer = false; hud.toast('KETTE ×' + e.n, 0.9); }
     if (e.type === 'blocked') hud.toast('SEIL BLOCKIERT', 1.0);
     if (e.type === 'ledge') sfx.thud(0.15);
+    if (e.type === 'mantle') sfx.thud(0.14);
+    if (e.type === 'abseil') { sfx.thud(0.2); hud.toast('ABSEILEN · C NACHLASSEN · UMSCHALT HOCH · LEERTASTE ABSTOSSEN', 2.6); }
+    if (e.type === 'unten') { sfx.thud(0.12); hud.toast('UNTEN · SEIL GELÖST', 1.2); }
+    if (e.type === 'drohne_haken' && alarm.faenger) {
+      // festgehalten und getroffen: die Drohne stürzt sofort ab (kein Hochziehen nötig)
+      const d = grappler.drohne; grappler.reset(); if (d && drohnen) drohnen.absturz(d, 0, -2.5, 0);
+      sfx.thud(0.6); rig.shake = Math.max(rig.shake, 0.35);
+    } else if (e.type === 'drohne_haken') { sfx.thud(0.25); hud.toast(player.grounded ? 'DROHNE AM HAKEN · UMSCHALT: HERUNTERREISSEN' : 'DROHNE AM HAKEN', 1.8); }
+    if (e.type === 'drohne_runter') { alarm.laerm(AL.drohneRunter, player.pos, 'drohne'); sfx.thud(0.5); rig.shake = Math.max(rig.shake, 0.3); hud.toast('DROHNE HERUNTERGERISSEN', 1.4); }
+    if (e.type === 'drohne_tritt') { sfx.thud(0.4); if (carlos.duese) carlos.duese(); rig.shake = Math.max(rig.shake, 0.25); hud.toast('VON DER DROHNE ABGESTOSSEN', 1.2); }
+    if (e.type === 'wandsprung') { sfx.thud(0.3); if (carlos.duese) carlos.duese(); rig.shake = Math.max(rig.shake, 0.16); }
   }
   grappler.events.length = 0;
   for (const e of player.events) {
+    // Lärm für den Alarm
+    if (e.type === 'duese' || e.type === 'schub' || e.type === 'flip' || e.type === 'wandsprung') alarm.laerm(AL.duese, player.pos, 'duese');
+    if (e.type === 'stampf') alarm.laerm(AL.stampf, player.pos, 'stampf');
+    if (e.type === 'stumble') alarm.laerm(AL.stolpern, player.pos, 'stolpern');
     if (e.type === 'stumble') { hud.toast(e.reason === 'fall' ? 'HARTE LANDUNG' : 'GESTOLPERT'); rig.shake = 1; sfx.thud(1); }
     if (e.type === 'land' && e.impact > 2.5) { rig.shake = Math.max(rig.shake, Math.min(1, e.impact / 8)); sfx.thud(e.impact / 8); }
     if (e.type === 'respawn') { respawn(); hud.toast('ZURÜCKGESETZT'); }
     if (e.type === 'slide') { sfx.thud(0.25); rig.shake = Math.max(rig.shake, 0.2); }
+    if (e.type === 'vault') { sfx.thud(0.2); rig.shake = Math.max(rig.shake, 0.12); }
+    if (e.type === 'flip') { sfx.thud(0.22); if (carlos.duese) carlos.duese(); rig.shake = Math.max(rig.shake, 0.1); }
+    if (e.type === 'duese') { sfx.thud(0.18); if (carlos.duese) carlos.duese(); rig.shake = Math.max(rig.shake, 0.1); }
     if (e.type === 'hop') sfx.thud(0.12);
+    if (e.type === 'schmal' && !player.admin) hud.toast('BALANCIEREN · Q / E HALTEN GEGEN · BEIDE: RUHIG', 2.4);
+    if (e.type === 'abgerutscht') hud.toast('ABGERUTSCHT', 1.0);
+    if (e.type === 'wandlauf') { sfx.thud(0.15); if (carlos.duese) carlos.duese(); }
+    if (e.type === 'wandsprung') { sfx.thud(0.3); if (carlos.duese) carlos.duese(); rig.shake = Math.max(rig.shake, 0.14); }
+    if (e.type === 'weitsprung') { sfx.thud(0.2); rig.shake = Math.max(rig.shake, 0.08); }
+    if (e.type === 'stampf_start') { sfx.thud(0.25); if (carlos.duese) carlos.duese(); }
+    if (e.type === 'stampf') {
+      // Einschlag: Druckwelle (Ring am Boden), Kamera-Stoß, Drohnen im Umkreis von 14 m werden blind
+      carlos.einschlag(); if (carlos.duese) carlos.duese(); sfx.thud(1); rig.shake = 1;
+      druckwelle(player.pos, 14);
+      const n = drohnen ? drohnen.stoss(_v.set(player.pos.x, player.pos.y + 1, player.pos.z), 14) : 0;
+      hud.toast(n ? (n > 1 ? n + ' DROHNEN GESTÖRT' : 'DROHNE GESTÖRT') : 'EINSCHLAG', 1.2);
+    }
+    if (e.type === 'mantle') sfx.thud(0.14);
+    if (e.type === 'rolle') { carlos.rolle(); sfx.thud(0.3); hud.toast('ABGEROLLT', 0.8); }
+    if (e.type === 'schub') { sfx.thud(0.2); if (carlos.duese) carlos.duese(); rig.shake = Math.max(rig.shake, 0.1); }
     if (e.type === 'cover_an') { hud.toast(e.low ? 'DECKUNG (GEDUCKT)' : 'DECKUNG', 1.0); sfx.thud(0.2); }
     if (e.type === 'cover_nix') hud.toast('KEINE WAND IN DER NÄHE', 0.9);
   }
@@ -439,27 +544,92 @@ function tick(dt) {
   if (!player.admin && inp.run && player.exhausted && !wasStumbling && T - (tick.lastExh || -9) > 4) { hud.toast('ERSCHÖPFT', 1.4); tick.lastExh = T; }
 
   if (inp.scan) {
-    if (POINTS && pc.ready) { if (!pc.scanning || pc.scanT > 1.5) { pc.scan(_v.set(player.pos.x, player.pos.y + 1.55, player.pos.z)); if (brille) brille.scan(_v); if (karte) karte.scan(_v); if (gel) gel.gescannt(_v.clone(), T); hud.scanFlash(); sfx.scan(); hud.toast('SCAN · ' + SCAN_HOLD + ' S IM GEDÄCHTNIS', 1.6); } }
-    else if (!scan.active) { scan.trigger(player.pos); hud.scanFlash(); sfx.scan(); }
+    if (POINTS && pc.ready) { if (!pc.scanning || pc.scanT > 1.5) { pc.scan(_v.set(player.pos.x, player.pos.y + 1.55, player.pos.z)); if (brille) brille.scan(_v); if (karte) karte.scan(_v); if (gel) gel.gescannt(_v.clone(), T); hud.scanFlash(); sfx.scan(); carlos.augeBlitz(); alarm.laerm(AL.scan, player.pos, 'scan'); hud.toast('SCAN · ' + SCAN_HOLD + ' S IM GEDÄCHTNIS', 1.6); } }
+    else if (!scan.active) { scan.trigger(player.pos); hud.scanFlash(); sfx.scan(); carlos.augeBlitz(); alarm.laerm(AL.scan, player.pos, 'scan'); }
   }
 
   if (karte && !state.ui) {
     const z = karte.update(dt, player, rig.yaw);
-    if (z) { hud.toast(z.art === 'passerelle' ? 'HAUPTBAHNHOF' : z.station.toUpperCase(), 1.4); karteAuf('reise', z); }
+    if (z) {
+      hud.toast(z.art === 'passerelle' ? 'HAUPTBAHNHOF' : z.station.toUpperCase(), 1.4);
+      if (auftrag.fertig) auftrag.abgeben(beute, alarm.stufe >= 3);   // nach dem Auftrag: Beute am Abgang abgeben (solange er läuft, gehört sie auf den Tresen)
+      karteAuf('reise', z);
+    }
   }
   carlos.setTransform(player.pos.x, player.visualY, player.pos.z, player.yaw);
   carlos.update(dt, {
     speed: player.actualSpeed, careful: player.careful, running: player.running, stumbling: player.stumbling,
-    idleTime: player.idleTime, grounded: player.grounded, bal: player.bal, yawRate: player.yawRate,
+    idleTime: player.idleTime, grounded: player.grounded || !!player.wandlauf, bal: player.bal, yawRate: player.yawRate,   // Wandlauf: Lauf-Zyklus wie am Boden
+    wandlauf: player.wandlauf ? player.wandlauf.seite : 0, schmal: player.schmal || 0,
+    bodenT: bodenZeit(), rollVor: !player.grounded && (player.rollWunsch > 0 || inp.lower),
     longAccel: player.longAccel, grade: player.grade, stabilize: player.stabilize,
     hocke: player.hocke, sliding: player.slideT >= 0, prep: player.jumpPrep >= 0 ? Math.min(1, player.jumpPrep / 0.09) : 0,
     vy: player.vy, landDip: player.landDip, landT: player.landT, peek: player.cover ? player.cover.peek : 0, peekSeite: player.cover ? player.cover.dir : 1,
-    grapple: player.grapple,
+    grapple: player.grapple, vault: player.vault ? player.vault.p : -1, flip: player.flip ? player.flip.p : (player.flipPending && player.jumpPrep >= 0 ? 0 : -1), stamina: player.stamina,
+    schub: player.schub, flipArt: player.flip ? player.flip.art : (player.flipPending ? player.flipArt : null), stampf: !!player.stampf,
   });
   if (kiosk) rig.firstPerson = kiosk.update(player);
   if (brille) brille.update(dt, player);
-  rig.update(dt, look, player);
+  wellenUpdate(dt);
+  if (tick.fangBlick > 0 && alarm.faenger) {
+    tick.fangBlick -= real;
+    const d = _v.copy(alarm.faenger.g.position).sub(camera.position).normalize(), k = Math.min(1, real * 9);
+    const zy = Math.atan2(-d.x, -d.z), zp = -Math.asin(THREE.MathUtils.clamp(d.y, -1, 1));
+    rig.yaw += Math.atan2(Math.sin(zy - rig.yaw), Math.cos(zy - rig.yaw)) * k; rig.pitch += (zp - rig.pitch) * k;
+  }
+  rig.update(real, look, player);                    // Kamera in Echtzeit (auch in der Zeitlupe direkt steuerbar)
   if (drohnen) drohnen.update(dt, player, camera);
+  alarm.update(dt, player, drohnen);
+  for (const e of alarm.events) {
+    if (e.type === 'stufe' && !alarm.faenger) {          // beim Fang keine Meldung über dem Countdown
+      if (e.stufe > e.von) { sfx.thud(0.3 + 0.2 * e.stufe); hud.toast(['', 'AUFMERKSAM · EINE DROHNE KOMMT NACHSEHEN', 'GESUCHT · LEISE BLEIBEN', 'RÄUMUNG · NICHT IM KEGEL BLEIBEN'][e.stufe], 2.6); }
+      else hud.toast(e.stufe === 0 ? 'ALLES RUHIG' : 'ALARM SINKT · ' + STUFEN[e.stufe], 1.8);
+    }
+    if (e.type === 'fang') {
+      player.speed = 0; player.slide.set(0, 0, 0); sfx.thud(0.9); rig.shake = Math.max(rig.shake, 0.5);
+      tick.fangBlick = 0.7;                                  // die Kamera dreht kurz von selbst zur Drohne, damit man sie anvisieren kann
+      hud.toastT = Math.min(hud.toastT || 0, 0.01);          // laufende Meldung weg, sie läge über dem Countdown
+    }
+    if (e.type === 'befreit') {
+      if (e.abgeschossen) { sfx.erfolg(); hud.plus('BEFREIT'); alarm.pegel = Math.max(0, alarm.pegel - 0.5); }
+      else hud.toast('ENTKOMMEN', 1.2);
+    }
+    if (e.type === 'geraeumt') {
+      // erwischt: kein Tod – man wird "geräumt" und wacht am Startpunkt wieder auf
+      const verloren = beute ? beute.allesAblegen(player) : 0;      // der Rucksack bleibt dort liegen, wo man erwischt wurde
+      hud.blende(verloren ? 'GERÄUMT · RUCKSACK VERLOREN' : 'GERÄUMT'); sfx.thud(1); grappler.reset(); respawn(); rig.snap(player.pos, player.yaw);
+      alarm.reset(); if (drohnen) { drohnen.stufe = 0; drohnen.beruhigen(); }
+    }
+  }
+  alarm.events.length = 0;
+  hud.alarm(alarm.anzeige);
+  fang.update(dt, player, alarm.faenger, alarm.anzeige.fang);
+  if (alarm.faenger && Math.ceil(alarm.anzeige.rest) !== tick.fangSek) { tick.fangSek = Math.ceil(alarm.anzeige.rest); sfx.ping(6 - tick.fangSek * 2); }
+  if (!alarm.faenger) tick.fangSek = 0;
+  if (beute) {
+    if (inp.nimm && !state.ui) beute.nimm();
+    if (inp.ablegen && !state.ui) {
+      if (beute.amTresen && beute.rucksack.length) { const art = beute.aufDenTresen(); if (art) auftrag.zaehle(art); }      // im Kreis auf dem Tresen abgeben
+      else if (!beute.ablegen(player)) hud.toast('RUCKSACK LEER', 0.9);
+    }
+    beute.update(dt, player, camera);
+    player.last = beute.last;
+    for (const e of beute.events) {
+      const A = ARTEN[e.art];
+      if (e.type === 'genommen') { sfx.thud(0.15); hud.toast('+ ' + A.name + ' · ' + fmtKg(beute.kg) + ' VON ' + fmtKg(20), 1.4); }
+      if (e.type === 'abgelegt') { sfx.thud(0.12); hud.toast('− ' + A.name + ' ABGELEGT', 1.0); }
+      if (e.type === 'voll') hud.toast('RUCKSACK VOLL · B = ABLEGEN', 1.6);
+      if (e.type === 'tresen') { sfx.ping(e.n); sfx.thud(0.12); hud.plus('+ ' + A.name); }
+    }
+    beute.events.length = 0;
+  }
+  auftrag.update(dt, player, beute, karte, rig.yaw);
+  for (const e of auftrag.events) {
+    if (e.type === 'abgegeben') { sfx.thud(0.3); hud.toast(e.gezaehlt ? e.n + ' ABGEGEBEN · INS DORF GESCHICKT' : e.n + ' ABGEGEBEN · VORRAT', 2.4); }
+    if (e.type === 'gesperrt') hud.toast('ABGANG GESPERRT · ERST DIE DROHNEN ABSCHÜTTELN', 2.4);
+    if (e.type === 'erfuellt') { sfx.erfolg(); if (beute) beute.feier(); rig.shake = Math.max(rig.shake, 0.12); hud.erfolg('AUFTRAG ERFÜLLT', e.titel + ' · DAS DORF HAT SAATGUT UND KONSERVEN'); }
+  }
+  auftrag.events.length = 0;
   grappler.draw(dt, player, carlos.gripWorld);       // Seil von der tatsächlichen Hand (carlos.gripWorld) bis zum Haken
   carlos.root.visible = rig.fpS < 0.5;   // Ego-Perspektive: Figur (Splats, Füll-Mesh, Schatten) ausblenden
   scan.update(dt, camera);
@@ -470,7 +640,7 @@ function tick(dt) {
   sky.position.copy(camera.position);
   world.updateSpecial(T);
 
-  hud.update(dt, {
+  hud.update(real, {
     camYaw: rig.yaw, bal: player.bal, stamina: player.stamina, exhausted: player.exhausted, mode: player.mode, admin: player.admin, speed: player.actualSpeed,
     stabilize: player.stabilize, inp, place: world.labelAt(player.pos.x, player.pos.z), debugText: debugText(), stream: world.stream,
   });
@@ -585,6 +755,7 @@ boot();
 // ---------------- Test-Schnittstelle ----------------
 window.__game = {
   get world() { return world; },
+  get inventar() { return inventar; }, fokus,
   get ready() { return state.ready; },
   setAdmin(on) { setAdmin(on); return player && player.admin; },
   start: startTest,
@@ -666,6 +837,6 @@ window.__game = {
   get player() { return player; }, get carlos() { return carlos; }, get rig() { return rig; }, get karte() { return karte; }, get gel() { return gel; }, get kiosk() { return kiosk; },
   karteAuf, reiseAn,
   world, scene, camera, renderer, spark, P, fillerPush, scanUniforms, hud, input, pc, PC, post,
-  get atmo() { return atmo; }, get brille() { return brille; }, get drohnen() { return drohnen; }, get nah() { return nah; }, get bakeP() { return bakeP; },
+  get atmo() { return atmo; }, get brille() { return brille; }, get drohnen() { return drohnen; }, alarm, auftrag, fang, get grappler() { return grappler; }, get beute() { return beute; }, get nah() { return nah; }, get bakeP() { return bakeP; },
   setLook(p) { POINTS = !!p; applyLook(); }, setOcclude(o) { OCCLUDE = !!o; },
 };
