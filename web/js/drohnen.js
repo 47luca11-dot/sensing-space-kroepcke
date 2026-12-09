@@ -23,6 +23,9 @@ export const DR = {
   verlieren: 0.6,       // so lange darf er beim Erfassen verschwinden, bevor abgebrochen wird (s)
   suchen: 4.5,          // Suchdauer an der letzten Position (s)
   funk: 3,              // Alarm erneut funken, solange er sichtbar bleibt (s)
+  gestoert: 5.5,        // so lange ist eine Drohne nach einem Stampfer blind (s)
+  aus: 12,              // so lange liegt eine abgestürzte Drohne am Boden, bevor sie neu startet (s)
+  trefferR: 0.95,       // Radius, in dem der Grappler-Haken eine Drohne trifft (m)
   lod: 28,              // ab dieser Entfernung grobes Modell (m)
   sicht: 150,           // darüber gar nicht zeichnen (m)
   chromEnv: 0.7,        // Stärke der Spiegelung (Chrom)
@@ -40,7 +43,26 @@ export const ROUTEN = [
   { name: 'Bahnhofstraße',    schleife: false, wp: [[12, -50], [30, -85], [50, -112]] },
   { name: 'Opernplatz',       schleife: true,  wp: [[46, 66], [78, 68], [80, 82], [46, 84]] },
   { name: 'Durchgang Süd',    schleife: false, wp: [[-50, 60], [-58, 95], [-67, 126]] },
+  // 2026-12-03: neun weitere Runden. Wegpunkte im Spiel gesucht: freier Himmel darüber, Strecke in 2,2 / 4,2 / 5,5 m Höhe ohne Hindernis.
+  { name: 'Kröpcke Südwest',  schleife: false, wp: [[-38.5, 49.9], [-59.4, 83.7], [-75, 124.8]] },
+  { name: 'Kröpcke Südost',   schleife: false, wp: [[23.8, 65.3], [35.2, 87.6], [68.1, 78.1]] },
+  { name: 'Georgstraße West', schleife: false, wp: [[-91.6, -36.7], [-111.8, -50.8], [-145.7, -44.3]] },
+  { name: 'Opernplatz Nord',  schleife: false, wp: [[94.1, 61], [63.3, 52.1], [45.7, 75.1]] },
+  { name: 'Markthalle',       schleife: false, wp: [[-282.1, 394.7], [-245.2, 373], [-221.1, 348.1]] },
+  { name: 'Weg zum Kiosk',    schleife: false, wp: [[-328.1, 430.7], [-358.2, 397.7], [-388.9, 385.2]] },
+  { name: 'Holzmarkt Ost',    schleife: false, wp: [[-368.8, 352], [-351.7, 376.4]] },
+  { name: 'Holzmarkt Süd',    schleife: false, wp: [[-406.7, 381.7], [-443.1, 365.9], [-445.7, 391.5]] },
+  { name: 'Holzmarkt Nord',   schleife: false, wp: [[-426.3, 341.9], [-423.2, 309.1], [-428, 278.5]] },
 ];
+
+// Folgen der Alarmstufe (js/alarm.js setzt drohnen.stufe 0..3): Tempo, Sichtweite, Erfassungszeit, Suchdauer
+export const STUFE = [
+  { tempo: 1.0, weit: 1.0,  erfassen: 1.0,  suchen: 1.0 },   // ruhig
+  { tempo: 1.3, weit: 1.15, erfassen: 0.8,  suchen: 1.6 },   // aufmerksam
+  { tempo: 1.7, weit: 1.35, erfassen: 0.6,  suchen: 2.6 },   // gesucht
+  { tempo: 2.1, weit: 1.6,  erfassen: 0.45, suchen: 4.0 },   // Räumung
+];
+const HORCH_R = 95;     // so weit hören Drohnen Lärm (m)
 
 const AMBER = new THREE.Color(1.0, 0.52, 0.08), ROT = new THREE.Color(1.0, 0.08, 0.04);
 const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _q = new THREE.Quaternion(), _up = new THREE.Vector3(0, 1, 0);
@@ -122,7 +144,7 @@ function fleckMaterial() {
 export class Drohnen {
   constructor({ scene, world, hud, sfx, renderer, base = 'assets/drohne/' }) {
     Object.assign(this, { scene, world, hud, sfx, renderer, base });
-    this.list = []; this.alarme = []; this.T = 0; this.aktiv = true;
+    this.list = []; this.alarme = []; this.T = 0; this.aktiv = true; this.stufe = 0;
     this.spot = new THREE.SpotLight(0xffa040, 0, 26, THREE.MathUtils.degToRad(DR.kegel + 3), 0.45, 1.2);   // eins für alle: folgt der nächsten Drohne
     this.spot.castShadow = false; this.scene.add(this.spot, this.spot.target);
     this.funkRinge = [];
@@ -180,10 +202,13 @@ export class Drohnen {
     return h && h.y < hf + 3 ? Math.max(h.y, hf) : hf;      // nicht in U-Bahn-Abgänge absinken
   }
 
+  get st() { return STUFE[this.stufe] || STUFE[0]; }
+  get weite() { return DR.reichweite * this.st.weit; }
+
   // ---------------- Pro Bild ----------------
   update(dt, player, camera) {
     if (!this.aktiv || !this.list.length) return;
-    this.T += dt;
+    this.T += dt; this.schonT = Math.max(0, (this.schonT || 0) - dt);
     this._audioInit();
     const brust = _w.set(player.pos.x, player.pos.y + 1.2, player.pos.z);
     let naechste = null, nd = Infinity;
@@ -199,19 +224,41 @@ export class Drohnen {
       const d = naechste, eye = d.eyeW;
       this.spot.position.copy(eye); this.spot.target.position.copy(eye).addScaledVector(d.aim, 10); this.spot.target.updateMatrixWorld();
       this.spot.color.copy(d.kegel.material.uniforms.uCol.value);
-      this.spot.intensity = 40 * (d.state === 'patrouille' ? 1 : 1.6);
+      this.spot.intensity = 40 * (d.state === 'patrouille' ? 1 : 1.6) * (d.hell ?? 1);
     } else this.spot.intensity = 0;
     // Funkringe
     for (let i = this.funkRinge.length - 1; i >= 0; i--) {
       const r = this.funkRinge[i]; r.t += dt; const f = r.t / 1.4;
-      r.m.scale.setScalar(0.6 + f * 11); r.m.material.opacity = (1 - f) * (1 - f) * 0.55;
+      r.m.scale.setScalar(0.6 + f * (r.r || 11)); r.m.material.opacity = (1 - f) * (1 - f) * 0.55;
       if (f >= 1) { this.scene.remove(r.m); r.m.geometry.dispose(); r.m.material.dispose(); this.funkRinge.splice(i, 1); }
     }
   }
 
   _flug(dt, d, brust) {
     const tgt = _v;
-    if (d.state === 'patrouille') {
+    // Absturz (heruntergerissen/weggetreten): fällt taumelnd, schlägt auf, liegt dunkel, startet nach DR.aus Sekunden neu
+    if (d.state === 'absturz') {
+      d.vy = (d.vy || 0) - 13.5 * dt; d.spin = (d.spin || 0) + dt * 8;
+      d.pos.x += d.vel.x * dt; d.pos.z += d.vel.z * dt; d.pos.y += d.vy * dt;
+      const gy = this._boden(d.pos.x, d.pos.z, d.pos.y + 1) + 0.38;
+      if (d.pos.y <= gy) {
+        d.pos.y = gy; d.state = 'aus'; d.ausT = DR.aus; d.vel.set(0, 0, 0); d.last = 0;
+        if (this.sfx) this.sfx.thud(0.7);
+        this.hud.toast('DROHNE AUSGESCHALTET', 1.4);
+        this._ring(d.pos, new THREE.Color(1.4, 0.9, 0.4), 3.5);
+      }
+      d.g.position.copy(d.pos); d.body.rotation.set(d.spin * 0.7, 0, d.spin); d.g.rotation.set(0, d.yaw, 0);
+      return;
+    }
+    if (d.state === 'aus') {
+      d.ausT -= dt; d.g.position.copy(d.pos); d.body.rotation.set(0.35, 0, 1.15); d.g.rotation.set(0, d.yaw, 0);
+      if (d.ausT <= 0) { d.state = 'patrouille'; d.ziel = this._naechsterWp(d); d.haltT = 0; d.spin = 0; d.vy = 0; d.bank = 0; }
+      return;
+    }
+    if (d.state === 'gestoert' || d.state === 'gefesselt') {
+      this._steuern(dt, d, d.pos, 0);
+      if (d.state === 'gestoert') { d.stoerT -= dt; if (d.stoerT <= 0) { d.state = 'suchen'; d.suchT = 0; d.letzte.copy(d.stoerP || d.pos); } }
+    } else if (d.state === 'patrouille') {
       const z = d.wp[d.ziel];
       tgt.set(z.x, z.y + DR.hoehe, z.z);
       const dist = Math.hypot(tgt.x - d.pos.x, tgt.z - d.pos.z);
@@ -223,28 +270,32 @@ export class Drohnen {
           else { if (d.ziel + d.richtung < 0 || d.ziel + d.richtung >= d.wp.length) d.richtung *= -1; d.ziel += d.richtung; }
         }
         this._steuern(dt, d, tgt, 0.0);
-      } else this._steuern(dt, d, tgt, DR.tempo);
+      } else this._steuern(dt, d, tgt, DR.tempo * this.st.tempo);
     } else if (d.state === 'erfassen' || d.state === 'alarm') {
       // stehen bleiben, zum Spieler drehen; im Alarm langsam auf ~9 m herankommen (bleibt in der Höhe)
       const hd = Math.hypot(brust.x - d.pos.x, brust.z - d.pos.z);
       if (d.state === 'alarm' && hd > 9 && d.sieht) tgt.set(brust.x, d.pos.y, brust.z); else tgt.copy(d.pos);
-      this._steuern(dt, d, tgt, d.state === 'alarm' ? 1.4 : 0, brust);
+      this._steuern(dt, d, tgt, d.state === 'alarm' ? 1.4 * this.st.tempo : 0, brust);
     } else if (d.state === 'suchen') {
       tgt.set(d.letzte.x, d.pos.y, d.letzte.z);
       const hd = Math.hypot(tgt.x - d.pos.x, tgt.z - d.pos.z);
-      this._steuern(dt, d, hd > 6 ? tgt : d.pos, hd > 6 ? 1.8 : 0);
-      d.suchT += dt;
-      if (d.suchT > DR.suchen) { d.state = 'patrouille'; d.suchT = 0; d.ziel = this._naechsterWp(d); }
+      // Anflug: nach Lärm (d.horch) zügig, sonst gemächlich; die Suchzeit läuft erst am Ort (Anflug höchstens 45 s)
+      this._steuern(dt, d, hd > 6 ? tgt : d.pos, hd > 6 ? (d.horch ? DR.tempo * 1.5 : 1.8) * this.st.tempo : 0);
+      if (hd <= 6) d.suchT += dt; else d.anflugT = (d.anflugT || 0) + dt;
+      if (d.suchT > DR.suchen * this.st.suchen || d.anflugT > 45) { d.state = 'patrouille'; d.suchT = 0; d.anflugT = 0; d.horch = false; d.ziel = this._naechsterWp(d); }
     }
     // Höhe über dem Boden halten (weich), Schweben
     // nie unter Straßenniveau der Route sinken (U-Bahn-Abgänge, Gruben), über Erhöhungen steigen
-    const gy = Math.max(this._boden(d.pos.x, d.pos.z, d.pos.y + 1), d.basis) + DR.hoehe;
+    // Last am Haken (Spieler hängt dran) drückt sie bis ~1,7 m tiefer, gestört sackt sie etwas ab
+    d.last = (d.last || 0) + ((d.lastZiel || 0) - (d.last || 0)) * Math.min(1, dt * 2.2); d.lastZiel = 0;
+    const gy = Math.max(this._boden(d.pos.x, d.pos.z, d.pos.y + 1), d.basis) + DR.hoehe - d.last * 1.7 - (d.state === 'gestoert' ? 0.8 : 0);
     d.pos.y += (gy - d.pos.y) * Math.min(1, dt * 1.5);
     const bob = Math.sin(this.T * 1.6 + d.phase) * 0.12 + Math.sin(this.T * 0.7 + d.phase * 2) * 0.06;
     d.g.position.set(d.pos.x, d.pos.y + bob, d.pos.z);
     // Neigung: vorwärts beim Beschleunigen, Querneigung in Kurven
     const fwd = -(Math.sin(d.yaw) * d.vel.x + Math.cos(d.yaw) * d.vel.z);
-    d.body.rotation.set(-fwd * 0.05 + Math.sin(this.T * 1.1 + d.phase) * 0.02, 0, d.bank + Math.sin(this.T * 0.9 + d.phase) * 0.03);
+    const zit = d.state === 'gestoert' ? 0.16 : d.state === 'gefesselt' ? 0.07 + 0.1 * d.last : 0;      // Zittern/Taumeln
+    d.body.rotation.set(-fwd * 0.05 + Math.sin(this.T * 1.1 + d.phase) * 0.02 + Math.sin(this.T * 19 + d.phase) * zit, 0, d.bank + Math.sin(this.T * 0.9 + d.phase) * 0.03 + Math.sin(this.T * 23 + d.phase * 3) * zit);
     d.g.rotation.set(0, d.yaw, 0);
   }
 
@@ -271,7 +322,7 @@ export class Drohnen {
   // Sichtprüfung: liegt p im Kegel (Winkel + Reichweite) und ist die Linie Auge -> p frei?
   _imKegel(d, p) {
     _v.copy(p).sub(d.eyeW); const L = _v.length();
-    if (L > DR.reichweite * 1.05 || L < 0.3) return false;
+    if (L > this.weite * 1.05 || L < 0.3) return false;
     _v.divideScalar(L);
     if (_v.dot(d.aim) < Math.cos(THREE.MathUtils.degToRad(DR.kegel))) return false;
     const hit = this.world.raycast(d.eyeW, _v, L);
@@ -285,7 +336,15 @@ export class Drohnen {
     const pp = player.pos, hoch = player.hocke ? 0.6 : 1;
     let sieht = false;
     for (const h of [1.55 * hoch, 1.1 * hoch, 0.5]) { if (this._imKegel(d, _w.set(pp.x, pp.y + h, pp.z))) { sieht = true; break; } }
-    if (player.admin) sieht = false;
+    if (player.admin || this.schonT > 0) sieht = false;      // Schonfrist nach einer Räumung
+    if (d.state === 'gestoert' || d.state === 'gefesselt' || d.state === 'absturz' || d.state === 'aus') {
+      // blind: Scanner hängt nach unten und zuckt, keine Erfassung
+      d.sieht = false;
+      _w.set(Math.sin(this.T * 7 + d.phase) * 0.5, -1, Math.cos(this.T * 5.3 + d.phase) * 0.5).normalize();
+      d.aim.lerp(_w, Math.min(1, dt * 4)).normalize();
+      d.rot += ((d.state === 'gefesselt' ? 0.6 : 0) - d.rot) * Math.min(1, dt * 6);
+      return;
+    }
     d.sieht = sieht;
     const ziel = new THREE.Vector3();
     if (d.state === 'patrouille') {
@@ -299,17 +358,24 @@ export class Drohnen {
       if (sieht) { d.letzte.set(pp.x, pp.y + 1.1, pp.z); d.lostT = 0; } else d.lostT += dt;
       ziel.copy(d.letzte).sub(d.eyeW).normalize();
       if (d.state === 'erfassen') {
-        d.k += sieht ? dt / DR.erfassen : -dt / DR.erfassen * 0.5;
+        d.k += sieht ? dt / (DR.erfassen * this.st.erfassen) : -dt / DR.erfassen * 0.5;
         if (d.lostT > DR.verlieren || d.k < -0.2) { d.state = 'suchen'; d.suchT = 0; this._lockTon(d, false); }
         else if (d.k >= 1) { d.state = 'alarm'; d.funkT = 0; this._lockTon(d, false); this._alarm(d, player); }
       } else if (d.state === 'alarm') {
         d.funkT += dt;
         if (sieht && d.funkT > DR.funk) { d.funkT = 0; this._funk(d, player, false); }
-        if (d.lostT > 1.2) { d.state = 'suchen'; d.suchT = 0; this.hud.toast('DROHNE HAT DICH VERLOREN', 1.4); }
+        if (d.lostT > 1.2 && !d.haelt) { d.state = 'suchen'; d.suchT = 0; this.hud.toast('DROHNE HAT DICH VERLOREN', 1.4); }
       } else if (d.state === 'suchen') {
-        const sw = THREE.MathUtils.degToRad(40) * Math.sin(this.T * 1.6 + d.phase);
-        const yw = d.yaw + sw, pitch = THREE.MathUtils.degToRad(40);
-        ziel.set(-Math.sin(yw) * Math.cos(pitch), -Math.sin(pitch), -Math.cos(yw) * Math.cos(pitch));
+        if (d.horch) {
+          // nach Lärm: der Kegel kreist über dem Boden rund um die Lärmquelle (vorher starr schräg nach vorn -> wer darunter stand, blieb unentdeckt)
+          // Spirale: die halbe Zeit genau auf die Lärmquelle (wer dort stehen bleibt, wird gefunden), sonst bis 2,6 m darum herum
+          const w = this.T * 1.5 + d.phase, r = 2.6 * Math.max(0, Math.sin(this.T * 0.8 + d.phase));
+          ziel.set(d.letzte.x + Math.cos(w) * r, d.letzte.y + 0.9, d.letzte.z + Math.sin(w) * r).sub(d.eyeW).normalize();
+        } else {
+          const sw = THREE.MathUtils.degToRad(40) * Math.sin(this.T * 1.6 + d.phase);
+          const yw = d.yaw + sw, pitch = THREE.MathUtils.degToRad(40);
+          ziel.set(-Math.sin(yw) * Math.cos(pitch), -Math.sin(pitch), -Math.cos(yw) * Math.cos(pitch));
+        }
         if (sieht) { d.state = 'erfassen'; d.k = 0.5; this._lockTon(d, true); }
       }
     }
@@ -341,20 +407,29 @@ export class Drohnen {
     const sichtbar = dCam < DR.sicht;
     d.g.visible = sichtbar;
     _c.copy(AMBER).lerp(ROT, d.rot);
-    d.augeMat.color.copy(_c).multiplyScalar(5 + 3 * d.rot * (0.6 + 0.4 * Math.sin(this.T * 18)));
-    d.glowMat.color.copy(_c).multiplyScalar(2.2);
+    // Helligkeit: gestört/gefesselt flackert, abgestürzt und ausgeschaltet dunkel
+    const hell = d.state === 'aus' ? 0 : d.state === 'absturz' ? (Math.sin(this.T * 40 + d.phase) > 0.5 ? 0.6 : 0) : d.state === 'gestoert' ? (Math.sin(this.T * 31 + d.phase) > 0.3 ? 0.9 : 0.08) : d.state === 'gefesselt' ? 0.55 + 0.45 * Math.sin(this.T * 14 + d.phase) : 1;
+    d.hell = hell;
+    d.augeMat.color.copy(_c).multiplyScalar((5 + 3 * d.rot * (0.6 + 0.4 * Math.sin(this.T * 18))) * hell);
+    d.glowMat.color.copy(_c).multiplyScalar(2.2 * hell);
     // Kegellänge: bis zum ersten Hindernis entlang der Achse
-    const L = Math.min(DR.reichweite, this.world.raycast(d.eyeW, d.aim, DR.reichweite));
+    const L = Math.min(this.weite, this.world.raycast(d.eyeW, d.aim, this.weite));
     d.kegelLen += (L - d.kegelLen) * Math.min(1, dt * 10);
     const r = Math.tan(THREE.MathUtils.degToRad(DR.kegel)) * d.kegelLen;
-    d.kegel.visible = sichtbar;
+    d.kegel.visible = sichtbar && hell > 0.05 && d.state !== 'absturz';
     d.kegel.position.copy(d.eyeW);
     d.kegel.quaternion.setFromUnitVectors(_down, d.aim);
     d.kegel.scale.set(r, d.kegelLen, r);
-    const u = d.kegel.material.uniforms; u.uCol.value.copy(_c); u.uT.value = this.T; u.uLen.value = d.kegelLen; u.uK.value = DR.kegelHell * (1 + d.rot * 0.15);
+    // steht die Kamera im Kegel (z. B. beim Fang: die Drohne zielt auf die Figur, die Kamera steht dahinter), sieht man die
+    // Kegelwand von innen über das ganze Bild -> alles rot. Dann den Kegel fast ausblenden (der Strahl in fang.js zeigt die Drohne).
+    _v.copy(camera.position).sub(d.eyeW);
+    const camD = _v.length(), camCos = camD > 0.01 ? _v.dot(d.aim) / camD : 1;
+    const innen = camD < d.kegelLen + 4 ? THREE.MathUtils.smoothstep(camCos, Math.cos(THREE.MathUtils.degToRad(DR.kegel + 10)), Math.cos(THREE.MathUtils.degToRad(DR.kegel))) : 0;
+    d.innen = (d.innen || 0) + (innen - (d.innen || 0)) * Math.min(1, dt * 8);
+    const u = d.kegel.material.uniforms; u.uCol.value.copy(_c); u.uT.value = this.T; u.uLen.value = d.kegelLen; u.uK.value = DR.kegelHell * (1 + d.rot * 0.15) * hell * (1 - 0.92 * d.innen);
     // Fleck auf der Trefferfläche (Boden): Ellipse in Blickrichtung gestreckt
-    const hit = L < DR.reichweite;
-    d.fleck.visible = sichtbar && hit;
+    const hit = L < this.weite;
+    d.fleck.visible = sichtbar && hit && d.kegel.visible;
     if (hit) {
       const p = _v.copy(d.eyeW).addScaledVector(d.aim, L);
       const gn = this.world.groundAt(p.x, p.z, p.y + 0.4, 1.5);
@@ -432,6 +507,55 @@ export class Drohnen {
     // zusätzlich ungerichtet, damit der Alarm auch aus der Ferne klar ist
     const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = 990;
     g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.45); o.connect(g).connect(this.sfx.out); o.start(t); o.stop(t + 0.5);
+  }
+
+  // ---------------- Eingriffe des Spielers ----------------
+  _ring(pos, farbe, radius) {
+    const m = new THREE.Mesh(new THREE.RingGeometry(0.9, 1, 72), new THREE.MeshBasicMaterial({ color: farbe, transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    m.rotation.x = -Math.PI / 2; m.position.copy(pos); this.scene.add(m); this.funkRinge.push({ m, t: 0, r: radius });
+  }
+  _stopp(d) { if (d.state === 'erfassen') this._lockTon(d, false); }
+  // Lärm gehört (js/alarm.js): die n nächsten freien Drohnen im Umkreis fliegen zur Quelle und suchen dort. -> Anzahl
+  horch(pos, n = 1) {
+    const frei = this.list.filter((d) => (d.state === 'patrouille' || d.state === 'suchen') && Math.hypot(d.pos.x - pos.x, d.pos.z - pos.z) < HORCH_R);
+    frei.sort((a, b) => a.pos.distanceToSquared(pos) - b.pos.distanceToSquared(pos));
+    const los = frei.slice(0, n);
+    for (const d of los) { d.state = 'suchen'; d.suchT = 0; d.anflugT = 0; d.horch = true; d.letzte.copy(pos); }
+    return los.length;
+  }
+  // alles zurück auf die Runde (nach einer Räumung)
+  beruhigen(schon = 12) { this.schonT = schon; for (const d of this.list) { if (d.state === 'erfassen' || d.state === 'alarm' || d.state === 'suchen') { this._stopp(d); d.state = 'patrouille'; d.k = 0; d.suchT = 0; d.anflugT = 0; d.horch = false; d.ziel = this._naechsterWp(d); } } }
+  // Stampfer: alle Drohnen im Umkreis werden für DR.gestoert Sekunden blind (Scanner flackert, sacken ab, kein Alarm)
+  stoss(pos, radius) {
+    let n = 0;
+    for (const d of this.list) {
+      if (d.state === 'absturz' || d.state === 'aus' || d.state === 'gefesselt') continue;
+      if (d.pos.distanceTo(pos) > radius) continue;
+      this._stopp(d); d.state = 'gestoert'; d.stoerT = DR.gestoert; d.stoerP = (d.stoerP || new THREE.Vector3()).copy(pos); d.k = 0; n++;
+    }
+    return n;
+  }
+  // Grappler: Strahl gegen die Drohnen (Kugel DR.trefferR um den Körper) -> { d, dist, point } der nächsten oder null
+  strahl(o, dir, far) {
+    let best = null;
+    for (const d of this.list) {
+      if (d.state === 'aus' || d.state === 'absturz' || !this.aktiv) continue;
+      const c = d.g.position, ox = c.x - o.x, oy = c.y - o.y, oz = c.z - o.z, t = ox * dir.x + oy * dir.y + oz * dir.z;
+      if (t < 0.5 || t > far) continue;
+      const q2 = ox * ox + oy * oy + oz * oz - t * t, r = DR.trefferR + t * 0.012;      // in der Ferne etwas großzügiger
+      if (q2 > r * r) continue;
+      const dist = t - Math.sqrt(Math.max(0, r * r - q2)) * 0.5;
+      if (!best || dist < best.dist) best = { d, dist, point: c };
+    }
+    return best;
+  }
+  // Haken sitzt / löst sich; lastK 0..1 je Bild setzen, solange der Spieler dran hängt
+  haken(d, an) { if (!d) return; if (an) { if (d.state === 'absturz' || d.state === 'aus') return; this._stopp(d); d.state = 'gefesselt'; d.k = 0; } else if (d.state === 'gefesselt') { d.state = 'suchen'; d.suchT = 0; d.letzte.copy(d.pos); } }
+  last(d, k) { if (d) d.lastZiel = Math.max(d.lastZiel || 0, k); }
+  // herunterreißen / wegtreten: Stoß (m/s) mitgeben, sie fällt und liegt DR.aus Sekunden
+  absturz(d, vx = 0, vy = 0, vz = 0) {
+    if (!d || d.state === 'absturz' || d.state === 'aus') return;
+    this._stopp(d); d.state = 'absturz'; d.vel.set(vx, 0, vz); d.vy = vy; d.spin = 0;
   }
 
   setAktiv(on) { this.aktiv = on; for (const d of this.list) { d.g.visible = d.kegel.visible = d.fleck.visible = on; if (d.hum) d.hum.g.gain.value = 0; } this.spot.intensity = 0; }
