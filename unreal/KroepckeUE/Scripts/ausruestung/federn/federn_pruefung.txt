@@ -1,0 +1,25 @@
+L Knoechel-Ausdehnung lat/med 0.07283 0.07279 232
+  NAH Feder_Manschette_L[1] Aus_Polymer_Grau dmin=3.4mm bei (0.22, 0.025, 0.356)
+L a_c 0.007 Gelenkwinkel -18.2 195.6
+L Riemen-Anker [(0.24, -0.042, 0.047), (0.096, -0.054, 0.045)]
+R Knoechel-Ausdehnung lat/med 0.08104 0.07906 235
+R a_c -0.004 Gelenkwinkel -14.7 196.3
+R Riemen-Anker [(-0.22, 0.002, 0.045), (-0.077, -0.022, 0.048)]
+Feder_Manschette_L       shin.L  tris=  3056 dmin=   3.4mm overlap=0 zmin= 275.9mm
+Feder_Streben_L          shin.L  tris=  3280 dmin=   8.9mm overlap=0 zmin=  53.0mm
+Feder_Gelenk_L           shin.L  tris=  2036 dmin=  16.0mm overlap=0 zmin=  56.9mm
+Feder_Gurte_L            shin.L  tris=  1928 dmin=   5.3mm overlap=0 zmin= 296.2mm
+Feder_Daempfer_L         shin.L  tris=  2170 dmin=  14.1mm overlap=0 zmin= 153.0mm
+Feder_Bindung_L          foot.L  tris=  4628 dmin=   4.3mm overlap=0 zmin=   6.0mm
+Feder_Blatt_L            foot.L  tris=  2548 dmin=   5.8mm overlap=0 zmin= -16.5mm
+Feder_Polster_L          foot.L  tris=  2172 dmin=  15.1mm overlap=0 zmin= -21.4mm
+Feder_Manschette_R       shin.R  tris=  3056 dmin=   3.6mm overlap=0 zmin= 271.4mm
+Feder_Streben_R          shin.R  tris=  3280 dmin=   8.8mm overlap=0 zmin=  61.2mm
+Feder_Gelenk_R           shin.R  tris=  2036 dmin=  19.5mm overlap=0 zmin=  65.5mm
+Feder_Gurte_R            shin.R  tris=  1928 dmin=   5.8mm overlap=0 zmin= 303.3mm
+Feder_Daempfer_R         shin.R  tris=  2170 dmin=  10.9mm overlap=0 zmin= 145.0mm
+Feder_Bindung_R          foot.R  tris=  4672 dmin=   4.3mm overlap=0 zmin=   6.0mm
+Feder_Blatt_R            foot.R  tris=  2548 dmin=   6.8mm overlap=0 zmin= -16.5mm
+Feder_Polster_R          foot.R  tris=  2172 dmin=  14.1mm overlap=0 zmin= -21.4mm
+TOTAL tris 43680
+gespeichert C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\unreal\KroepckeUE\Scripts\ausruestung\federn\federn.blend

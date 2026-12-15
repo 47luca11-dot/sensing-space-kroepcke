@@ -1,0 +1,20 @@
+import unreal
+at = unreal.AssetToolsHelpers.get_asset_tools(); eal = unreal.EditorAssetLibrary
+unreal.SystemLibrary.execute_console_command(None, "Interchange.FeatureFlags.Import.FBX false")
+ui = unreal.FbxImportUI(); ui.set_editor_property("import_mesh", True); ui.set_editor_property("import_as_skeletal", False)
+ui.set_editor_property("import_materials", True); ui.set_editor_property("import_textures", True)
+sd = ui.get_editor_property("static_mesh_import_data"); sd.set_editor_property("combine_meshes", True)
+tt = unreal.AssetImportTask(); tt.set_editor_property("filename", r"C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\unreal\KroepckeUE\Import\brille\SM_Brille.fbx")
+tt.set_editor_property("destination_path", "/Game/Spiel/Brille"); tt.set_editor_property("automated", True); tt.set_editor_property("save", True)
+tt.set_editor_property("replace_existing", True); tt.set_editor_property("options", ui)
+at.import_asset_tasks([tt])
+unreal.SystemLibrary.execute_console_command(None, "Interchange.FeatureFlags.Import.FBX true")
+sm = eal.load_asset("/Game/Spiel/Brille/SM_Brille"); print("SM", sm, sm.get_bounds() if sm else "")
+EAS = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+alt = [a for a in EAS.get_all_level_actors() if "SpielBrille" in [str(t) for t in a.tags]]
+a = alt[0] if alt else EAS.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(0, 0, -6000))
+a.static_mesh_component.set_static_mesh(sm); a.set_mobility(unreal.ComponentMobility.MOVABLE)
+a.static_mesh_component.set_editor_property("cast_shadow", True)
+a.static_mesh_component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+a.set_actor_label("Spiel_Brille"); a.tags = ["SpielBrille"]; a.set_folder_path("Spiel_Laufzeit"); a.set_actor_hidden_in_game(True)
+unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_current_level(); print("Brille gesetzt")

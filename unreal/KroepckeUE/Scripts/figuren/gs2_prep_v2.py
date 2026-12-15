@@ -1,0 +1,102 @@
+# gs2_prep.py <id> <Name>: Original-Splats (kein Anschieben) -> Daten-/Reihenfolge-Texturen (EXR RGBA32F) für M_GS2 + npz für Referenz-Render
+# Raum: UE-Komponentenraum der Figur (cm, Bind-Pose) wie splat_knochen.py.  D-Textur: 6 Texel je Splat (W=1536 -> 256 Splats je Zeile):
+# 0 pos,op | 1 xx,xy,xz,yy | 2 yz,zz,ids,weights | 3 dc rgb, gR.x | 4 gR.y,gR.z,gG.x,gG.y | 5 gG.z,gB.xyz   (Farbe = dc + g·blickrichtung, SH Grad 1)
+# O-Textur: je Texel 4 Slots; Richtung = az(24) x el(5: -60..60), hinten -> vorne; je Richtung ZR Zeilen à 2048 Texel
+import sys, os, json, numpy as np, OpenEXR
+from huelle_lib import *
+ID, NAME = sys.argv[1:3]; OUT = "../../../GS_Test/Import/"
+I = "../../Import/Figuren/" + ID; WA = "../../../../web/assets/%s/" % ID
+NA, NE, OW, SPZ = 24, 5, 2048, 256
+mw = np.load(I + "/a_mesh.npz")['mw'].astype(float); inv = np.linalg.inv(mw)
+S = splats_laden(WA + ID + "_splats.ply", mw); P, n = lade_ply(WA + ID + "_splats.ply")
+F = np.array([1., -1., 1.])
+pos = (S['pos'] @ inv[:3, :3].T + inv[:3, 3]) * F * 100
+q = np.stack([P['rot_%d' % k] for k in range(4)], 1).astype(float); q /= np.linalg.norm(q, axis=1, keepdims=True); w, x, y, z = q.T
+Rq = np.stack([1-2*(y*y+z*z), 2*(x*y-w*z), 2*(x*z+w*y), 2*(x*y+w*z), 1-2*(x*x+z*z), 2*(y*z-w*x), 2*(x*z-w*y), 2*(y*z+w*x), 1-2*(x*x+y*y)], 1).reshape(-1, 3, 3)
+G = inv[:3, :3] @ S['R0']; G = G / np.cbrt(abs(np.linalg.det(G))); G = np.diag(F) @ G       # PLY-Raum -> UE (mit Spiegelung)
+M = G @ Rq; sc = S['sc'] * 100; print("Skalen cm Median/p99", np.median(sc, 0).round(3), np.percentile(sc, 99, axis=0).round(2))
+C = np.einsum('nij,nj,nkj->nik', M, sc ** 2, M)
+op = S['op']; dc = np.stack([P['f_dc_%d' % k] for k in range(3)], 1) * 0.28209479 + 0.5
+nr = sum(k.startswith('f_rest_') for k in P); rest = np.stack([P['f_rest_%d' % k] for k in range(nr)], 1).reshape(n, 3, -1) if nr else np.zeros((n, 3, 3))
+print("SH-Koeffizienten je Kanal", rest.shape[2], "RMS je Ordnung", [round(float(np.sqrt((rest[:, :, a:b] ** 2).mean())), 3) for a, b in ((0, 3), (3, 8), (8, 15))])
+c1 = 0.4886025; g = np.stack([-rest[:, :, 2], -rest[:, :, 0], rest[:, :, 1]], 2) * c1          # Farbe = dc + g·d (PLY-Raum, d = Kamera->Splat)
+g = np.einsum('ij,ncj->nci', G, g)
+raw = np.fromfile(WA + ID + "_skin.bin", np.uint8).reshape(-1, 8); bi = raw[:, :4].astype(int); bw = raw[:, 4:].astype(float); bw /= np.maximum(bw.sum(1, keepdims=True), 1)
+jn = [j.replace(".", "_") for j in json.load(open(WA + ID + "_skin.json"))['joints']]
+if len(jn) > 64:                                  # Shader fasst 64 Knochen: schwächste Knochen auf den Knochen mit dem größten Mitgewicht legen
+    tot = np.zeros(len(jn)); np.add.at(tot, bi.ravel(), bw.ravel()); beh = np.sort(np.argsort(-tot)[:64]); neu = {int(b): i for i, b in enumerate(beh)}; rm = np.full(len(jn), -1); rm[beh] = np.arange(64)
+    for b in np.nonzero((rm < 0) & (tot > 0))[0]:
+        z = (bi == b).any(1); co = np.zeros(len(jn)); np.add.at(co, bi[z].ravel(), bw[z].ravel()); co[rm < 0] = 0; rm[b] = rm[co.argmax()] if co.max() > 0 else 0
+    print("Knochen", len(jn), "-> 64; umgelegt:", [jn[b] for b in np.nonzero(tot > 0)[0] if b not in neu], "max Gewicht", tot[[b for b in range(len(jn)) if b not in neu]].max().round(1)); rm[rm < 0] = 0; bi = rm[bi]; jn = [jn[b] for b in beh]
+weg = np.ones(n, bool); TR = None
+if NAME == "Luca2":                               # Hinterkopf dieses Scans ist nur Klumpen: Hinterkopf-Haar von LUCA 1 (gleiche Person) per ICP am Gesicht angelegt einsetzen
+    from scipy.spatial import cKDTree as KT
+    L = np.load(OUT + "gs2_Luca1.npz"); n1 = json.load(open(OUT + "GS2_Luca1.json"))['n_original']; p1, C1, o1, c1_, g1 = (L[q_][:n1].astype(float) for q_ in ("pos", "C", "op", "dc", "g"))
+    au = lambda b: [np.array(q_['mitte']) * F * 100 for q_ in json.load(open("../../Import/Figuren/%s/augen.json" % b))['augen']]
+    e1, e2 = sum(au("bv9")) / 2, sum(au("bv10")) / 2; T_ = np.eye(3); t_ = e2 - e1
+    f2 = pos[(op > .4) & (np.abs(pos - e2 - [0, 0, -2]) < [7, 8, 8]).all(1) & (pos[:, 1] > e2[1] - 5)]; b2 = KT(f2); f1 = p1[(o1 > .4) & (np.abs(p1 - e1 - [0, 0, -2]) < [6.5, 7, 7]).all(1) & (p1[:, 1] > e1[1] - 4)]
+    for it in range(60):
+        q_ = f1 @ T_.T + t_; dd_, jj = b2.query(q_); m = dd_ < np.percentile(dd_, 75); A_, B_ = f1[m], f2[jj[m]]; ca, cb = A_.mean(0), B_.mean(0); U_, _, Vt = np.linalg.svd((A_ - ca).T @ (B_ - cb)); T_ = Vt.T @ np.diag([1, 1, np.sign(np.linalg.det(Vt.T @ U_.T))]) @ U_.T; t_ = cb - T_ @ ca
+    print("ICP Rest Median cm", np.median(dd_).round(2), "Drehung Grad", np.degrees(np.arccos((np.trace(T_) - 1) / 2)).round(1), "Versatz", (T_ @ e1 + t_ - e2).round(2))
+    q1 = p1 @ T_.T + t_; cut = e2[1] - 8.5; r_ = np.random.default_rng(1)
+    weg = ~((pos[:, 2] > e2[2] - 9.5) & (pos[:, 1] < cut + r_.normal(0, .5, n)) & (np.abs(pos[:, 0] - e2[0]) < 14)); ob_ = pos[:, 2] > np.percentile(q1[:, 2], 99.97) + .5; weg &= ~ob_
+    d1 = (q1[:, 1] < cut + 1.2 + r_.normal(0, .5, n1)) & (p1[:, 2] > e1[2] - 8 + r_.normal(0, .4, n1)) & ((np.abs(p1[:, 0] - e1[0]) < 9) | (p1[:, 2] > e1[2] - 4)) & (c1_.mean(1) < .62); TR = dict(p=q1[d1], C=T_ @ C1[d1] @ T_.T, c=c1_[d1], o=o1[d1], g=np.einsum('ij,ncj->nci', T_, g1[d1])); print("Hinterkopf: entfernt", (~weg).sum(), "eingesetzt", d1.sum())
+keep = (op > 0.012) & np.isfinite(pos).all(1) & (sc.max(1) < 12) & weg; k = np.nonzero(keep)[0]; N = len(k)
+ids = (bi[k] * [1, 64, 4096, 262144]).sum(1); wq = np.rint(bw[k][:, :3] * 255).astype(int); wp = (wq * [1, 256, 65536]).sum(1); assert bi[k].max() < 64
+# --- Füll-Splats: dunkler/hautfarbener Kern knapp unter der Hülle (Kopf: sonst scheint das Gesicht von hinten durchs Haar) ---
+from scipy.spatial import cKDTree
+A = np.load(I + "/a_mesh.npz"); hp = A['co'].astype(float) * F * 100; hn = A['nor'].astype(float) * F; hn /= np.maximum(np.linalg.norm(hn, axis=1, keepdims=True), 1e-9)
+gn = [str(b).replace(".", "_") for b in A['gn']]; um = np.array([jn.index(b) if b in jn else 0 for b in gn]); HW = np.zeros((len(hp), len(jn))); np.add.at(HW.T, um, A['W'].astype(float).T)
+col_s = np.clip(dc, 0, 1); fest = np.nonzero(keep & (op > .5))[0]; PF = pos
+if TR: PF = np.r_[pos, TR['p']]; col_s = np.r_[col_s, np.clip(TR['c'], 0, 1)]; fest = np.r_[fest, n + np.nonzero(TR['o'] > .5)[0]]
+bs = cKDTree(PF[fest]); bh = cKDTree(hp); zt = np.percentile(hp[:, 2], 99.9); kopf = hp[:, 2] > zt - 27
+def ausdünnen(i, g_): _, j = np.unique(np.floor(hp[i] / g_).astype(int), axis=0, return_index=True); return i[j]
+ti = A['tri']; tc = hp[ti].mean(1); tn = .5 * np.cross(hp[ti[:, 1]] - hp[ti[:, 0]], hp[ti[:, 2]] - hp[ti[:, 0]]); tn *= np.sign((tn * hn[ti[:, 0]]).sum())      # Windungszahl aus groben Flächenelementen
+zl = np.floor(tc / 1.0).astype(int); _, iv = np.unique(zl, axis=0, return_inverse=True); iv = iv.ravel(); nz = iv.max() + 1; an_ = np.zeros((nz, 3)); np.add.at(an_, iv, tn); ac_ = np.zeros((nz, 3)); np.add.at(ac_, iv, tc); ac_ /= np.bincount(iv)[:, None]
+def innen(p_): return np.concatenate([(((ac_ - q_[:, None]) * an_).sum(2) / np.maximum(np.linalg.norm(ac_ - q_[:, None], axis=2), .5) ** 3).sum(1) / (4 * np.pi) for q_ in np.array_split(p_, max(1, len(p_) // 400))]) > .6
+ka, ko = ausdünnen(np.nonzero(kopf)[0], .6), ausdünnen(np.nonzero(~kopf)[0], 1.5); fi_ = np.r_[ka, ka, ko]; tief = np.r_[np.full(len(ka), 1.7), np.full(len(ka), 3.2), np.full(len(ko), 1.0)]
+fp = hp[fi_] - hn[fi_] * tief[:, None]; ab, _ = bh.query(fp); gut = (ab > .6 * tief) & innen(fp); fi_, fp, tief = fi_[gut], fp[gut], tief[gut]
+def aussen(i): d_ = PF[fest[::5][lst[i]]] - fp[i]; h_ = d_ @ hn[fi_[i]]; return ((h_ > .45 * tief[i]) & (np.linalg.norm(d_ - h_[:, None] * hn[fi_[i]], axis=1) < 1.1)).sum() >= 2      # Füllung nur, wo wirklich Scan-Splats davor liegen
+lst = cKDTree(PF[fest[::5]]).query_ball_point(fp, 3.6); gut = np.array([(NAME != 'Luca2' and kopf[fi_[i]]) or aussen(i) for i in range(len(fp))]); print("Füllung ohne Scan davor entfernt", (~gut).sum(), "von", len(gut)); fi_, fp, tief = fi_[gut], fp[gut], tief[gut]
+_, nb_ = bs.query(hp[fi_], k=60); fc = np.median(col_s[fest[nb_]], 1); fc = fc[cKDTree(fp).query(fp, k=14)[1]].mean(1); lum = fc.mean(1); fc = fc * np.where(kopf[fi_], np.interp(lum, [.28, .42], [.5, .95]), .85)[:, None]      # Haar/Stoff dunkler Kern, Haut fast Hautton
+def scheibe(nn, st, dn): return st ** 2 * (np.eye(3) - nn[:, :, None] * nn[:, None, :]) + dn ** 2 * nn[:, :, None] * nn[:, None, :]
+fS_ = np.where(kopf[fi_], .7, 1.0); nn_ = hn[fi_]; fC = (fS_ ** 2)[:, None, None] * (np.eye(3) - nn_[:, :, None] * nn_[:, None, :]) + .0064 * nn_[:, :, None] * nn_[:, None, :]
+AU = json.load(open(I + "/augen.json"))['augen']; AM = sum(np.array(q_['mitte']) * F * 100 for q_ in AU) / 2; vorn = kopf[fi_] & (((fp[:, 1] > AM[1] - 10.5) & (fp[:, 2] < AM[2] + 7)) | (fp[:, 1] > AM[1] - 6))      # im Gesicht keine Füllung
+hb = col_s[fest[(PF[fest][:, 1] < AM[1] - 10) & (PF[fest][:, 2] > AM[2] - 2)]]; hd = np.median(hb[hb.mean(1) < np.percentile(hb.mean(1), 60)], 0) * .6; print("Haar-Kern", hd.round(2))
+fc[kopf[fi_] & (fp[:, 2] > AM[2] - 6)] = hd; fi_, fp, fc, fC = fi_[~vorn], fp[~vorn], fc[~vorn], fC[~vorn]
+wx, wz = (q_.ravel() for q_ in np.meshgrid(np.arange(-5.6, 5.7, .7), np.arange(-6, 7.1, .7))); gw = (wx / 6) ** 2 + ((wz - .5) / 7) ** 2 < 1; wp_ = np.c_[AM[0] + wx[gw], np.full(gw.sum(), AM[1] - 9.5), AM[2] + wz[gw]]      # dunkle Wand quer im Schädel
+fi_ = np.r_[fi_, bh.query(wp_)[1]]; fp = np.r_[fp, wp_]; fc = np.r_[fc, np.tile(hd * .8, (len(wp_), 1))]; fC = np.r_[fC, np.tile(np.diag([.55, .08, .55]) ** 2, (len(wp_), 1, 1))]; X = dict(p=[fp], C=[fC], c=[fc], o=[np.ones(len(fp))], h=[fi_])
+# --- Lid-Splats zum Blinzeln: Deckkraft-Kennung 2+v (v = 0 oben .. 1 unten), im Shader sichtbar sobald Parameter Blinzeln > v ---
+FW = sum(hn[np.linalg.norm(hp - np.array(q_['mitte']) * F * 100, axis=1) < 3].mean(0) for q_ in AU); FW[2] *= .25; FW /= np.linalg.norm(FW)
+PUP = dict(Luca1=dict(R=(217, 195), L=(470, 212)), Luca2=dict(R=(282, 208), L=(533, 203)), Mo=dict(R=(318, 173), L=(555, 185)), Carlos=dict(R=(230, 155), L=(500, 145))); KC = dict(Luca1=(1.25, 13.9, 166.0), Mo=(3.1, 11.5, 166.0), Carlos=(-3.6, -6.8, 165.4), Luca2=(-6.3,15.5,163.9)); KZ = 165
+for au in AU:
+    m = np.array(au['mitte']) * F * 100; vu, vv_ = PUP[NAME][au['seite']]; mk = np.abs(pos[keep][:, 2] - KZ) < 12; kc = np.median(pos[keep][mk], 0)      # Pupille aus dem Referenzbild (Pixel im Augen-Ausschnitt) -> Raum
+    zt_ = 63.43 - (m[1] - KC[NAME][1]); fx = 450 / np.tan(np.radians(15)); m[0] = KC[NAME][0] + (200 + vu / 1.4 - 450) / fx * zt_; m[2] = KC[NAME][2] - (330 + vv_ / 1.4 - 450) / fx * zt_
+    fw = FW; ri = np.cross([0, 0, 1.], fw); ri /= np.linalg.norm(ri); up = np.cross(fw, ri); ri = -ri if ri[0] < 0 else ri; br, ho = 2.7, 1.2
+    uu, vv = np.meshgrid(np.linspace(-1, 1, 44), np.linspace(0, 1, 22)); uu, vv = uu.ravel(), vv.ravel(); oe = np.sqrt(np.clip(1 - np.abs(uu) ** 2.4, 0, 1)); lx, lz = uu * br / 2, (.5 - vv) * ho * oe
+    q_ = PF[fest] - m; a_, b_, c_ = q_ @ ri, q_ @ up, q_ @ fw; z_ = (np.abs(a_) < 2.2) & (np.abs(b_) < 1.8) & (np.abs(c_) < 2.5); _, j = cKDTree(np.c_[a_[z_], b_[z_]]).query(np.c_[lx, lz], k=40); tf = np.percentile(c_[z_][j], 88, axis=1)
+    from numpy.polynomial import polynomial as NP; V_ = np.c_[np.ones_like(lx), lx, lz, lx ** 2, lz ** 2, lx * lz]; tf = np.maximum(V_ @ np.linalg.lstsq(V_, tf, rcond=None)[0], 0 * tf + np.percentile(tf, 5)) + .16; lp = m + lx[:, None] * ri + lz[:, None] * up + tf[:, None] * fw
+    ob = m - up * (ho * .5 + .35) + lx[:, None] * ri * .9 + fw * tf[:, None]; _, nb_ = bs.query(ob, k=120); hk = np.median(col_s[fest[nb_]], 1); lc = (.55 * hk + .45 * np.median(hk, 0)) * (.90 + .06 * vv[:, None]) * (1 - .12 * np.abs(uu[:, None]) ** 3) * np.where(vv < .12, .86, 1)[:, None]; lc[(vv > .93) & (np.abs(uu) < .9)] *= .5
+    X['p'].append(lp); X['C'].append(scheibe(np.tile(fw, (len(lp), 1)), .07, .02)); X['c'].append(lc); X['o'].append(2 + vv); X['h'].append(bh.query(lp)[1]); print("Lid", au['seite'], "Breite %.1f Höhe %.1f" % (br, ho), "fw", fw.round(2), "Farbe", np.median(lc, 0).round(2))
+xg = np.zeros((sum(map(len, X['p'])), 3, 3))
+if TR: X['p'].append(TR['p']); X['C'].append(TR['C']); X['c'].append(TR['c']); X['o'].append(TR['o']); X['h'].append(bh.query(TR['p'])[1]); xg = np.r_[xg, TR['g']]
+xp, xC, xc, xo, xh = (np.concatenate(X[q_]) for q_ in "pCcoh"); W4 = np.argsort(-HW[xh], 1)[:, :4]; w4 = np.take_along_axis(HW[xh], W4, 1); w4 /= np.maximum(w4.sum(1, keepdims=True), 1e-9)
+pos = np.r_[pos[k], xp]; C = np.r_[C[k], xC]; op = np.r_[op[k], xo]; dc = np.r_[dc[k], xc]; g = np.r_[g[k], xg]; bi = np.r_[bi[k], W4]; bw = np.r_[bw[k], w4]
+print("Original", N, "Füllung", len(fp), "Lider", len(xp) - len(fp)); NO = N; N = len(pos); k = np.arange(N); assert N <= 204800, N
+ids = (bi * [1, 64, 4096, 262144]).sum(1); wq = np.rint(bw[:, :3] * 255).astype(int); wp = (wq * [1, 256, 65536]).sum(1)
+Ck, gk = C[k], g[k]; D = np.zeros((N, 6, 4), np.float32)
+D[:, 0] = np.c_[pos[k], op[k]]; D[:, 1] = np.c_[Ck[:, 0, 0], Ck[:, 0, 1], Ck[:, 0, 2], Ck[:, 1, 1]]; D[:, 2] = np.c_[Ck[:, 1, 2], Ck[:, 2, 2], ids, wp]
+D[:, 3] = np.c_[dc[k], gk[:, 0, 0]]; D[:, 4] = np.c_[gk[:, 0, 1:], gk[:, 1, :2]]; D[:, 5] = np.c_[gk[:, 1, 2], gk[:, 2]]
+H = -(-N // SPZ); T = np.zeros((H * SPZ, 6, 4), np.float32); T[:N] = D; T = T.reshape(H, SPZ * 6, 4)
+ZR = -(-N // (4 * OW)); O = np.full((NE * NA, ZR * OW * 4), -1, np.float32)
+for e in range(NE):
+    for a in range(NA):
+        el, az = np.radians(-60 + 30 * e), 2 * np.pi * a / NA
+        d = np.array([np.cos(el) * np.cos(az), np.cos(el) * np.sin(az), np.sin(el)])      # Richtung Figur -> Kamera
+        O[e * NA + a, :N] = np.argsort(pos[k] @ d, kind='stable')
+O = O.reshape(NE * NA * ZR, OW, 4)
+def exr(p, A): OpenEXR.File({"compression": OpenEXR.ZIP_COMPRESSION, "type": OpenEXR.scanlineimage}, {"RGBA": np.ascontiguousarray(A)}).write(p)
+exr(OUT + "T_GS2_%s_D.exr" % NAME, T); exr(OUT + "T_GS2_%s_O.exr" % NAME, O)
+json.dump(dict(n=N, n_original=NO, zr=ZR, joints=jn, bind=json.load(open(I + "/ue_knochen.json"))), open(OUT + "GS2_%s.json" % NAME, "w"))
+np.savez(OUT + "gs2_%s.npz" % NAME, pos=pos[k], C=Ck, op=op[k], dc=dc[k], g=gk)
+print(NAME, "Splats", N, "von", n, "D", T.shape, "O", O.shape, "Bounds", pos[k].min(0).round(1), pos[k].max(0).round(1))

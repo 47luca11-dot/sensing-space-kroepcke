@@ -1,0 +1,11 @@
+Welt /Game/Maps/Kroepcke.Kroepcke
+GM-Override <Object '/Game/Figuren/_Basis/BP_FigurenSpielmodus.BP_FigurenSpielmodus_C' (0x0000017C3549BD00) Class 'BlueprintGeneratedClass'>
+GlobalDefaultGameMode <Struct 'SoftClassPath' (0x0000017B1C30BFE0) {}>
+PlayerStart Start <Struct 'Vector' (0x000001784E645D20) {x: -194.230000, y: 33.650000, z: 456.480000}> <Struct 'Rotator' (0x000001784E645D20) {pitch: 0.000000, yaw: 24.999996, roll: -0.000000}>
+Pawns im Level 0
+Tick-Handle {'h': <_DelegateHandle object at 0x000001784667A730>}
+Module ['spiel.hud', 'spiel.gelaender', 'spiel.grappler', 'spiel.scan', 'spiel.karte', 'spiel.start', 'spiel.splats'] Vorrat 134
+GM default_pawn_class = <Object '/Game/Figuren/_Basis/BP_FigurSpieler.BP_FigurSpieler_C' (0x0000017C35492300) Class 'BlueprintGeneratedClass'>
+GM hud_class = <Object '/Game/Spiel/UI/BP_SpielHUD.BP_SpielHUD_C' (0x0000017C35498C00) Class 'BlueprintGeneratedClass'>
+GM player_controller_class = <Object '/Script/Engine.PlayerController' (0x00007FF3C978BF70) Class 'Class'>
+OK

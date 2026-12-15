@@ -1,4 +1,4 @@
-SHOT_TAG='p'; CAM='Kamera_draufsicht'; FOCAL=15.0
+SHOT_TAG='u'; CAM='Kamera_pc'; FOCAL=15.0
 import os, unreal
 OUT = r"C:\Users\luca\Documents\Sensing Space\Claude Code\unreal\KroepckeUE\Saved\Kroepcke_Shots"
 cam = next(a for a in unreal.EditorLevelLibrary.get_all_level_actors() if isinstance(a, unreal.CineCameraActor) and a.get_actor_label() == CAM)

@@ -1,0 +1,1 @@
+import sys; sys.modules["spiel.splats"].SP["an"]=not sys.modules["spiel.splats"].SP["an"]; sys.modules["spiel.splats"].anwenden(sys.modules["spiel.kern"].S); print("an", sys.modules["spiel.splats"].SP["an"])

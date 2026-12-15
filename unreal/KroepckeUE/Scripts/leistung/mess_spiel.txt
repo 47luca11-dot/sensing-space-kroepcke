@@ -1,0 +1,30 @@
+import unreal, builtins, os, time, sys
+# Messung im laufenden -game: cvars setzen, WARM Bilder warten, dann CSV-Profil ueber N Bilder (Saved/Profiling/CSV)
+K = sys.modules["spiel.kern"]
+PROJ = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
+ST = builtins.__dict__.setdefault("_lst", {})
+STATUS = os.path.join(PROJ, "Saved", "_lst_status.txt")
+def _cb(dt):
+    s = ST
+    if s.get("phase") == "warm":
+        s["i"] += 1
+        if s["i"] >= s["warm"]:
+            unreal.SystemLibrary.execute_console_command(K.S["welt"], "csvprofile start"); s["phase"] = "mess"; s["i"] = 0; s["dts"] = []
+    elif s.get("phase") == "mess":
+        s["dts"].append(dt); s["i"] += 1
+        if s["i"] >= s["n"]:
+            unreal.SystemLibrary.execute_console_command(K.S["welt"], "csvprofile stop"); s["phase"] = "fertig"
+            d = sorted(s["dts"]); m = sum(d) / len(d)
+            open(STATUS, "w", encoding="utf-8").write("FERTIG %s mittel_ms %.2f p90_ms %.2f\n" % (s["name"], m * 1000, d[int(len(d) * 0.9)] * 1000))
+            try: unreal.unregister_slate_post_tick_callback(builtins._lst_h)
+            except Exception: pass
+def los(name, cmds, warm=90, n=300):
+    try: os.remove(STATUS)
+    except Exception: pass
+    for c in cmds: unreal.SystemLibrary.execute_console_command(K.S["welt"], c)
+    try: unreal.unregister_slate_post_tick_callback(builtins._lst_h)
+    except Exception: pass
+    ST.clear(); ST.update(name=name, phase="warm", i=0, warm=warm, n=n)
+    builtins._lst_h = unreal.register_slate_post_tick_callback(_cb)
+    p = K.S["pawn"].get_actor_location()
+    print("MESS los", name, cmds, "pos", round(p.x), round(p.y), round(p.z), "yaw", round(K.S["yaw"], 1), "SP", unreal.SystemLibrary.get_console_variable_float_value("r.ScreenPercentage"))

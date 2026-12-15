@@ -1,0 +1,6 @@
+#!/bin/bash
+# gs2_pause_lauf.sh: Mini-Lauf erst, wenn der große Editor 60 s lang nichts importiert/baut (Log), dann gs2_lauf.ps1 (prüft RAM > 6 GB, Commit > 16 GB). Danach neue Assets nach KroepckeUE/Saved/_gs2_bereit.
+cd "$(dirname "$0")"; L=../KroepckeUE/Saved/Logs/KroepckeUE.log; r=0; n0=$(grep -cE "LogStaticMesh|LogMeshUtilities|LogInterchange|LogNaniteBuilder|LogTexture|ActorFactory" $L)
+for i in $(seq 1 240); do sleep 10; n=$(grep -cE "LogStaticMesh|LogMeshUtilities|LogInterchange|LogNaniteBuilder|LogTexture|ActorFactory" $L); [ "$n" = "$n0" ] && r=$((r+1)) || r=0; n0=$n; [ $r -ge 6 ] && break; done
+[ $r -ge 6 ] || { echo "keine Importpause gefunden"; exit 1; }
+echo "Pause ab $(date +%H:%M:%S)"; GS_NEU=1 GS_NAMEN="Luca1 Luca2 Mo Carlos" powershell -NoProfile -File gs2_lauf.ps1 gs2_mini.py; date +%H:%M:%S

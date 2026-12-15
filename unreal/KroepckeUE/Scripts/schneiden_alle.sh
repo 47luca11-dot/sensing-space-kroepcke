@@ -1,7 +1,7 @@
 #!/bin/bash
 # Schneidet alle importierten Kacheln (Wände w*, Dächer d*) nach korrekturen/ersetzen.json und wandelt nach PNG.
 set -e
-cd "$(dirname "$0")"; S="$PWD"; IMP="$S/../Import"; RAW="$S/../../../output/hannover/data/kroepcke_cycles"; TMP="$IMP/_schnitt"; mkdir -p "$TMP"
+cd "$(dirname "$0")"; S="$PWD"; IMP="$S/../Import"; RAW="$S/../../../data/kroepcke_cycles"; [ -d "$RAW" ] || RAW="$S/../../../output/hannover/data/kroepcke_cycles"; TMP="$IMP/_schnitt"; mkdir -p "$TMP"
 for f in "$IMP"/kroepcke_nah_[wd]?.glb "$IMP"/k_*_nah_[wd]?.glb; do
   n=$(basename "$f"); raw="$RAW/${n%.glb}_raw.glb"
   [ -f "$raw" ] || continue

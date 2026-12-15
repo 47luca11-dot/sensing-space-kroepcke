@@ -95,6 +95,11 @@ for tn, r in teile.items():
     rad = SCHL * {0: 1.7, 1: 0.9, 2: 0.9, 3: 1.25, 4: 1.25}[r] / VOX
     dil = ndimage.distance_transform_edt(~occ) <= rad
     dil = ndimage.binary_fill_holes(dil)
+    if os.environ.get("FUELL_SCHEIBEN", "0") == "1" and r in (1, 2, 3, 4):
+        vor_f = dil.sum()
+        for k in range(dil.shape[2]):
+            dil[:, :, k] = ndimage.binary_fill_holes(dil[:, :, k])
+        print("  Scheiben-Füllen Region", r, "+%d Voxel" % (dil.sum() - vor_f))
     sol = ndimage.distance_transform_edt(dil) > rad
     RUMPF_GROSS = float(sys.argv[7]) if len(sys.argv) > 7 else 0
     if r == 0 and RUMPF_GROSS > 0:

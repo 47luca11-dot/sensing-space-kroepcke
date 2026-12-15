@@ -38,3 +38,40 @@ data/grappler_referenz/
 
 # Referenzfotos für Materialien (Street View/Netz, nur lokal, nicht veröffentlichen)
 /data/referenz_fotos/
+
+# ---- Unreal (15.12.2026) ----
+# Caches und lokale Stände aller Unreal-Projekte (auch GS_Test, RollerBau, Prolog_Bau)
+/unreal/*/Saved/
+/unreal/*/Intermediate/
+/unreal/*/DerivedDataCache/
+/unreal/*/Binaries/
+/unreal/_alt_*/
+# Import-Rohdaten (npy, las, glb, fbx; ~28 GB, stecken fertig importiert in Content/), nur lokal.
+# Ausnahme: die kleinen Dateien, die das Spiel zur Laufzeit liest.
+/unreal/GS_Test/Import/
+/unreal/KroepckeUE/Import/**
+!/unreal/KroepckeUE/Import/**/
+!/unreal/KroepckeUE/Import/Splat/gs2/*.json
+!/unreal/KroepckeUE/Import/ui/sprites/layout.json
+!/unreal/KroepckeUE/Import/kapsel/kapsel.json
+!/unreal/KroepckeUE/Import/kapsel2/kapsel2.json
+!/unreal/KroepckeUE/Import/stimmen/stimmen.json
+!/unreal/KroepckeUE/Import/Roller/*.json
+!/unreal/KroepckeUE/Import/sound/klangkarte.json
+!/unreal/KroepckeUE/Import/Tauben/schwaerme/**
+!/unreal/KroepckeUE/Import/Figuren/*/clips_einzeln/A_*_Liegen*.json
+# botaniq-Bäume (gekauftes Paket): nicht als Einzel-Assets in ein öffentliches Repo
+/unreal/KroepckeUE/Content/Kroepcke/Baeume/v[3-9]/
+/unreal/KroepckeUE/Content/Kroepcke/Baeume/v[12][0-9]/
+# Klang-Arbeitsdateien: private Sprachaufnahmen, Unreal-Rohklänge, Zwischenstände (fertig in Content/Spiel/Klang)
+/unreal/KroepckeUE/Scripts/sound/echt/
+/unreal/KroepckeUE/Scripts/sound/quelle_ue/
+/unreal/KroepckeUE/Scripts/sound/roh/
+/unreal/KroepckeUE/Scripts/sound/fertig/
+# Blender-Zwischenstände der Kacheln (~5 GB, neu erzeugbar)
+/data/kroepcke_cycles/k_*_prep.blend
+/data/kroepcke_cycles/k_*_uv.blend
+/data/kroepcke_cycles/k_*_raw.glb
+/data/kroepcke_cycles/k_*_log.txt
+# Consolas (Microsoft-Schrift) nicht weitergeben
+/unreal/KroepckeUE/Content/UI/Schriften/FF_Consolas_*.uasset

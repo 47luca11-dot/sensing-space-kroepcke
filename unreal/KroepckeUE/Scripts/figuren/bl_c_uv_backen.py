@@ -65,7 +65,7 @@ for v in me.vertices:
         if g.group in gidx: hw[v.index] += g.weight
 bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
 koerper = [v for v in bm.verts if hw[v.index] < 0.3]
-for _ in range(3):
+for _ in range(int(__import__('os').environ.get('GLATT_IT','3'))):
     bmesh.ops.smooth_vert(bm, verts=koerper, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
 bm.to_mesh(me); me.update()
 for _ in range(40):

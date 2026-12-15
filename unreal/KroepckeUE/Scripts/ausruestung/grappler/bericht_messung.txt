@@ -1,0 +1,21 @@
+Dreiecke gesamt 43848, Masse ~1382 g, Ueberstand 71.8 mm
+Grappler_Schale_Oben;5572;3.3;0;153
+Grappler_Schale_Unten;4584;3.7;0;91
+Grappler_Basis;2560;7.6;0;381
+Grappler_Winde;2976;15.1;0;86
+Grappler_Motor;2536;19.5;0;58
+Grappler_Seil;1788;24.9;0;7
+Grappler_Werfer;6288;18.3;0;321
+Grappler_Abzug;964;38.8;0;5
+Grappler_Akku;756;21.0;0;96
+Grappler_LED;60;40.2;0;0
+Grappler_Kabel;664;26.0;0;1
+Grappler_Scharnier;1320;7.1;0;10
+Grappler_Gurt_1;2468;6.5;0;45
+Grappler_Gurt_2;2468;6.1;0;35
+Grappler_Ratsche;3376;8.2;0;27
+Grappler_Schrauben;1600;13.2;0;2
+Grappler_Haken;2680;37.9;0;58
+Grappler_Haken_Klaue_1;396;62.4;0;2
+Grappler_Haken_Klaue_2;396;50.3;0;2
+Grappler_Haken_Klaue_3;396;37.9;0;2

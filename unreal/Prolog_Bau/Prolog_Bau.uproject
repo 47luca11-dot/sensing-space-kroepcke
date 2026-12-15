@@ -1,0 +1,12 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "",
+	"Description": "Mini-Projekt: Prolog-Assets (Fernseher, WBP_Prolog, Kapsel-Meshes) bauen, dann nach KroepckeUE/Content/Prolog kopieren",
+	"Plugins": [
+		{ "Name": "PythonScriptPlugin", "Enabled": true },
+		{ "Name": "EditorScriptingUtilities", "Enabled": true },
+		{ "Name": "ToolsetRegistry", "Enabled": true },
+		{ "Name": "UMGToolSet", "Enabled": true }
+	]
+}

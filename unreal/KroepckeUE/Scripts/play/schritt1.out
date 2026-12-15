@@ -1,0 +1,41 @@
+===== diag1.py
+<string>:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\unreal\\KroepckeUE\\Scripts\\play\\diag1.py' mode='r' encoding='utf-8'>
+Welt /Game/Maps/Kroepcke.Kroepcke
+GM-Override <Object '/Game/Figuren/_Basis/BP_FigurenSpielmodus.BP_FigurenSpielmodus_C' (0x0000017C3549BD00) Class 'BlueprintGeneratedClass'>
+GlobalDefaultGameMode <Struct 'SoftClassPath' (0x0000017B1C30BFE0) {}>
+PlayerStart Start <Struct 'Vector' (0x000001784E60D500) {x: -194.230000, y: 33.650000, z: 456.480000}> <Struct 'Rotator' (0x000001784E60D500) {pitch: 0.000000, yaw: 24.999996, roll: -0.000000}>
+Pawns im Level 0
+Tick-Handle {'h': <_DelegateHandle object at 0x000001784667A730>}
+Module ['spiel.hud', 'spiel.gelaender', 'spiel.grappler', 'spiel.scan', 'spiel.karte', 'spiel.start', 'spiel.splats'] Vorrat 134
+GM default_pawn_class = <Object '/Game/Figuren/_Basis/BP_FigurSpieler.BP_FigurSpieler_C' (0x0000017C35492300) Class 'BlueprintGeneratedClass'>
+GM hud_class = <Object '/Game/Spiel/UI/BP_SpielHUD.BP_SpielHUD_C' (0x0000017C35498C00) Class 'BlueprintGeneratedClass'>
+GM player_controller_class = <Object '/Script/Engine.PlayerController' (0x00007FF3C978BF70) Class 'Class'>
+===== ui_import.py
+<string>:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\unreal\\KroepckeUE\\Scripts\\play\\ui_import.py' mode='r' encoding='utf-8'>
+<string>:53: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:/Users/luca/Documents/Sensing Space/Claude Code/output/hannover/unreal/KroepckeUE/Import\\ui\\sprites\\layout.json' mode='r' encoding='utf-8'>
+Schrift /Game/UI/Schriften/F_Rajdhani
+Schrift /Game/UI/Schriften/F_Teko
+Schrift /Game/UI/Schriften/F_Consolas
+Sprites 192
+Materialien ok
+===== ui_bauen.py
+<string>:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\unreal\\KroepckeUE\\Scripts\\play\\ui_bauen.py' mode='r' encoding='utf-8'>
+<string>:13: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:/Users/luca/Documents/Sensing Space/Claude Code/output/hannover/unreal/KroepckeUE/Import\\ui\\sprites\\layout.json' mode='r' encoding='utf-8'>
+Traceback (most recent call last):
+  File "<string>", line 9, in _schritt1
+  File "<string>", line 239, in <module>
+  File "<string>", line 31, in _ui_bauen
+AttributeError: 'NoneType' object has no attribute 'set_visibility'
+===== ../_spiel_install.py
+<string>:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\unreal\\KroepckeUE\\Scripts\\play\\../_spiel_install.py' mode='r' encoding='utf-8'>
+C:\Users/luca/Documents/Sensing Space/Claude Code/output/hannover/unreal/KroepckeUE/Scripts\spiel\hud.py:8: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:/Users/luca/Documents/Sensing Space/Claude Code/output/hannover/unreal/KroepckeUE/Import\\ui\\sprites\\layout.json' mode='r' encoding='utf-8'>
+  SHIFT        rennen (am Seil: einholen)
+C:\Users/luca/Documents/Sensing Space/Claude Code/output/hannover/unreal/KroepckeUE/Scripts\spiel\hud.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:/Users/luca/Documents/Sensing Space/Claude Code/output/hannover/unreal/KroepckeUE/..\\..\\web\\assets\\city\\manifest.json' mode='r' encoding='utf-8'>
+[spiel] Geländer: 16
+[spiel] Vorrat geladen 157
+[spiel] installiert, Module: ['spiel.hud', 'spiel.gelaender', 'spiel.grappler', 'spiel.scan', 'spiel.karte', 'spiel.start', 'spiel.splats', 'spiel.tauben']
+===== steuer.py
+<string>:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\luca\\Documents\\Sensing Space\\Claude Code\\output\\hannover\\unreal\\KroepckeUE\\Scripts\\play\\steuer.py' mode='r' encoding='utf-8'>
+Steuerung aktiv
+ungespeichert ['/Game/Spiel/UI/WBP_SpielHUD']
+OK

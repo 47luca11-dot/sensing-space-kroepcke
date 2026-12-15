@@ -1,0 +1,1433 @@
+[
+{
+"x": -174.712,
+"z": -105.131,
+"yaw": 281.7,
+"var": "B",
+"grp": "buegel00",
+"schief": true,
+"kern": false
+},
+{
+"x": -175.872,
+"z": -104.506,
+"yaw": 248.4,
+"var": "A",
+"grp": "buegel00",
+"schief": false,
+"kern": false
+},
+{
+"x": -139.364,
+"z": -120.268,
+"yaw": 248.7,
+"var": "B",
+"grp": "buegel01",
+"schief": false,
+"kern": false
+},
+{
+"x": -140.715,
+"z": -119.713,
+"yaw": 249.1,
+"var": "B",
+"grp": "buegel01",
+"schief": false,
+"kern": false
+},
+{
+"x": -141.536,
+"z": -119.453,
+"yaw": 271.2,
+"var": "B",
+"grp": "buegel01",
+"schief": true,
+"kern": false
+},
+{
+"x": -133.208,
+"z": -161.835,
+"yaw": 73.8,
+"var": "A",
+"grp": "buegel02",
+"schief": false,
+"kern": false
+},
+{
+"x": -132.627,
+"z": -162.037,
+"yaw": 80.5,
+"var": "A",
+"grp": "buegel02",
+"schief": false,
+"kern": false
+},
+{
+"x": 147.246,
+"z": -90.697,
+"yaw": 23.7,
+"var": "B",
+"grp": "buegel03",
+"schief": false,
+"kern": false
+},
+{
+"x": 147.651,
+"z": -91.943,
+"yaw": 340.7,
+"var": "B",
+"grp": "buegel03",
+"schief": true,
+"kern": false
+},
+{
+"x": 148.095,
+"z": -93.082,
+"yaw": 341.9,
+"var": "B",
+"grp": "buegel03",
+"schief": true,
+"kern": false
+},
+{
+"x": 84.266,
+"z": 575.516,
+"yaw": 311.0,
+"var": "B",
+"grp": "buegel04",
+"schief": true,
+"kern": false
+},
+{
+"x": 83.832,
+"z": 574.157,
+"yaw": 347.7,
+"var": "A",
+"grp": "buegel04",
+"schief": false,
+"kern": false
+},
+{
+"x": 16.264,
+"z": 514.979,
+"yaw": 52.3,
+"var": "A",
+"grp": "buegel05",
+"schief": false,
+"kern": false
+},
+{
+"x": 16.77,
+"z": 514.721,
+"yaw": 59.3,
+"var": "A",
+"grp": "buegel05",
+"schief": false,
+"kern": false
+},
+{
+"x": 17.364,
+"z": 514.241,
+"yaw": 54.6,
+"var": "A",
+"grp": "buegel05",
+"schief": false,
+"kern": false
+},
+{
+"x": 30.541,
+"z": 471.318,
+"yaw": 8.2,
+"var": "B",
+"grp": "buegel06",
+"schief": true,
+"kern": false
+},
+{
+"x": -128.834,
+"z": 353.736,
+"yaw": 219.4,
+"var": "A",
+"grp": "buegel07",
+"schief": false,
+"kern": false
+},
+{
+"x": -129.256,
+"z": 354.319,
+"yaw": 212.0,
+"var": "A",
+"grp": "buegel07",
+"schief": false,
+"kern": false
+},
+{
+"x": -130.178,
+"z": 355.187,
+"yaw": 245.4,
+"var": "B",
+"grp": "buegel07",
+"schief": true,
+"kern": false
+},
+{
+"x": -9.336,
+"z": 304.013,
+"yaw": 261.1,
+"var": "A",
+"grp": "buegel08",
+"schief": false,
+"kern": false
+},
+{
+"x": -93.34,
+"z": 282.01,
+"yaw": 195.6,
+"var": "A",
+"grp": "buegel09",
+"schief": false,
+"kern": false
+},
+{
+"x": -93.661,
+"z": 283.337,
+"yaw": 190.9,
+"var": "A",
+"grp": "buegel09",
+"schief": false,
+"kern": false
+},
+{
+"x": -94.045,
+"z": 284.582,
+"yaw": 153.8,
+"var": "B",
+"grp": "buegel09",
+"schief": true,
+"kern": false
+},
+{
+"x": 182.034,
+"z": -102.281,
+"yaw": 293.6,
+"var": "A",
+"grp": "buegel10",
+"schief": false,
+"kern": false
+},
+{
+"x": 180.949,
+"z": -102.54,
+"yaw": 295.5,
+"var": "A",
+"grp": "buegel10",
+"schief": false,
+"kern": false
+},
+{
+"x": -560.572,
+"z": -180.569,
+"yaw": 285.1,
+"var": "B",
+"grp": "buegel11",
+"schief": false,
+"kern": false
+},
+{
+"x": -561.201,
+"z": -180.8,
+"yaw": 293.1,
+"var": "A",
+"grp": "buegel11",
+"schief": false,
+"kern": false
+},
+{
+"x": -561.952,
+"z": -180.99,
+"yaw": 287.1,
+"var": "A",
+"grp": "buegel11",
+"schief": false,
+"kern": false
+},
+{
+"x": -309.275,
+"z": -111.064,
+"yaw": 289.0,
+"var": "B",
+"grp": "buegel12",
+"schief": false,
+"kern": false
+},
+{
+"x": -309.852,
+"z": -111.23,
+"yaw": 292.0,
+"var": "A",
+"grp": "buegel12",
+"schief": false,
+"kern": false
+},
+{
+"x": -315.44,
+"z": -27.296,
+"yaw": 181.5,
+"var": "B",
+"grp": "buegel13",
+"schief": false,
+"kern": false
+},
+{
+"x": -315.615,
+"z": -26.634,
+"yaw": 180.7,
+"var": "A",
+"grp": "buegel13",
+"schief": false,
+"kern": false
+},
+{
+"x": -315.566,
+"z": -25.786,
+"yaw": 186.6,
+"var": "A",
+"grp": "buegel13",
+"schief": false,
+"kern": false
+},
+{
+"x": 63.554,
+"z": 585.731,
+"yaw": 287.3,
+"var": "A",
+"grp": "buegel14",
+"schief": false,
+"kern": false
+},
+{
+"x": -17.499,
+"z": 330.588,
+"yaw": 147.1,
+"var": "B",
+"grp": "buegel15",
+"schief": true,
+"kern": false
+},
+{
+"x": -16.985,
+"z": 331.837,
+"yaw": 188.2,
+"var": "B",
+"grp": "buegel15",
+"schief": true,
+"kern": false
+},
+{
+"x": -16.717,
+"z": 332.812,
+"yaw": 161.8,
+"var": "A",
+"grp": "buegel15",
+"schief": false,
+"kern": false
+},
+{
+"x": -493.172,
+"z": -151.629,
+"yaw": 61.5,
+"var": "B",
+"grp": "buegel16",
+"schief": true,
+"kern": false
+},
+{
+"x": -492.719,
+"z": -152.691,
+"yaw": 62.7,
+"var": "B",
+"grp": "buegel16",
+"schief": true,
+"kern": false
+},
+{
+"x": 100.564,
+"z": -136.4,
+"yaw": 291.1,
+"var": "A",
+"grp": "buegel17",
+"schief": false,
+"kern": false
+},
+{
+"x": 99.257,
+"z": -136.909,
+"yaw": 288.5,
+"var": "B",
+"grp": "buegel17",
+"schief": false,
+"kern": false
+},
+{
+"x": 97.583,
+"z": -137.463,
+"yaw": 289.9,
+"var": "B",
+"grp": "buegel17",
+"schief": false,
+"kern": false
+},
+{
+"x": -55.465,
+"z": 357.146,
+"yaw": 6.9,
+"var": "B",
+"grp": "buegel18",
+"schief": true,
+"kern": false
+},
+{
+"x": 197.458,
+"z": -124.364,
+"yaw": 211.4,
+"var": "B",
+"grp": "buegel19",
+"schief": false,
+"kern": false
+},
+{
+"x": 196.854,
+"z": -123.748,
+"yaw": 207.7,
+"var": "A",
+"grp": "buegel19",
+"schief": false,
+"kern": false
+},
+{
+"x": 195.982,
+"z": -122.557,
+"yaw": 215.9,
+"var": "A",
+"grp": "buegel19",
+"schief": false,
+"kern": false
+},
+{
+"x": -17.222,
+"z": -297.642,
+"yaw": 77.9,
+"var": "B",
+"grp": "buegel20",
+"schief": false,
+"kern": false
+},
+{
+"x": -16.056,
+"z": -297.908,
+"yaw": 86.6,
+"var": "A",
+"grp": "buegel20",
+"schief": false,
+"kern": false
+},
+{
+"x": -97.089,
+"z": -285.219,
+"yaw": 84.1,
+"var": "B",
+"grp": "buegel21",
+"schief": false,
+"kern": false
+},
+{
+"x": -96.502,
+"z": -285.304,
+"yaw": 73.6,
+"var": "A",
+"grp": "buegel21",
+"schief": false,
+"kern": false
+},
+{
+"x": -95.533,
+"z": -285.227,
+"yaw": 55.8,
+"var": "B",
+"grp": "buegel21",
+"schief": true,
+"kern": false
+},
+{
+"x": -95.634,
+"z": -269.109,
+"yaw": 235.2,
+"var": "B",
+"grp": "buegel22",
+"schief": true,
+"kern": false
+},
+{
+"x": -97.064,
+"z": -268.667,
+"yaw": 266.9,
+"var": "A",
+"grp": "buegel22",
+"schief": false,
+"kern": false
+},
+{
+"x": -215.535,
+"z": 99.454,
+"yaw": 300.8,
+"var": "A",
+"grp": "buegel23",
+"schief": false,
+"kern": false
+},
+{
+"x": -216.624,
+"z": 98.875,
+"yaw": 302.0,
+"var": "B",
+"grp": "buegel23",
+"schief": false,
+"kern": false
+},
+{
+"x": -217.709,
+"z": 98.365,
+"yaw": 295.3,
+"var": "B",
+"grp": "buegel23",
+"schief": false,
+"kern": false
+},
+{
+"x": -307.49,
+"z": 29.153,
+"yaw": 0.2,
+"var": "B",
+"grp": "buegel24",
+"schief": false,
+"kern": false
+},
+{
+"x": -307.387,
+"z": 27.691,
+"yaw": 320.1,
+"var": "B",
+"grp": "buegel24",
+"schief": true,
+"kern": false
+},
+{
+"x": -356.686,
+"z": -22.803,
+"yaw": 335.7,
+"var": "A",
+"grp": "buegel25",
+"schief": false,
+"kern": false
+},
+{
+"x": -357.016,
+"z": -23.483,
+"yaw": 334.1,
+"var": "A",
+"grp": "buegel25",
+"schief": false,
+"kern": false
+},
+{
+"x": -357.269,
+"z": -24.001,
+"yaw": 337.6,
+"var": "A",
+"grp": "buegel25",
+"schief": false,
+"kern": false
+},
+{
+"x": -293.367,
+"z": -101.746,
+"yaw": 287.2,
+"var": "A",
+"grp": "buegel26",
+"schief": false,
+"kern": false
+},
+{
+"x": -294.082,
+"z": -101.95,
+"yaw": 283.7,
+"var": "B",
+"grp": "buegel26",
+"schief": false,
+"kern": false
+},
+{
+"x": -18.787,
+"z": 15.814,
+"yaw": 325.6,
+"var": "B",
+"grp": "kroepcke_uhr",
+"schief": false,
+"kern": true
+},
+{
+"x": -19.444,
+"z": 14.716,
+"yaw": 334.8,
+"var": "B",
+"grp": "kroepcke_uhr",
+"schief": false,
+"kern": true
+},
+{
+"x": -19.864,
+"z": 14.149,
+"yaw": 328.0,
+"var": "A",
+"grp": "kroepcke_uhr",
+"schief": false,
+"kern": true
+},
+{
+"x": -55.999,
+"z": -33.715,
+"yaw": 109.4,
+"var": "A",
+"grp": "kroepcke_ubahn_w",
+"schief": false,
+"kern": true
+},
+{
+"x": -55.265,
+"z": -33.493,
+"yaw": 107.2,
+"var": "A",
+"grp": "kroepcke_ubahn_w",
+"schief": false,
+"kern": true
+},
+{
+"x": -54.63,
+"z": -33.381,
+"yaw": 109.0,
+"var": "B",
+"grp": "kroepcke_ubahn_w",
+"schief": false,
+"kern": true
+},
+{
+"x": -47.925,
+"z": 74.658,
+"yaw": 162.1,
+"var": "B",
+"grp": "kroepcke_ubahn_s",
+"schief": true,
+"kern": true
+},
+{
+"x": -47.993,
+"z": 75.308,
+"yaw": 200.6,
+"var": "A",
+"grp": "kroepcke_ubahn_s",
+"schief": false,
+"kern": true
+},
+{
+"x": -48.179,
+"z": 76.205,
+"yaw": 197.4,
+"var": "A",
+"grp": "kroepcke_ubahn_s",
+"schief": false,
+"kern": true
+},
+{
+"x": -48.548,
+"z": 76.939,
+"yaw": 196.2,
+"var": "B",
+"grp": "kroepcke_ubahn_s",
+"schief": false,
+"kern": true
+},
+{
+"x": 23.843,
+"z": 52.082,
+"yaw": 160.2,
+"var": "B",
+"grp": "kroepcke_ubahn_o",
+"schief": false,
+"kern": true
+},
+{
+"x": 24.554,
+"z": 53.362,
+"yaw": 191.6,
+"var": "B",
+"grp": "kroepcke_ubahn_o",
+"schief": true,
+"kern": true
+},
+{
+"x": 24.866,
+"z": 54.004,
+"yaw": 148.3,
+"var": "B",
+"grp": "kroepcke_ubahn_o",
+"schief": false,
+"kern": true
+},
+{
+"x": -102.768,
+"z": -48.404,
+"yaw": 143.6,
+"var": "B",
+"grp": "georgstr_w",
+"schief": true,
+"kern": true
+},
+{
+"x": -102.134,
+"z": -48.293,
+"yaw": 106.8,
+"var": "B",
+"grp": "georgstr_w",
+"schief": false,
+"kern": true
+},
+{
+"x": 65.611,
+"z": 50.781,
+"yaw": 4.9,
+"var": "B",
+"grp": "georgstr_o",
+"schief": true,
+"kern": true
+},
+{
+"x": 66.044,
+"z": 51.295,
+"yaw": 329.1,
+"var": "A",
+"grp": "georgstr_o",
+"schief": false,
+"kern": true
+},
+{
+"x": 66.851,
+"z": 52.736,
+"yaw": 324.3,
+"var": "A",
+"grp": "georgstr_o",
+"schief": false,
+"kern": true
+},
+{
+"x": -81.732,
+"z": 146.812,
+"yaw": 54.6,
+"var": "B",
+"grp": "karmarschstr",
+"schief": true,
+"kern": true
+},
+{
+"x": -81.514,
+"z": 146.053,
+"yaw": 12.1,
+"var": "B",
+"grp": "karmarschstr",
+"schief": false,
+"kern": true
+},
+{
+"x": -81.503,
+"z": 145.406,
+"yaw": 15.4,
+"var": "A",
+"grp": "karmarschstr",
+"schief": false,
+"kern": true
+},
+{
+"x": -81.175,
+"z": 144.576,
+"yaw": 11.1,
+"var": "A",
+"grp": "karmarschstr",
+"schief": false,
+"kern": true
+},
+{
+"x": -63.361,
+"z": 202.256,
+"yaw": 143.7,
+"var": "B",
+"grp": "karmarschstr2",
+"schief": true,
+"kern": true
+},
+{
+"x": -62.648,
+"z": 202.571,
+"yaw": 124.6,
+"var": "A",
+"grp": "karmarschstr2",
+"schief": false,
+"kern": true
+},
+{
+"x": 101.123,
+"z": 106.815,
+"yaw": 146.9,
+"var": "A",
+"grp": "opernplatz_w",
+"schief": false,
+"kern": false
+},
+{
+"x": 101.509,
+"z": 107.39,
+"yaw": 157.5,
+"var": "A",
+"grp": "opernplatz_w",
+"schief": false,
+"kern": false
+},
+{
+"x": 101.85,
+"z": 108.047,
+"yaw": 151.9,
+"var": "B",
+"grp": "opernplatz_w",
+"schief": false,
+"kern": false
+},
+{
+"x": 102.134,
+"z": 108.934,
+"yaw": 178.0,
+"var": "B",
+"grp": "opernplatz_w",
+"schief": true,
+"kern": false
+},
+{
+"x": 179.195,
+"z": 126.296,
+"yaw": 156.8,
+"var": "A",
+"grp": "opernplatz_o",
+"schief": false,
+"kern": false
+},
+{
+"x": 178.816,
+"z": 125.564,
+"yaw": 175.8,
+"var": "B",
+"grp": "opernplatz_o",
+"schief": true,
+"kern": false
+},
+{
+"x": 178.394,
+"z": 125.129,
+"yaw": 152.0,
+"var": "A",
+"grp": "opernplatz_o",
+"schief": false,
+"kern": false
+},
+{
+"x": 93.581,
+"z": 189.506,
+"yaw": 42.3,
+"var": "B",
+"grp": "opernplatz_s",
+"schief": true,
+"kern": false
+},
+{
+"x": 94.103,
+"z": 188.995,
+"yaw": 60.5,
+"var": "A",
+"grp": "opernplatz_s",
+"schief": false,
+"kern": false
+},
+{
+"x": 94.645,
+"z": 188.762,
+"yaw": 64.4,
+"var": "A",
+"grp": "opernplatz_s",
+"schief": false,
+"kern": false
+},
+{
+"x": 18.876,
+"z": -64.227,
+"yaw": 69.2,
+"var": "B",
+"grp": "bahnhofstr",
+"schief": true,
+"kern": true
+},
+{
+"x": 19.258,
+"z": -64.954,
+"yaw": 40.5,
+"var": "A",
+"grp": "bahnhofstr",
+"schief": false,
+"kern": true
+},
+{
+"x": 62.856,
+"z": -109.429,
+"yaw": 121.0,
+"var": "A",
+"grp": "bahnhofstr2",
+"schief": false,
+"kern": true
+},
+{
+"x": 62.322,
+"z": -109.837,
+"yaw": 119.4,
+"var": "A",
+"grp": "bahnhofstr2",
+"schief": false,
+"kern": true
+},
+{
+"x": 61.172,
+"z": -110.659,
+"yaw": 129.5,
+"var": "A",
+"grp": "bahnhofstr2",
+"schief": false,
+"kern": true
+},
+{
+"x": 107.947,
+"z": -173.256,
+"yaw": 194.2,
+"var": "B",
+"grp": "eap_mitte",
+"schief": true,
+"kern": false
+},
+{
+"x": 107.562,
+"z": -172.529,
+"yaw": 214.5,
+"var": "A",
+"grp": "eap_mitte",
+"schief": false,
+"kern": false
+},
+{
+"x": 107.084,
+"z": -171.838,
+"yaw": 211.5,
+"var": "A",
+"grp": "eap_mitte",
+"schief": false,
+"kern": false
+},
+{
+"x": 106.18,
+"z": -170.656,
+"yaw": 223.6,
+"var": "A",
+"grp": "eap_mitte",
+"schief": false,
+"kern": false
+},
+{
+"x": 105.777,
+"z": -170.094,
+"yaw": 217.8,
+"var": "A",
+"grp": "eap_mitte",
+"schief": false,
+"kern": false
+},
+{
+"x": 165.93,
+"z": -193.763,
+"yaw": 302.2,
+"var": "B",
+"grp": "eap_ost",
+"schief": false,
+"kern": false
+},
+{
+"x": 165.355,
+"z": -194.025,
+"yaw": 306.9,
+"var": "B",
+"grp": "eap_ost",
+"schief": false,
+"kern": false
+},
+{
+"x": 164.806,
+"z": -194.555,
+"yaw": 303.7,
+"var": "A",
+"grp": "eap_ost",
+"schief": false,
+"kern": false
+},
+{
+"x": 163.896,
+"z": -195.154,
+"yaw": 309.2,
+"var": "A",
+"grp": "eap_ost",
+"schief": false,
+"kern": false
+},
+{
+"x": 25.805,
+"z": -209.805,
+"yaw": 351.9,
+"var": "B",
+"grp": "eap_west",
+"schief": true,
+"kern": true
+},
+{
+"x": 25.349,
+"z": -210.115,
+"yaw": 320.8,
+"var": "B",
+"grp": "eap_west",
+"schief": false,
+"kern": true
+},
+{
+"x": 24.901,
+"z": -210.696,
+"yaw": 316.7,
+"var": "B",
+"grp": "eap_west",
+"schief": false,
+"kern": true
+},
+{
+"x": 24.515,
+"z": -211.162,
+"yaw": 320.0,
+"var": "A",
+"grp": "eap_west",
+"schief": false,
+"kern": true
+},
+{
+"x": -59.818,
+"z": -91.886,
+"yaw": 18.0,
+"var": "B",
+"grp": "schillerstr",
+"schief": false,
+"kern": true
+},
+{
+"x": -59.539,
+"z": -92.484,
+"yaw": 22.2,
+"var": "B",
+"grp": "schillerstr",
+"schief": false,
+"kern": true
+},
+{
+"x": -365.818,
+"z": -115.214,
+"yaw": 258.6,
+"var": "B",
+"grp": "steintor",
+"schief": true,
+"kern": false
+},
+{
+"x": -366.62,
+"z": -115.319,
+"yaw": 295.1,
+"var": "A",
+"grp": "steintor",
+"schief": false,
+"kern": false
+},
+{
+"x": -367.218,
+"z": -115.526,
+"yaw": 285.3,
+"var": "B",
+"grp": "steintor",
+"schief": false,
+"kern": false
+},
+{
+"x": -368.774,
+"z": -116.084,
+"yaw": 290.5,
+"var": "A",
+"grp": "steintor",
+"schief": false,
+"kern": false
+},
+{
+"x": -380.603,
+"z": -168.484,
+"yaw": 74.6,
+"var": "B",
+"grp": "steintor2",
+"schief": true,
+"kern": false
+},
+{
+"x": -379.9,
+"z": -168.349,
+"yaw": 108.7,
+"var": "A",
+"grp": "steintor2",
+"schief": false,
+"kern": false
+},
+{
+"x": -379.319,
+"z": -168.171,
+"yaw": 109.8,
+"var": "A",
+"grp": "steintor2",
+"schief": false,
+"kern": false
+},
+{
+"x": 68.091,
+"z": 15.362,
+"yaw": 103.3,
+"var": "A",
+"grp": "rathenau",
+"schief": false,
+"kern": true
+},
+{
+"x": 69.455,
+"z": 15.76,
+"yaw": 111.2,
+"var": "A",
+"grp": "rathenau",
+"schief": false,
+"kern": true
+},
+{
+"x": 97.316,
+"z": -43.512,
+"yaw": 112.2,
+"var": "A",
+"grp": "luisenstr",
+"schief": false,
+"kern": true
+},
+{
+"x": 96.29,
+"z": -43.928,
+"yaw": 103.9,
+"var": "A",
+"grp": "luisenstr",
+"schief": false,
+"kern": true
+},
+{
+"x": -39.881,
+"z": 45.575,
+"yaw": 195.5,
+"var": "A",
+"grp": "kroepcke_mitte",
+"schief": false,
+"kern": true
+},
+{
+"x": -40.393,
+"z": 46.953,
+"yaw": 224.2,
+"var": "B",
+"grp": "kroepcke_mitte",
+"schief": true,
+"kern": true
+},
+{
+"x": -40.456,
+"z": 47.653,
+"yaw": 188.6,
+"var": "A",
+"grp": "kroepcke_mitte",
+"schief": false,
+"kern": true
+},
+{
+"x": 166.459,
+"z": 85.913,
+"yaw": 333.5,
+"var": "A",
+"grp": "georgstr_o2",
+"schief": false,
+"kern": false
+},
+{
+"x": 165.701,
+"z": 84.827,
+"yaw": 344.5,
+"var": "A",
+"grp": "georgstr_o2",
+"schief": false,
+"kern": false
+},
+{
+"x": 164.961,
+"z": 83.306,
+"yaw": 333.7,
+"var": "B",
+"grp": "georgstr_o2",
+"schief": false,
+"kern": true
+},
+{
+"x": -181.895,
+"z": -71.115,
+"yaw": 111.1,
+"var": "A",
+"grp": "georgstr_w2",
+"schief": false,
+"kern": true
+},
+{
+"x": -180.59,
+"z": -70.498,
+"yaw": 74.6,
+"var": "B",
+"grp": "georgstr_w2",
+"schief": true,
+"kern": true
+},
+{
+"x": -179.408,
+"z": -70.327,
+"yaw": 115.1,
+"var": "A",
+"grp": "georgstr_w2",
+"schief": false,
+"kern": true
+},
+{
+"x": -237.705,
+"z": -70.148,
+"yaw": 309.7,
+"var": "B",
+"grp": "georgstr_w3",
+"schief": true,
+"kern": true
+},
+{
+"x": -238.466,
+"z": -70.173,
+"yaw": 295.5,
+"var": "B",
+"grp": "georgstr_w3",
+"schief": false,
+"kern": true
+},
+{
+"x": -12.674,
+"z": -170.389,
+"yaw": 277.6,
+"var": "B",
+"grp": "bahnhofstr_w",
+"schief": true,
+"kern": true
+},
+{
+"x": -13.957,
+"z": -169.995,
+"yaw": 269.8,
+"var": "B",
+"grp": "bahnhofstr_w",
+"schief": true,
+"kern": true
+},
+{
+"x": -28.103,
+"z": -213.548,
+"yaw": 165.4,
+"var": "A",
+"grp": "eap_west2",
+"schief": false,
+"kern": true
+},
+{
+"x": -27.795,
+"z": -212.874,
+"yaw": 160.8,
+"var": "A",
+"grp": "eap_west2",
+"schief": false,
+"kern": true
+},
+{
+"x": -27.565,
+"z": -212.217,
+"yaw": 163.1,
+"var": "A",
+"grp": "eap_west2",
+"schief": false,
+"kern": true
+},
+{
+"x": 61.62,
+"z": -161.818,
+"yaw": 139.7,
+"var": "A",
+"grp": "eap_sued",
+"schief": false,
+"kern": true
+},
+{
+"x": 60.699,
+"z": -163.045,
+"yaw": 149.1,
+"var": "A",
+"grp": "eap_sued",
+"schief": false,
+"kern": true
+},
+{
+"x": 59.852,
+"z": -164.233,
+"yaw": 138.9,
+"var": "A",
+"grp": "eap_sued",
+"schief": false,
+"kern": true
+},
+{
+"x": 31.795,
+"z": 177.63,
+"yaw": 61.3,
+"var": "A",
+"grp": "osterstr",
+"schief": false,
+"kern": true
+},
+{
+"x": 31.097,
+"z": 178.062,
+"yaw": 87.6,
+"var": "B",
+"grp": "osterstr",
+"schief": true,
+"kern": true
+},
+{
+"x": 30.535,
+"z": 178.352,
+"yaw": 52.6,
+"var": "A",
+"grp": "osterstr",
+"schief": false,
+"kern": true
+},
+{
+"x": -19.789,
+"z": 128.448,
+"yaw": 56.2,
+"var": "B",
+"grp": "karmarsch3",
+"schief": false,
+"kern": true
+},
+{
+"x": -20.394,
+"z": 128.743,
+"yaw": 64.4,
+"var": "A",
+"grp": "karmarsch3",
+"schief": false,
+"kern": true
+},
+{
+"x": 44.855,
+"z": 225.066,
+"yaw": 158.0,
+"var": "A",
+"grp": "staendehaus",
+"schief": false,
+"kern": true
+},
+{
+"x": 44.507,
+"z": 224.363,
+"yaw": 159.8,
+"var": "B",
+"grp": "staendehaus",
+"schief": false,
+"kern": true
+},
+{
+"x": 154.578,
+"z": 40.298,
+"yaw": 108.2,
+"var": "B",
+"grp": "rathenau2",
+"schief": false,
+"kern": true
+},
+{
+"x": 155.286,
+"z": 40.526,
+"yaw": 112.4,
+"var": "A",
+"grp": "rathenau2",
+"schief": false,
+"kern": true
+},
+{
+"x": 155.961,
+"z": 40.72,
+"yaw": 110.4,
+"var": "A",
+"grp": "rathenau2",
+"schief": false,
+"kern": true
+},
+{
+"x": -155.602,
+"z": -5.392,
+"yaw": 127.6,
+"var": "B",
+"grp": "grosse_packhof",
+"schief": true,
+"kern": true
+},
+{
+"x": -154.379,
+"z": -5.102,
+"yaw": 104.6,
+"var": "A",
+"grp": "grosse_packhof",
+"schief": false,
+"kern": true
+}
+]

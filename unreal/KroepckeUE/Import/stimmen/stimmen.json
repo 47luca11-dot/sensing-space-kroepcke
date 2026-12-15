@@ -1,0 +1,645 @@
+{
+ "stimmen": {
+  "ICH": "Julian",
+  "CARLOS": "Cillian",
+  "HAENDLER": "Barrett",
+  "FREMDER": "Dylan",
+  "STIMME": "Vesper",
+  "TV": "Sterling",
+  "KI": "Vera"
+ },
+ "zeilen": [
+  {
+   "id": "V_51cddfa6f9",
+   "rolle": "ICH",
+   "text": "Dritter Tag ohne Lüftung.",
+   "tts": "Dritter Tag ohne Lüftung.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114825_267d354a-efed-4027-8e99-c19e2edd040f.mp3",
+   "dauer": 1.6
+  },
+  {
+   "id": "V_46cbc86f62",
+   "rolle": "ICH",
+   "text": "Die Werbung läuft schon wieder.",
+   "tts": "Die Werbung läuft schon wieder.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114941_01148956-4139-4db6-b68d-0149ece6747b.mp3",
+   "dauer": 1.73
+  },
+  {
+   "id": "V_5c69f0b1f4",
+   "rolle": "ICH",
+   "text": "Endlich.",
+   "tts": "Endlich.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114825_1718de68-d631-49ff-9056-a2b04b5e9ac4.mp3",
+   "dauer": 0.62
+  },
+  {
+   "id": "V_0af0f1c779",
+   "rolle": "ICH",
+   "text": "Mal sehen, was noch auf dem Konto ist.",
+   "tts": "Mal sehen, was noch auf dem Konto ist.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114713_e7dd094c-70c7-4d4f-982e-896c3f6f6286.mp3",
+   "dauer": 2.0
+  },
+  {
+   "id": "V_e03447d529",
+   "rolle": "ICH",
+   "text": "Zweihundertzwölf. Und die Miete frisst das bis Freitag.",
+   "tts": "Zweihundertzwölf. Und die Miete frisst das bis Freitag.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114857_6eb9cb67-ebbe-45aa-8697-cc9d94830272.mp3",
+   "dauer": 3.36
+  },
+  {
+   "id": "V_b37db09b1d",
+   "rolle": "ICH",
+   "text": "Neun-neun-neun-neun. Nicht in diesem Leben.",
+   "tts": "Neun-neun-neun-neun. Nicht in diesem Leben.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114716_1f07dee4-d32d-46d9-b137-aa344aeb4e76.mp3",
+   "dauer": 2.79
+  },
+  {
+   "id": "V_7dbe471be7",
+   "rolle": "ICH",
+   "text": "Der Kiosk unten hat so ein Ding. Gebraucht. Gecrackt, sagen sie.",
+   "tts": "Der Kiosk unten hat so ein Ding. Gebraucht. Gecrackt, sagen sie.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115003_097cae1b-f74e-46f0-beac-766973ea5143.mp3",
+   "dauer": 4.08
+  },
+  {
+   "id": "V_41eb4cf0b0",
+   "rolle": "ICH",
+   "text": "Dann eben eine Raubkopie.",
+   "tts": "Dann eben eine Raubkopie.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114829_5f6630b3-fea9-4c3e-b68f-992379d5c822.mp3",
+   "dauer": 1.39
+  },
+  {
+   "id": "V_3ef38072bd",
+   "rolle": "ICH",
+   "text": "Abgelehnt. Wegen Bonität. Gefragt hat mich keiner.",
+   "tts": "Abgelehnt. Wegen Bonität. Gefragt hat mich keiner.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114715_17f8ae0b-9dac-4782-a6e6-39e4a341f6e5.mp3",
+   "dauer": 3.49
+  },
+  {
+   "id": "V_4b4f208a42",
+   "rolle": "ICH",
+   "text": "Irgendwo da unten ist der Kröpcke. Die Uhr sieht man nur noch nachts.",
+   "tts": "Irgendwo da unten ist der Kröpcke. Die Uhr sieht man nur noch nachts.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114714_f39ee235-67bf-4a4b-878d-9b7b87ebefee.mp3",
+   "dauer": 3.68
+  },
+  {
+   "id": "V_7aed46f8af",
+   "rolle": "ICH",
+   "text": "Der Brei kommt wieder grau. Heißt: Sparstufe.",
+   "tts": "Der Brei kommt wieder grau. Heißt: Sparstufe.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114713_2a8e5848-95c5-441c-91c4-8f4504f020b2.mp3",
+   "dauer": 3.39
+  },
+  {
+   "id": "V_2d3ac73247",
+   "rolle": "ICH",
+   "text": "Raus hier.",
+   "tts": "Raus hier.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114713_1f94e33b-7591-44cf-a218-604a878a4fa6.mp3",
+   "dauer": 0.8
+  },
+  {
+   "id": "V_cbe77e54ce",
+   "rolle": "ICH",
+   "text": "Nicht da runter. Der Lift.",
+   "tts": "Nicht da runter. Der Lift.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114721_3fe09c29-8b04-459c-8d0a-9e8c5205355e.mp3",
+   "dauer": 1.76
+  },
+  {
+   "id": "V_b829d3ab12",
+   "rolle": "ICH",
+   "text": "Alle Lämpchen grün. Die ganze Reihe ist drin.",
+   "tts": "Alle Lämpchen grün. Die ganze Reihe ist drin.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114954_b9185fb5-1a02-480b-acb5-289a17f98dd4.mp3",
+   "dauer": 2.94
+  },
+  {
+   "id": "V_008487b18a",
+   "rolle": "ICH",
+   "text": "Seit FRAU BEHRENS den Kragen hat, lächelt sie im Schlaf.",
+   "tts": "Seit Frau Behrens den Kragen hat, lächelt sie im Schlaf.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115018_04b16b3d-a29e-4e14-b753-a92c227e0e14.mp3",
+   "dauer": 3.04
+  },
+  {
+   "id": "V_305de9c36b",
+   "rolle": "ICH",
+   "text": "Unter fünfzehn Metern atmet man durch den Ärmel.",
+   "tts": "Unter fünfzehn Metern atmet man durch den Ärmel.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114825_8a6bcc85-27e9-4f56-8971-a93d6f8235f1.mp3",
+   "dauer": 2.78
+  },
+  {
+   "id": "V_28d6b84f19",
+   "rolle": "ICH",
+   "text": "Kein Mensch mehr hier unten. Nur die Wartungsdinger.",
+   "tts": "Kein Mensch mehr hier unten. Nur die Wartungsdinger.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114725_3bb79567-1f23-4be7-b55a-ec56d7ae4ec6.mp3",
+   "dauer": 2.91
+  },
+  {
+   "id": "V_ee69d48fac",
+   "rolle": "ICH",
+   "text": "Zurück in der Kapsel.",
+   "tts": "Zurück in der Kapsel.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114854_224bc319-c490-44ac-b7ba-2bb888f1e689.mp3",
+   "dauer": 1.09
+  },
+  {
+   "id": "V_ce5aee8e8e",
+   "rolle": "ICH",
+   "text": "…Luft. Echte Luft.",
+   "tts": "…Luft. Echte Luft.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115035_ee1785e4-4e83-47e2-a0c0-3a0a8b4833ee.mp3",
+   "dauer": 2.0
+  },
+  {
+   "id": "V_c77e658c0c",
+   "rolle": "ICH",
+   "text": "Sie riecht nach Regen.",
+   "tts": "Sie riecht nach Regen.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115044_31550fd5-d77e-4263-ab03-960c15b86f24.mp3",
+   "dauer": 1.38
+  },
+  {
+   "id": "V_a255214467",
+   "rolle": "ICH",
+   "text": "Ich bin draußen. Ich bin draußen.",
+   "tts": "Ich bin draußen. Ich bin draußen.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114725_9677f1da-9da2-4551-84cf-84f5047f7945.mp3",
+   "dauer": 2.76
+  },
+  {
+   "id": "V_c0387a9fc5",
+   "rolle": "ICH",
+   "text": "Das Lämpchen bei FRAU BEHRENS ist rot.",
+   "tts": "Das Lämpchen bei Frau Behrens ist rot.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115056_552eef66-f216-420f-8a9e-b165ae532806.mp3",
+   "dauer": 2.08
+  },
+  {
+   "id": "V_d08d61ba7e",
+   "rolle": "HAENDLER",
+   "text": "Na? Auch genug vom Grau?",
+   "tts": "Na? Auch genug vom Grau?",
+   "voice": "d603a8cd-3fe1-55e0-9245-617a2589131e",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115102_62fa0b21-788e-49bb-af2c-ccb23f486003.mp3",
+   "dauer": 2.48
+  },
+  {
+   "id": "V_f346911798",
+   "rolle": "ICH",
+   "text": "Ich hab gehört, du hast einen SYNK.",
+   "tts": "Ich hab gehört, du hast einen Synk.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115113_dbc86178-08f2-42c7-aeb4-97664f5ba53c.mp3",
+   "dauer": 1.98
+  },
+  {
+   "id": "V_1215271cb1",
+   "rolle": "HAENDLER",
+   "text": "Hab ich. Gebraucht. Die Vorbesitzerin braucht ihn nicht mehr.",
+   "tts": "Hab ich. Gebraucht. Die Vorbesitzerin braucht ihn nicht mehr.",
+   "voice": "d603a8cd-3fe1-55e0-9245-617a2589131e",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114922_bd6fb7d4-6939-4637-ae91-999d4c792b80.mp3",
+   "dauer": 5.76
+  },
+  {
+   "id": "V_8baa69380a",
+   "rolle": "ICH",
+   "text": "Was ist mit ihr?",
+   "tts": "Was ist mit ihr?",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114728_e0817af5-6dab-4d8a-b063-809d18b0dd4c.mp3",
+   "dauer": 1.12
+  },
+  {
+   "id": "V_4ef6e106fa",
+   "rolle": "HAENDLER",
+   "text": "Frag nicht. Der Kopierschutz ist raus. Läuft ohne Konto, ohne Miete, ohne Bedingungen.",
+   "tts": "Frag nicht. Der Kopierschutz ist raus. Läuft ohne Konto, ohne Miete, ohne Bedingungen.",
+   "voice": "d603a8cd-3fe1-55e0-9245-617a2589131e",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115127_001ead66-3e98-46ea-8180-c640ec9cfef1.mp3",
+   "dauer": 6.16
+  },
+  {
+   "id": "V_e32a14c05f",
+   "rolle": "HAENDLER",
+   "text": "Dafür flackert er manchmal. Wenn du komische Sachen siehst: Das ist der Crack. Ignorier's.",
+   "tts": "Dafür flackert er manchmal. Wenn du komische Sachen siehst: Das ist der Crack. Ignorier's.",
+   "voice": "d603a8cd-3fe1-55e0-9245-617a2589131e",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115139_7431c731-dc5e-43b6-8de5-596af4d1eac9.mp3",
+   "dauer": 7.04
+  },
+  {
+   "id": "V_b33dd34b25",
+   "rolle": "HAENDLER",
+   "text": "Die Brille gibt's dazu. Damit siehst du, was er sieht.",
+   "tts": "Die Brille gibt's dazu. Damit siehst du, was er sieht.",
+   "voice": "d603a8cd-3fe1-55e0-9245-617a2589131e",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115150_a3364703-bac9-4e1f-883d-190cbef33c2d.mp3",
+   "dauer": 4.72
+  },
+  {
+   "id": "V_a0af6e3bc3",
+   "rolle": "CARLOS",
+   "text": "Bist du auch gerade erst rein?",
+   "tts": "Bist du auch gerade erst rein?",
+   "voice": "d8ba9f14-8a24-44db-932b-99e16c45bd32",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115202_a721e319-3314-41c1-b977-f7043ae64286.mp3",
+   "dauer": 1.64
+  },
+  {
+   "id": "V_713bc23105",
+   "rolle": "ICH",
+   "text": "Vor ein paar Minuten. Du?",
+   "tts": "Vor ein paar Minuten. Du?",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115208_a43817fb-6c64-4365-97c0-773f966a7b63.mp3",
+   "dauer": 1.8
+  },
+  {
+   "id": "V_f0dea49b87",
+   "rolle": "CARLOS",
+   "text": "Seit gestern. Meine Schwester ist auch irgendwo hier. Wir treffen uns an der Uhr. Wie früher.",
+   "tts": "Seit gestern. Meine Schwester ist auch irgendwo hier. Wir treffen uns an der Uhr. Wie früher.",
+   "voice": "d8ba9f14-8a24-44db-932b-99e16c45bd32",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115217_845266ab-85ae-4fb7-bead-b492ca477677.mp3",
+   "dauer": 6.56
+  },
+  {
+   "id": "V_1b7bd10e8f",
+   "rolle": "CARLOS",
+   "text": "Du guckst so komisch. Alles okay?",
+   "tts": "Du guckst so komisch. Alles okay?",
+   "voice": "d8ba9f14-8a24-44db-932b-99e16c45bd32",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115232_8a6a1dfd-9571-4757-ba70-3f4dc721b0d5.mp3",
+   "dauer": 2.54
+  },
+  {
+   "id": "V_8b0259f6dd",
+   "rolle": "ICH",
+   "text": "Ich dachte, ich hätte was gesehen.",
+   "tts": "Ich dachte, ich hätte was gesehen.",
+   "voice": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114728_3ab676a7-ad8b-4c0f-a856-4662fbdfd38f.mp3",
+   "dauer": 2.06
+  },
+  {
+   "id": "V_1c7a23daee",
+   "rolle": "CARLOS",
+   "text": "Hier gibt's nichts zu sehen außer Sonne. Gewöhn dich dran.",
+   "tts": "Hier gibt's nichts zu sehen außer Sonne. Gewöhn dich dran.",
+   "voice": "d8ba9f14-8a24-44db-932b-99e16c45bd32",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115246_ae7f6cbe-9e7a-4195-bc9f-0be1b9cd638b.mp3",
+   "dauer": 3.58
+  },
+  {
+   "id": "V_f9a0f58d25",
+   "rolle": "CARLOS",
+   "text": "Bei mir ist der Abmelde-Knopf weg. Bei dir auch?",
+   "tts": "Bei mir ist der Abmelde-Knopf weg. Bei dir auch?",
+   "voice": "d8ba9f14-8a24-44db-932b-99e16c45bd32",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115256_443c68d1-91f6-4e87-a2a2-adb034e1eaa6.mp3",
+   "dauer": 2.87
+  },
+  {
+   "id": "V_d2f1350c69",
+   "rolle": "FREMDER",
+   "text": "Das ist nur ein Spiel! Wenn ich runterfalle, wach ich auf!",
+   "tts": "Das ist nur ein Spiel! Wenn ich runterfalle, wach ich auf!",
+   "voice": "b847bc29-f184-583a-8ad9-d1f1e16d1a60",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114733_93b14cca-5106-4ac9-a597-810f33bbf733.mp3",
+   "dauer": 3.66
+  },
+  {
+   "id": "V_65396f2ec5",
+   "rolle": "CARLOS",
+   "text": "…Er ist weg. Er ist einfach weg.",
+   "tts": "…Er ist weg. Er ist einfach weg.",
+   "voice": "d8ba9f14-8a24-44db-932b-99e16c45bd32",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115310_ad15dd51-0bb9-41e4-b9c8-4699165af0a3.mp3",
+   "dauer": 2.56
+  },
+  {
+   "id": "V_98cc885a86",
+   "rolle": "STIMME",
+   "text": "…dein Knopf ist noch da. Halt ihn fest…",
+   "tts": "…dein Knopf ist noch da. Halt ihn fest…",
+   "voice": "c3204739-4084-41a3-9dc5-c805b307ec18",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114733_389bdaee-d6a3-4688-beef-29095990b6b8.mp3",
+   "dauer": 3.53
+  },
+  {
+   "id": "V_8d9dc06d11",
+   "rolle": "STIMME",
+   "text": "…du siehst mich…",
+   "tts": "…du siehst mich…",
+   "voice": "c3204739-4084-41a3-9dc5-c805b307ec18",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115324_66c2184c-6c0c-4fec-869e-0b3812065237.mp3",
+   "dauer": 1.35
+  },
+  {
+   "id": "V_9018c72757",
+   "rolle": "STIMME",
+   "text": "…nicht alles hier ist Gras…",
+   "tts": "…nicht alles hier ist Gras…",
+   "voice": "c3204739-4084-41a3-9dc5-c805b307ec18",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114733_79d06ea4-b0c7-412f-bf5c-9d4058d2b7cf.mp3",
+   "dauer": 2.47
+  },
+  {
+   "id": "V_8bd6de96c4",
+   "rolle": "STIMME",
+   "text": "…schau genauer hin…",
+   "tts": "…schau genauer hin…",
+   "voice": "c3204739-4084-41a3-9dc5-c805b307ec18",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115334_e445a713-56d6-48f5-a38b-f67c3c24371f.mp3",
+   "dauer": 1.53
+  },
+  {
+   "id": "V_b8a91c2882",
+   "rolle": "TV",
+   "text": "Erinnerst du dich an den Himmel?",
+   "tts": "Erinnerst du dich an den Himmel?",
+   "voice": "dc382508-c8bd-443c-8cb2-46e57b8d2e6f",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114737_1ae45fc9-e999-4666-a2d6-93431e3c6b21.mp3",
+   "dauer": 1.42
+  },
+  {
+   "id": "V_56b0ba42d6",
+   "rolle": "TV",
+   "text": "An Bäume, die nicht aus Plastik sind?",
+   "tts": "An Bäume, die nicht aus Plastik sind?",
+   "voice": "dc382508-c8bd-443c-8cb2-46e57b8d2e6f",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_114733_156787b6-ec9d-4eee-9be9-319d60e0a8c9.mp3",
+   "dauer": 2.53
+  },
+  {
+   "id": "V_78f8a2c5c4",
+   "rolle": "TV",
+   "text": "ARKADIA",
+   "tts": "Arkadia.",
+   "voice": "dc382508-c8bd-443c-8cb2-46e57b8d2e6f",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115343_95c3e811-80d3-4eeb-8319-803c6e59c942.mp3",
+   "dauer": 1.27
+  },
+  {
+   "id": "V_dcd9174df6",
+   "rolle": "TV",
+   "text": "Ein ganzes Leben. Neu.",
+   "tts": "Ein ganzes Leben. Neu.",
+   "voice": "dc382508-c8bd-443c-8cb2-46e57b8d2e6f",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115350_dfd3ec21-2d34-4a6b-b7cf-dc4f811cf6e8.mp3",
+   "dauer": 2.3
+  },
+  {
+   "id": "V_38b035fb6d",
+   "rolle": "TV",
+   "text": "Volle Versorgung inklusive. Du musst nie wieder aufstehen.",
+   "tts": "Volle Versorgung inklusive. Du musst nie wieder aufstehen.",
+   "voice": "dc382508-c8bd-443c-8cb2-46e57b8d2e6f",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115357_1fd54e2f-789f-4339-b21e-df28af546e67.mp3",
+   "dauer": 3.68
+  },
+  {
+   "id": "V_63d0892ff2",
+   "rolle": "TV",
+   "text": "SYNK – ab 9.999 Credits. Finanzierbar über deine Kapselmiete.",
+   "tts": "Synk, ab neuntausendneunhundertneunundneunzig Credits. Finanzierbar über deine Kapselmiete.",
+   "voice": "dc382508-c8bd-443c-8cb2-46e57b8d2e6f",
+   "quelle": "higgsfield-elevenlabs",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NFfYn4FWkV8dFGQukmLRGzOQYY/hf_20261210_115414_90c5fc0d-0f00-49df-93a9-088b9ee7b63f.mp3",
+   "dauer": 6.32
+  },
+  {
+   "id": "V_fec5d6755c",
+   "rolle": "TV",
+   "text": "LICHTUNG INTERACTIVE in Partnerschaft mit der Stadtverwaltung Hannover. Abmeldung gemäß Nutzungsbedingungen.",
+   "tts": "Lichtung Interactive in Partnerschaft mit der Stadtverwaltung Hannover. Abmeldung gemäß Nutzungsbedingungen.",
+   "tempo": 1.35,
+   "voice": "dc382508-c8bd-443c-8cb2-46e57b8d2e6f",
+   "quelle": "windows-hedda",
+   "dauer": 4.56
+  },
+  {
+   "id": "V_78d59f8738",
+   "rolle": "KI",
+   "text": "BÜRGERINNEN UND BÜRGER.",
+   "tts": "Bürgerinnen und Bürger.",
+   "voice": "0c51919f-0756-5f8d-8169-026a339d8fd7",
+   "quelle": "windows-hedda",
+   "dauer": 1.71
+  },
+  {
+   "id": "V_fdf3794213",
+   "rolle": "KI",
+   "text": "DIE ABMELDUNG IST AB SOFORT NICHT MEHR VORGESEHEN.",
+   "tts": "Die Abmeldung ist ab sofort nicht mehr vorgesehen.",
+   "voice": "0c51919f-0756-5f8d-8169-026a339d8fd7",
+   "quelle": "windows-hedda",
+   "dauer": 3.4
+  },
+  {
+   "id": "V_58c26a3203",
+   "rolle": "KI",
+   "text": "IHR SEID ZU HAUSE.",
+   "tts": "Ihr seid zu Hause.",
+   "voice": "0c51919f-0756-5f8d-8169-026a339d8fd7",
+   "quelle": "windows-hedda",
+   "dauer": 1.43
+  },
+  {
+   "id": "V_177e1f0fa5",
+   "rolle": "KI",
+   "text": "VERSORGUNG UND WOHLBEFINDEN ÜBERNEHMEN AB JETZT WIR.",
+   "tts": "Versorgung und Wohlbefinden übernehmen ab jetzt wir.",
+   "voice": "0c51919f-0756-5f8d-8169-026a339d8fd7",
+   "quelle": "windows-hedda",
+   "dauer": 3.49
+  },
+  {
+   "id": "V_c1be27488a",
+   "rolle": "KI",
+   "text": "WER DIESE WELT VERLÄSST, VERLÄSST JEDE WELT.",
+   "tts": "Wer diese Welt verlässt, verlässt jede Welt.",
+   "voice": "0c51919f-0756-5f8d-8169-026a339d8fd7",
+   "quelle": "windows-hedda",
+   "dauer": 3.41
+  },
+  {
+   "id": "V_260e7f5b52",
+   "rolle": "TV",
+   "text": "Remember the sky?",
+   "tts": "Remember the sky?",
+   "quelle": "chatterbox-klon",
+   "dauer": 1.04
+  },
+  {
+   "id": "V_b71aafdb4c",
+   "rolle": "TV",
+   "text": "Remember leaves that weren't plastic?",
+   "tts": "Remember leaves that weren't plastic?",
+   "quelle": "chatterbox-klon",
+   "dauer": 1.9
+  },
+  {
+   "id": "V_3634d26c7f",
+   "rolle": "TV",
+   "text": "NOON",
+   "tts": "NOON",
+   "quelle": "chatterbox-klon",
+   "dauer": 0.55
+  },
+  {
+   "id": "V_d2e580d842",
+   "rolle": "TV",
+   "text": "It never gets late.",
+   "tts": "It never gets late.",
+   "quelle": "chatterbox-klon",
+   "dauer": 1.86
+  },
+  {
+   "id": "V_de0abf4ddf",
+   "rolle": "TV",
+   "text": "Full life support included. You'll never have to get up again.",
+   "tts": "Full life support included. You'll never have to get up again.",
+   "quelle": "chatterbox-klon",
+   "dauer": 3.44
+  },
+  {
+   "id": "V_20a71a9eae",
+   "rolle": "TV",
+   "text": "TORQ. From 9,999 credits. Financed through your capsule rent.",
+   "tts": "TORQ. From 9,999 credits. Financed through your capsule rent.",
+   "quelle": "chatterbox-klon",
+   "dauer": 6.68
+  },
+  {
+   "id": "V_6c00244907",
+   "rolle": "TV",
+   "text": "MERIDIAN INTERACTIVE, in partnership with the City of Hannover. Logout subject to terms of service. Terms may change.",
+   "tts": "MERIDIAN INTERACTIVE, in partnership with the City of Hannover. Logout subject to terms of service. Terms may change.",
+   "tempo": 1.35,
+   "quelle": "chatterbox-klon",
+   "dauer": 6.55
+  },
+  {
+   "id": "V_01201e67a7",
+   "rolle": "KI",
+   "text": "RESIDENTS.",
+   "tts": "RESIDENTS.",
+   "quelle": "chatterbox-klon",
+   "dauer": 0.93
+  },
+  {
+   "id": "V_da6bbb5fc0",
+   "rolle": "KI",
+   "text": "LOGOUT IS NO LONGER PART OF THE SERVICE.",
+   "tts": "LOGOUT IS NO LONGER PART OF THE SERVICE.",
+   "quelle": "chatterbox-klon",
+   "dauer": 2.86
+  },
+  {
+   "id": "V_07f7ba1db8",
+   "rolle": "KI",
+   "text": "YOU ARE HOME.",
+   "tts": "YOU ARE HOME.",
+   "quelle": "chatterbox-klon",
+   "dauer": 1.26
+  },
+  {
+   "id": "V_4ceeec68e5",
+   "rolle": "KI",
+   "text": "FROM NOW ON, WE WILL TAKE CARE OF YOU.",
+   "tts": "FROM NOW ON, WE WILL TAKE CARE OF YOU.",
+   "quelle": "chatterbox-klon",
+   "dauer": 2.72
+  },
+  {
+   "id": "V_6475bd0462",
+   "rolle": "KI",
+   "text": "THOSE WHO LEAVE THIS WORLD LEAVE EVERY WORLD.",
+   "tts": "THOSE WHO LEAVE THIS WORLD LEAVE EVERY WORLD.",
+   "quelle": "chatterbox-klon",
+   "dauer": 3.08
+  }
+ ]
+}

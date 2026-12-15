@@ -836,5 +836,29 @@
   ],
   "boden_behalten_bis": 0.15,
   "lod2_ids": []
+ },
+ {
+  "glb": "bambus_uhr.glb",
+  "beschreibung": "Bambus in den 4 Laerchenholz-Kuebeln um die Kroepcke-Uhr (bambus/bambus_uhr.py). Nur dazuladen.",
+  "nur_einsetzen": true,
+  "y_bereich": null
+ },
+ {
+  "glb": "uhr_zifferblatt_gold.glb",
+  "beschreibung": "Zifferblaetter + Blattgold der Kroepcke-Uhr (fehlten in der Kachel), aus landmarks_raw/kroepcke_uhr.glb (korrekturen/bambus/uhr_teile.py). Nur dazuladen.",
+  "nur_einsetzen": true,
+  "y_bereich": null
+ },
+ {
+  "glb": "kohlbrunnen.glb",
+  "beschreibung": "Brunnenplastik Bronze-Kohlblaetter Staendehausstr. (korrekturen/bambus/kohlbrunnen.py), nur dazuladen",
+  "nur_einsetzen": true,
+  "y_bereich": null
+ },
+ {
+  "glb": "karmarschstr4_eg_detail.glb",
+  "beschreibung": "Karmarschstr. 4 Erdgeschoss-Zusatz: LAURA-Schrift (deckt zero ab), Plakatfenster Corona-Testzentrum (korrekturen/europahaus_detail/bau_europahaus.py). Nur dazuladen.",
+  "nur_einsetzen": true,
+  "y_bereich": null
  }
 ]

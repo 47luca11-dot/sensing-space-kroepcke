@@ -21,8 +21,11 @@ rng = np.random.default_rng(3)
 smp = rng.choice(len(P), size=min(len(P), 400000), replace=False)
 baum = cKDTree(P[smp])
 H = P[:, 2].max() - P[:, 2].min()
+KS = float(os.environ.get("KOPF_SCHUTZ", "0"))
 R = 0.045 * H / 1.8
 kand_alle = np.nonzero(lum < 0.20)[0]
+if KS > 0:
+    kand_alle = kand_alle[P[kand_alle, 2] < P[:, 2].min() + KS * H]
 IDX, ERS = [], []
 for a0 in range(0, len(kand_alle), 200000):
     kand = kand_alle[a0:a0 + 200000]

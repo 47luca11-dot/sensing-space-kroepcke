@@ -1,0 +1,142 @@
+{
+ "gurt_punkte": {
+  "Duesen_Schultergurt_R": 104,
+  "Duesen_Schultergurt_L": 109
+ },
+ "teile": {
+  "Duesen_Rueckeneinheit": {
+   "knochen": "spine.003",
+   "passform": "starr",
+   "dreiecke": 21556,
+   "min_abstand_mm": 4.6,
+   "schnitt_dreiecke": 0,
+   "materialien": [
+    "Aus_Polymer_Grau",
+    "Aus_Gurt",
+    "Aus_Carbon",
+    "Aus_Akzent",
+    "Aus_Metall_Dunkel",
+    "Aus_Metall_Hell",
+    "Aus_Glas",
+    "Aus_Polymer",
+    "Aus_Leucht",
+    "Aus_Gummi",
+    "Aus_Duesenglut"
+   ]
+  },
+  "Duesen_Schultergurt_R": {
+   "knochen": "spine.003",
+   "passform": "gurt",
+   "dreiecke": 1924,
+   "min_abstand_mm": 3.2,
+   "schnitt_dreiecke": 0,
+   "materialien": [
+    "Aus_Gurt",
+    "Aus_Polymer",
+    "Aus_Metall_Dunkel",
+    "Aus_Akzent"
+   ]
+  },
+  "Duesen_Schultergurt_L": {
+   "knochen": "spine.003",
+   "passform": "gurt",
+   "dreiecke": 2004,
+   "min_abstand_mm": 3.0,
+   "schnitt_dreiecke": 0,
+   "materialien": [
+    "Aus_Gurt",
+    "Aus_Polymer",
+    "Aus_Metall_Dunkel",
+    "Aus_Akzent"
+   ]
+  },
+  "Duesen_Brustgurt": {
+   "knochen": "spine.003",
+   "passform": "gurt",
+   "dreiecke": 1088,
+   "min_abstand_mm": 4.0,
+   "schnitt_dreiecke": 0,
+   "materialien": [
+    "Aus_Gurt",
+    "Aus_Polymer",
+    "Aus_Polymer_Grau"
+   ]
+  },
+  "Duesen_Hueftgurt": {
+   "knochen": "spine",
+   "passform": "gurt",
+   "dreiecke": 3040,
+   "min_abstand_mm": 3.0,
+   "schnitt_dreiecke": 0,
+   "materialien": [
+    "Aus_Gurt",
+    "Aus_Metall_Dunkel",
+    "Aus_Metall_Hell",
+    "Aus_Akzent"
+   ]
+  },
+  "Duesen_Wadenbooster_L": {
+   "knochen": "shin.L",
+   "passform": "huelle",
+   "dreiecke": 5724,
+   "min_abstand_mm": 5.5,
+   "schnitt_dreiecke": 0,
+   "materialien": [
+    "Aus_Polymer_Grau",
+    "Aus_Metall_Dunkel",
+    "Aus_Duesenglut",
+    "Aus_Metall_Hell",
+    "Aus_Leucht",
+    "Aus_Carbon",
+    "Aus_Akzent",
+    "Aus_Gummi",
+    "Aus_Polymer"
+   ]
+  },
+  "Duesen_Wadengurt_L": {
+   "knochen": "shin.L",
+   "passform": "gurt",
+   "dreiecke": 1672,
+   "min_abstand_mm": 3.2,
+   "schnitt_dreiecke": 0,
+   "materialien": [
+    "Aus_Gurt",
+    "Aus_Polymer",
+    "Aus_Akzent"
+   ]
+  },
+  "Duesen_Wadenbooster_R": {
+   "knochen": "shin.R",
+   "passform": "huelle",
+   "dreiecke": 5724,
+   "min_abstand_mm": 6.6,
+   "schnitt_dreiecke": 0,
+   "materialien": [
+    "Aus_Polymer_Grau",
+    "Aus_Metall_Dunkel",
+    "Aus_Duesenglut",
+    "Aus_Metall_Hell",
+    "Aus_Leucht",
+    "Aus_Carbon",
+    "Aus_Akzent",
+    "Aus_Gummi",
+    "Aus_Polymer"
+   ]
+  },
+  "Duesen_Wadengurt_R": {
+   "knochen": "shin.R",
+   "passform": "gurt",
+   "dreiecke": 1528,
+   "min_abstand_mm": 3.2,
+   "schnitt_dreiecke": 0,
+   "materialien": [
+    "Aus_Gurt",
+    "Aus_Polymer",
+    "Aus_Akzent"
+   ]
+  }
+ },
+ "gestell_hinter_ruecken_cm": 10.3,
+ "tiefe_ruecken_cm": 10.9,
+ "dreiecke_summe": 44260
+}

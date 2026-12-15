@@ -12,7 +12,8 @@ SPEC = json.load(open(ARGV[0], encoding='utf-8'))
 OUT = ARGV[1]
 NUR = set(ARGV[2:])
 HERE = os.path.dirname(os.path.abspath(__file__))
-LOD2 = SPEC.get('lod2', os.path.join(HERE, '../../../../output/hannover/data/lod2_buildings.json'))
+LOD2 = SPEC.get('lod2') or next(x for x in (os.path.join(HERE, '../../../../data/lod2_buildings.json'),
+                                           os.path.join(HERE, '../../../../output/hannover/data/lod2_buildings.json')) if os.path.exists(x))
 H0 = 56.16
 BLD = {b['id']: b for b in json.load(open(LOD2, encoding='utf-8'))['buildings']}
 FONTS = 'C:/Windows/Fonts/'
@@ -66,6 +67,29 @@ def std_mats():
     mat('Innen_Moebel_Dunkel', (0.12, 0.12, 0.13), rough=0.5)
     mat('Jalousie', (0.74, 0.74, 0.72), rough=0.6, metal=0.2)
     mat('Puppe', (0.85, 0.84, 0.82), rough=0.4)
+    mat('Puppe_Schwarz', (0.05, 0.05, 0.055), rough=0.3)
+    mat('Plakat_Sale', (0.80, 0.07, 0.08), rough=0.5, emit=(0.8, 0.07, 0.08), estr=0.4)
+    mat('Plakat_Weiss', (0.92, 0.92, 0.90), rough=0.5)
+    for i, c in enumerate([(0.62, 0.10, 0.10), (0.10, 0.20, 0.45), (0.90, 0.88, 0.82), (0.12, 0.12, 0.12), (0.85, 0.65, 0.15),
+                           (0.15, 0.40, 0.30), (0.55, 0.35, 0.60), (0.95, 0.45, 0.20), (0.40, 0.60, 0.80), (0.75, 0.75, 0.70)]):
+        mat(f'Buch_{i}', c, rough=0.6)
+    mat('Puppe_Haut', (0.72, 0.60, 0.50), rough=0.45)
+    # Fenster-Ausstattung: Vorhaenge, Rollos, Lamellen, Markisen, Pflanzen, Bilder
+    for i, c in enumerate([(0.86, 0.84, 0.78), (0.92, 0.91, 0.88), (0.62, 0.60, 0.56), (0.70, 0.62, 0.48),
+                           (0.40, 0.42, 0.36), (0.45, 0.16, 0.14), (0.22, 0.26, 0.36), (0.80, 0.74, 0.60)]):
+        mat(f'Stoff_{i}', c, rough=0.95)
+    mat('Lamelle_Weiss', (0.84, 0.84, 0.82), rough=0.5, metal=0.2)
+    mat('Lamelle_Alu', (0.60, 0.61, 0.62), rough=0.35, metal=0.8)
+    mat('Lamelle_Anthrazit', (0.18, 0.19, 0.20), rough=0.45, metal=0.5)
+    mat('Markise_Ocker', (0.72, 0.56, 0.28), rough=0.9)
+    mat('Markise_Grau', (0.42, 0.43, 0.42), rough=0.9)
+    mat('Pflanze', (0.10, 0.22, 0.07), rough=0.8)
+    mat('Topf', (0.55, 0.30, 0.20), rough=0.7)
+    for i, c in enumerate([(0.65, 0.35, 0.20), (0.20, 0.35, 0.55), (0.85, 0.80, 0.60), (0.15, 0.15, 0.15)]):
+        mat(f'Bild_{i}', c, rough=0.5)
+    # Glasvarianten: leicht unterschiedliche Toenung -> unterschiedliche Spiegelung je Fenster
+    for i, c in enumerate([(0.55, 0.66, 0.70), (0.66, 0.70, 0.66), (0.50, 0.58, 0.66), (0.70, 0.72, 0.74)]):
+        mat(f'Glas_Fassade_{i}', c, rough=0.03, alpha=0.22, trans=1.0)
     mat('bldg_roof_gravel', (0.47, 0.46, 0.44), rough=0.95)
     mat('Stahl_Vordach', (0.30, 0.31, 0.32), rough=0.4, metal=0.85)
     mat('Stahl_Zugstange', (0.72, 0.73, 0.74), rough=0.25, metal=1.0)
@@ -137,7 +161,7 @@ def rahmen(M, F, u0, u1, v0, v1, d, m, w=0.06, t=0.07, teil_u=(), teil_v=()):
     for v in teil_v: fbox(M, F, u0 + w, u1 - w, v - w / 2, v + w / 2, d - t, d, m)
 
 # ---------------------------------------------------------------- Innenraeume
-def innen(M, F, u0, u1, v0, v1, d_glas, art, rnd, tiefe=None):
+def innen(M, F, u0, u1, v0, v1, d_glas, art, rnd, tiefe=None, seiten=True):
     """Raum hinter dem Glas: Boden, Decke, Rueckwand, Seiten + Einbauten."""
     D = tiefe or (5.0 if art == 'laden' else 3.6)
     g = d_glas - 0.04; b = d_glas - D
@@ -147,18 +171,21 @@ def innen(M, F, u0, u1, v0, v1, d_glas, art, rnd, tiefe=None):
     boden_q(M, F, u0, u1, fl, g, b, boden)
     M.quad(F.P(u0, ce, g), F.P(u0, ce, b), F.P(u1, ce, b), F.P(u1, ce, g), 'Innen_Decke')
     fquad(M, F, u0, u1, fl, ce, b, wand)
-    M.quad(F.P(u0, fl, g), F.P(u0, fl, b), F.P(u0, ce, b), F.P(u0, ce, g), wand)
-    M.quad(F.P(u1, fl, b), F.P(u1, fl, g), F.P(u1, ce, g), F.P(u1, ce, b), wand)
+    if seiten:      # bei Rundecken aus vielen kurzen Segmenten keine Zwischenwaende (wirken sonst wie schwarze Lamellen)
+        M.quad(F.P(u0, fl, g), F.P(u0, fl, b), F.P(u0, ce, b), F.P(u0, ce, g), wand)
+        M.quad(F.P(u1, fl, b), F.P(u1, fl, g), F.P(u1, ce, g), F.P(u1, ce, b), wand)
     W = u1 - u0
-    if W < 0.4: return
+    if W < 0.15: return            # auch schmale Segmente (Rundecken) bekommen Licht, sonst schwarze Glasflaechen
     # Deckenleuchten
     lm = 'Innen_Licht' if art in ('laden', 'wohnen') else 'Innen_Licht_Kalt'
     nl = max(1, int(W / 2.4))
+    if art not in ('laden', 'gastro') and rnd.random() < 0.45: nl = 0          # Licht aus
     for i in range(nl):
         uc = u0 + (i + 0.5) * W / nl
         for dd in ([g - 1.0, g - 2.8] if D > 3 else [g - 1.2]):
             if art == 'laden':
-                fbox(M, F, uc - 0.6, uc + 0.6, ce - 0.04, ce - 0.01, dd - 0.08, dd + 0.08, lm)
+                hw = min(0.6, W / 2 - 0.02)
+                fbox(M, F, uc - hw, uc + hw, ce - 0.04, ce - 0.01, dd - 0.08, dd + 0.08, lm)
             else:
                 fbox(M, F, uc - 0.3, uc + 0.3, ce - 0.03, ce - 0.01, dd - 0.3, dd + 0.3, lm)
     if art == 'gastro':
@@ -172,6 +199,28 @@ def innen(M, F, u0, u1, v0, v1, d_glas, art, rnd, tiefe=None):
                 fbox(M, F, uc - 0.04, uc + 0.04, fl, fl + 0.72, dc - 0.04, dc + 0.04, 'stainless')
                 for sx in (-0.55, 0.55):
                     fbox(M, F, uc + sx - 0.2, uc + sx + 0.2, fl + 0.44, fl + 0.48, dc - 0.2, dc + 0.2, 'Innen_Moebel_Dunkel')
+        return
+    if art == 'laden' and S_INNEN.get('laden_typ') == 'buch':
+        # Buchhandlung: raumhohe Regale an Rueck- und Seitenwand voller Buchruecken, Buechertische, Plakate
+        for (a, b_, dd) in [(u0 + 0.1, u1 - 0.1, b)]:
+            fbox(M, F, a, b_, fl, min(ce - 0.2, fl + 2.6), dd, dd + 0.35, 'Innen_Moebel', skip=('innen',))
+            for k in range(6):
+                vb = fl + 0.12 + k * 0.42; us = a + 0.04
+                while us < b_ - 0.06:
+                    bw = rnd.uniform(0.025, 0.06); bh = rnd.uniform(0.22, 0.34)
+                    fbox(M, F, us, us + bw, vb, vb + bh, dd + 0.35, dd + 0.37, f'Buch_{rnd.randrange(10)}', skip=('innen',))
+                    us += bw + 0.004
+        for i in range(max(1, int(W / 2.2))):
+            uc = u0 + (i + 0.5) * W / max(1, int(W / 2.2)); dc = g - D * rnd.uniform(0.35, 0.55)
+            fbox(M, F, uc - 0.6, uc + 0.6, fl, fl + 0.8, dc - 0.45, dc + 0.45, 'Innen_Moebel_Dunkel')
+            for x_ in range(4):
+                for y_ in range(3):
+                    h_ = rnd.uniform(0.03, 0.09)
+                    fbox(M, F, uc - 0.55 + x_ * 0.28, uc - 0.32 + x_ * 0.28, fl + 0.8, fl + 0.8 + h_,
+                         dc - 0.4 + y_ * 0.28, dc - 0.2 + y_ * 0.28, f'Buch_{rnd.randrange(10)}')
+        if W > 2.0 and rnd.random() < 0.6:                    # Plakat/Aufsteller hinter der Scheibe
+            uc = u0 + W * rnd.uniform(0.3, 0.7)
+            fbox(M, F, uc - 0.4, uc + 0.4, fl + 0.3, fl + 1.5, g - 0.4, g - 0.37, f'Bild_{rnd.randrange(4)}')
         return
     if art == 'laden':
         # Wandregal an der Rueckwand mit Ware
@@ -195,17 +244,16 @@ def innen(M, F, u0, u1, v0, v1, d_glas, art, rnd, tiefe=None):
                 for k in range(7):
                     us = uc - 0.65 + k * 0.2
                     fbox(M, F, us, us + 0.06, fl + 0.55, fl + 1.42, dc - 0.25, dc + 0.25, f'Ware_{rnd.randrange(8)}')
-        # Schaufensterpuppen hinter dem Glas
-        if W > 2.0:
+        # Schaufensterpuppen hinter dem Glas (gedrechselte Koerper, Kleidung, Sockelplatte)
+        if W > 1.6 and S_INNEN.get('sale_plakate') and rnd.random() < 0.6:     # rote Sale-Plakate hinter der Scheibe
+            uc = u0 + W * rnd.uniform(0.25, 0.75); pw_ = min(0.9, W * 0.4)
+            fbox(M, F, uc - pw_ / 2, uc + pw_ / 2, fl + 0.9, fl + 0.9 + pw_ * 1.45, g - 0.12, g - 0.1, 'Plakat_Sale')
+            fbox(M, F, uc - pw_ * 0.32, uc + pw_ * 0.32, fl + 0.9 + pw_ * 0.85, fl + 0.9 + pw_ * 1.25, g - 0.095, g - 0.09, 'Plakat_Weiss')
+        if W > 2.0 and not S_INNEN.get('ohne_puppen'):
+            haut = rnd.choice(['Puppe', 'Puppe', 'Puppe_Schwarz', 'Puppe_Haut'])
             for i in range(max(1, int(W / 2.6))):
-                uc = u0 + (i + 0.5) * W / max(1, int(W / 2.6)) + rnd.uniform(-0.2, 0.2)
-                dc = g - 0.7
-                c = f'Ware_{rnd.randrange(8)}'
-                fbox(M, F, uc - 0.18, uc + 0.18, fl + 0.95, fl + 1.45, dc - 0.11, dc + 0.11, c)      # Oberkoerper
-                fbox(M, F, uc - 0.16, uc + 0.16, fl + 0.15, fl + 0.95, dc - 0.1, dc + 0.1, c)      # Beine/Rock
-                fbox(M, F, uc - 0.06, uc + 0.06, fl + 1.45, fl + 1.55, dc - 0.05, dc + 0.05, 'Puppe')
-                fbox(M, F, uc - 0.1, uc + 0.1, fl + 1.55, fl + 1.78, dc - 0.1, dc + 0.1, 'Puppe')
-                fbox(M, F, uc - 0.15, uc + 0.15, fl, fl + 0.15, dc - 0.15, dc + 0.15, 'stainless')
+                uc = u0 + (i + 0.5) * W / max(1, int(W / 2.6)) + rnd.uniform(-0.25, 0.25)
+                puppe(M, F, uc, g - rnd.uniform(0.6, 0.95), fl, rnd, haut)
     else:
         # Bueromoebel: Schreibtische, Schraenke; Jalousien zufaellig
         for i in range(max(1, int(W / 1.8))):
@@ -218,12 +266,127 @@ def innen(M, F, u0, u1, v0, v1, d_glas, art, rnd, tiefe=None):
                 if rnd.random() < 0.6:
                     fbox(M, F, uc - 0.25, uc + 0.25, fl + 0.75, fl + 1.08, dc - 0.25, dc - 0.22, 'Innen_Moebel_Dunkel')
         fbox(M, F, u0 + 0.2, min(u1 - 0.2, u0 + 2.2), fl, fl + 1.9, b, b + 0.42, 'Innen_Moebel', skip=('innen',))
+        # Bilder / Whiteboard an der Rueckwand, Zimmerpflanze
+        for i in range(rnd.randrange(0, 3)):
+            uc = u0 + W * rnd.uniform(0.2, 0.8); bw = rnd.uniform(0.4, 1.1); bh = bw * rnd.uniform(0.6, 1.0)
+            vc = fl + rnd.uniform(1.4, 1.7)
+            fbox(M, F, uc - bw / 2, uc + bw / 2, vc - bh / 2, vc + bh / 2, b, b + 0.03, f'Bild_{rnd.randrange(4)}', skip=('innen',))
+        if rnd.random() < 0.3:
+            uc = u0 + W * rnd.uniform(0.15, 0.85); dc = b + 0.5
+            lathe(M, F, uc, dc, [(fl, 0.15, 0.15), (fl + 0.4, 0.18, 0.18)], 'Topf', 8)
+            lathe(M, F, uc, dc, [(fl + 0.38, 0.1, 0.1), (fl + 0.8, 0.35, 0.3), (fl + 1.3, 0.25, 0.25), (fl + 1.5, 0.03, 0.03)], 'Pflanze', 8)
 
-def jalousie(M, F, u0, u1, v0, v1, d, rnd):
-    r = rnd.random()
-    if r < 0.45: return
-    anteil = rnd.choice([0.25, 0.4, 0.6, 0.85, 1.0])
-    fquad(M, F, u0, u1, v1 - (v1 - v0) * anteil, v1, d, 'Jalousie')
+S_INNEN = {}            # Gebaeude-Stil (pro Gebaeude in baue() gesetzt): deko, deko_farben, ohne_puppen ...
+
+def lathe(M, F, uc, dc, prof, m, n=10):
+    """Drehkoerper um die Senkrechte bei (uc, dc); prof = [(v, r_u, r_d), ...] von unten nach oben."""
+    e1 = F.t.copy(); e2 = Vector((-e1.y, e1.x, 0))           # e1 x e2 = +z -> Normalen nach aussen
+    c0 = F.P(uc, 0, dc); c0.z = 0
+    R = [[c0 + e1 * (ru * math.cos(2 * math.pi * i / n)) + e2 * (rd * math.sin(2 * math.pi * i / n)) + Vector((0, 0, v))
+          for i in range(n)] for v, ru, rd in prof]
+    for a, b in zip(R, R[1:]):
+        for i in range(n):
+            j = (i + 1) % n; M.quad(a[i], a[j], b[j], b[i], m)
+    M.face(R[0][::-1], m); M.face(R[-1], m)
+
+def puppe(M, F, uc, dc, fl, rnd, haut):
+    """Schaufensterpuppe ~1,85 m: Sockelplatte + Stange, Beine, Huefte/Taille/Brust, Hals, Kopf, Arme; Kleidung."""
+    art = rnd.choice(['kleid', 'hose', 'hose', 'mantel'])
+    k1 = f'Ware_{rnd.randrange(8)}'; k2 = f'Ware_{rnd.randrange(8)}'
+    s = rnd.uniform(0.95, 1.03); z = lambda h: fl + h * s
+    lathe(M, F, uc, dc, [(fl, 0.2, 0.2), (fl + 0.012, 0.2, 0.2)], 'stainless', 16)          # Bodenplatte
+    zyl(M, F.P(uc, fl, dc), F.P(uc + 0.05, z(0.55), dc), 0.012, 'stainless', 6)          # Stange
+    hose = k2 if art in ('hose', 'mantel') else haut
+    for sx in (-0.085, 0.085):                                                             # Beine
+        b = 1.0 if art != 'kleid' else 0.8
+        lathe(M, F, uc + sx, dc, [(z(0.02), 0.045, 0.06), (z(0.08), 0.04, 0.045), (z(0.45), 0.055 * b, 0.055 * b),
+                                  (z(0.85), 0.08 * b, 0.08), (z(0.95), 0.085, 0.085)], hose, 8)
+        lathe(M, F, uc + sx, dc + 0.04, [(fl + 0.002, 0.04, 0.09), (fl + 0.06, 0.035, 0.07)], 'Innen_Moebel_Dunkel', 8)   # Schuh
+    if art == 'kleid':
+        lathe(M, F, uc, dc, [(z(0.55), 0.27, 0.22), (z(0.95), 0.19, 0.14), (z(1.08), 0.13, 0.10), (z(1.28), 0.16, 0.12),
+                             (z(1.40), 0.19, 0.10), (z(1.45), 0.08, 0.06)], k1, 12)
+    elif art == 'mantel':
+        lathe(M, F, uc, dc, [(z(0.62), 0.22, 0.16), (z(0.95), 0.2, 0.15), (z(1.10), 0.17, 0.13), (z(1.30), 0.19, 0.14),
+                             (z(1.42), 0.22, 0.12), (z(1.47), 0.08, 0.07)], k1, 12)
+    else:
+        lathe(M, F, uc, dc, [(z(0.88), 0.17, 0.12), (z(0.98), 0.17, 0.12)], k2, 12)          # Hosenbund
+        lathe(M, F, uc, dc, [(z(0.95), 0.175, 0.125), (z(1.08), 0.15, 0.11), (z(1.28), 0.18, 0.13),
+                             (z(1.41), 0.2, 0.11), (z(1.46), 0.08, 0.06)], k1, 12)
+    lathe(M, F, uc, dc, [(z(1.44), 0.045, 0.045), (z(1.53), 0.04, 0.04)], haut, 8)          # Hals
+    lathe(M, F, uc, dc, [(z(1.52), 0.03, 0.03), (z(1.56), 0.08, 0.09), (z(1.63), 0.095, 0.105), (z(1.71), 0.09, 0.1),
+                         (z(1.76), 0.06, 0.07), (z(1.78), 0.02, 0.02)], haut, 10)            # Kopf
+    arm = k1 if art != 'kleid' or rnd.random() < 0.5 else haut
+    for sx in (-1, 1):                                                                     # Arme, leicht abgespreizt
+        a = F.P(uc + sx * 0.2, z(1.39), dc); e = F.P(uc + sx * 0.25, z(1.08), dc + rnd.uniform(-0.05, 0.08))
+        h = F.P(uc + sx * 0.27, z(0.82), dc + rnd.uniform(0.0, 0.12))
+        zyl(M, a, e, 0.042, arm, 8); zyl(M, e, h, 0.035, arm, 8)
+        zyl(M, h, h + Vector((0, 0, -0.12)), 0.03, haut, 6)
+
+def fenster_deko(M, F, u0, u1, v0, v1, d, rnd, S):
+    """Fensterausstattung innen (d = knapp hinter dem Glas): Lamellen, Vorhaenge, Rollo, Gardine, Pflanzen;
+    aussen: Senkrechtmarkise. Stil: S['deko'] = 'buero' | 'wohnen' | 'markise' | 'gemischt'."""
+    stil = S.get('deko', S_INNEN.get('deko', 'gemischt'))
+    W = u1 - u0; H = v1 - v0
+    if W < 0.3 or H < 0.5: return
+    wahl = {'buero': [('lamellen', 0.45), ('rollo', 0.15), ('nichts', 0.4)],
+            'wohnen': [('vorhang', 0.4), ('gardine', 0.25), ('rollo', 0.1), ('nichts', 0.25)],
+            'markise': [('markise', 0.75), ('lamellen', 0.1), ('nichts', 0.15)],
+            'gemischt': [('lamellen', 0.3), ('vorhang', 0.2), ('rollo', 0.12), ('gardine', 0.08), ('nichts', 0.3)]}[stil]
+    r = rnd.random(); art = wahl[-1][0]
+    for a, p in wahl:
+        if r < p: art = a; break
+        r -= p
+    farben = S.get('deko_farben', S_INNEN.get('deko_farben'))
+    stoff = rnd.choice(farben) if farben else f'Stoff_{rnd.choice([0, 0, 1, 1, 2, 3, 4, 5, 6, 7])}'
+    if art == 'lamellen':
+        lm = S.get('lamelle', S_INNEN.get('lamelle')) or rnd.choice(['Lamelle_Weiss', 'Lamelle_Weiss', 'Lamelle_Alu', 'Lamelle_Anthrazit'])
+        anteil = rnd.choice([0.3, 0.5, 0.7, 1.0, 1.0]); offen = rnd.random() < 0.5
+        vb = v1 - H * anteil; v = v1 - 0.06
+        fbox(M, F, u0, u1, v1 - 0.06, v1, d - 0.05, d, lm)                                 # Kasten
+        while v - 0.06 > vb:
+            if offen:   # schraeg gestellt: Lamelle als geneigtes Band, Licht dazwischen
+                M.quad(F.P(u0, v - 0.05, d - 0.03), F.P(u1, v - 0.05, d - 0.03), F.P(u1, v, d), F.P(u0, v, d), lm)
+                v -= 0.075
+            else:
+                fquad(M, F, u0, u1, v - 0.07, v, d, lm); v -= 0.07
+        fbox(M, F, u0, u1, vb - 0.03, vb, d - 0.02, d, lm)                                 # Unterschiene
+    elif art == 'rollo':
+        vb = v1 - H * rnd.choice([0.2, 0.35, 0.5, 0.7, 0.95])
+        fquad(M, F, u0 + 0.02, u1 - 0.02, vb, v1, d, stoff)
+        fbox(M, F, u0 + 0.02, u1 - 0.02, vb - 0.03, vb, d - 0.02, d + 0.005, 'Lamelle_Alu')
+    elif art in ('vorhang', 'gardine'):
+        def falten(a0, a1, b0, b1, m, tief):
+            nf = max(2, int((a1 - a0) / 0.09))
+            us = [a0 + (a1 - a0) * i / nf for i in range(nf + 1)]
+            for i in range(nf):
+                d0 = d - (tief if i % 2 else 0.0); d1 = d - (0.0 if i % 2 else tief)
+                M.quad(F.P(us[i], b0, d0), F.P(us[i + 1], b0, d1), F.P(us[i + 1], b1, d1), F.P(us[i], b1, d0), m)
+        if art == 'vorhang':
+            bw = W * rnd.uniform(0.18, 0.32)
+            falten(u0, u0 + bw, v0 + 0.02, v1 + 0.05, stoff, 0.05)
+            falten(u1 - bw, u1, v0 + 0.02, v1 + 0.05, stoff, 0.05)
+            if rnd.random() < 0.6: falten(u0 + bw, u1 - bw, v0 + H * 0.35, v1, 'Stoff_1', 0.025)   # Store
+        else:
+            falten(u0, u1, v0 + 0.02, v0 + H * rnd.uniform(0.45, 0.75), rnd.choice(['Stoff_0', 'Stoff_1']), 0.03)
+        if rnd.random() < 0.35:                                                            # Pflanze auf der Fensterbank
+            uc = u0 + W * rnd.uniform(0.25, 0.75)
+            lathe(M, F, uc, d - 0.18, [(v0, 0.07, 0.07), (v0 + 0.15, 0.09, 0.09)], 'Topf', 8)
+            lathe(M, F, uc, d - 0.18, [(v0 + 0.14, 0.05, 0.05), (v0 + 0.25, 0.16, 0.14), (v0 + 0.42, 0.12, 0.11), (v0 + 0.5, 0.02, 0.02)], 'Pflanze', 8)
+    elif art == 'markise':                                                                 # aussen vor dem Fenster
+        mm = S.get('markise_mat', S_INNEN.get('markise_mat', 'Markise_Ocker'))
+        vb = v1 - H * rnd.choice([0.35, 0.5, 0.6, 0.75, 0.9])
+        fbox(M, F, u0 - 0.03, u1 + 0.03, v1 - 0.1, v1 + 0.02, 0.0, 0.14, 'Lamelle_Alu')     # Kasten
+        fquad(M, F, u0, u1, vb, v1 - 0.1, 0.1, mm)
+        M.quad(F.P(u1, vb, 0.1 - 0.005), F.P(u0, vb, 0.1 - 0.005), F.P(u0, v1 - 0.1, 0.1 - 0.005), F.P(u1, v1 - 0.1, 0.1 - 0.005), mm)
+        fbox(M, F, u0, u1, vb - 0.04, vb, 0.08, 0.12, 'Lamelle_Alu')
+
+def jalousie(M, F, u0, u1, v0, v1, d, rnd, S=None):
+    fenster_deko(M, F, u0, u1, v0, v1, d, rnd, S or {})
+
+def glas_var(S, rnd, std='Glas_Fassade'):
+    g = S.get('glas', std)
+    if g == 'Glas_Fassade' and not S.get('glas_einheitlich'): return rnd.choice(['Glas_Fassade', 'Glas_Fassade_0', 'Glas_Fassade_1', 'Glas_Fassade_2', 'Glas_Fassade_3'])
+    return g
 
 # ---------------------------------------------------------------- Geschosstypen
 def teilung(L, achse, minimum=1):
@@ -258,7 +421,8 @@ def g_laden(M, F, u0, u1, v0, v1, S, rnd, interior=True):
                 fquad(M, F, cuts[i], cuts[i + 1], v0, vt, 0, m_pf)
     for (a0, a1) in felder:
         fquad(M, F, a0, a1, v0, v0 + sock, 0, 'granite_polished')
-        laibung(M, F, a0, a1, v0 + sock, vt, r, m_pf, unten=False)
+        if not S.get('ohne_seiten'): laibung(M, F, a0, a1, v0 + sock, vt, r, m_pf, unten=False)
+        else: M.quad(F.P(a0, vt, 0), F.P(a0, vt, -r), F.P(a1, vt, -r), F.P(a1, vt, 0), m_pf)
         boden_q(M, F, a0, a1, v0 + sock, 0, -r, 'granite_polished')
         fquad(M, F, a0, a1, v0 + sock, vt, -r, 'Glas_Schaufenster')
         teil = []
@@ -266,9 +430,9 @@ def g_laden(M, F, u0, u1, v0, v1, S, rnd, interior=True):
             k = int((a1 - a0) / 2.2); teil = [a0 + (i + 1) * (a1 - a0) / (k + 1) for i in range(k)]
         rahmen(M, F, a0, a1, v0 + sock, vt, -r + 0.035, S.get('rahmen_laden', 'bldg_metal'), w=0.05, t=0.06, teil_u=teil)
         if interior:
-            innen(M, F, a0, a1, v0, v1 - 0.0, -r, S.get('innen_art', 'laden'), rnd)
-    if S.get('vordach'):
-        vordach(M, F, u0, u1, vt, S['vordach'])
+            innen(M, F, a0, a1, v0, v1 - 0.0, -r, S.get('innen_art', 'laden'), rnd, seiten=not S.get('ohne_seiten'))
+    if S.get('vordach'):        # 'ueber_blende': Vordach oberhalb der Schriftblende (z. B. Douglas Georgstr.)
+        vordach(M, F, u0, u1, v1 - 0.12 if S['vordach'].get('ueber_blende') else vt, S['vordach'])
 
 
 def zyl(M, a, b, r, m, n=10):
@@ -300,7 +464,7 @@ def vordach(M, F, u0, u1, vt, vd):
     tf = vd.get('tiefe', 1.6); ng = math.radians(vd.get('neigung', 7.0))
     zb = vt + 0.15; zf = zb - tf * math.tan(ng)
     stahl = vd.get('rahmen', 'Stahl_Vordach'); glas = vd.get('mat', 'Glas_Fassade')
-    if not glas.startswith('Glas'): glas = 'Glas_Fassade'
+    if not glas.startswith('Glas') and not vd.get('opak'): glas = 'Glas_Fassade'
     W = lambda u, d: F.P(u, zb + (zf - zb) * (d / tf), d)          # Punkt auf der Dachebene
     # Glas (zwei Flaechen, 12 mm)
     g0, g1 = u0 + 0.06, u1 - 0.06
@@ -342,7 +506,7 @@ def g_glas(M, F, u0, u1, v0, v1, S, rnd, art='laden'):
         teil = []
     riegel = [v0 + brh + S.get('riegel', 1.0)] if S.get('riegel', 1.0) and (v1 - v0) > 2.5 else []
     rahmen(M, F, u0, u1, v0 + brh, v1, -r + 0.06, m_r, w=S.get('profil', 0.06), t=0.10, teil_u=teil, teil_v=riegel)
-    innen(M, F, u0, u1, v0, v1, -r, S.get('art', art), rnd)
+    innen(M, F, u0, u1, v0, v1, -r, S.get('art', art), rnd, seiten=not S.get('ohne_seiten'))
 
 def g_band(M, F, u0, u1, v0, v1, S, rnd):
     """Fensterband: Bruestungsband + durchlaufendes Fenster + Sturz."""
@@ -354,14 +518,14 @@ def g_band(M, F, u0, u1, v0, v1, S, rnd):
     w0, w1 = v0 + pb, v1 - st
     laibung(M, F, u0, u1, w0, w1, r, S.get('laibung_mat', m_b), unten=False)
     boden_q(M, F, u0, u1, w0, 0.04, -r, 'Rahmen_Alu')  # Fensterbank
-    fquad(M, F, u0, u1, w0, w1, -r, S.get('glas', 'Glas_Fassade'))
+    fquad(M, F, u0, u1, w0, w1, -r, glas_var(S, rnd))
     if u1 - u0 > 1.6:
         n, a = teilung(u1 - u0, S.get('achse', 1.3)); teil = [u0 + i * a for i in range(1, n)]
     else:
         teil = []
     rahmen(M, F, u0, u1, w0, w1, -r + 0.06, S.get('rahmen', 'bldg_metal'), w=0.06, t=0.08, teil_u=teil)
     if S.get('jalousien', True):
-        jalousie(M, F, u0 + 0.05, u1 - 0.05, w0, w1, -r - 0.12, rnd)
+        jalousie(M, F, u0 + 0.05, u1 - 0.05, w0, w1, -r - 0.12, rnd, S)
     innen(M, F, u0, u1, v0, v1, -r, S.get('innen', 'buero'), rnd)
 
 def g_loch(M, F, u0, u1, v0, v1, S, rnd):
@@ -391,11 +555,11 @@ def g_loch(M, F, u0, u1, v0, v1, S, rnd):
     for (a0, a1) in cuts:
         laibung(M, F, a0, a1, w0, w1, r, S.get('laibung_mat', S['wand']), unten=False)
         fbox(M, F, a0 - 0.04, a1 + 0.04, w0 - 0.05, w0, -r, 0.05, S.get('bank_mat', 'Rahmen_Alu'))
-        fquad(M, F, a0, a1, w0, w1, -r, S.get('glas', 'Glas_Fassade'))
+        fquad(M, F, a0, a1, w0, w1, -r, glas_var(S, rnd))
         tu = [(a0 + a1) / 2] if (a1 - a0) > 1.05 else []
         tv = [w1 - 0.45] if S.get('oberlicht', fh > 1.9) else []
         rahmen(M, F, a0, a1, w0, w1, -r + 0.07, S.get('rahmen', 'Rahmen_Weiss'), w=0.065, t=0.08, teil_u=tu, teil_v=tv)
-        if S.get('jalousien', True): jalousie(M, F, a0 + 0.04, a1 - 0.04, w0, w1, -r - 0.12, rnd)
+        if S.get('jalousien', True): jalousie(M, F, a0 + 0.04, a1 - 0.04, w0, w1, -r - 0.12, rnd, S)
         if S.get('faschen'):
             fs = S['faschen']
             fbox(M, F, a0 - fs, a0, w0 - 0.05, w1 + fs, 0, 0.04, S.get('faschen_mat', 'bldg_trim'))
@@ -427,6 +591,65 @@ def g_kolonnade(M, F, u0, u1, v0, v1, S, rnd):
         for j in range(k):
             (xa, ya), (xb, yb) = pts[j], pts[(j + 1) % k]
             M.quad(Vector((xa, ya, v0 - 0.3)), Vector((xb, yb, v0 - 0.3)), Vector((xb, yb, v1)), Vector((xa, ya, v1)), S.get('stuetze_mat', 'Rahmen_Alu'))
+
+def g_arkade_stein(M, F, u0, u1, v0, v1, S, rnd):
+    """Arkadengang (2.12., Europa-Haus nach Nutzerfoto): eckige Pfeiler mit hellen Natursteinplatten + dunklem Sockel in der
+    Fassadenflucht, Sturz, helle Decke mit Downlights, begehbarer Boden, Ladenfronten um 'tief' zurueckgesetzt.
+    'ecke_offen' [x,z]: an diesem Ende keine Stirnwand und Ladenfront um 'tief' verkuerzt (Gang laeuft um die Ecke).
+    'kiosk_nahe' [x,z]: die Oeffnung dort bekommt die City-Kiosk-Einrichtung (e_citykiosk) statt eines Standardladens."""
+    T = S.get('tief', 3.0); hl = v0 + S.get('licht', 3.6); pb = S.get('pfeiler_b', 0.9); pt = S.get('pfeiler_t', 0.9)
+    st = S.get('stein_mat', 'Stein_Arkade'); so = S.get('stein_sockel', 'Stein_Arkade_Sockel'); fu = S.get('fuge_mat', 'Stein_Fuge')
+    off0 = off1 = False
+    if S.get('ecke_offen'):
+        q = Vector((S['ecke_offen'][0], -S['ecke_offen'][1], 0))
+        off0 = (Vector((F.P(u0, 0).x, F.P(u0, 0).y, 0)) - q).length < 2.5
+        off1 = (Vector((F.P(u1, 0).x, F.P(u1, 0).y, 0)) - q).length < 2.5
+    # Sturz (Front) in Plattenteilung, Decke, Boden
+    nb = max(1, int(round((u1 - u0) / 1.2)))
+    for i in range(nb):
+        a = u0 + i * (u1 - u0) / nb; b = u0 + (i + 1) * (u1 - u0) / nb
+        fquad(M, F, a + 0.006, b - 0.006, hl, v1, 0.0, st)
+    fquad(M, F, u0, u1, hl, v1, -0.01, fu)
+    M.quad(F.P(u0, hl, 0), F.P(u0, hl, -T), F.P(u1, hl, -T), F.P(u1, hl, 0), S.get('decke_mat', 'Decke_Arkade'))
+    boden_q(M, F, u0, u1, v0 + 0.004, 0.02, -T - 0.05, S.get('boden_mat', 'pavers'))
+    if not off0: M.quad(F.P(u0, v0, 0), F.P(u0, v0, -T), F.P(u0, hl, -T), F.P(u0, hl, 0), st)
+    if not off1: M.quad(F.P(u1, v0, 0), F.P(u1, hl, 0), F.P(u1, hl, -T), F.P(u1, v0, -T), st)
+    # Pfeiler (Front buendig mit der Fassade), Platten ~0,9 m mit Fugen, unterste Platte = dunkler Sockel
+    L = u1 - u0; n = max(1, int(round((L - pb) / S.get('achse', 4.6)))); a = (L - pb) / n
+    pfeiler = [u0 + pb / 2 + i * a for i in range(n + 1)]
+    ph = 0.9
+    for uc in pfeiler:
+        fbox(M, F, uc - pb / 2 + 0.012, uc + pb / 2 - 0.012, v0 - 0.3, hl, -pt + 0.012, -0.012, fu)
+        k = 0; z = v0 - 0.3
+        while z < hl - 0.05:
+            z1 = min(hl, v0 + (k + 1) * ph)
+            fbox(M, F, uc - pb / 2, uc + pb / 2, z + (0.006 if k else 0), z1 - 0.006, -pt, 0.0, so if k == 0 else st)
+            z = z1; k += 1
+    # Downlights in der Decke
+    nl = max(1, int(L / 2.4))
+    for i in range(nl):
+        uc = u0 + (i + 0.5) * L / nl
+        fbox(M, F, uc - 0.09, uc + 0.09, hl - 0.012, hl - 0.001, -T / 2 - 0.09, -T / 2 + 0.09, 'Innen_Licht')
+    # Ladenfronten dahinter
+    F2 = Frame(F.p0 - F.n * T, F.p0 - F.n * T + F.t * F.L, F.n)
+    s0 = u0 + (T if off0 else 0.0); s1 = u1 - (T if off1 else 0.0)
+    GS = dict(S, blende=S.get('laden_blende', 0.45))
+    teile = [(s0, s1, None)]
+    if S.get('kiosk_nahe'):
+        q = Vector((S['kiosk_nahe'][0], -S['kiosk_nahe'][1], 0)); uq = (q - F.p0).dot(F.t)
+        for i in range(len(pfeiler) - 1):
+            ka, kb = pfeiler[i] + pb / 2, pfeiler[i + 1] - pb / 2
+            if ka - 0.5 <= uq <= kb + 0.5:
+                ka, kb = max(ka, s0), min(kb, s1)
+                teile = [(s0, ka, None), (ka, kb, 'kiosk'), (kb, s1, None)]; break
+    for a_, b_, art in teile:
+        if b_ - a_ < 0.4: continue
+        if art == 'kiosk':
+            e_citykiosk(M, F2, a_, b_, v0, hl, dict(GS, pfeiler_mat=st), rnd, {'arkade': 0.3, 'untersicht': hl - 0.05})
+        else:
+            g_laden(M, F2, a_, b_, v0, hl, GS, rnd)
+    # Rueckwand zwischen Ladenfront und Decke, falls Laden niedriger
+    fquad(M, F2, s0, s1, hl - 0.02, hl, 0.0, st)
 
 def einsatz_fuer(spec, s):
     for e in spec.get('einsaetze', []):
@@ -510,7 +733,7 @@ def e_citykiosk(M, F, u0, u1, v0, v1, S, rnd, e):
 
 EINSATZ = {'citykiosk': e_citykiosk, 'leer': lambda *a: None}
 
-GESCHOSS = {'wand': g_wand, 'laden': g_laden, 'glas': g_glas, 'band': g_band, 'loch': g_loch, 'kolonnade': g_kolonnade}
+GESCHOSS = {'wand': g_wand, 'laden': g_laden, 'glas': g_glas, 'band': g_band, 'loch': g_loch, 'kolonnade': g_kolonnade, 'arkade_stein': g_arkade_stein}
 
 # ---------------------------------------------------------------- Wand-Auswertung
 def newell(poly):
@@ -680,6 +903,7 @@ def baue(spec):
     fremd = nachbar_segmente(ids)
     M = Mesh()
     S0 = dict(spec.get('stil', {}))
+    S_INNEN.clear(); S_INNEN.update(S0)
     S0.setdefault('wand', 'bldg_plaster')
     if spec.get('nur_einsatz'):
         S1 = dict(spec.get('stil', {})); S1.setdefault('wand', 'bldg_plaster')
@@ -863,6 +1087,43 @@ def ex_platte(M, ex, rnd):
 EXTRAS = {'box': ex_box, 'treppenturm': ex_zylinder_glas, 'platte': ex_platte}
 
 # ---------------------------------------------------------------- Schilder
+
+class _FormMesh:
+    pass
+def form_mesh(art, h, tiefe):
+    """Logo-Umriss in XY (Unterkante y=0, mittig x=0), extrudiert um +-tiefe in z (wie Blender-Text)."""
+    import bmesh as _bm
+    pts_list = []
+    if art == 'apfel':
+        P = []
+        for i in range(72):
+            th = 2 * math.pi * i / 72; d = math.degrees(th)
+            r = 1.0 - 0.10 * math.cos(2 * th) + 0.06 * math.sin(th)
+            r -= 0.22 * math.exp(-((((d - 90) + 180) % 360 - 180) / 14) ** 2)       # Kerbe oben
+            r -= 0.45 * math.exp(-((((d - 0) + 180) % 360 - 180) / 22) ** 2)        # Biss rechts
+            r -= 0.12 * math.exp(-((((d - 270) + 180) % 360 - 180) / 18) ** 2)      # Kerbe unten
+            P.append((r * math.cos(th) * 0.92, r * math.sin(th)))
+        pts_list.append(P)
+        L = [(0.12 + 0.28 * math.cos(a) * math.cos(0.8) - 0.12 * math.sin(a) * math.sin(0.8),
+              1.25 + 0.28 * math.cos(a) * math.sin(0.8) + 0.12 * math.sin(a) * math.cos(0.8)) for a in [2 * math.pi * k / 20 for k in range(20)]]
+        pts_list.append(L)
+        sc = h / 2.55; oy = 1.0
+    elif art == 'bogen':     # Galeria-Bogen: dicker Kreisbogen ueber dem Schriftzug
+        o = [(math.cos(a), math.sin(a)) for a in [math.radians(15 + k * 150 / 30) for k in range(31)]]
+        i_ = [(0.82 * x, 0.82 * y) for x, y in o][::-1]
+        pts_list.append(o + i_); sc = h / 1.0; oy = 0.0
+    else:                    # 'punkt': Kreis (z. B. Sparkassen-Punkt)
+        pts_list.append([(math.cos(a), math.sin(a)) for a in [2 * math.pi * k / 32 for k in range(32)]]); sc = h / 2.0; oy = 1.0
+    me = bpy.data.meshes.new('form'); bm = _bm.new()
+    for P in pts_list:
+        top = [bm.verts.new(((x) * sc, (y + oy) * sc, tiefe)) for x, y in P]
+        bot = [bm.verts.new(((x) * sc, (y + oy) * sc, -tiefe)) for x, y in P]
+        bm.faces.new(top); bm.faces.new(bot[::-1])
+        for k in range(len(P)):
+            j = (k + 1) % len(P); bm.faces.new([bot[k], bot[j], top[j], top[k]])
+    bm.to_mesh(me); bm.free()
+    return me
+
 def schild(sg, segs_by_name):
     """Text als Geometrie. Position: Punkt (x,y,z Spiel) + Blickrichtung (Aussennormale x,z Spiel)."""
     if 'wand_nahe' in sg:
@@ -873,6 +1134,7 @@ def schild(sg, segs_by_name):
             dd = (a + t0 * u - q).length
             if not sg.get('innen_ok') and (q - (a + t0 * u)).dot(sgm['n']) < 0.2: continue      # Wand muss zum Punkt schauen
             if best is None or dd < best[0]: best = (dd, sgm, u)
+        if best is None: return []          # keine passende Wand (2.12.): Schild auslassen statt Abbruch
         _, sgm, u = best
         if 'u_anteil' in sg: u = sgm['L'] * sg['u_anteil']
         pnt = sgm['p0'] + sgm['t'] * u
@@ -881,20 +1143,31 @@ def schild(sg, segs_by_name):
         sg = dict(sg); sg['pos'] = [pnt.x, yy, -pnt.y]; sg['richtung'] = [sgm['n'].x, -sgm['n'].y]
     x, y, z = sg['pos']; dx, dz = sg['richtung']
     n = Vector((dx, -dz, 0)).normalized(); t = Vector((-n.y, n.x, 0))
+    if sg.get('quer'):
+        # Ausleger quer zur Wand: Schildebene senkrecht zur Fassade, Mitte 'quer_aus' m vor der Wand;
+        # quer=+1/-1 = Lese-Seite (fuer beidseitige Ausleger zwei Eintraege)
+        side = t * sg['quer']; right = (-side).cross(Vector((0, 0, 1)))
+        c = Vector((x, -z, 0)) + n * sg.get('quer_aus', 0.6)
+        x, z = c.x, -c.y; n, t = side, right
     font_file = FONTS + sg.get('font', 'arialbd.ttf')
-    cu = bpy.data.curves.new('txt', 'FONT')
-    try: cu.font = bpy.data.fonts.load(font_file, check_existing=True)
-    except Exception: pass
-    cu.body = sg['text']; cu.size = sg['h'] * sg.get('kappe', 1.38); cu.extrude = sg.get('tiefe', 0.03)
-    cu.align_x = sg.get('align', 'CENTER'); cu.align_y = 'BOTTOM'
-    if sg.get('sperren'): cu.space_character = sg['sperren']
-    ob = bpy.data.objects.new('txt', cu); bpy.context.scene.collection.objects.link(ob)
+    if sg.get('form'):
+        # Formschild (Logo als Flaechenpolygon, extrudiert): 'apfel', 'bogen' (Galeria), 'punkt'
+        cu = form_mesh(sg['form'], sg['h'], sg.get('tiefe', 0.03))
+        ob = bpy.data.objects.new('txt', cu); bpy.context.scene.collection.objects.link(ob)
+    else:
+        cu = bpy.data.curves.new('txt', 'FONT')
+        try: cu.font = bpy.data.fonts.load(font_file, check_existing=True)
+        except Exception: pass
+        cu.body = sg['text']; cu.size = sg['h'] * sg.get('kappe', 1.38); cu.extrude = sg.get('tiefe', 0.03)
+        cu.align_x = sg.get('align', 'CENTER'); cu.align_y = 'BOTTOM'
+        if sg.get('sperren'): cu.space_character = sg['sperren']
+        ob = bpy.data.objects.new('txt', cu); bpy.context.scene.collection.objects.link(ob)
     # Text liegt in XY (z=Extrusion). Drehen: Text-x -> t, Text-y -> oben, Text-z -> n
     from mathutils import Matrix
     R = Matrix(((t.x, 0, n.x), (t.y, 0, n.y), (0, 1, 0))).to_4x4()
     if sg.get('senkrecht'):
         R = Matrix(((0, -t.x, n.x), (0, -t.y, n.y), (1, 0, 0))).to_4x4()
-    ob.matrix_world = Matrix.Translation(Vector((x, -z, y)) + n * (sg.get('abstand', 0.02) + cu.extrude)) @ R
+    ob.matrix_world = Matrix.Translation(Vector((x, -z, y)) + n * (sg.get('abstand', 0.02) + sg.get('tiefe', 0.03))) @ R
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))

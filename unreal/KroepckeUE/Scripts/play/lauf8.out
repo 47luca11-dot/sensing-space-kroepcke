@@ -1,0 +1,19 @@
+===== kulisse_mat.py
+Kulisse ok 26 Parameter
+===== kulisse_szene.py
+Kulisse gesetzt <Struct 'Vector' (0x0000013A13958E20) {x: 192.135519, y: 475.062041, z: 334.494662}> Figuren [470, 470, 470, 470, 470]
+===== naesse_mat.py
+decal_response Material: Failed to find property 'decal_response' for attribute 'decal_response' on 'Material'
+decal_response Material: Failed to find property 'decal_response' for attribute 'decal_response' on 'Material'
+Naesse ok 12.0
+===== wetter_mat.py
+M_PP_Wetter ok ['KreuzR', 'KreuzA', 'Regen', 'Staub', 'Sonne', 'Kul', 'KT', 'Fx0', 'Fy0', 'Fsx', 'Fsy', 'Mx', 'My', 'ShX', 'ShY', 'Fl', 'FlX', 'FlY', 'FlR', 'E0x', 'E0y', 'E0t', 'E0k', 'E0s', 'E0L', 'E1x', 'E1y', 'E1t', 'E1k', 'E1s', 'E1L', 'Naesse', 'Wolken']
+===== ../_spiel_install.py
+[spiel] Geländer: 16
+[spiel] Vorrat geladen 166
+[spiel] installiert, Module: ['spiel.hud', 'spiel.gelaender', 'spiel.grappler', 'spiel.scan', 'spiel.karte', 'spiel.start', 'spiel.splats', 'spiel.tauben']
+===== steuer.py
+Steuerung aktiv
+Level gespeichert True
+OK
+Wed Dec  2 09:43:28     2026

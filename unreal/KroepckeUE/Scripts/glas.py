@@ -39,6 +39,7 @@ def master():
 
 GLASNAME = re.compile(r"glas|glass|vitrine|canopy|scheibe|fenster_glas|window", re.I)
 def ist_glas(slot, mi):
+    if re.search(r"kunst|plakat|poster", slot, re.I): return False     # Vitrinen-Kunst der Uhr ist Bild, kein Glas
     if GLASNAME.search(slot): return True
     par = mi.parent.get_name() if isinstance(mi, unreal.MaterialInstanceConstant) and mi.parent else ""
     return ("Blend" in par or "Transmission" in par) and "PBR" not in par

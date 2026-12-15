@@ -1,0 +1,10 @@
+def _rz():
+    import unreal, spiel.kern as K, spiel.roller as RO
+    S = K.S; m = S["mesh"]; w = S["welt"]
+    print("fig", S["figur"], "zu", RO.R["zu"], "roller", bool(S.get("roller")), "mesh sichtbar", m.is_visible(), [x.get_name() if x else None for x in m.get_materials()])
+    for t in ("SplatGS", "SpielSplat"):
+        for a in unreal.GameplayStatics.get_all_actors_with_tag(w, t):
+            print(t, a.get_actor_label(), [str(q) for q in a.tags], "versteckt", a.get_editor_property("hidden"), a.get_actor_location(), [(c.get_class().get_name(), c.is_visible()) for c in a.get_components_by_class(unreal.PrimitiveComponent)])
+    print("splats-Modul", {k: (v if isinstance(v, (int, float, str, bool)) else type(v).__name__) for k, v in (getattr(__import__("spiel.splats", fromlist=["x"]), "G", None) or {}).items()})
+    print("fehler", S.get("fehler"))
+_rz()

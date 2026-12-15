@@ -15,7 +15,12 @@ tex = nt.nodes.new('ShaderNodeTexImage')
 tex.image = bpy.data.images.load(os.path.join(OUT, ID + "_albedo.png"))
 nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
 bsdf.inputs['Roughness'].default_value = 0.8
+haende_m = bpy.data.materials.get("M_Haende")
+import numpy as _np
+_mi = _np.zeros(len(me_o.data.polygons), _np.int32); me_o.data.polygons.foreach_get("material_index", _mi)
+print("Flächen mit Slot 1 vorher", int((_mi == 1).sum()))
 me_o.data.materials.clear(); me_o.data.materials.append(mat)
+if haende_m: me_o.data.materials.append(haende_m); me_o.data.polygons.foreach_set("material_index", _mi); me_o.data.update(); print("zweiter Slot M_Haende", int((_mi == 1).sum()), "Flächen")
 # Farbattribute weg (UE würde sie sonst als Vertexfarbe übernehmen – unnötig)
 while me_o.data.color_attributes: me_o.data.color_attributes.remove(me_o.data.color_attributes[0])
 acts = [a for a in bpy.data.actions]

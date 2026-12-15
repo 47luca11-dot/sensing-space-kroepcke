@@ -1,0 +1,8 @@
+=== 14.12. 07:06 Start Warteschleife
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/c/Users/luca/Documents/Sensing Space/Claude Code/output/hannover/unreal/KroepckeUE/Scripts/korrekturen/citykiosk_innen/../../../Import/korrekturen/_werk/_ue_europahaus_georgstr26.txt'
+07:06 frei, aber Europa-Haus noch nicht eingebaut - lasse Vortritt (1/8)
+07:10 fremde Sperre: ue_effekte.lock 
+07:14 fremde Sperre: kapsel.lock 
+07:18 fremde Sperre: kapsel.lock 

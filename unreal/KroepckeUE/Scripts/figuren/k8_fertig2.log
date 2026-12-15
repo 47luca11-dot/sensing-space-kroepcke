@@ -1,0 +1,19 @@
+andis dunkle Ausreißer ersetzt 1131888 (2.40%)
+andis helle Ausreißer ersetzt 65074 (0.14%)
+andis Höhe geglättet, Std 0.1300
+00:05.640  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+FERTIG N8 43.5s
+NACH FERTIG andis
+Andis 8K gesetzt 8192
+5
+IMPORT FERTIG andis 09:36
+bv11 dunkle Ausreißer ersetzt 262583 (0.65%)
+bv11 helle Ausreißer ersetzt 33629 (0.08%)
+bv11 Höhe geglättet, Std 0.1743
+00:02.937  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+FERTIG N8 22.7s
+NACH FERTIG bv11
+Mo 8K gesetzt 8192
+5
+IMPORT FERTIG bv11 10:19
+ALLE_FERTIG

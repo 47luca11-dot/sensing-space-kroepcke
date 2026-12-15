@@ -1,0 +1,291 @@
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\unreal\KroepckeUE\Scripts\korrekturen\fassaden.py:25: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+06:47:26 | INFO: Starting glTF 2.0 export
+06:47:26 | INFO: Extracting primitive: auto_978956eb
+06:47:26 | INFO: Primitives created: 21
+06:47:26 | INFO: Finished glTF 2.0 export in 0.06889009475708008 s
+
+EXPORT ../../Import/korrekturen\auto_978956eb.glb {'tris': 884, 'y': [-1.440999984741211, 2.7300000190734863]}
+06:47:26 | INFO: Starting glTF 2.0 export
+06:47:26 | INFO: Extracting primitive: auto_d7f81e59
+06:47:26 | INFO: Primitives created: 31
+06:47:26 | INFO: Finished glTF 2.0 export in 0.03784441947937012 s
+
+EXPORT ../../Import/korrekturen\auto_d7f81e59.glb {'tris': 2345, 'y': [-1.649999976158142, 3.754821300506592]}
+06:47:26 | INFO: Starting glTF 2.0 export
+06:47:26 | INFO: Extracting primitive: auto_d1129a9e
+06:47:26 | INFO: Primitives created: 31
+06:47:26 | INFO: Finished glTF 2.0 export in 0.04638242721557617 s
+
+EXPORT ../../Import/korrekturen\auto_d1129a9e.glb {'tris': 2899, 'y': [-1.649999976158142, 4.795000076293945]}
+06:47:26 | INFO: Starting glTF 2.0 export
+06:47:26 | INFO: Extracting primitive: auto_8715764e
+06:47:26 | INFO: Primitives created: 34
+06:47:26 | INFO: Finished glTF 2.0 export in 0.06086087226867676 s
+
+EXPORT ../../Import/korrekturen\auto_8715764e.glb {'tris': 17490, 'y': [-1.0959999561309814, 17.579999923706055]}
+06:47:26 | INFO: Starting glTF 2.0 export
+06:47:26 | INFO: Extracting primitive: auto_5cdc8671
+06:47:27 | INFO: Primitives created: 33
+06:47:27 | INFO: Finished glTF 2.0 export in 0.053891897201538086 s
+
+EXPORT ../../Import/korrekturen\auto_5cdc8671.glb {'tris': 14118, 'y': [-1.649999976158142, 7.193999767303467]}
+06:47:27 | INFO: Starting glTF 2.0 export
+06:47:27 | INFO: Extracting primitive: auto_f04b8d60
+06:47:27 | INFO: Primitives created: 34
+06:47:27 | INFO: Finished glTF 2.0 export in 0.05713057518005371 s
+
+EXPORT ../../Import/korrekturen\auto_f04b8d60.glb {'tris': 15091, 'y': [-1.621999979019165, 16.18000030517578]}
+06:47:27 | INFO: Starting glTF 2.0 export
+06:47:27 | INFO: Extracting primitive: auto_3aa298d3
+06:47:27 | INFO: Primitives created: 39
+06:47:27 | INFO: Finished glTF 2.0 export in 0.06879472732543945 s
+
+EXPORT ../../Import/korrekturen\auto_3aa298d3.glb {'tris': 21902, 'y': [-1.809999942779541, 19.48400115966797]}
+06:47:27 | INFO: Starting glTF 2.0 export
+06:47:27 | INFO: Extracting primitive: auto_130dba4c
+06:47:27 | INFO: Primitives created: 34
+06:47:27 | INFO: Finished glTF 2.0 export in 0.05466961860656738 s
+
+EXPORT ../../Import/korrekturen\auto_130dba4c.glb {'tris': 21170, 'y': [-1.1369999647140503, 19.6200008392334]}
+06:47:28 | INFO: Starting glTF 2.0 export
+06:47:28 | INFO: Extracting primitive: auto_907e5e44
+06:47:28 | INFO: Primitives created: 34
+06:47:28 | INFO: Finished glTF 2.0 export in 0.05184578895568848 s
+
+EXPORT ../../Import/korrekturen\auto_907e5e44.glb {'tris': 14245, 'y': [-1.1180000305175781, 17.579999923706055]}
+06:47:28 | INFO: Starting glTF 2.0 export
+06:47:28 | INFO: Extracting primitive: auto_f75be679
+06:47:28 | INFO: Primitives created: 35
+06:47:28 | INFO: Finished glTF 2.0 export in 0.06817507743835449 s
+
+EXPORT ../../Import/korrekturen\auto_f75be679.glb {'tris': 22874, 'y': [-1.5299999713897705, 21.558000564575195]}
+06:47:29 | INFO: Starting glTF 2.0 export
+06:47:29 | INFO: Extracting primitive: auto_9333f39d
+06:47:29 | INFO: Primitives created: 39
+06:47:29 | INFO: Finished glTF 2.0 export in 0.14292263984680176 s
+
+EXPORT ../../Import/korrekturen\auto_9333f39d.glb {'tris': 101010, 'y': [-1.4329999685287476, 19.639999389648438]}
+06:47:29 | INFO: Starting glTF 2.0 export
+06:47:29 | INFO: Extracting primitive: auto_3ffebe4f
+06:47:29 | INFO: Primitives created: 35
+06:47:29 | INFO: Finished glTF 2.0 export in 0.04920458793640137 s
+
+EXPORT ../../Import/korrekturen\auto_3ffebe4f.glb {'tris': 12571, 'y': [-1.3040000200271606, 12.56122875213623]}
+06:47:30 | INFO: Starting glTF 2.0 export
+06:47:30 | INFO: Extracting primitive: auto_7a419aee
+06:47:30 | INFO: Primitives created: 37
+06:47:30 | INFO: Finished glTF 2.0 export in 0.06921839714050293 s
+
+EXPORT ../../Import/korrekturen\auto_7a419aee.glb {'tris': 32147, 'y': [-1.6169999837875366, 20.989999771118164]}
+06:47:30 | INFO: Starting glTF 2.0 export
+06:47:30 | INFO: Extracting primitive: auto_3fbbc0cb
+06:47:30 | INFO: Primitives created: 31
+06:47:30 | INFO: Finished glTF 2.0 export in 0.05399632453918457 s
+
+EXPORT ../../Import/korrekturen\auto_3fbbc0cb.glb {'tris': 7794, 'y': [-1.649999976158142, 7.174999713897705]}
+06:47:30 | INFO: Starting glTF 2.0 export
+06:47:30 | INFO: Extracting primitive: auto_6da179e8
+06:47:30 | INFO: Primitives created: 37
+06:47:30 | INFO: Finished glTF 2.0 export in 0.07866430282592773 s
+
+EXPORT ../../Import/korrekturen\auto_6da179e8.glb {'tris': 31253, 'y': [-1.6200000047683716, 22.009000778198242]}
+06:47:30 | INFO: Starting glTF 2.0 export
+06:47:30 | INFO: Extracting primitive: auto_6fa1c8d3
+06:47:30 | INFO: Primitives created: 34
+06:47:30 | INFO: Finished glTF 2.0 export in 0.04113459587097168 s
+
+EXPORT ../../Import/korrekturen\auto_6fa1c8d3.glb {'tris': 4621, 'y': [-1.4079999923706055, 10.5600004196167]}
+06:47:30 | INFO: Starting glTF 2.0 export
+06:47:30 | INFO: Extracting primitive: auto_d17fc912
+06:47:31 | INFO: Primitives created: 30
+06:47:31 | INFO: Finished glTF 2.0 export in 0.03918194770812988 s
+
+EXPORT ../../Import/korrekturen\auto_d17fc912.glb {'tris': 8033, 'y': [-1.4329999685287476, 18.190000534057617]}
+06:47:31 | INFO: Starting glTF 2.0 export
+06:47:31 | INFO: Extracting primitive: auto_493475a1
+06:47:31 | INFO: Primitives created: 30
+06:47:31 | INFO: Finished glTF 2.0 export in 0.04702162742614746 s
+
+EXPORT ../../Import/korrekturen\auto_493475a1.glb {'tris': 6083, 'y': [-1.25, 9.59000015258789]}
+06:47:31 | INFO: Starting glTF 2.0 export
+06:47:31 | INFO: Extracting primitive: auto_88640e2f
+06:47:31 | INFO: Primitives created: 38
+06:47:31 | INFO: Finished glTF 2.0 export in 0.06062507629394531 s
+
+EXPORT ../../Import/korrekturen\auto_88640e2f.glb {'tris': 20962, 'y': [-1.871999979019165, 16.09000015258789]}
+06:47:31 | INFO: Starting glTF 2.0 export
+06:47:31 | INFO: Extracting primitive: auto_80d89382
+06:47:31 | INFO: Primitives created: 34
+06:47:31 | INFO: Finished glTF 2.0 export in 0.0543210506439209 s
+
+EXPORT ../../Import/korrekturen\auto_80d89382.glb {'tris': 15337, 'y': [-1.806999921798706, 17.040000915527344]}
+06:47:31 | INFO: Starting glTF 2.0 export
+06:47:31 | INFO: Extracting primitive: auto_3bbca44e
+06:47:31 | INFO: Primitives created: 34
+06:47:31 | INFO: Finished glTF 2.0 export in 0.05900764465332031 s
+C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\unreal\KroepckeUE\Scripts\korrekturen\fassaden.py:25: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+
+EXPORT ../../Import/korrekturen\auto_3bbca44e.glb {'tris': 13549, 'y': [-1.5269999504089355, 16.18000030517578]}
+06:47:32 | INFO: Starting glTF 2.0 export
+06:47:32 | INFO: Extracting primitive: auto_5ea89c24
+06:47:32 | INFO: Primitives created: 36
+06:47:32 | INFO: Finished glTF 2.0 export in 0.07448434829711914 s
+
+EXPORT ../../Import/korrekturen\auto_5ea89c24.glb {'tris': 21542, 'y': [-1.4490000009536743, 17.34000015258789]}
+06:47:32 | INFO: Starting glTF 2.0 export
+06:47:32 | INFO: Extracting primitive: auto_c6b42a3f
+06:47:32 | INFO: Primitives created: 30
+06:47:32 | INFO: Finished glTF 2.0 export in 0.04807543754577637 s
+
+EXPORT ../../Import/korrekturen\auto_c6b42a3f.glb {'tris': 7197, 'y': [-1.11899995803833, 9.699999809265137]}
+06:47:32 | INFO: Starting glTF 2.0 export
+06:47:32 | INFO: Extracting primitive: auto_69315af7
+06:47:32 | INFO: Primitives created: 33
+06:47:32 | INFO: Finished glTF 2.0 export in 0.05670738220214844 s
+
+EXPORT ../../Import/korrekturen\auto_69315af7.glb {'tris': 18536, 'y': [-1.3250000476837158, 17.34000015258789]}
+06:47:32 | INFO: Starting glTF 2.0 export
+06:47:32 | INFO: Extracting primitive: auto_8b07325b
+06:47:32 | INFO: Primitives created: 39
+06:47:32 | INFO: Finished glTF 2.0 export in 0.16621923446655273 s
+
+EXPORT ../../Import/korrekturen\auto_8b07325b.glb {'tris': 20514, 'y': [-1.6600000858306885, 19.48400115966797]}
+06:47:33 | INFO: Starting glTF 2.0 export
+06:47:33 | INFO: Extracting primitive: auto_0bdc9497
+06:47:33 | INFO: Primitives created: 33
+06:47:33 | INFO: Finished glTF 2.0 export in 0.05012369155883789 s
+
+EXPORT ../../Import/korrekturen\auto_0bdc9497.glb {'tris': 9133, 'y': [-1.5069999694824219, 17.979999542236328]}
+06:47:33 | INFO: Starting glTF 2.0 export
+06:47:33 | INFO: Extracting primitive: auto_00c807ed
+06:47:33 | INFO: Primitives created: 35
+06:47:33 | INFO: Finished glTF 2.0 export in 0.0663137435913086 s
+
+EXPORT ../../Import/korrekturen\auto_00c807ed.glb {'tris': 26866, 'y': [-1.6700000762939453, 20.106000900268555]}
+06:47:33 | INFO: Starting glTF 2.0 export
+06:47:33 | INFO: Extracting primitive: auto_0d3b76ce
+06:47:33 | INFO: Primitives created: 33
+06:47:33 | INFO: Finished glTF 2.0 export in 0.06026721000671387 s
+
+EXPORT ../../Import/korrekturen\auto_0d3b76ce.glb {'tris': 14223, 'y': [-1.1449999809265137, 17.579999923706055]}
+06:47:33 | INFO: Starting glTF 2.0 export
+06:47:33 | INFO: Extracting primitive: auto_3d593ff4
+06:47:33 | INFO: Primitives created: 35
+06:47:33 | INFO: Finished glTF 2.0 export in 0.0704183578491211 s
+
+EXPORT ../../Import/korrekturen\auto_3d593ff4.glb {'tris': 29651, 'y': [-1.1380000114440918, 17.579999923706055]}
+06:47:34 | INFO: Starting glTF 2.0 export
+06:47:34 | INFO: Extracting primitive: auto_295d9ac1
+06:47:34 | INFO: Primitives created: 36
+06:47:34 | INFO: Finished glTF 2.0 export in 0.06238961219787598 s
+
+EXPORT ../../Import/korrekturen\auto_295d9ac1.glb {'tris': 25641, 'y': [-1.6299999952316284, 22.009000778198242]}
+06:47:34 | INFO: Starting glTF 2.0 export
+06:47:34 | INFO: Extracting primitive: auto_714cf7ff
+06:47:34 | INFO: Primitives created: 35
+06:47:34 | INFO: Finished glTF 2.0 export in 0.07742595672607422 s
+
+EXPORT ../../Import/korrekturen\auto_714cf7ff.glb {'tris': 28754, 'y': [-1.1920000314712524, 19.309999465942383]}
+06:47:34 | INFO: Starting glTF 2.0 export
+06:47:34 | INFO: Extracting primitive: auto_928df122
+06:47:34 | INFO: Primitives created: 31
+06:47:34 | INFO: Finished glTF 2.0 export in 0.040027618408203125 s
+
+EXPORT ../../Import/korrekturen\auto_928df122.glb {'tris': 4234, 'y': [-1.2690000534057617, 9.59000015258789]}
+06:47:34 | INFO: Starting glTF 2.0 export
+06:47:34 | INFO: Extracting primitive: auto_138a3f78
+06:47:34 | INFO: Primitives created: 34
+06:47:34 | INFO: Finished glTF 2.0 export in 0.04692339897155762 s
+
+EXPORT ../../Import/korrekturen\auto_138a3f78.glb {'tris': 10792, 'y': [-1.6859999895095825, 17.559999465942383]}
+06:47:35 | INFO: Starting glTF 2.0 export
+06:47:35 | INFO: Extracting primitive: auto_c5298224
+06:47:35 | INFO: Primitives created: 35
+06:47:35 | INFO: Finished glTF 2.0 export in 0.042295217514038086 s
+
+EXPORT ../../Import/korrekturen\auto_c5298224.glb {'tris': 5917, 'y': [-1.2920000553131104, 8.289999961853027]}
+06:47:35 | INFO: Starting glTF 2.0 export
+06:47:35 | INFO: Extracting primitive: auto_2bae4661
+06:47:35 | INFO: Primitives created: 34
+06:47:35 | INFO: Finished glTF 2.0 export in 0.07095456123352051 s
+
+EXPORT ../../Import/korrekturen\auto_2bae4661.glb {'tris': 28923, 'y': [-1.8899999856948853, 14.482000350952148]}
+06:47:35 | INFO: Starting glTF 2.0 export
+06:47:35 | INFO: Extracting primitive: auto_cb192b08
+06:47:35 | INFO: Primitives created: 35
+06:47:35 | INFO: Finished glTF 2.0 export in 0.05238151550292969 s
+
+EXPORT ../../Import/korrekturen\auto_cb192b08.glb {'tris': 8094, 'y': [-1.3529999256134033, 18.149999618530273]}
+06:47:35 | INFO: Starting glTF 2.0 export
+06:47:35 | INFO: Extracting primitive: auto_b53d51e4
+06:47:35 | INFO: Primitives created: 36
+06:47:35 | INFO: Finished glTF 2.0 export in 0.06342387199401855 s
+
+EXPORT ../../Import/korrekturen\auto_b53d51e4.glb {'tris': 26249, 'y': [-1.7400000095367432, 22.588001251220703]}
+06:47:36 | INFO: Starting glTF 2.0 export
+06:47:36 | INFO: Extracting primitive: auto_efc198c5
+06:47:36 | INFO: Primitives created: 34
+06:47:36 | INFO: Finished glTF 2.0 export in 0.05164313316345215 s
+
+EXPORT ../../Import/korrekturen\auto_efc198c5.glb {'tris': 7927, 'y': [-1.1570000648498535, 18.040000915527344]}
+06:47:36 | INFO: Starting glTF 2.0 export
+06:47:36 | INFO: Extracting primitive: auto_a4312231
+06:47:36 | INFO: Primitives created: 31
+06:47:36 | INFO: Finished glTF 2.0 export in 0.045534610748291016 s
+
+EXPORT ../../Import/korrekturen\auto_a4312231.glb {'tris': 6016, 'y': [-1.6100000143051147, 6.968999862670898]}
+06:47:36 | INFO: Starting glTF 2.0 export
+06:47:36 | INFO: Extracting primitive: auto_e3ad3339
+06:47:36 | INFO: Primitives created: 39
+06:47:36 | INFO: Finished glTF 2.0 export in 0.09389948844909668 s
+
+EXPORT ../../Import/korrekturen\auto_e3ad3339.glb {'tris': 35301, 'y': [-1.9800000190734863, 35.89099884033203]}
+06:47:36 | INFO: Starting glTF 2.0 export
+06:47:36 | INFO: Extracting primitive: auto_b2192193
+06:47:36 | INFO: Primitives created: 34
+06:47:36 | INFO: Finished glTF 2.0 export in 0.050351858139038086 s
+
+EXPORT ../../Import/korrekturen\auto_b2192193.glb {'tris': 14483, 'y': [-1.774999976158142, 17.5]}
+06:47:37 | INFO: Starting glTF 2.0 export
+06:47:37 | INFO: Extracting primitive: auto_4297a448
+06:47:37 | INFO: Primitives created: 34
+06:47:37 | INFO: Finished glTF 2.0 export in 0.04974865913391113 s
+
+EXPORT ../../Import/korrekturen\auto_4297a448.glb {'tris': 5038, 'y': [-1.8489999771118164, 8.520000457763672]}
+06:47:37 | INFO: Starting glTF 2.0 export
+06:47:37 | INFO: Extracting primitive: auto_e160af59
+06:47:37 | INFO: Primitives created: 20
+06:47:37 | INFO: Finished glTF 2.0 export in 0.0239412784576416 s
+
+EXPORT ../../Import/korrekturen\auto_e160af59.glb {'tris': 650, 'y': [-1.5809999704360962, 2.680000066757202]}
+06:47:37 | INFO: Starting glTF 2.0 export
+06:47:37 | INFO: Extracting primitive: auto_65d3f9f5
+06:47:37 | INFO: Primitives created: 12
+06:47:37 | INFO: Finished glTF 2.0 export in 0.01692485809326172 s
+
+EXPORT ../../Import/korrekturen\auto_65d3f9f5.glb {'tris': 205, 'y': [-1.5490000247955322, 3.799999952316284]}
+06:47:37 | INFO: Starting glTF 2.0 export
+06:47:37 | INFO: Extracting primitive: auto_463eb9f8
+06:47:37 | INFO: Primitives created: 31
+06:47:37 | INFO: Finished glTF 2.0 export in 0.046842098236083984 s
+
+EXPORT ../../Import/korrekturen\auto_463eb9f8.glb {'tris': 6174, 'y': [-1.7710000276565552, 8.880000114440918]}
+06:47:37 | INFO: Starting glTF 2.0 export
+06:47:37 | INFO: Extracting primitive: auto_d7286d0e
+06:47:37 | INFO: Primitives created: 20
+06:47:37 | INFO: Finished glTF 2.0 export in 0.023055553436279297 s
+
+EXPORT ../../Import/korrekturen\auto_d7286d0e.glb {'tris': 500, 'y': [-1.555999994277954, 6.399999618530273]}
+06:47:37 | INFO: Starting glTF 2.0 export
+06:47:37 | INFO: Extracting primitive: auto_b2fa93d6
+06:47:37 | INFO: Primitives created: 12
+06:47:37 | INFO: Finished glTF 2.0 export in 0.01754474639892578 s
+
+EXPORT ../../Import/korrekturen\auto_b2fa93d6.glb {'tris': 223, 'y': [-1.5899999141693115, 3.9800000190734863]}
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

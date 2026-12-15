@@ -1,0 +1,1308 @@
+{
+ "stand": "2026-12-14",
+ "skript": "Scripts/kapsel/bau_kapsel.py",
+ "einheiten": "Meter, Blender-Koordinaten (Z oben, Längsachse +X), relativ zum Pivot des jeweiligen Meshes. FBX: global_scale 1.0 + apply_unit_scale (14.12., vorher 100), -Y vorwärts, Z oben, bake_space_transform -> in UE cm (Import 1.0); erwartete Abbildung UE = (x, -y, z) * 100 (beim ersten Import prüfen).",
+ "rastermass": {
+  "regal_feld": [
+   3.4,
+   1.8,
+   1.8
+  ],
+  "rost_oberkante_modul_auflage": 0.08,
+  "steg_x": 1.8,
+  "steg_hinweis": "14.12.: Steg je Feld 1.8 lang (quer zur Kapsel), SM_Kapsel_StegTor mit Geländer-Durchstieg 0.62 in der Mitte",
+  "steg_laufflaeche_z": 0.1,
+  "leiter_z": 1.8,
+  "modul_im_feld": "Aussen-Pivot = Feld-Pivot + (0, 0, 0.08)"
+ },
+ "kolonie": {
+  "feld_laenge_m": 3.4,
+  "feld_breite_m": 1.8,
+  "ebenen_hoehe_m": 1.8,
+  "hinweis": "10.12. vergrößert (Kapsel innen 3,0 x 1,5 x 1,45 m mit Toilette); vorher 2.6 x 1.6 x 1.6"
+ },
+ "leiter": {
+  "hoehe_m": 1.8,
+  "sprossen_z_m": [
+   0.15,
+   0.45,
+   0.75,
+   1.05,
+   1.35,
+   1.65
+  ],
+  "holm_abstand_m": 0.45,
+  "pivot": "Mitte unten"
+ },
+ "punkte": {
+  "SM_Kapsel_Innen": {
+   "augenpunkt": [
+    -1.14,
+    -0.1,
+    0.52
+   ],
+   "blick_vorn_richtung": [
+    0.9548,
+    0.2308,
+    0.1873
+   ],
+   "blick_bullauge_richtung": [
+    -0.8295,
+    0.2227,
+    0.5122
+   ],
+   "bildschirm": {
+    "mitte": [
+     -0.3513,
+     0.2794,
+     0.8195
+    ],
+    "normale": [
+     -0.8526,
+     -0.4101,
+     -0.3238
+    ],
+    "rechts_U": [
+     0.4335,
+     -0.9012,
+     0.0
+    ],
+    "oben_V": [
+     -0.2918,
+     -0.1404,
+     0.9461
+    ],
+    "groesse": [
+     0.448,
+     0.252
+    ],
+    "uv": "Kapsel_TV-Fläche 0..1, U nach rechts, V nach oben"
+   },
+   "bullauge": {
+    "mitte": [
+     -1.5125,
+     0.0,
+     0.75
+    ],
+    "normale_in_raum": [
+     1,
+     0,
+     0
+    ],
+    "durchmesser": 0.55,
+    "glas_x": -1.5125
+   },
+   "luke_scharnier": {
+    "punkt": [
+     1.622,
+     0.0,
+     1.005
+    ],
+    "achse": [
+     0,
+     -1,
+     0
+    ],
+    "oeffnen": "positiver Winkel um die Achse (rechte Hand) -> Unterkante schwingt nach +X/außen und hoch; 0..95 Grad",
+    "oeffnung_y": [
+     -0.36,
+     0.36
+    ],
+    "oeffnung_z": [
+     0.25,
+     1.0
+    ],
+    "luke_innenflaeche_mitte": [
+     1.53,
+     0.0,
+     0.625
+    ]
+   },
+   "andockbuchse": {
+    "punkt": [
+     -1.445,
+     0.35,
+     0.45
+    ],
+    "richtung": [
+     1,
+     0,
+     0
+    ],
+    "stecker_ende": [
+     -1.39,
+     0.35,
+     0.45
+    ]
+   },
+   "deckenanschluss": {
+    "punkt": [
+     -0.75,
+     0.2,
+     1.475
+    ],
+    "richtung": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "led_streifen": {
+    "mitte": [
+     1.492,
+     0.0,
+     1.0675
+    ],
+    "laenge": 0.6
+   },
+   "innenraum": {
+    "x": [
+     -1.5,
+     1.5
+    ],
+    "y": [
+     -0.75,
+     0.75
+    ],
+    "z": [
+     0.025,
+     1.4749999999999999
+    ]
+   }
+  },
+  "SM_Kapsel_Aussen_ABC": {
+   "bullauge": {
+    "mitte": [
+     -1.6,
+     0.0,
+     0.815
+    ],
+    "normale_nach_aussen": [
+     -1,
+     0,
+     0
+    ],
+    "durchmesser": 0.55
+   },
+   "luke_scharnier": {
+    "punkt": [
+     1.622,
+     0.0,
+     1.07
+    ],
+    "achse": [
+     0,
+     -1,
+     0
+    ],
+    "oeffnung_z": [
+     0.315,
+     1.065
+    ]
+   },
+   "status_led": {
+    "mitte": [
+     1.61,
+     0.65,
+     0.69
+    ],
+    "normale": [
+     1,
+     0,
+     0
+    ],
+    "durchmesser": 0.06
+   },
+   "innen_versatz": [
+    0,
+    0,
+    0.065
+   ],
+   "hinweis": "Innen-Pivot = Aussen-Pivot + innen_versatz; Luke-Pivot = Aussen-Pivot + luke_scharnier.punkt; StatusLED-Pivot = Aussen-Pivot + status_led.mitte"
+  },
+  "SM_Kapsel_Luke": {
+   "scharnier": [
+    0,
+    0,
+    0
+   ],
+   "achse": [
+    0,
+    -1,
+    0
+   ],
+   "oeffnen": "positiver Winkel um die Achse (rechte Hand) -> Unterkante schwingt nach +X/außen und hoch; 0..95 Grad"
+  },
+  "SM_Geraet": {
+   "buchse": [
+    -0.0915,
+    0.0,
+    -0.0069
+   ],
+   "buchse_richtung": [
+    -1,
+    0,
+    0
+   ],
+   "kontaktplatten": [
+    [
+     -0.0408,
+     0.0269,
+     0.0171
+    ],
+    [
+     -0.0408,
+     -0.0269,
+     0.0171
+    ]
+   ],
+   "oeffnung_vorn": "+X (60 Grad offen)",
+   "ring_mitte": [
+    0.017,
+    -0.0,
+    -0.0069
+   ],
+   "ring_durchmesser_aussen": 0.166
+  },
+  "SM_Geraet_Kiste": {
+   "geraet_ablage_mitte": [
+    0.0,
+    0.0,
+    0.0875
+   ],
+   "innen_hoehe": 0.12,
+   "offen_oben": true
+  },
+  "SM_Kapsel_Leiter": {
+   "sprossen_z": [
+    0.15,
+    0.45,
+    0.75,
+    1.05,
+    1.35,
+    1.65
+   ],
+   "sprossen_x": 0.07,
+   "raster_z": 1.8,
+   "wandhalter_richtung": [
+    -1,
+    0,
+    0
+   ],
+   "hoehe_m": 1.8,
+   "holm_abstand_m": 0.45
+  }
+ },
+ "pruefung": {
+  "innen_passt_in_aussen": true,
+  "bildschirm_uv": {
+   "ok": true,
+   "flaechen_ecken": 4,
+   "u_bereich": [
+    -0.0,
+    1.0
+   ],
+   "v_bereich": [
+    -0.0,
+    1.0
+   ]
+  },
+  "sichtcheck_augenpunkt": {}
+ },
+ "meshes": {
+  "SM_Kapsel_Innen": {
+   "datei": "Import/kapsel/SM_Kapsel_Innen.fbx",
+   "bbox_min": [
+    -1.525,
+    -0.775,
+    0.0
+   ],
+   "bbox_max": [
+    1.525,
+    0.775,
+    1.5
+   ],
+   "bbox_groesse": [
+    3.05,
+    1.55,
+    1.5
+   ],
+   "slots": [
+    "Kapsel_Metall",
+    "Kapsel_Rost",
+    "Kapsel_Kunststoff",
+    "Kapsel_Stoff",
+    "Kapsel_Schlauch",
+    "Kapsel_Glas",
+    "Kapsel_TV",
+    "Kapsel_LED",
+    "Kapsel_Plane",
+    "Geraet_Polymer",
+    "Geraet_Leucht"
+   ],
+   "tris": 33836,
+   "offene_kanten": 0,
+   "pruefung": {
+    "bbox": [
+     3.05,
+     1.55,
+     1.5
+    ],
+    "soll": [
+     3.05,
+     1.55,
+     1.4999999999999998
+    ],
+    "ok": true,
+    "innenraum": [
+     3.0,
+     1.5,
+     1.45
+    ],
+    "slots_erlaubt": true,
+    "fbx": {
+     "datei_ok": true,
+     "objekte": [
+      "SM_Kapsel_Innen"
+     ],
+     "dim_zurueck": [
+      3.05,
+      1.55,
+      1.5
+     ],
+     "faktor": 1.0,
+     "slots": [
+      "Kapsel_Metall",
+      "Kapsel_Rost",
+      "Kapsel_Kunststoff",
+      "Kapsel_Stoff",
+      "Kapsel_Schlauch",
+      "Kapsel_Glas",
+      "Kapsel_TV",
+      "Kapsel_LED",
+      "Kapsel_Plane",
+      "Geraet_Polymer",
+      "Geraet_Leucht"
+     ],
+     "slots_ok": true,
+     "dim_ok": true,
+     "pivot_zurueck": [
+      0.0,
+      0.0,
+      0.75
+     ]
+    }
+   },
+   "pivot": "Mitte unten (Unterkante Bodenschale)"
+  },
+  "SM_Kapsel_Luke": {
+   "datei": "Import/kapsel/SM_Kapsel_Luke.fbx",
+   "bbox_min": [
+    -0.151,
+    -0.39,
+    -0.785
+   ],
+   "bbox_max": [
+    0.049,
+    0.39,
+    0.0117
+   ],
+   "bbox_groesse": [
+    0.2,
+    0.78,
+    0.7967
+   ],
+   "slots": [
+    "Kapsel_Metall",
+    "Kapsel_Rost",
+    "Kapsel_Kunststoff",
+    "Kapsel_Schlauch",
+    "Kapsel_Plane"
+   ],
+   "tris": 580,
+   "offene_kanten": 0,
+   "pruefung": {
+    "bbox": [
+     0.2,
+     0.78,
+     0.7967
+    ],
+    "soll": [
+     null,
+     null,
+     null
+    ],
+    "ok": true,
+    "slots_erlaubt": true,
+    "fbx": {
+     "datei_ok": true,
+     "objekte": [
+      "SM_Kapsel_Luke"
+     ],
+     "dim_zurueck": [
+      0.2,
+      0.78,
+      0.7967
+     ],
+     "faktor": 1.0,
+     "slots": [
+      "Kapsel_Metall",
+      "Kapsel_Rost",
+      "Kapsel_Kunststoff",
+      "Kapsel_Schlauch",
+      "Kapsel_Plane"
+     ],
+     "slots_ok": true,
+     "dim_ok": true,
+     "pivot_zurueck": [
+      -0.051,
+      0.0,
+      -0.3867
+     ]
+    }
+   },
+   "pivot": "Scharnierachse (oben außen)"
+  },
+  "SM_Kapsel_StatusLED": {
+   "datei": "Import/kapsel/SM_Kapsel_StatusLED.fbx",
+   "bbox_min": [
+    -0.01,
+    -0.03,
+    -0.03
+   ],
+   "bbox_max": [
+    0.01,
+    0.03,
+    0.03
+   ],
+   "bbox_groesse": [
+    0.02,
+    0.06,
+    0.06
+   ],
+   "slots": [
+    "Kapsel_LED"
+   ],
+   "tris": 188,
+   "offene_kanten": 0,
+   "pruefung": {
+    "bbox": [
+     0.02,
+     0.06,
+     0.06
+    ],
+    "soll": [
+     0.02,
+     0.06,
+     0.06
+    ],
+    "ok": true,
+    "slots_erlaubt": true,
+    "fbx": {
+     "datei_ok": true,
+     "objekte": [
+      "SM_Kapsel_StatusLED"
+     ],
+     "dim_zurueck": [
+      0.02,
+      0.06,
+      0.06
+     ],
+     "faktor": 1.0,
+     "slots": [
+      "Kapsel_LED"
+     ],
+     "slots_ok": true,
+     "dim_ok": true,
+     "pivot_zurueck": [
+      -0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "pivot": "Mitte"
+  },
+  "SM_Kapsel_Aussen_A": {
+   "datei": "Import/kapsel/SM_Kapsel_Aussen_A.fbx",
+   "bbox_min": [
+    -1.69,
+    -0.827,
+    0.0
+   ],
+   "bbox_max": [
+    1.669,
+    0.827,
+    1.71
+   ],
+   "bbox_groesse": [
+    3.359,
+    1.654,
+    1.71
+   ],
+   "slots": [
+    "Kapsel_Metall",
+    "Kapsel_Rost",
+    "Kapsel_Kunststoff",
+    "Kapsel_Schlauch",
+    "Kapsel_Glas",
+    "Kapsel_Plane",
+    "Geraet_Polymer"
+   ],
+   "tris": 12394,
+   "offene_kanten": 0,
+   "pruefung": {
+    "bbox": [
+     3.359,
+     1.654,
+     1.71
+    ],
+    "soll": [
+     3.1999999999999997,
+     1.65,
+     1.5999999999999999
+    ],
+    "ok": true,
+    "schale": [
+     3.2003,
+     1.6421,
+     1.6
+    ],
+    "passt_ins_feld": true,
+    "slots_erlaubt": true,
+    "fbx": {
+     "datei_ok": true,
+     "objekte": [
+      "SM_Kapsel_Aussen_A"
+     ],
+     "dim_zurueck": [
+      3.359,
+      1.654,
+      1.71
+     ],
+     "faktor": 1.0,
+     "slots": [
+      "Kapsel_Metall",
+      "Kapsel_Rost",
+      "Kapsel_Kunststoff",
+      "Kapsel_Schlauch",
+      "Kapsel_Glas",
+      "Kapsel_Plane",
+      "Geraet_Polymer"
+     ],
+     "slots_ok": true,
+     "dim_ok": true,
+     "pivot_zurueck": [
+      -0.0105,
+      0.0,
+      0.855
+     ]
+    }
+   },
+   "pivot": "Mitte unten der Schale (Kufen-Unterkante), unabhängig von Anbauten",
+   "anbauten": [
+    "Klimagerät (Dach)",
+    "Rohrstücke (Dach -> Kopfende)",
+    "Wäscheleine-Haken + Leine (Fußende)"
+   ]
+  },
+  "SM_Kapsel_Aussen_B": {
+   "datei": "Import/kapsel/SM_Kapsel_Aussen_B.fbx",
+   "bbox_min": [
+    -1.605,
+    -0.827,
+    0.0
+   ],
+   "bbox_max": [
+    1.669,
+    0.869,
+    1.706
+   ],
+   "bbox_groesse": [
+    3.274,
+    1.696,
+    1.706
+   ],
+   "slots": [
+    "Kapsel_Metall",
+    "Kapsel_Rost",
+    "Kapsel_Kunststoff",
+    "Kapsel_Schlauch",
+    "Kapsel_Glas",
+    "Kapsel_Plane",
+    "Geraet_Polymer"
+   ],
+   "tris": 20790,
+   "offene_kanten": 0,
+   "pruefung": {
+    "bbox": [
+     3.274,
+     1.696,
+     1.706
+    ],
+    "soll": [
+     3.1999999999999997,
+     1.65,
+     1.5999999999999999
+    ],
+    "ok": true,
+    "schale": [
+     3.2003,
+     1.6445,
+     1.6005
+    ],
+    "passt_ins_feld": true,
+    "slots_erlaubt": true,
+    "fbx": {
+     "datei_ok": true,
+     "objekte": [
+      "SM_Kapsel_Aussen_B"
+     ],
+     "dim_zurueck": [
+      3.274,
+      1.696,
+      1.706
+     ],
+     "faktor": 1.0,
+     "slots": [
+      "Kapsel_Metall",
+      "Kapsel_Rost",
+      "Kapsel_Kunststoff",
+      "Kapsel_Schlauch",
+      "Kapsel_Glas",
+      "Kapsel_Plane",
+      "Geraet_Polymer"
+     ],
+     "slots_ok": true,
+     "dim_ok": true,
+     "pivot_zurueck": [
+      0.032,
+      0.021,
+      0.853
+     ]
+    }
+   },
+   "pivot": "Mitte unten der Schale (Kufen-Unterkante), unabhängig von Anbauten",
+   "anbauten": [
+    "Plane über Dach und +Y-Seite mit Spanngurten",
+    "Antenne (flach, Dach)",
+    "Wäscheleine-Haken",
+    "Lüftungsrohr-Stummel"
+   ]
+  },
+  "SM_Kapsel_Aussen_C": {
+   "datei": "Import/kapsel/SM_Kapsel_Aussen_C.fbx",
+   "bbox_min": [
+    -1.6946,
+    -0.827,
+    0.0
+   ],
+   "bbox_max": [
+    1.669,
+    0.827,
+    1.716
+   ],
+   "bbox_groesse": [
+    3.3636,
+    1.654,
+    1.716
+   ],
+   "slots": [
+    "Kapsel_Metall",
+    "Kapsel_Rost",
+    "Kapsel_Kunststoff",
+    "Kapsel_Schlauch",
+    "Kapsel_Glas",
+    "Kapsel_Plane",
+    "Geraet_Polymer"
+   ],
+   "tris": 13434,
+   "offene_kanten": 0,
+   "pruefung": {
+    "bbox": [
+     3.3636,
+     1.654,
+     1.716
+    ],
+    "soll": [
+     3.1999999999999997,
+     1.65,
+     1.5999999999999999
+    ],
+    "ok": true,
+    "schale": [
+     3.2008,
+     1.6421,
+     1.6004
+    ],
+    "passt_ins_feld": true,
+    "slots_erlaubt": true,
+    "fbx": {
+     "datei_ok": true,
+     "objekte": [
+      "SM_Kapsel_Aussen_C"
+     ],
+     "dim_zurueck": [
+      3.3636,
+      1.654,
+      1.716
+     ],
+     "faktor": 1.0,
+     "slots": [
+      "Kapsel_Metall",
+      "Kapsel_Rost",
+      "Kapsel_Kunststoff",
+      "Kapsel_Schlauch",
+      "Kapsel_Glas",
+      "Kapsel_Plane",
+      "Geraet_Polymer"
+     ],
+     "slots_ok": true,
+     "dim_ok": true,
+     "pivot_zurueck": [
+      -0.0128,
+      0.0,
+      0.858
+     ]
+    }
+   },
+   "pivot": "Mitte unten der Schale (Kufen-Unterkante), unabhängig von Anbauten",
+   "anbauten": [
+    "Satellitenschüssel klein (Kopfende)",
+    "Antenne (Dach)",
+    "Rohrstücke (Dach -> Kopfende)",
+    "Wäscheleine-Haken",
+    "Planenflicken"
+   ]
+  },
+  "SM_Kapsel_Regal": {
+   "datei": "Import/kapsel/SM_Kapsel_Regal.fbx",
+   "bbox_min": [
+    -1.7,
+    -0.9,
+    0.0
+   ],
+   "bbox_max": [
+    1.7,
+    0.9,
+    1.8
+   ],
+   "bbox_groesse": [
+    3.4,
+    1.8,
+    1.8
+   ],
+   "slots": [
+    "Kapsel_Metall",
+    "Kapsel_Rost"
+   ],
+   "tris": 2548,
+   "offene_kanten": 0,
+   "pruefung": {
+    "bbox": [
+     3.4,
+     1.8,
+     1.8
+    ],
+    "soll": [
+     3.4,
+     1.8,
+     1.8
+    ],
+    "ok": true,
+    "slots_erlaubt": true,
+    "fbx": {
+     "datei_ok": true,
+     "objekte": [
+      "SM_Kapsel_Regal"
+     ],
+     "dim_zurueck": [
+      3.4,
+      1.8,
+      1.8
+     ],
+     "faktor": 1.0,
+     "slots": [
+      "Kapsel_Metall",
+      "Kapsel_Rost"
+     ],
+     "slots_ok": true,
+     "dim_ok": true,
+     "pivot_zurueck": [
+      0.0,
+      0.0,
+      0.9
+     ]
+    }
+   }
+  },
+  "SM_Kapsel_Steg": {
+   "datei": "Import/kapsel/SM_Kapsel_Steg.fbx",
+   "bbox_min": [
+    -0.9,
+    -0.4,
+    0.0
+   ],
+   "bbox_max": [
+    0.9,
+    0.4,
+    1.1014
+   ],
+   "bbox_groesse": [
+    1.8,
+    0.8,
+    1.1014
+   ],
+   "slots": [
+    "Kapsel_Metall",
+    "Kapsel_Rost",
+    "Kapsel_Schlauch"
+   ],
+   "tris": 1120,
+   "offene_kanten": 0,
+   "pruefung": {
+    "bbox": [
+     1.8,
+     0.8,
+     1.1014
+    ],
+    "soll": [
+     1.8,
+     0.8,
+     null
+    ],
+    "ok": true,
+    "slots_erlaubt": true,
+    "fbx": {
+     "datei_ok": true,
+     "objekte": [
+      "SM_Kapsel_Steg"
+     ],
+     "dim_zurueck": [
+      1.8,
+      0.8,
+      1.1014
+     ],
+     "faktor": 1.0,
+     "slots": [
+      "Kapsel_Metall",
+      "Kapsel_Rost",
+      "Kapsel_Schlauch"
+     ],
+     "slots_ok": true,
+     "dim_ok": true,
+     "pivot_zurueck": [
+      0.0,
+      0.0,
+      0.5507
+     ]
+    }
+   }
+  },
+  "SM_Kapsel_StegTor": {
+   "datei": "Import/kapsel/SM_Kapsel_StegTor.fbx",
+   "bbox_min": [
+    -0.9,
+    -0.4,
+    0.0
+   ],
+   "bbox_max": [
+    0.9,
+    0.4,
+    1.1014
+   ],
+   "bbox_groesse": [
+    1.8,
+    0.8,
+    1.1014
+   ],
+   "slots": [
+    "Kapsel_Metall",
+    "Kapsel_Rost",
+    "Kapsel_Kunststoff",
+    "Kapsel_Schlauch"
+   ],
+   "tris": 2008,
+   "offene_kanten": 0,
+   "pruefung": {
+    "bbox": [
+     1.8,
+     0.8,
+     1.1014
+    ],
+    "soll": [
+     1.8,
+     0.8,
+     null
+    ],
+    "ok": true,
+    "slots_erlaubt": true,
+    "fbx": {
+     "datei_ok": true,
+     "objekte": [
+      "SM_Kapsel_StegTor"
+     ],
+     "dim_zurueck": [
+      1.8,
+      0.8,
+      1.1014
+     ],
+     "faktor": 1.0,
+     "slots": [
+      "Kapsel_Metall",
+      "Kapsel_Rost",
+      "Kapsel_Kunststoff",
+      "Kapsel_Schlauch"
+     ],
+     "slots_ok": true,
+     "dim_ok": true,
+     "pivot_zurueck": [
+      0.0,
+      0.0,
+      0.5507
+     ]
+    }
+   }
+  },
+  "SM_Kapsel_Leiter": {
+   "datei": "Import/kapsel/SM_Kapsel_Leiter.fbx",
+   "bbox_min": [
+    -0.1,
+    -0.275,
+    0.0
+   ],
+   "bbox_max": [
+    0.1,
+    0.275,
+    1.8
+   ],
+   "bbox_groesse": [
+    0.2,
+    0.55,
+    1.8
+   ],
+   "slots": [
+    "Kapsel_Metall",
+    "Kapsel_Rost"
+   ],
+   "tris": 864,
+   "offene_kanten": 0,
+   "pruefung": {
+    "bbox": [
+     0.2,
+     0.55,
+     1.8
+    ],
+    "soll": [
+     null,
+     null,
+     1.8
+    ],
+    "ok": true,
+    "slots_erlaubt": true,
+    "fbx": {
+     "datei_ok": true,
+     "objekte": [
+      "SM_Kapsel_Leiter"
+     ],
+     "dim_zurueck": [
+      0.2,
+      0.55,
+      1.8
+     ],
+     "faktor": 1.0,
+     "slots": [
+      "Kapsel_Metall",
+      "Kapsel_Rost"
+     ],
+     "slots_ok": true,
+     "dim_ok": true,
+     "pivot_zurueck": [
+      0.0,
+      0.0,
+      0.9
+     ]
+    }
+   }
+  },
+  "SM_Geraet": {
+   "datei": "Import/kapsel/SM_Geraet.fbx",
+   "bbox_min": [
+    -0.0915,
+    -0.0844,
+    -0.0289
+   ],
+   "bbox_max": [
+    0.0915,
+    0.0844,
+    0.0289
+   ],
+   "bbox_groesse": [
+    0.183,
+    0.1688,
+    0.0578
+   ],
+   "slots": [
+    "Kapsel_Metall",
+    "Kapsel_Kunststoff",
+    "Kapsel_Schlauch",
+    "Kapsel_Plane",
+    "Geraet_Polymer",
+    "Geraet_Leucht"
+   ],
+   "tris": 4924,
+   "offene_kanten": 0,
+   "pruefung": {
+    "bbox": [
+     0.183,
+     0.1688,
+     0.0578
+    ],
+    "soll": [
+     0.16,
+     0.16,
+     0.04
+    ],
+    "ok": true,
+    "slots_erlaubt": true,
+    "fbx": {
+     "datei_ok": true,
+     "objekte": [
+      "SM_Geraet"
+     ],
+     "dim_zurueck": [
+      0.183,
+      0.1688,
+      0.0578
+     ],
+     "faktor": 1.0,
+     "slots": [
+      "Kapsel_Metall",
+      "Kapsel_Kunststoff",
+      "Kapsel_Schlauch",
+      "Kapsel_Plane",
+      "Geraet_Polymer",
+      "Geraet_Leucht"
+     ],
+     "slots_ok": true,
+     "dim_ok": true,
+     "pivot_zurueck": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "pivot": "Mitte (BBox)"
+  },
+  "SM_Geraet_Kiste": {
+   "datei": "Import/kapsel/SM_Geraet_Kiste.fbx",
+   "bbox_min": [
+    -0.1587,
+    -0.1186,
+    0.0
+   ],
+   "bbox_max": [
+    0.1587,
+    0.1186,
+    0.1201
+   ],
+   "bbox_groesse": [
+    0.3173,
+    0.2373,
+    0.1201
+   ],
+   "slots": [
+    "Kapsel_Kunststoff",
+    "Kapsel_Schlauch",
+    "Kapsel_Plane",
+    "Geraet_Polymer"
+   ],
+   "tris": 1856,
+   "offene_kanten": 0,
+   "pruefung": {
+    "bbox": [
+     0.3173,
+     0.2373,
+     0.1201
+    ],
+    "soll": [
+     0.3,
+     0.22,
+     0.12
+    ],
+    "ok": true,
+    "slots_erlaubt": true,
+    "fbx": {
+     "datei_ok": true,
+     "objekte": [
+      "SM_Geraet_Kiste"
+     ],
+     "dim_zurueck": [
+      0.3173,
+      0.2373,
+      0.1201
+     ],
+     "faktor": 1.0,
+     "slots": [
+      "Kapsel_Kunststoff",
+      "Kapsel_Schlauch",
+      "Kapsel_Plane",
+      "Geraet_Polymer"
+     ],
+     "slots_ok": true,
+     "dim_ok": true,
+     "pivot_zurueck": [
+      0.0,
+      0.0,
+      0.06
+     ]
+    }
+   }
+  },
+  "SM_Kapsel_AussenZu_A": {
+   "datei": "Import/kapsel/SM_Kapsel_AussenZu_A.fbx",
+   "bbox_min": [
+    -1.69,
+    -0.827,
+    0.0
+   ],
+   "bbox_max": [
+    1.671,
+    0.827,
+    1.71
+   ],
+   "bbox_groesse": [
+    3.361,
+    1.654,
+    1.71
+   ],
+   "slots": [
+    "Kapsel_Metall"
+   ],
+   "tris": 12974,
+   "offene_kanten": 0,
+   "pruefung": {
+    "slots_erlaubt": true,
+    "fbx": {
+     "datei_ok": true,
+     "objekte": [
+      "SM_Kapsel_AussenZu_A"
+     ],
+     "dim_zurueck": [
+      3.361,
+      1.654,
+      1.71
+     ],
+     "faktor": 1.0,
+     "slots": [
+      "Kapsel_Metall"
+     ],
+     "slots_ok": true,
+     "dim_ok": true,
+     "pivot_zurueck": [
+      -0.0095,
+      0.0,
+      0.855
+     ]
+    }
+   }
+  },
+  "SM_Kapsel_AussenZu_B": {
+   "datei": "Import/kapsel/SM_Kapsel_AussenZu_B.fbx",
+   "bbox_min": [
+    -1.605,
+    -0.827,
+    0.0
+   ],
+   "bbox_max": [
+    1.671,
+    0.869,
+    1.706
+   ],
+   "bbox_groesse": [
+    3.276,
+    1.696,
+    1.706
+   ],
+   "slots": [
+    "Kapsel_Metall"
+   ],
+   "tris": 21370,
+   "offene_kanten": 0,
+   "pruefung": {
+    "slots_erlaubt": true,
+    "fbx": {
+     "datei_ok": true,
+     "objekte": [
+      "SM_Kapsel_AussenZu_B"
+     ],
+     "dim_zurueck": [
+      3.276,
+      1.696,
+      1.706
+     ],
+     "faktor": 1.0,
+     "slots": [
+      "Kapsel_Metall"
+     ],
+     "slots_ok": true,
+     "dim_ok": true,
+     "pivot_zurueck": [
+      0.033,
+      0.021,
+      0.853
+     ]
+    }
+   }
+  },
+  "SM_Kapsel_AussenZu_C": {
+   "datei": "Import/kapsel/SM_Kapsel_AussenZu_C.fbx",
+   "bbox_min": [
+    -1.6946,
+    -0.827,
+    0.0
+   ],
+   "bbox_max": [
+    1.671,
+    0.827,
+    1.716
+   ],
+   "bbox_groesse": [
+    3.3656,
+    1.654,
+    1.716
+   ],
+   "slots": [
+    "Kapsel_Metall"
+   ],
+   "tris": 14014,
+   "offene_kanten": 0,
+   "pruefung": {
+    "slots_erlaubt": true,
+    "fbx": {
+     "datei_ok": true,
+     "objekte": [
+      "SM_Kapsel_AussenZu_C"
+     ],
+     "dim_zurueck": [
+      3.3656,
+      1.654,
+      1.716
+     ],
+     "faktor": 1.0,
+     "slots": [
+      "Kapsel_Metall"
+     ],
+     "slots_ok": true,
+     "dim_ok": true,
+     "pivot_zurueck": [
+      -0.0118,
+      0.0,
+      0.858
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1572 @@
+{
+ "stand": "2026-12-11",
+ "skript": "Scripts/kapsel/bau_kapsel_innen2.py",
+ "einheiten": "Meter, Blender-Koordinaten (Z oben, Längsachse +X, Kopfende/Bullauge -X, Luke +X, Bildschirm-Wand +Y), gemeinsamer Ursprung aller drei Meshes = Innenrahmen unten Mitte (wie SM_Kapsel_Innen). FBX: global_scale 1.0, apply_unit_scale, -Y vorwärts, Z oben, bake_space_transform -> in UE cm; erwartete Abbildung UE = (x, -y, z) * 100.",
+ "meshes": {
+  "SM_Kapsel2_Schale": {
+   "fbx": "SM_Kapsel2_Schale.fbx",
+   "tris": 88160,
+   "slots": [
+    {
+     "slot": "K2_Wand",
+     "texturen": {
+      "BaseColor": "tex/K2_Wand_BaseColor.png",
+      "Normal": "tex/K2_Wand_Normal.png",
+      "ORM": "tex/K2_Wand_ORM.png"
+     },
+     "aufloesung": 4096
+    },
+    {
+     "slot": "K2_Metall",
+     "texturen": {
+      "BaseColor": "tex/K2_Metall_BaseColor.png",
+      "Normal": "tex/K2_Metall_Normal.png",
+      "ORM": "tex/K2_Metall_ORM.png"
+     },
+     "aufloesung": 2048
+    },
+    {
+     "slot": "K2_Kunststoff",
+     "texturen": {
+      "BaseColor": "tex/K2_Kunststoff_BaseColor.png",
+      "Normal": "tex/K2_Kunststoff_Normal.png",
+      "ORM": "tex/K2_Kunststoff_ORM.png"
+     },
+     "aufloesung": 2048
+    },
+    {
+     "slot": "K2_Glas",
+     "texturen": {
+      "BaseColor": "tex/K2_Glas_BaseColor.png",
+      "Normal": "tex/K2_Glas_Normal.png",
+      "ORM": "tex/K2_Glas_ORM.png"
+     },
+     "aufloesung": 512,
+     "hinweis": "Glas: transluzent (Opacity ca. 0.25, Refraction 1.5); Schlieren/Kondensat in BaseColor/ORM"
+    },
+    {
+     "slot": "K2_LED",
+     "emissive": {
+      "farbe_linear": [
+       0.1,
+       1.0,
+       0.3
+      ],
+      "staerke": 4.0
+     }
+    },
+    {
+     "slot": "Kapsel_TV",
+     "emissive": {
+      "farbe_linear": [
+       0.55,
+       0.72,
+       1.0
+      ],
+      "staerke": 6.0
+     },
+     "hinweis": "Bildschirmfläche mit UV 0..1 (U nach rechts, V nach oben): Werbung als Media-/Render-Texture in Emissive; Vorschau-Bild quelle/tv_werbung_vorschau.png"
+    },
+    {
+     "slot": "K2_Buchse",
+     "emissive": {
+      "farbe_linear": [
+       0.2,
+       0.9,
+       1.0
+      ],
+      "staerke": 6.0
+     }
+    },
+    {
+     "slot": "K2_Kabel",
+     "texturen": {
+      "BaseColor": "tex/K2_Kabel_BaseColor.png",
+      "Normal": "tex/K2_Kabel_Normal.png",
+      "ORM": "tex/K2_Kabel_ORM.png"
+     },
+     "aufloesung": 2048
+    },
+    {
+     "slot": "K2_Sanitaer",
+     "texturen": {
+      "BaseColor": "tex/K2_Sanitaer_BaseColor.png",
+      "Normal": "tex/K2_Sanitaer_Normal.png",
+      "ORM": "tex/K2_Sanitaer_ORM.png"
+     },
+     "aufloesung": 2048
+    }
+   ],
+   "fbx_pruefung": {
+    "fbx_version": 7400,
+    "UnitScaleFactor": 1.0,
+    "UpAxis": 2,
+    "Lcl_Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertex_min": [
+     -152.5,
+     -77.5,
+     0.0
+    ],
+    "vertex_max": [
+     152.5,
+     77.5,
+     150.0
+    ],
+    "groesse_cm": [
+     305.0,
+     155.0,
+     150.0
+    ]
+   },
+   "reimport": {
+    "objekte": 1,
+    "bbox_min_m": [
+     -1.525,
+     -0.775,
+     0.0
+    ],
+    "bbox_max_m": [
+     1.525,
+     0.775,
+     1.5
+    ],
+    "groesse_m": [
+     3.05,
+     1.55,
+     1.5
+    ],
+    "slots": [
+     "K2_Wand",
+     "K2_Metall",
+     "K2_Kunststoff",
+     "K2_Glas",
+     "K2_LED",
+     "Kapsel_TV",
+     "K2_Buchse",
+     "K2_Kabel",
+     "K2_Sanitaer"
+    ],
+    "slots_wie_export": true,
+    "texturen_vorhanden": true,
+    "uv_maps": [
+     "UVMap"
+    ],
+    "tris": 88160
+   }
+  },
+  "SM_Kapsel2_Bett": {
+   "fbx": "SM_Kapsel2_Bett.fbx",
+   "tris": 79928,
+   "slots": [
+    {
+     "slot": "K2_Matratze",
+     "texturen": {
+      "BaseColor": "tex/K2_Matratze_BaseColor.png",
+      "Normal": "tex/K2_Matratze_Normal.png",
+      "ORM": "tex/K2_Matratze_ORM.png"
+     },
+     "aufloesung": 2048
+    },
+    {
+     "slot": "K2_Laken",
+     "texturen": {
+      "BaseColor": "tex/K2_Laken_BaseColor.png",
+      "Normal": "tex/K2_Laken_Normal.png",
+      "ORM": "tex/K2_Laken_ORM.png"
+     },
+     "aufloesung": 2048
+    },
+    {
+     "slot": "K2_Decke",
+     "texturen": {
+      "BaseColor": "tex/K2_Decke_BaseColor.png",
+      "Normal": "tex/K2_Decke_Normal.png",
+      "ORM": "tex/K2_Decke_ORM.png"
+     },
+     "aufloesung": 2048
+    },
+    {
+     "slot": "K2_Kissen",
+     "texturen": {
+      "BaseColor": "tex/K2_Kissen_BaseColor.png",
+      "Normal": "tex/K2_Kissen_Normal.png",
+      "ORM": "tex/K2_Kissen_ORM.png"
+     },
+     "aufloesung": 1024
+    }
+   ],
+   "fbx_pruefung": {
+    "fbx_version": 7400,
+    "UnitScaleFactor": 1.0,
+    "UpAxis": 2,
+    "Lcl_Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertex_min": [
+     -50.2,
+     -26.4818,
+     2.8
+    ],
+    "vertex_max": [
+     149.7577,
+     74.3573,
+     51.092
+    ],
+    "groesse_cm": [
+     200.0,
+     100.8,
+     48.3
+    ]
+   },
+   "reimport": {
+    "objekte": 1,
+    "bbox_min_m": [
+     -1.4976,
+     -0.7436,
+     0.028
+    ],
+    "bbox_max_m": [
+     0.502,
+     0.2648,
+     0.5109
+    ],
+    "groesse_m": [
+     1.9996,
+     1.0084,
+     0.4829
+    ],
+    "slots": [
+     "K2_Matratze",
+     "K2_Laken",
+     "K2_Decke",
+     "K2_Kissen"
+    ],
+    "slots_wie_export": true,
+    "texturen_vorhanden": true,
+    "uv_maps": [
+     "UVMap"
+    ],
+    "tris": 79928
+   }
+  },
+  "SM_Kapsel2_Kram": {
+   "fbx": "SM_Kapsel2_Kram.fbx",
+   "tris": 192734,
+   "slots": [
+    {
+     "slot": "K2_Verpackung",
+     "texturen": {
+      "BaseColor": "tex/K2_Verpackung_BaseColor.png",
+      "Normal": "tex/K2_Verpackung_Normal.png",
+      "ORM": "tex/K2_Verpackung_ORM.png"
+     },
+     "aufloesung": 2048
+    },
+    {
+     "slot": "K2_Kleidung",
+     "texturen": {
+      "BaseColor": "tex/K2_Kleidung_BaseColor.png",
+      "Normal": "tex/K2_Kleidung_Normal.png",
+      "ORM": "tex/K2_Kleidung_ORM.png"
+     },
+     "aufloesung": 2048
+    },
+    {
+     "slot": "K2_Kleinkram",
+     "texturen": {
+      "BaseColor": "tex/K2_Kleinkram_BaseColor.png",
+      "Normal": "tex/K2_Kleinkram_Normal.png",
+      "ORM": "tex/K2_Kleinkram_ORM.png"
+     },
+     "aufloesung": 2048
+    },
+    {
+     "slot": "K2_Lichterkette",
+     "emissive": {
+      "farbe_linear": [
+       1.0,
+       0.55,
+       0.2
+      ],
+      "staerke": 12.0
+     }
+    },
+    {
+     "slot": "K2_Chips",
+     "texturen": {
+      "BaseColor": "tex/K2_Chips_BaseColor.png",
+      "Normal": "tex/K2_Chips_Normal.png",
+      "ORM": "tex/K2_Chips_ORM.png"
+     },
+     "aufloesung": 1024,
+     "hinweis": "gemeinsames Texturblatt für alle Chips und Krümel (UVs überlappen absichtlich)"
+    }
+   ],
+   "fbx_pruefung": {
+    "fbx_version": 7400,
+    "UnitScaleFactor": 1.0,
+    "UpAxis": 2,
+    "Lcl_Scaling": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "vertex_min": [
+     -74.0921,
+     -74.94,
+     0.1984
+    ],
+    "vertex_max": [
+     149.94,
+     76.5896,
+     114.8983
+    ],
+    "groesse_cm": [
+     224.0,
+     151.5,
+     114.7
+    ]
+   },
+   "reimport": {
+    "objekte": 1,
+    "bbox_min_m": [
+     -1.4994,
+     -0.7659,
+     0.002
+    ],
+    "bbox_max_m": [
+     0.7409,
+     0.7494,
+     1.149
+    ],
+    "groesse_m": [
+     2.2403,
+     1.5153,
+     1.147
+    ],
+    "slots": [
+     "K2_Verpackung",
+     "K2_Kleidung",
+     "K2_Kleinkram",
+     "K2_Lichterkette",
+     "K2_Chips"
+    ],
+    "slots_wie_export": true,
+    "texturen_vorhanden": true,
+    "uv_maps": [
+     "UVMap"
+    ],
+    "tris": 192734
+   }
+  }
+ },
+ "texturformat": {
+  "BaseColor": "PNG 8 bit sRGB",
+  "Normal": "PNG 8 bit, DirectX (Grün invertiert), in UE ohne Flip Green",
+  "ORM": "PNG 8 bit linear (sRGB aus): R = AO, G = Roughness, B = Metallic"
+ },
+ "punkte": {
+  "auge": {
+   "punkt": [
+    -1.24,
+    -0.26,
+    0.74
+   ],
+   "haltung": "halb aufgerichtet auf der Matratze am Kopfende (Rücken am Kissen), Blick zur Luke",
+   "blick_vorn_richtung": [
+    0.9608,
+    0.2306,
+    -0.1537
+   ],
+   "blick_links_richtung": [
+    0.4708,
+    0.8559,
+    -0.214
+   ],
+   "blick_rechts_richtung": [
+    0.2666,
+    -0.8886,
+    -0.3732
+   ],
+   "fov_horizontal_grad": 90
+  },
+  "bildschirm": {
+   "mitte": [
+    -0.5013,
+    0.1692,
+    0.7999
+   ],
+   "normale": [
+    -0.8625,
+    -0.5012,
+    -0.0699
+   ],
+   "rechts_U": [
+    0.5024,
+    -0.8646,
+    0.0
+   ],
+   "oben_V": [
+    -0.0605,
+    -0.0351,
+    0.9976
+   ],
+   "groesse": [
+    0.576,
+    0.324
+   ],
+   "uv": "Kapsel_TV-Fläche 0..1, U nach rechts, V nach oben"
+  },
+  "bullauge_innen": {
+   "mitte": [
+    -1.5125,
+    0.0,
+    0.75
+   ],
+   "normale_in_raum": [
+    1,
+    0,
+    0
+   ],
+   "durchmesser": 0.55,
+   "glas_x": -1.5125
+  },
+  "luke": {
+   "punkt": [
+    1.622,
+    0.0,
+    1.005
+   ],
+   "achse": [
+    0,
+    -1,
+    0
+   ],
+   "oeffnen": "positiver Winkel um die Achse (rechte Hand) -> Unterkante schwingt nach +X/außen und hoch; 0..95 Grad",
+   "oeffnung_y": [
+    -0.36,
+    0.36
+   ],
+   "oeffnung_z": [
+    0.25,
+    1.0
+   ],
+   "hinweis": "Luke selbst ist SM_Kapsel_Luke aus Import/kapsel (unverändert); Scharnier im Innenrahmen"
+  },
+  "luke_innenflaeche_mitte": [
+   1.527,
+   0.0,
+   0.625
+  ],
+  "andockbuchse": {
+   "punkt": [
+    -1.445,
+    0.35,
+    0.45
+   ],
+   "richtung": [
+    1,
+    0,
+    0
+   ],
+   "stecker_ende": [
+    -1.39,
+    0.35,
+    0.45
+   ]
+  },
+  "deckenanschluss": {
+   "punkt": [
+    -0.75,
+    0.2,
+    1.475
+   ],
+   "richtung": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "led_streifen_innen": {
+   "mitte": [
+    1.492,
+    0.0,
+    1.0675
+   ],
+   "laenge": 0.6,
+   "normale": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "matratze": {
+   "x": [
+    -1.475,
+    0.495
+   ],
+   "y": [
+    -0.732,
+    0.238
+   ],
+   "oben_z": 0.155
+  },
+  "regal_oberkante": [
+   -0.475,
+   -0.67,
+   0.7
+  ],
+  "usb_buchse": [
+   -1.22,
+   -0.734,
+   0.33
+  ],
+  "lichterkette_birnen": [
+   [
+    -1.336,
+    -0.7346,
+    1.0392
+   ],
+   [
+    -1.2441,
+    -0.7327,
+    1.0339
+   ],
+   [
+    -1.1583,
+    -0.7341,
+    1.0548
+   ],
+   [
+    -1.0797,
+    -0.7377,
+    1.0967
+   ],
+   [
+    -1.0023,
+    -0.7359,
+    1.0772
+   ],
+   [
+    -0.9175,
+    -0.7332,
+    1.05
+   ],
+   [
+    -0.8242,
+    -0.7331,
+    1.0451
+   ],
+   [
+    -0.7386,
+    -0.736,
+    1.0644
+   ],
+   [
+    -0.6551,
+    -0.7374,
+    1.0777
+   ],
+   [
+    -0.5703,
+    -0.7339,
+    1.0526
+   ],
+   [
+    -0.4775,
+    -0.7327,
+    1.0505
+   ],
+   [
+    -0.3883,
+    -0.7347,
+    1.0724
+   ],
+   [
+    -0.31,
+    -0.7381,
+    1.1126
+   ],
+   [
+    -0.2378,
+    -0.7352,
+    1.0731
+   ],
+   [
+    -0.157,
+    -0.7328,
+    1.0378
+   ],
+   [
+    -0.0665,
+    -0.7342,
+    1.0323
+   ]
+  ],
+  "innenraum": {
+   "x": [
+    -1.5,
+    1.5
+   ],
+   "y": [
+    -0.75,
+    0.75
+   ],
+   "z": [
+    0.025,
+    1.4749999999999999
+   ],
+   "masse_m": [
+    3.0,
+    1.5,
+    1.45
+   ],
+   "hinweis": "10.12. vergrößert (vorher 2,2 x 1,1 x 1,25): Bett am Kopfende -X, Nasszone mit Toilette am Fußende (+X, -Y-Seite), Durchgang Bett -> Luke an der +Y-Seite ca. 1 m breit"
+  },
+  "toilette": {
+   "sitz_mitte": [
+    0.97,
+    -0.4,
+    0.445
+   ],
+   "blick": [
+    0,
+    1,
+    0
+   ],
+   "sitzhoehe_m": 0.42,
+   "auge_sitzend": [
+    0.97,
+    -0.34,
+    1.165
+   ],
+   "koerper": {
+    "x": [
+     0.78,
+     1.16
+    ],
+    "y": [
+     -0.64,
+     -0.21
+    ],
+    "z": [
+     0.025,
+     0.445
+    ]
+   },
+   "hinweis": "Kassettentoilette an der -Y-Wand, Deckel offen an der Wand; man sitzt mit dem Rücken zur Wand, Blick zur +Y-Seite"
+  },
+  "waschbecken": {
+   "oberkante_mitte": [
+    1.35,
+    -0.61,
+    0.74
+   ],
+   "hahn": [
+    1.38,
+    -0.61,
+    0.8
+   ]
+  },
+  "wasserkanister": [
+   1.36,
+   -0.55,
+   0.025
+  ],
+  "kabelstellen": [
+   {
+    "name": "A_rechts_fussende",
+    "mitte": [
+     0.32,
+     -0.75,
+     0.8
+    ],
+    "normale": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "oeffnung_m": [
+     0.22,
+     0.26
+    ],
+    "art": "riss",
+    "kabel": 8,
+    "enden": [
+     [
+      0.3526,
+      -0.6645,
+      0.2993
+     ],
+     [
+      0.2986,
+      -0.6425,
+      0.4377
+     ],
+     [
+      0.3499,
+      -0.6501,
+      0.455
+     ],
+     [
+      0.4167,
+      -0.6746,
+      0.2791
+     ],
+     [
+      0.3183,
+      -0.7149,
+      0.5875
+     ],
+     [
+      0.3527,
+      -0.7282,
+      0.4868
+     ]
+    ]
+   },
+   {
+    "name": "B_luke_oben_rechts",
+    "mitte": [
+     1.5,
+     -0.53,
+     1.18
+    ],
+    "normale": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "oeffnung_m": [
+     0.18,
+     0.24
+    ],
+    "art": "riss",
+    "kabel": 6,
+    "enden": [
+     [
+      1.4062,
+      -0.5327,
+      0.9217
+     ],
+     [
+      1.3989,
+      -0.5173,
+      0.8565
+     ],
+     [
+      1.4194,
+      -0.6195,
+      0.8604
+     ],
+     [
+      1.4611,
+      -0.6389,
+      1.1068
+     ],
+     [
+      1.457,
+      -0.4824,
+      0.9832
+     ]
+    ]
+   },
+   {
+    "name": "C_decke_nasszone",
+    "mitte": [
+     0.92,
+     -0.05,
+     1.475
+    ],
+    "normale": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "oeffnung_m": [
+     0.3,
+     0.22
+    ],
+    "art": "deckel",
+    "kabel": 7,
+    "enden": [
+     [
+      0.8674,
+      -0.0544,
+      1.2571
+     ],
+     [
+      0.762,
+      -0.0263,
+      1.2599
+     ],
+     [
+      0.871,
+      -0.1049,
+      1.2272
+     ],
+     [
+      0.8767,
+      -0.006,
+      1.2919
+     ],
+     [
+      0.8263,
+      -0.0743,
+      1.2978
+     ],
+     [
+      0.9348,
+      -0.0298,
+      1.3554
+     ],
+     [
+      0.8553,
+      -0.089,
+      1.2502
+     ]
+    ]
+   },
+   {
+    "name": "D_links_kopfende",
+    "mitte": [
+     -0.85,
+     0.75,
+     1.02
+    ],
+    "normale": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "oeffnung_m": [
+     0.2,
+     0.22
+    ],
+    "art": "riss",
+    "kabel": 6,
+    "enden": [
+     [
+      -0.8212,
+      0.6579,
+      0.6584
+     ],
+     [
+      -0.7683,
+      0.6424,
+      0.6707
+     ],
+     [
+      -0.7636,
+      0.6579,
+      0.7268
+     ],
+     [
+      -0.8835,
+      0.7236,
+      0.8685
+     ],
+     [
+      -0.9522,
+      0.7197,
+      0.7741
+     ]
+    ]
+   },
+   {
+    "name": "E_luke_unten_links",
+    "mitte": [
+     1.5,
+     0.52,
+     0.24
+    ],
+    "normale": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "oeffnung_m": [
+     0.17,
+     0.15
+    ],
+    "art": "deckel",
+    "kabel": 5,
+    "enden": [
+     [
+      1.4126,
+      0.5866,
+      0.1244
+     ],
+     [
+      1.4058,
+      0.583,
+      0.1337
+     ],
+     [
+      1.4442,
+      0.4615,
+      0.2153
+     ],
+     [
+      1.4819,
+      0.5387,
+      0.2012
+     ]
+    ]
+   }
+  ]
+ },
+ "interaktion": {
+  "tv": {
+   "mitte": [
+    -0.5013,
+    0.1692,
+    0.7999
+   ],
+   "normale": [
+    -0.8625,
+    -0.5012,
+    -0.0699
+   ],
+   "radius_m": 0.35
+  },
+  "fenster": {
+   "mitte": [
+    -1.1125,
+    0.1,
+    0.75
+   ],
+   "normale": [
+    1,
+    0,
+    0
+   ],
+   "radius_m": 0.3
+  },
+  "schlauch": {
+   "mitte": [
+    -0.849,
+    0.2994,
+    0.7816
+   ],
+   "pfad": [
+    [
+     -0.75,
+     0.2,
+     1.403
+    ],
+    [
+     -0.7506,
+     0.2008,
+     1.353
+    ],
+    [
+     -0.7513,
+     0.2017,
+     1.3029
+    ],
+    [
+     -0.752,
+     0.2031,
+     1.2529
+    ],
+    [
+     -0.7521,
+     0.2042,
+     1.2028
+    ],
+    [
+     -0.7523,
+     0.2058,
+     1.1528
+    ],
+    [
+     -0.7548,
+     0.2097,
+     1.103
+    ],
+    [
+     -0.7596,
+     0.2166,
+     1.0537
+    ],
+    [
+     -0.7668,
+     0.2261,
+     1.0051
+    ],
+    [
+     -0.7778,
+     0.2379,
+     0.9577
+    ],
+    [
+     -0.7919,
+     0.2519,
+     0.9118
+    ],
+    [
+     -0.8079,
+     0.2676,
+     0.867
+    ],
+    [
+     -0.8266,
+     0.2838,
+     0.8235
+    ],
+    [
+     -0.849,
+     0.2994,
+     0.7816
+    ],
+    [
+     -0.8751,
+     0.3141,
+     0.7415
+    ],
+    [
+     -0.9036,
+     0.3285,
+     0.703
+    ],
+    [
+     -0.9344,
+     0.3424,
+     0.6661
+    ],
+    [
+     -0.9679,
+     0.3557,
+     0.6313
+    ],
+    [
+     -1.0046,
+     0.3682,
+     0.5998
+    ],
+    [
+     -1.0446,
+     0.3803,
+     0.5722
+    ],
+    [
+     -1.0868,
+     0.391,
+     0.5476
+    ],
+    [
+     -1.1306,
+     0.3989,
+     0.5247
+    ],
+    [
+     -1.1761,
+     0.4015,
+     0.504
+    ],
+    [
+     -1.2232,
+     0.3986,
+     0.4875
+    ],
+    [
+     -1.2706,
+     0.3917,
+     0.473
+    ],
+    [
+     -1.3163,
+     0.3775,
+     0.4592
+    ],
+    [
+     -1.3607,
+     0.3565,
+     0.4505
+    ]
+   ],
+   "radius_m": 0.15
+  },
+  "luke": {
+   "mitte": [
+    1.527,
+    0.0,
+    0.625
+   ],
+   "normale": [
+    -1,
+    0,
+    0
+   ],
+   "radius_m": 0.4
+  },
+  "toilette": {
+   "mitte": [
+    0.97,
+    -0.4,
+    0.445
+   ],
+   "blick": [
+    0,
+    1,
+    0
+   ],
+   "radius_m": 0.35
+  }
+ },
+ "licht": {
+  "lichter": [
+   {
+    "name": "L_Bildschirm",
+    "typ": "rect",
+    "position_m": [
+     -0.5047,
+     0.1672,
+     0.7996
+    ],
+    "farbe_linear": [
+     0.55,
+     0.72,
+     1.0
+    ],
+    "blender_watt": 9.0,
+    "richtung": [
+     -0.8625,
+     -0.5012,
+     -0.0699
+    ],
+    "groesse_m": [
+     0.576,
+     0.324
+    ],
+    "ue": "RectLight, Quelle = Bildschirm, ca. 6000 lm, Barn Door 70°; dominant, flackert leicht mit der Werbung"
+   },
+   {
+    "name": "L_Kette_00",
+    "typ": "punkt",
+    "position_m": [
+     -1.336,
+     -0.7346,
+     1.0392
+    ],
+    "farbe_linear": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "blender_watt": 0.2,
+    "radius_m": 0.006
+   },
+   {
+    "name": "L_Kette_01",
+    "typ": "punkt",
+    "position_m": [
+     -1.2441,
+     -0.7327,
+     1.0339
+    ],
+    "farbe_linear": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "blender_watt": 0.2,
+    "radius_m": 0.006
+   },
+   {
+    "name": "L_Kette_02",
+    "typ": "punkt",
+    "position_m": [
+     -1.1583,
+     -0.7341,
+     1.0548
+    ],
+    "farbe_linear": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "blender_watt": 0.2,
+    "radius_m": 0.006
+   },
+   {
+    "name": "L_Kette_03",
+    "typ": "punkt",
+    "position_m": [
+     -1.0797,
+     -0.7377,
+     1.0967
+    ],
+    "farbe_linear": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "blender_watt": 0.2,
+    "radius_m": 0.006
+   },
+   {
+    "name": "L_Kette_04",
+    "typ": "punkt",
+    "position_m": [
+     -1.0023,
+     -0.7359,
+     1.0772
+    ],
+    "farbe_linear": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "blender_watt": 0.2,
+    "radius_m": 0.006
+   },
+   {
+    "name": "L_Kette_05",
+    "typ": "punkt",
+    "position_m": [
+     -0.9175,
+     -0.7332,
+     1.05
+    ],
+    "farbe_linear": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "blender_watt": 0.2,
+    "radius_m": 0.006
+   },
+   {
+    "name": "L_Kette_06",
+    "typ": "punkt",
+    "position_m": [
+     -0.8242,
+     -0.7331,
+     1.0451
+    ],
+    "farbe_linear": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "blender_watt": 0.2,
+    "radius_m": 0.006
+   },
+   {
+    "name": "L_Kette_07",
+    "typ": "punkt",
+    "position_m": [
+     -0.7386,
+     -0.736,
+     1.0644
+    ],
+    "farbe_linear": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "blender_watt": 0.2,
+    "radius_m": 0.006
+   },
+   {
+    "name": "L_Kette_08",
+    "typ": "punkt",
+    "position_m": [
+     -0.6551,
+     -0.7374,
+     1.0777
+    ],
+    "farbe_linear": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "blender_watt": 0.2,
+    "radius_m": 0.006
+   },
+   {
+    "name": "L_Kette_09",
+    "typ": "punkt",
+    "position_m": [
+     -0.5703,
+     -0.7339,
+     1.0526
+    ],
+    "farbe_linear": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "blender_watt": 0.2,
+    "radius_m": 0.006
+   },
+   {
+    "name": "L_Kette_10",
+    "typ": "punkt",
+    "position_m": [
+     -0.4775,
+     -0.7327,
+     1.0505
+    ],
+    "farbe_linear": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "blender_watt": 0.2,
+    "radius_m": 0.006
+   },
+   {
+    "name": "L_Kette_11",
+    "typ": "punkt",
+    "position_m": [
+     -0.3883,
+     -0.7347,
+     1.0724
+    ],
+    "farbe_linear": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "blender_watt": 0.2,
+    "radius_m": 0.006
+   },
+   {
+    "name": "L_Kette_12",
+    "typ": "punkt",
+    "position_m": [
+     -0.31,
+     -0.7381,
+     1.1126
+    ],
+    "farbe_linear": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "blender_watt": 0.2,
+    "radius_m": 0.006
+   },
+   {
+    "name": "L_Kette_13",
+    "typ": "punkt",
+    "position_m": [
+     -0.2378,
+     -0.7352,
+     1.0731
+    ],
+    "farbe_linear": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "blender_watt": 0.2,
+    "radius_m": 0.006
+   },
+   {
+    "name": "L_Kette_14",
+    "typ": "punkt",
+    "position_m": [
+     -0.157,
+     -0.7328,
+     1.0378
+    ],
+    "farbe_linear": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "blender_watt": 0.2,
+    "radius_m": 0.006
+   },
+   {
+    "name": "L_Kette_15",
+    "typ": "punkt",
+    "position_m": [
+     -0.0665,
+     -0.7342,
+     1.0323
+    ],
+    "farbe_linear": [
+     1.0,
+     0.55,
+     0.2
+    ],
+    "blender_watt": 0.2,
+    "radius_m": 0.006
+   },
+   {
+    "name": "L_Kette_* (16 Stück)",
+    "hinweis": "in UE: 3-4 PointLights (je 25 lm, Radius 0.4 m) entlang der Kette statt eines Lichts pro Birne"
+   },
+   {
+    "name": "L_LED",
+    "typ": "rect",
+    "position_m": [
+     1.486,
+     0.0,
+     1.0635
+    ],
+    "farbe_linear": [
+     0.1,
+     1.0,
+     0.3
+    ],
+    "blender_watt": 0.5,
+    "richtung": [
+     -0.9701,
+     0.0,
+     -0.2425
+    ],
+    "groesse_m": [
+     0.015,
+     0.6
+    ],
+    "ue": "RectLight 0.6 x 0.015 m, ca. 200 lm"
+   },
+   {
+    "name": "L_Smog",
+    "typ": "rect",
+    "position_m": [
+     -1.75,
+     0.0,
+     0.75
+    ],
+    "farbe_linear": [
+     1.0,
+     0.7,
+     0.45
+    ],
+    "blender_watt": 2.5,
+    "richtung": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "groesse_m": [
+     0.45,
+     0.45
+    ],
+    "ue": "RectLight außen vor dem Bullauge, ca. 1500 lm, sehr schwach im Raum"
+   },
+   {
+    "name": "L_Buchse",
+    "typ": "punkt",
+    "position_m": [
+     -1.425,
+     0.35,
+     0.45
+    ],
+    "farbe_linear": [
+     0.2,
+     0.9,
+     1.0
+    ],
+    "blender_watt": 0.03,
+    "radius_m": 0.01
+   }
+  ],
+  "stimmung": "dunkel, Hauptlicht = kaltes Bildschirmlicht; warme Lichterkette und grüner LED-Streifen schwach; Smog-Schimmer durchs Bullauge",
+  "umrechnung": "lm ca. Blender-W x 683; Vorschau mit AgX Medium High Contrast, Belichtung +0.3. In UE: manuelle Belichtung EV100 ca. 9 als Startwert",
+  "emissive_hinweis": "Emissive-Stärken sind Blender-Werte (1 = Weiß bei Belichtung 0); in UE bei EV100 9 etwa x 570 bzw. Material-Emissive anpassen"
+ },
+ "pruefung": {
+  "sicht_augenpunkt": {
+   "bildschirm": {
+    "mitte": {
+     "frei": true,
+     "treffer": "SM_Kapsel2_Schale",
+     "abstand_m": 0.856
+    },
+    "links_oben": {
+     "frei": true,
+     "treffer": "SM_Kapsel2_Schale",
+     "abstand_m": 0.907
+    },
+    "rechts_oben": {
+     "frei": true,
+     "treffer": "SM_Kapsel2_Schale",
+     "abstand_m": 0.907
+    },
+    "links_unten": {
+     "frei": true,
+     "treffer": "SM_Kapsel2_Schale",
+     "abstand_m": 0.907
+    },
+    "rechts_unten": {
+     "frei": true,
+     "treffer": "SM_Kapsel2_Schale",
+     "abstand_m": 0.907
+    }
+   },
+   "luke": {
+    "mitte": {
+     "frei": true,
+     "treffer": "V_Luke_Verkleidung",
+     "abstand_m": 2.782
+    },
+    "oben": {
+     "frei": true,
+     "treffer": "V_Luke_Verkleidung",
+     "abstand_m": 2.785
+    },
+    "unten": {
+     "frei": true,
+     "treffer": "V_Luke_Verkleidung",
+     "abstand_m": 2.81
+    },
+    "links": {
+     "frei": false,
+     "treffer": "SM_Kapsel2_Schale",
+     "abstand_m": 0.914
+    },
+    "rechts": {
+     "frei": true,
+     "treffer": "V_Luke_Verkleidung",
+     "abstand_m": 2.769
+    }
+   },
+   "bildschirm_winkel_grad": 37.2,
+   "bildschirm_abstand_m": 0.856,
+   "blick_vorn_zu_bildschirm_grad": 21.0
+  },
+  "tris_gesamt": 360822,
+  "polyhaven": [
+   "cotton_jersey",
+   "terlenka",
+   "jersey_melange",
+   "curly_teddy_checkered",
+   "denim_fabric_05",
+   "jogging_melange",
+   "blue_metal_plate",
+   "rust_coarse_01",
+   "trashbag",
+   "medical_tape",
+   "small_plastic_torch"
+  ],
+  "credits": "CREDITS.txt",
+  "vorschau": [
+   "vorschau/01_augenpunkt.png",
+   "vorschau/02_blick_links.png",
+   "vorschau/03_blick_rechts.png",
+   "vorschau/04_laengsschnitt.png",
+   "vorschau/05_bett_nah.png",
+   "vorschau/06_chips_nah.png",
+   "vorschau/07_toilette.png",
+   "vorschau/08_kabel_wand.png",
+   "vorschau/08b_kabel_luke.png",
+   "vorschau/09_schlauch_nah.png",
+   "vorschau/10_raum_lang.png"
+  ]
+ },
+ "blend": "quelle/kapsel2.blend"
+}

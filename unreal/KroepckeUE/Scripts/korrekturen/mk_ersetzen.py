@@ -5,7 +5,8 @@ from shapely.geometry import Polygon, Point, mapping
 from shapely.ops import unary_union
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '../../Import/korrekturen')
-L = {b['id']: b for b in json.load(open(os.path.join(HERE, '../../../../output/hannover/data/lod2_buildings.json'), encoding='utf-8'))['buildings']}
+_LP = next(p for p in (os.path.join(HERE, '../../../../data/lod2_buildings.json'), os.path.join(HERE, '../../../../output/hannover/data/lod2_buildings.json')) if os.path.exists(p))
+L = {b['id']: b for b in json.load(open(_LP, encoding='utf-8'))['buildings']}
 spec = json.load(open(os.path.join(HERE, 'gebaeude.json'), encoding='utf-8'))
 info = {}
 for f in glob.glob(os.path.join(OUT, '_build_info_*.json')):
