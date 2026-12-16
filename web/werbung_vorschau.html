@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Medienfassaden – Kampagnen-Vorschau</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter+Tight:wght@300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #111; color: #aaa; font: 12px/1.3 system-ui, sans-serif; }
+  .zeile { display: flex; gap: 10px; align-items: flex-start; padding: 8px; border-bottom: 1px solid #222; }
+  .zeile h3 { width: 120px; margin: 0; color: #ddd; font-size: 12px; }
+  canvas { background: #000; max-height: 300px; max-width: 46vw; }
+</style>
+</head>
+<body>
+<!--
+  Vorschau aller Kampagnen in beiden Ebenen (links VR, rechts Code), im jeweils gewählten Format.
+  URL-Parameter: ?k=launch,kapsel  (nur diese)  &f=hero (Format erzwingen)  &t=4.5 (Zeit einfrieren)  &r=0.6 (reveal)  &s=1 (sync)
+-->
+<div id="liste"></div>
+<script type="module">
+import { KAMPAGNEN, FORMATE } from './js/werbung_kampagnen.js';
+const q = new URLSearchParams(location.search);
+const nur = q.get('k') ? q.get('k').split(',') : Object.keys(KAMPAGNEN);
+const STANDARD = { launch: 'hero', kapsel: 'corner', immunitaet: 'vertical', reichtum: 'band', glueck: 'band', privat: 'vertical', kontrolle: 'small', identitaet: 'vertical', optional: 'band', takeover: 'hero' };
+const items = [];
+for (const id of nur) {
+  const K = KAMPAGNEN[id]; if (!K) continue;
+  const kinds = q.get('f') ? q.get('f').split(',') : (q.has('alle') ? Object.keys(FORMATE) : [STANDARD[id] || 'hero']);
+  for (const kind of kinds) {
+    const [w, h] = FORMATE[kind];
+    const row = document.createElement('div'); row.className = 'zeile';
+    row.innerHTML = `<h3>${id}<br><small>${kind}</small></h3>`;
+    const a = document.createElement('canvas'), b = document.createElement('canvas');
+    a.width = b.width = w; a.height = b.height = h;
+    row.append(a, b); document.getElementById('liste').append(row);
+    items.push({ K, kind, a: a.getContext('2d'), b: b.getContext('2d'), w, h, seed: (items.length * 0.37) % 1 });
+  }
+}
+await document.fonts.ready;
+const t0 = performance.now();
+function frame() {
+  const T = q.has('t') ? +q.get('t') : (performance.now() - t0) / 1000;
+  for (const it of items) {
+    const f = { t: T, T, dur: 16, w: it.w, h: it.h, kind: it.kind, seed: it.seed, reveal: q.has('r') ? +q.get('r') : 0, sync: q.has('s') ? +q.get('s') : 0, part: { i: 0, n: 1 } };
+    it.K.vr(it.a, f);
+    it.K.code(it.b, { ...f, reveal: q.has('r') ? +q.get('r') : 1 });
+  }
+  if (!q.has('t')) requestAnimationFrame(frame);
+}
+frame();
+window.__frame = frame;
+</script>
+</body>
+</html>

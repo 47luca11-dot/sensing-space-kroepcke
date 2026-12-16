@@ -540,7 +540,7 @@ def _cb(dt):
     tick(dt)
 
 
-def installieren(module_namen=("hud", "gelaender", "grappler", "parkour", "ausruestung", "mech_anim", "drohnen", "scan", "karte","start", "splats", "tauben", "roller", "sound", "ring", "leistung", "korrektur", "holo", "datensturm", "datamosh", "welten", "prolog", "dachkapseln", "bahn", "patch", "einsatz", "mission")):   # mission: Missions-HUD + Zielpunkt (10.12.); welten/prolog: Story-Prolog; patch/einsatz: Akt 2 (09.12.); drohnen: Mos Drohnen/Alarm/Fang (10.12.); bahn: Bahnfahrt, nur echte Welt (10.12.)
+def installieren(module_namen=("hud", "gelaender", "grappler", "parkour", "ausruestung", "mech_anim", "drohnen", "scan", "karte","start", "splats", "tauben", "roller", "sound", "ring", "leistung", "korrektur", "holo", "datensturm", "datamosh", "welten", "prolog", "dachkapseln", "bahn", "patch", "einsatz", "mission", "werbung")):   # mission: Missions-HUD + Zielpunkt (10.12.); werbung: Medienfassaden (Mo, 16.12.); welten/prolog: Story-Prolog; patch/einsatz: Akt 2 (09.12.); drohnen: Mos Drohnen/Alarm/Fang (10.12.); bahn: Bahnfahrt, nur echte Welt (10.12.)
     global MODULE
     if _handle["h"] is not None:
         unreal.unregister_slate_post_tick_callback(_handle["h"]); _handle["h"] = None
