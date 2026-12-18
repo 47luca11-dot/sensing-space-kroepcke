@@ -1,5 +1,5 @@
 # Minikarte + große Karte (M) mit Gedächtnis: nur Gescanntes/Begangenes ist sichtbar (RT_Gedaechtnis, 1 m/px).
-import unreal, math, time, os, json
+import unreal, math, time, os, json, threading
 K = None
 KA = {}
 X0, Z0, BW, BH = -960.0, -896.0, 1824.0, 2016.0     # Weltgrenzen der Karte (Spiel-Meter); UE: X = x*100, Y = z*100
@@ -22,11 +22,21 @@ def laden():
     KA["kreise"] = {tuple(c) for c in d.get("kreise", [])}; KA["polys"] = d.get("polys", [])[-200:]; KA["dirty"] = False; KA["sich"] = time.time()
 
 
-def sichern():
-    KA["dirty"] = False; KA["sich"] = time.time()
+def _schreiben(kreise, polys):
     try:
-        json.dump(dict(kreise=sorted(KA["kreise"]), polys=KA["polys"][-200:]), open(DATEI + ".tmp", "w", encoding="utf-8")); os.replace(DATEI + ".tmp", DATEI)
-    except Exception as e: K.log("Karte sichern", e)
+        kreise.sort(); t = json.dumps(dict(kreise=kreise, polys=polys))      # dumps statt dump: C-Kodierer, etwa 10x schneller
+        with open(DATEI + ".tmp", "w", encoding="utf-8") as f: f.write(t)
+        os.replace(DATEI + ".tmp", DATEI)
+    except Exception as e: KA["sich_fehler"] = str(e)
+
+
+def sichern():
+    """17.12.: im Hintergrund. Vorher stand das Bild dabei ~90 ms (630 KB), beim Laufen über neues Gelände alle paar Schritte"""
+    fa = KA.get("faden")
+    if fa and fa.is_alive(): return                                   # bleibt dirty, nächstes Mal
+    if KA.get("sich_fehler"): K.log("Karte sichern", KA.pop("sich_fehler"))
+    KA["dirty"] = False; KA["sich"] = time.time()
+    KA["faden"] = threading.Thread(target=_schreiben, args=(list(KA["kreise"]), list(KA["polys"][-200:])), daemon=False); KA["faden"].start()
 
 
 def uv(x, y):
@@ -91,7 +101,7 @@ def tick(S, dt):
         malen([], [(kx, ky, 9.0)])
         c = (round(kx / 4) * 4, round(ky / 4) * 4)
         if c not in KA["kreise"]: KA["kreise"].add(c); KA["dirty"] = True
-        if KA["dirty"] and jetzt - KA["sich"] > 1.5: sichern()
+        if KA["dirty"] and jetzt - KA["sich"] > 5.0: sichern()
     # Große Karte (M): hud.py zeichnet, hier nur auf/zu (Esc schließt auch, wie im Browser)
     hm = S.get("hud") or {}
     if K.gedrueckt("M") and not hm.get("pause") and hm.get("phase") == "spiel":

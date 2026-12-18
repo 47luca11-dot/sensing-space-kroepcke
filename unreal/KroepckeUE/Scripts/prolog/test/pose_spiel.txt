@@ -1,0 +1,12 @@
+import unreal, sys
+# Figur an einen festen Punkt stellen (x, y, z in cm; z None = Boden suchen), Blick yaw/pitch fest
+K = sys.modules["spiel.kern"]
+def pose(x, y, z, yaw, pitch):
+    S = K.S; w = S["welt"]; p = S["pawn"]
+    if z is None:
+        h = unreal.SystemLibrary.line_trace_single(w, unreal.Vector(x, y, 25000), unreal.Vector(x, y, -3000), unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, True, [p], unreal.DrawDebugTrace.NONE, True)
+        t = h.to_tuple() if h else None; z = (t[4].z if t and t[0] else 300) + 95
+    p.set_actor_location(unreal.Vector(x, y, z), False, True)
+    S["yaw"] = yaw; S["pitch"] = pitch
+    S["pc"].set_control_rotation(unreal.Rotator(roll=0, pitch=pitch, yaw=yaw))
+    q = p.get_actor_location(); print("POSE", round(q.x), round(q.y), round(q.z), yaw, pitch)

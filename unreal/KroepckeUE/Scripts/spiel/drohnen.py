@@ -11,9 +11,9 @@
 # Einheiten intern cm, UE-Achsen (+X Ost, -Y Nord, Z oben; Ursprung Kröpcke-Uhr). Mos Rahmen: Meter, +X Ost, -Z Nord, Y oben.
 # 14.12. nachts (Luca): Drohnen gibt es nur mit aufgesetzter Brille (scan.getragen): sonst ruhen sie unsichtbar (kein Flug, kein Scan,
 #   kein Alarm). Mit Brille fliegen sie, sind aber nur sichtbar, wenn die verschlissene Brille reißt (scan.drohnen_sichtbar(), stotternd),
-#   und zwar als dunkle bläuliche feine Punktwolke (M_DrohnePunkte, GS_Test/Scripts/effekte_bau.py). Summen nur, solange sichtbar.
+#   und zwar als feine rote Punktwolke (seit 16.12. M_DrohnePunkteRot, vorher bläulich M_DrohnePunkte). Summen nur, solange sichtbar.
 import unreal, math, time, json, os
-PUNKT_MAT = "/Game/Spiel/Effekte/v7/M_DrohnePunkte"
+PUNKT_MAT = "/Game/Spiel/Holo4/v13/M_DrohnePunkteRot"      # 16.12. (Luca): in NOON unsichtbar, nur mit Ausrüstung zu sehen -> rot statt blau (GS_Test/Scripts/holo5_punkte.py)
 K = None
 D = {}          # Drohnen
 A = {}          # Alarm
@@ -83,7 +83,7 @@ def mo(x, z): return (x * 100.0, z * 100.0)          # Mos Meter (x Ost, z Süd)
 
 # ---------------- Vorrat / Sitzung ----------------
 def vorrat(V):
-    try: V["m_drohne_punkte"] = unreal.load_asset(PUNKT_MAT)
+    try: V["m_drohne_punkte"] = unreal.load_asset(PUNKT_MAT if unreal.EditorAssetLibrary.does_asset_exist(PUNKT_MAT) else "/Game/Spiel/Effekte/v7/M_DrohnePunkte")
     except Exception: V["m_drohne_punkte"] = None
     for n in ("SM_Drohne", "SM_Drohne_Fern", "S_Drohne_Summen", "S_Drohne_Lock", "S_Drohne_Piep", "ATT_Drohne"):
         try:

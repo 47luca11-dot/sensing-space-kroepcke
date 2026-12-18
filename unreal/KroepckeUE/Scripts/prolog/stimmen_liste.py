@@ -8,14 +8,15 @@ PROJ = os.path.dirname(os.path.dirname(HIER))
 sys.path.insert(0, os.path.join(PROJ, "Scripts", "spiel"))
 import story as ST   # noqa: E402
 
-STIMMEN = {   # Rolle -> Higgsfield-Preset (Name, voice_id)
-    "ICH": ("Julian", "95429266-c0ac-4137-a209-63b8812b0f23"),
-    "CARLOS": ("Cillian", "d8ba9f14-8a24-44db-932b-99e16c45bd32"),
-    "HAENDLER": ("Barrett", "d603a8cd-3fe1-55e0-9245-617a2589131e"),
-    "FREMDER": ("Dylan", "b847bc29-f184-583a-8ad9-d1f1e16d1a60"),
-    "STIMME": ("Vesper", "c3204739-4084-41a3-9dc5-c805b307ec18"),
-    "TV": ("Sterling", "dc382508-c8bd-443c-8cb2-46e57b8d2e6f"),
-    "KI": ("Vera", "0c51919f-0756-5f8d-8169-026a339d8fd7"),
+STIMMEN = {   # Rolle -> ElevenLabs-Stimme (Name, voice_id), 16.12.2026 von Luca ausgesucht bzw. freigegeben; vorher Higgsfield-Presets
+    "ICH": ("PJ", "74JBhfOHNPZlaH7OrVs9"),
+    "CARLOS": ("Riley", "kXsOSDWolD7e9l1Z0sbH"),        # Figur RILEY
+    "HAENDLER": ("Northern Terry", "wo6udizrrtpIxWGp2qJk"),
+    "FREMDER": ("Anatoly", "UgMQ92GJ3C3bUAtHUKyd"),
+    "STIMME": ("Kaylin", "9q9xpGHwmkXdA4JI72IU"),        # mit [whispers]
+    "TV": ("Nikki", "yhFUAoS32gPDJFQHbH68"),             # Zeile 1-5; Preis + Kleingedrucktes: Titan f5KRUAmxOzuhrrp8V3zv
+    "PASSANT": ("Lauren B / Buster / Veda Sky", ""),     # je zwei Zeilen
+    "KI": ("Samantha", "tVplNHhGm5NvP54mKUGh"),
 }
 
 ERSETZ = [("9.999 Credits", "neuntausendneunhundertneunundneunzig Credits"), ("SYNK", "Synk"), ("ARKADIA", "Arkadia"),
@@ -40,10 +41,16 @@ def zeilen():
         d = dict(id=stimme_id(text), rolle=rolle, text=text, tts=gespr or tts(text)); d.update(extra)
         if re.search(r"\w", d["tts"]) and all(o["id"] != d["id"] for o in out): out.append(d)
     for s in ST.KAPSEL_START + ST.NACH_WERBUNG + ST.KONTO_GEDANKEN + [v[1] for v in ST.KAPSEL_DINGE.values()]: neu("ICH", s)
-    neu("ICH", "Nicht da runter. Der Lift.")
-    for s in ST.DACH + ST.LIFT + ST.SMOG + [ST.ZURUECK] + ST.ANKUNFT + ST.WACH + [ST.NACHBAR_ROT]: neu("ICH", s)
-    for sp, s in ST.KIOSK + ST.UHR + ST.TUER + ST.NACH_STURZ: neu(sp, s)
+    neu("ICH", "Not that way. The lift.")
+    for s in ST.DACH + ST.LIFT + ST.SMOG + [ST.ZURUECK] + ST.ANKUNFT + ST.WACH + [ST.NACHBAR_ROT]: neu("ICH", s[1] if isinstance(s, tuple) else s)
+    for sp, s, *_ in ST.KIOSK + ST.UHR + ST.TUER + ST.NACH_STURZ: neu(sp or "ICH", s)
     for s in ST.FLUESTERN: neu("STIMME", s)
+    for s in [ST.SCHLEIFE] + ST.WELLE + ST.SMOG_LUFT + ST.GESTALT: neu("ICH", s)
+    for sp, s, *_ in ST.SMOG_NAH: neu(sp or "ICH", s)
+    for s in ST.PASSANTEN + ST.SMOG_MURMELN: neu("PASSANT", s)
+    for L in ST.HOLO_REAKTION.values():
+        for sp, s, *_ in L: neu(sp, s)
+    for s in ST.HOLO_GEDANKEN: neu("ICH", s)
     for (t0, s, stil) in ST.WERBUNG:
         if stil == "logo": neu("TV", s, ST.t(s).capitalize() + ".")
         elif stil == "klein": neu("TV", s, tempo=1.35)          # Kleingedrucktes schnell gesprochen

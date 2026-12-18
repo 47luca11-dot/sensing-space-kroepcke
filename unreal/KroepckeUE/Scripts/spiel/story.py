@@ -14,6 +14,8 @@ NAMEN = {
     "NACHBARIN": "Frau Behrens",
     "HAENDLER": "VENDOR",
     "STIMME": "???",              # die flüsternde Stimme im Crack (später WILDWUCHS / OVERGROWTH, auch Platzhalter)
+    "PASSANT": "PASSER-BY",
+    "CARLOS": "RILEY",            # Figur an der Kröpcke-Uhr, seit 16.12. eine Frau (Luca); Schlüssel CARLOS bleibt, prolog/mission/Tests hängen daran
     "FREMDER": "USER 3306",       # Mo, der sich vom Dach stürzt (vorher SPIELER 4471, gleiche Nummer wie die eigene Kapsel)
 }
 
@@ -29,14 +31,14 @@ def t(text, ich="ICH"):
 # ---------- Werbeclip (Vollbild, Kamerafahrt durch die virtuelle Welt) ----------
 WERBUNG = [   # (Sekunde, Text, Stil) Stil: gross | klein | logo
     (1.0, "Remember the sky?", "gross"),
-    (5.5, "Remember leaves that weren't plastic?", "gross"),
-    (10.0, "{WELT}", "logo"),
-    (13.0, "It never gets late.", "gross"),
-    (17.0, "Full life support included. You'll never have to get up again.", "gross"),
-    (21.5, "{GERAET}. From 9,999 credits. Financed through your capsule rent.", "gross"),
-    (21.5, "{STUDIO}, in partnership with the City of Hannover. Logout subject to terms of service. Terms may change.", "klein"),
+    (3.4, "Remember leaves that weren't plastic?", "gross"),
+    (6.6, "{WELT}", "logo"),
+    (8.6, "It never gets late.", "gross"),
+    (11.2, "Full life support included. You'll never have to get up again.", "gross"),
+    (15.8, "{GERAET}. From 9,999 credits. Financed through your capsule rent.", "gross"),
+    (15.8, "{STUDIO}, in partnership with the City of Hannover. Logout subject to terms of service. Terms may change.", "klein"),
 ]
-WERBUNG_DAUER = 27.0
+WERBUNG_DAUER = 23.0       # 16.12.: Zeilen enger, vorher 3-4 s Stille zwischen den Sätzen
 
 # ---------- Kapsel ----------
 # Startszene (Luca 09.12. abends): Aufwachen in der Kapsel, die Werbung läuft im Fernseher (Luke so lange verriegelt), danach
@@ -123,30 +125,37 @@ DACH = ["Green. Green. Green. The whole row is inside.",
         "{NACHBARIN} got her collar in spring. Haven't heard her hatch since.",
         "She smiles in her sleep now."]
 LIFT = ["Below fifteen meters you breathe through your sleeve."]
-SMOG = ["Nobody down here anymore. Just the maintenance units.", "They keep sweeping. Nobody told them to stop."]
+# 16.12. (Luca): Die Leute sind körperlich hier, in der echten Welt. Sie tragen die Brille, sehen {WELT} und irren durch den Rauch (spiel/passanten.py).
+SMOG = ["There they are. Glasses on, walking in circles.", "They think the sun is out."]
+SMOG_NAH = [("PASSANT", "Is it still twelve?"), ("", "Walked right past me. Didn't see a thing.", dict(pause=0.9))]      # der erste kommt nah vorbei
+SMOG_MURMELN = ["Just one more lap. Then I'll log out.", "Don't you love how nobody's tired?"]      # dieselben Sätze fallen später in {WELT}: es sind dieselben Leute
+
+SMOG_LUFT = ["It tastes like batteries.", "Don't breathe through your mouth."]      # 15.12.: nach gut 30 s im Rauch
+GESTALT = ["Hello?"]                                                             # 15.12.: da stand jemand
 
 # Kiosk (14.12., Luca: Händler deutlich zwielichtiger). Der Händler ist erst zu freundlich, dann kalt, weiß Dinge, die er nicht
 # wissen kann (Ablehnung von heute Morgen, Kontostand 212, Kapselnummer), beobachtet die Straße. Nur (Sprecher, Text)-Paare:
 # ein Gedanke ("" als Sprecher) mitten im Dialog bricht stimmen_liste.py. Regie-Wünsche: Scripts/prolog/DIALOGE_EN.md.
 KIOSK = [   # (Sprecher, Text); Sprecher "ICH" = gewählte Figur
-    ("HAENDLER", "Still on your feet. Don't see that much anymore."),
+    ("HAENDLER", "You looked at me. Nobody down here does that anymore."),
     ("ICH", "They say you've got a {GERAET}."),
-    ("HAENDLER", "They say a lot. Not so loud."),
-    ("HAENDLER", "Declined this morning, weren't you. It's all right. That's what I'm here for."),
+    ("HAENDLER", "They say a lot. Not so loud.", dict(blick="strasse")),
+    ("HAENDLER", "Declined this morning, weren't you. It's all right. That's what I'm here for.", dict(naeher=28)),
+    ("", "I haven't told anyone."),
     ("ICH", "How do you know that?"),
-    ("HAENDLER", "Two hundred. It's used."),
+    ("HAENDLER", "Two hundred. It's used.", dict(pause=0.8)),
     ("ICH", "One-fifty."),
     ("HAENDLER", "This isn't a market."),
-    ("HAENDLER", "…Two hundred. Leaves you twelve. Eat something."),
+    ("HAENDLER", "…Two hundred. Leaves you twelve. Eat something.", dict(pause=1.5, naeher=0)),
     ("ICH", "Where is it from?"),
     ("HAENDLER", "Not out of a box. The woman who wore it is done with it."),
     ("ICH", "Done how?"),
     ("HAENDLER", "Done."),
-    ("HAENDLER", "I pulled the lock. No account, no rent, no terms."),
+    ("HAENDLER", "I pulled the lock. No account, no rent, no terms.", dict(pause=1.0, zeigen="geraet")),
     ("HAENDLER", "It flickers. If you see things that shouldn't be there, that's the crack. Don't look at them."),
     ("HAENDLER", "The glasses are free. They show you what it sees."),
     ("ICH", "And what does it see?"),
-    ("HAENDLER", "Go home, forty-four seventy-one. The units come by on the hour."),
+    ("HAENDLER", "Go home, forty-four seventy-one. The units come by on the hour.", dict(blick="weg")),
 ]
 KIOSK_ERHALTEN = "RECEIVED: {GERAET} (CRACKED) · SCAN GLASSES"
 ZURUECK = "Two hundred for a ten-thousand-credit collar. And he knew my number."
@@ -163,6 +172,12 @@ BOOT = [
 
 # ---------- virtuelle Welt ----------
 ANKUNFT = ["…Air.", "It smells like rain. I'd forgotten that."]
+PASSANTEN = [   # 15.12.: im Vorbeigehen aufgeschnappt (spiel/passanten.py), der Reihe nach, jede Figur höchstens einmal
+    "Is it still twelve?", "My knees don't hurt in here.", "I had a dog. I think I had a dog.", "Just one more lap. Then I'll log out.",
+    "They said Friday. Is it Friday?", "Don't you love how nobody's tired?",
+]
+SCHLEIFE = "That man just walked past me. Twice. Same steps."
+WELLE = ["All of them.", "The whole city."]      # die Lämpchen aller Dachkapseln kippen auf Rot
 FLUESTERN = ["…you see me…", "…not all of this is grass…", "…look again…"]
 UHR = [
     ("CARLOS", "You just get in too?"),
@@ -188,7 +203,7 @@ NACH_STURZ = [("CARLOS", "…Where's the respawn? There's always a respawn."), (
 ABMELDEN = ["LOG OUT … UNAVAILABLE", "LOG OUT … FORCING", "ERROR 0x5C · RETENTION MODULE MISSING", "DISCONNECTING"]
 
 # ---------- Aufwachen ----------
-WACH = ["…", "I'm out.", "…Why am I out?"]
+WACH = ["…", "I'm out.", ("", "…Why am I out?", dict(pause=1.5)), ("", "My boots are wet. I never left the bed.", dict(pause=1.2))]      # auch er war mit dem Körper draußen
 WACH_TICKER = "CONNECTION ISSUES ARE BEING RESOLVED · PLEASE STAY LOGGED IN · {WELT} – IT NEVER GETS LATE · "
 NACHBAR_ROT = "{NACHBARIN}'s light is red."
 # 14.12. (Luca): Nach dem Aufsetzen der Brille flackert der Holo-Modus im Prolog immer wieder kurz durch. Wer gerade in der Nähe ist,

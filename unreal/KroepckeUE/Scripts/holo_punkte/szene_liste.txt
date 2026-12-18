@@ -1,0 +1,21 @@
+import unreal, json, spiel.kern as K
+D=[]; W=K.S["welt"]
+for o in unreal.ObjectIterator(unreal.StaticMeshComponent):
+    try:
+        m=o.get_editor_property("static_mesh"); a=o.get_owner()
+        if not m or not a or o.get_world()!=W: continue
+        if a.actor_has_tag("HoloPunkte"): continue
+        t=o.get_world_transform(); l,r,s=t.translation,t.rotation.rotator(),t.scale3d
+        I=None
+        if isinstance(o, unreal.InstancedStaticMeshComponent):
+            I=[]
+            for i in range(min(o.get_instance_count(),20000)):
+                q=o.get_instance_transform(i, True); q=q[1] if isinstance(q,tuple) else q
+                if q is None: continue
+                b,c,d=q.translation,q.rotation.rotator(),q.scale3d; I.append([round(v,3) for v in (b.x,b.y,b.z,c.roll,c.pitch,c.yaw,d.x,d.y,d.z)])
+        mats=[]
+        for k in range(o.get_num_materials()):
+            x=o.get_material(k); mats.append(x.get_name() if x else "")
+        D.append(dict(m=m.get_path_name(), a=a.get_name(), tags=[str(x) for x in a.tags], vis=o.is_visible(), hid=a.get_editor_property("hidden"), t=[round(v,4) for v in (l.x,l.y,l.z,r.roll,r.pitch,r.yaw,s.x,s.y,s.z)], I=I, mats=mats))
+    except Exception as e: D.append(dict(fehler=str(e)[:80]))
+json.dump(D, open(K.PROJ+"/../GS_Test/Import/holo5/szene.json","w")); print("Teile", len(D))

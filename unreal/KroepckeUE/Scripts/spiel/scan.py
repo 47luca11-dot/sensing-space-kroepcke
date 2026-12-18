@@ -101,8 +101,16 @@ def start(S):
         SC["brillenmodell"].set_actor_enable_collision(False)   # sonst prallt der Kameraarm an der Brille ab und landet im Gesicht
 
 
+# 17.12.: Das LiDAR-Plugin wählt seine Punkte in jedem Bild neu aus. Gemessen mit Brille: 6 Mio. Budget (DefaultEngine.ini) 17,6 ms je Bild,
+# 1 Mio. 15,2 ms, ohne Wolke 14,2 ms. Solange die Wolke zu sehen ist, gilt höchstens PUNKT_BUDGET; None = unverändert.
+PUNKT_BUDGET = 1000000
+
+
 def sichtbar(an):
     if SC.get("punkte") and SC.get("vis") != an:
+        if an and PUNKT_BUDGET:
+            alt = unreal.SystemLibrary.get_console_variable_int_value("r.LidarPointBudget")
+            if alt > PUNKT_BUDGET: unreal.SystemLibrary.execute_console_command(K.S["welt"], "r.LidarPointBudget %d" % PUNKT_BUDGET)
         SC["punkte"].set_actor_hidden_in_game(not an); SC["vis"] = an
 
 
@@ -184,13 +192,14 @@ def tick(S, dt):
     S["brille"] = SC["brille"]
     # Bild unter der Brille etwas dunkler (wie 0,3 im Browser)
     if SC.get("ppv"):
-        st = SC["ppv"].settings
-        st.override_auto_exposure_bias = True
         wm = K.modul("welten")                                  # echte Welt (welten.SMOG belichtung): dunkler, sonst überschriebe der Scan sie
-        st.auto_exposure_bias = SC.get("ev0", 0.0) + ((wm.WE.get("belichtung", 0.0) or 0.0) if wm else 0.0) - 0.55 * SC["brille"]
-        SC["ppv"].settings = st
+        ev = SC.get("ev0", 0.0) + ((wm.WE.get("belichtung", 0.0) or 0.0) if wm else 0.0) - 0.55 * SC["brille"]
+        SC["ev_n"] = SC.get("ev_n", 0) + 1                      # 15.12.: ganze Settings-Struktur nur bei Änderung kopieren (und 1x je 60 Bilder zur Sicherheit)
+        if abs(ev - SC.get("ev_alt", 1e9)) > 1e-3 or SC["ev_n"] % 60 == 0:
+            st = SC["ppv"].settings; st.override_auto_exposure_bias = True; st.auto_exposure_bias = ev; SC["ppv"].settings = st; SC["ev_alt"] = ev
     # Punktwolke nur zeigen, wenn etwas zu sehen ist (spart GPU)
-    sichtbar(SC["brille"] > 0.001 or SC["t_scan"] < HALTEN + 0.5)
+    hm5 = K.modul("holo")                                       # 16.12.: im Holo-Modus deckt der Scan dessen eigene 3D-Punkte auf (holo.scan4)
+    sichtbar((SC["brille"] > 0.001 or SC["t_scan"] < HALTEN + 0.5) and not (hm5 and hm5.HO.get("pkt_an")))
     # Scan-Blitz auf dem HUD
     if SC.get("blitz", 0) > 0.99:                       # Browser: hud.scanFlash()
         SC["blitz"] = 0.0
@@ -205,7 +214,7 @@ def enth_gewicht(S, w):
     st = v.settings; wb = st.weighted_blendables; arr = [b for b in list(wb.array) if not (b.object and b.object.get_name() == "M_PP_Enthuellen")]
     if w > 0:
         b = unreal.WeightedBlendable(); b.weight = w; b.object = m; arr.append(b)
-        unreal.SystemLibrary.execute_console_command(S["welt"], "r.CustomDepth 3")     # Splat-Figuren schreiben nur Custom Depth
+        K.tiefe3(S["welt"])     # Splat-Figuren schreiben nur Custom Depth
     wb.array = arr; st.weighted_blendables = wb; v.settings = st; SC["enth_gew"] = w
 
 
@@ -250,6 +259,11 @@ def enthuellen(S, aufsetzen=True):
 
 
 # ---------- verschlissene Brille (14.12. nachts) ----------
+def bild_riss(S, dauer, staerke):
+    """Brillenbild kurz reißen lassen, auch wenn N aus ist (werbung.py: die Botschaft hinter einem Screen bricht durch)"""
+    if SC: SC.update(br_bis=SC.get("uhr", 0.0) + float(dauer), br_st=float(staerke), gl_seed=random.random() * 100)
+
+
 def brille_risse(S, dt):
     jetzt = SC["uhr"] = SC.get("uhr", 0.0) + dt
     auf = getragen(S) and not S.get("menue")
@@ -259,6 +273,10 @@ def brille_risse(S, dt):
         SC["sp_t"] += dt
         if SC["sp_t"] > VERSCHLEISS["speichern_s"]: SC["sp_t"] = 0.0; _verschleiss_speichern(S)
     S["brille_glitch"] = 0.0
+    br = SC.get("br_st", 0.0) * (0.55 + 0.45 * random.random()) if jetzt < SC.get("br_bis", 0.0) and not S.get("menue") else 0.0
+    if br > 0.0 and not auf and K.V.get("mpc_effekte"):                                              # NOON ohne N: nur dieser eine Riss
+        SC["gl"] = SC["gl_alt"] = S["brille_glitch"] = br; SC["dr_sicht"] = False
+        _mpc_e(S, "V7", (br, jetzt % 1000.0, SC["gl_seed"], _mix(GLITCH["block"], w))); return
     if not auf:
         if SC.get("gl_alt", 0.0) > 0 and K.V.get("mpc_effekte"): _mpc_e(S, "V7", (0.0, 0.0, 0.0, 0.0))
         SC["gl"] = SC["gl_alt"] = 0.0; SC["dr_sicht"] = False; return
@@ -270,6 +288,7 @@ def brille_risse(S, dt):
         SC["gl_n"] = jetzt + random.uniform(0.4, 1.6) * _mix(GLITCH["abstand"], w)
         if random.random() < 0.3 + 0.7 * w: SC["dr_bis"] = max(SC["dr_bis"], SC["gl_bis"] + 0.1)     # Drohnen reißen mit durch
     g = SC["gl_st"] * (0.55 + 0.45 * random.random()) if jetzt < SC["gl_bis"] else 0.0
+    g = max(g, br)
     SC["gl"] = g; S["brille_glitch"] = g
     if (g > 0 or SC.get("gl_alt", 0.0) > 0) and K.V.get("mpc_effekte"):
         _mpc_e(S, "V7", (g, jetzt % 1000.0, SC["gl_seed"], _mix(GLITCH["block"], w)))

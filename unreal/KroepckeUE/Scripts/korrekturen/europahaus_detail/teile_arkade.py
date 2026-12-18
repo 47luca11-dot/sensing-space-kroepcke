@@ -95,7 +95,8 @@ def bau_arkade():
             if x0 > xn + 1.6 and y0 >= 0: continue
             if x0 < 0 and y0 >= 0 and not (0.99 < y0 and y1 < SF + 0.01): continue
             def r(x, y): return y <= -2.0 + 1e-6 or x <= -1.5 + 1e-6 or (y < 0 and x >= xs[-1] - 1e-6) or (y >= 0 and x > L + 0.181 * y + 1.7)
-            M.q([(x0, y0, zf(x0, y0, r(x0, y0))), (x1, y0, zf(x1, y0, r(x1, y0))), (x1, y1, zf(x1, y1, r(x1, y1))), (x0, y1, zf(x0, y1, r(x0, y1)))], 'EH_Pflaster', (0, 0, 1))
+            q = [(x0, y0, zf(x0, y0, r(x0, y0))), (x1, y0, zf(x1, y0, r(x1, y0))), (x1, y1, zf(x1, y1, r(x1, y1))), (x0, y1, zf(x0, y1, r(x0, y1)))]
+            M.q(q, 'EH_Pflaster', (0, 0, 1), uv=uv_strasse(q))        # in Unreal: Material des Strassenpflasters
     # ---- CITY-KIOSK: weisse 3D-Buchstaben auf zwei Schienen im Feld 1
     for z in (3.035, 3.545):
         M.box(PIER, 4.15, 0.30, 0.335, z - 0.016, z + 0.016, 'EH_Rahmen_Weiss')

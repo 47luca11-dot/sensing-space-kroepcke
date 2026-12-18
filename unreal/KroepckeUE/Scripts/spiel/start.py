@@ -1,8 +1,9 @@
 # Startbildschirm (wie startbildschirm/main.js im Browser): fünf Figuren in einer Reihe am Kröpcke, Kamera schwenkt zur gewählten,
 # Panel mit Rolle/Name/Werten/Text, Roster-Karten mit Porträts, BEREIT -> Abblenden -> Spiel mit der gewählten Figur.
 # Steuerung: Pfeile/A/D wechseln, Enter/Leertaste BEREIT, Maus: Karten/Pfeile/Figuren klicken, Figur ziehen = drehen.
+# PROLOG (Luca 16.12.): eigener Knopf neben BEREIT, Taste P; beginnt immer am Anfang der Geschichte in der Kapsel. BEREIT/SPIELEN = freies Spiel in der Stadt.
 # Zurück zum Startbildschirm: im Pausenmenü (Tab) die Rücktaste.
-import unreal, math, time, random
+import unreal, math, time, random, os
 K = None
 ST = {}
 STAT_NAMEN = ("Ausdauer", "Gesundheit", "Geschwindigkeit", "Wille")
@@ -13,7 +14,7 @@ FIGUREN = [
     dict(n="Luca2", name="LUCA 2", rolle="FUNKER", werte=(6, 7, 7, 7),
          bio="Schwarzes Shirt, Kabel im Ohr. Hört mehr, als er sagt."),
     dict(n="Mo", name="MO", rolle="TRÄGER", werte=(9, 8, 6, 7),
-         bio="Feste Stiefel, schwarzes Shirt. Trägt, was andere stehen lassen."),
+         bio="Schwarze Kapuzenjacke, weite helle Hose. Trägt, was andere stehen lassen."),
     dict(n="Carlos", name="CARLOS", rolle="PLÜNDERER", werte=(6, 7, 5, 9),
          bio="Langer Mantel, grauer Schal, Handschuhe. Kennt jeden Keller zwischen Bothfeld und Vahrenheide und bleibt ruhig, wenn alles brennt."),
     # Andis am 3.12. auf Wunsch aus der Auswahl genommen (Assets und StartFigur4 bleiben, hier verborgen)
@@ -85,6 +86,25 @@ def lage(oyc):
             else: hm.setz(n, x + 1, y + 1 + dy, w_ - 2, h_ - 2, (0, 0))
 
 
+STORY = dict(x=1196, y=583.5, w=314, h=54, anchor=[0, 0], vw=1588, vh=991)      # PROLOG + ANPASSEN in einem Bild (Scripts/play/ui_prologknopf.py)
+STORY_EL = {"prolog": [1196, 583.88, 144, 54], "custom": [1352, 583.88, 158, 54]}
+
+
+def story_bilder():
+    """Bilder zur Laufzeit laden (kein Editor-Import). Schlägt das fehl, bleibt das alte ANPASSEN stehen und P startet den Prolog"""
+    hm = HM(); T = K.V["ui_tex"]
+    if "story_ok" not in ST:
+        ok = True
+        for n in ("st_story", "st_story_h", "st_story_c"):
+            if T.get(n) is None or not unreal.SystemLibrary.is_valid(T[n]):
+                try: T[n] = unreal.RenderingLibrary.import_file_as_texture2d(K.S["welt"], os.path.join(K.PROJ, "Import", "ui", "sprites", n + ".png"))
+                except Exception as e: T[n] = None; K.log("Prologknopf", n, e)
+            ok = ok and T.get(n) is not None; hm.SP[n] = dict(STORY)
+        ST["story_ok"] = ok
+        if ok: hm.SP["st_prolog"] = dict(STORY, el=STORY_EL["prolog"]); hm.SP["st_anpassen"] = dict(STORY, el=STORY_EL["custom"])
+    return ST["story_ok"]
+
+
 def panel_setzen():
     """renderPanel(): Rolle, Name, Index, Werte, Text, aktive Karte"""
     i = ST["wahl"]; hm = HM()
@@ -93,7 +113,9 @@ def panel_setzen():
         hm.sprite("S_" + n, "st_%s_%d" % (n, i), anker=(0, 0))
     # Knöpfe folgen der Textlänge (Fluss im Browser: 22,94 px je Zeile; Sprites mit Figur 0 aufgenommen)
     dy = hm.SP["st_bio_%d" % i]["el"][3] - hm.SP["st_bio_0"]["el"][3]; ST["btn_dy"] = dy
-    for n in ("ready", "ready_h", "custom", "custom_h"): hm.sprite("S_" + n, "st_" + n, anker=(0, 0), dy=dy)
+    for n in ("ready", "ready_h"): hm.sprite("S_" + n, "st_" + n, anker=(0, 0), dy=dy)
+    st_ = story_bilder()
+    for n, k in (("custom", "story"), ("custom_h", "story_h")): hm.sprite("S_" + n, "st_" + (k if st_ else n), anker=(0, 0), dy=dy)
     pb = hm.SP["st_panelbg"]; hm.setz("S_panelbg", pb["x"], pb["y"], pb["w"], pb["h"] + dy, (0, 0))
     ST["aktiv"] = i
 
@@ -146,9 +168,14 @@ def start_ui(S, dt, m):
         for n in ("S_" + a, "S_%s_h" % a):
             wd = hm.w(n); wd.set_render_transform_pivot(unreal.Vector2D(0.5, 0.5)); wd.set_render_scale(unreal.Vector2D(sc, sc))
         hm.deck("S_" + a, 0 if hv else 1); hm.deck("S_%s_h" % a, 1 if hv else 0)
+    st_ = ST.get("story_ok")
     for n in ("ready", "custom"):
-        hv = menue and im_el(fm, "st_" + n, ST.get("btn_dy", 0.0))
-        if hv: ST["hover"] = n
+        if n == "custom" and st_:                                  # zwei Knöpfe in einem Bild: das Überblend-Bild zeigt den, der unter der Maus liegt
+            p_, c_ = (menue and im_el(fm, k, ST.get("btn_dy", 0.0)) for k in ("st_prolog", "st_anpassen")); hv = p_ or c_
+            if hv: ST["hover"] = "prolog" if p_ else "custom"; hm.sprite("S_custom_h", "st_story_h" if p_ else "st_story_c", anker=(0, 0), dy=ST.get("btn_dy", 0.0))
+        else:
+            hv = menue and im_el(fm, "st_" + n, ST.get("btn_dy", 0.0))
+            if hv: ST["hover"] = n
         x = tw(n, hv, 0.2); hm.deck("S_" + n, 1 - x); hm.deck("S_%s_h" % n, x)
     # Panelwechsel (#panel.swap): 0,28 s ausblenden + 18 px nach rechts, nach 0,23 s Inhalt tauschen, wieder einblenden
     ST["swap"] += dt
@@ -357,7 +384,8 @@ def menue_zu(S):
     hm = HM()
     if hm: hm.phase("spielstart")                          # wie im Browser: neue Seite zeigt das Spielstart-Panel "HANNOVER"
     S["toasts"] = []
-    K.log("Startbildschirm -> Spiel", f["name"])
+    S["prolog_wunsch"] = "an" if ST.get("prolog") else "aus"; ST["prolog_warte"] = 0.0 if ST.pop("prolog", None) else None      # prolog.tick liest das
+    K.log("Startbildschirm -> Spiel", f["name"], "Prolog", S["prolog_wunsch"])
 
 
 def start(S):
@@ -462,6 +490,7 @@ def menue_tick(S, dt):
         for k, t in enumerate(("One", "Two", "Three", "Four")):
             if K.gedrueckt(t): waehlen(k)
         if K.gedrueckt("Enter") or K.gedrueckt("SpaceBar"): bereit()
+        elif K.gedrueckt("P"): bereit(True)
         klicks(S, m)
     start_ui(S, dt, m)
     if ST.get("hover") != ST.get("hover_ton"):
@@ -515,6 +544,7 @@ def ui_treffer(m):
 
 def ui_klick(n):
     if n in ("play", "ready"): bereit()
+    elif n == "prolog": bereit(True)
     elif n == "prev": waehlen(ST["wahl"] - 1)
     elif n == "next": waehlen(ST["wahl"] + 1)
     elif n.startswith("karte"): waehlen(int(n[5:]))
@@ -540,10 +570,11 @@ def figur_unter(S, m):
     return best[1] if best else None
 
 
-def bereit():
+def bereit(prolog=False):
     if ST["phase"] != "menue": return
-    ST["phase"] = "start"; ST["start_t"] = 0.0
+    ST["phase"] = "start"; ST["start_t"] = 0.0; ST["prolog"] = bool(prolog)
     HM().ton("start")
+    if prolog: return
     toast(FIGUREN[ST["wahl"]]["name"] + " · EINSATZ", 2.0)
 
 
@@ -551,6 +582,11 @@ def tick(S, dt):
     """läuft im Spiel: Blende nach dem Start wieder auf (die neue Seite erscheint)"""
     hm = HM()
     jetzt_ = time.time(); dt = min(0.25, max(0.0, jetzt_ - ST.get("t_ui", jetzt_))); ST["t_ui"] = jetzt_
+    if ST.get("prolog_warte") is not None and hm and "w" in hm.H:      # Bild bleibt schwarz, bis die Kapsel steht (sonst blitzt der Platz auf)
+        ST["prolog_warte"] += dt; pr = K.modul("prolog"); ph = getattr(pr, "PR", {}).get("phase")
+        if (ph in (None, "laden", "fertig") or S.get("prolog_wunsch") or getattr(pr, "PR", {}).get("wunsch")) and ST["prolog_warte"] < 125.0:
+            hm.deck("Blende", 1.0); hm.w("Blende").set_color_and_opacity(unreal.LinearColor(0, 0, 0, 1)); return
+        ST["prolog_warte"] = None
     if ST.get("blende_aus", 0) > 0 and hm and "w" in hm.H:
         ST["blende_aus"] = max(0.0, ST["blende_aus"] - dt / 0.5)
         hm.deck("Blende", 1.0 if ST["blende_aus"] > 0 else 0.0)

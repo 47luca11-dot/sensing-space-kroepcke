@@ -191,7 +191,7 @@ def uebernehmen(S, f, p, ziel):
     R["alt"] = (P, Q); R["alt_t"] = 0.0; R["alt_d"] = .38
     ml, mr = mesh.get_editor_property("relative_location"), mesh.get_editor_property("relative_rotation"); R["mesh_rel"] = (V3(ml.x, ml.y, ml.z), ROT(roll=mr.roll, pitch=mr.pitch, yaw=mr.yaw))   # Kopie: die Property liefert eine Referenz
     fa, pc = R["fahrer"]; pc.set_skinned_asset_and_update(K.V[(S["figur"], "sk")], True); fa.set_actor_hidden_in_game(True)
-    mesh.set_leader_pose_component(pc, True); S["pose_quelle"] = pc
+    mesh.set_leader_pose_component(pc, True); S["pose_quelle"] = pc; ausruestung_mit(S)
     for a in unreal.GameplayStatics.get_all_actors_with_tag(S["welt"], "SplatGS"):
         if any(str(t) == "SplatFig_" + S["figur"] for t in a.tags):
             try: a.skeletal_mesh_component.set_leader_pose_component(pc, True); R["splat"] = a
@@ -204,6 +204,14 @@ def uebernehmen(S, f, p, ziel):
     arm = S["arm"]; R["arm"] = {k: arm.get_editor_property(k) for k in ("enable_camera_lag", "camera_lag_speed", "enable_camera_rotation_lag", "camera_rotation_lag_speed", "target_offset")}; to = R["arm"]["target_offset"]; R["arm"]["target_offset"] = V3(to.x, to.y, to.z)
     for k, v in (("enable_camera_lag", True), ("camera_lag_speed", 11.0), ("enable_camera_rotation_lag", True), ("camera_rotation_lag_speed", 12.0)): setattr(arm, k, v)
     R["pos"] = (p.x, p.y, p.z); R["zu"] = "greifen"; R["pt"] = 0.0; R["Z"] = None
+
+
+def ausruestung_mit(S):
+    """Brille, Grappler, Düsen, Federn im selben Bild auf die neue Pose-Quelle umhängen (sonst ein Bild lang versetzt)"""
+    m = K.modul("ausruestung")
+    try:
+        if m: m.leiter_setzen(S)
+    except Exception as e: K.log("Roller-Ausrüstung", e)
 
 
 def p_greifen(S, f, dt):
@@ -381,7 +389,7 @@ def fertig(S, f):
     for n, e in R["teil"].items(): e[0].set_actor_hidden_in_game(True)
     p, q = lage(); a.set_actor_location_and_rotation(V3(f["x"], f["y"], f["z"]), QU(*q).rotator(), False, True); a.set_actor_hidden_in_game(False); R["spaeter"] = a
     x, y = fuss_ort(f, -27.0 * f["s"], -10.0 + f.get("py", 0)); hh = R["cap"]
-    mesh.set_leader_pose_component(None, True); S["pose_quelle"] = None
+    mesh.set_leader_pose_component(None, True); S["pose_quelle"] = None; ausruestung_mit(S)
     if R.get("splat"): R["splat"].skeletal_mesh_component.set_leader_pose_component(mesh, True); R["splat"] = None
     mesh.set_relative_location_and_rotation(R["mesh_rel"][0], R["mesh_rel"][1], False, True)
     S["pawn"].set_actor_location_and_rotation(V3(x, y, f["z"] + hh + 3), ROT(roll=0, pitch=0, yaw=f["kurs"]), False, True)

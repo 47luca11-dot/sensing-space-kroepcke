@@ -9,7 +9,9 @@ SP = {}
 MENUE_SPLATS = True      # Startbildschirm und Porträts als Splat (seit der neuen Maske in M_PP_Kulisse, 3.12. 07:42 angesehen); False = dort Mesh
 STANDARD = True
 HELL = 1.0            # Helligkeit der Splats (1 = Scan-Farben)
-TOL = 20.0; TOL_FIG = dict(Luca2=25.0, Carlos=30.0)   # cm, ab hier gilt ein Splat als hinter der Hülle (Carlos: langer Mantel steht hinten weit von der Hülle ab, bei 20 Loch im Rücken, 10.12.)
+TOL_AERMEL = 6.0; TOL = 20.0; TOL_FIG = dict(Luca2=25.0, Carlos=30.0, Mo=35.0)   # cm, ab hier gilt ein Splat als hinter der Hülle (Carlos: langer Mantel steht hinten weit von der Hülle ab, bei 20 Loch im Rücken, 10.12.)
+NUR_SPLAT = ("Mo",)             # 16.12.: neuer Scan, das alte Mesh zeigt noch die alte Person -> V zeigt es nicht mehr
+NPC_SPLAT = ("Mo",)              # 16.12.: diese Figuren sind auch als Prolog-NPC Splats (Sturz vom Dach); Riley = Natalia läuft über passanten_splat
 BILD = os.path.join(unreal.SystemLibrary.get_project_directory(), "Import", "Splat", "gs2")
 
 
@@ -25,13 +27,13 @@ def _rot(x, y, z, w):
     return (1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y), 2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x), 2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y))
 
 
-def start(S):
-    SP.clear(); SP.update(an=STANDARD, figur=None, menue=None, gs={}, blink_t=random.uniform(1.5, 4.0), blink=None, bl=0.0, renn=0.0, atem=None, an_komp={},
-              holo=False, ho=0.0, ht=0.0, gl_n=3.0, gl_bis=0.0, gl_st=0.0, fl_n=4.0, fl_bis=0.0, fl_w=1.0, ho_alt=None, schatten=None)
-    for a in unreal.GameplayStatics.get_all_actors_with_tag(S["welt"], "SpielSplat"): a.set_actor_hidden_in_game(True)      # GS1-Reste
+def melden(S):
+    """Splat-Actors der Karte aufnehmen; nachträglich auch die aus gestreamten Leveln"""
     for a in unreal.GameplayStatics.get_all_actors_with_tag(S["welt"], "SpielSplat2"):
         n = next((str(t)[9:] for t in a.tags if str(t).startswith("SplatFig_")), None)
-        if not n or not K.V.get((n, "mpc_gs2")): continue
+        if not n or n in SP["gs"]: continue
+        if not K.V.get((n, "mpc_gs2")) and os.path.exists(os.path.join(BILD, "GS2_%s.json" % n)): K.V[(n, "mpc_gs2")] = unreal.load_asset("/Game/Figuren/_Splat/GS2/MPC_GS2_" + n)
+        if not K.V.get((n, "mpc_gs2")): continue
         J = json.load(open(os.path.join(BILD, "GS2_%s.json" % n))); kn = []
         for i, b in enumerate(J["joints"][:64]):
             v = J["bind"].get(b)
@@ -39,9 +41,44 @@ def start(S):
         try: vn = [str(q) for q in K.V[(n, "mpc_gs2")].get_vector_parameter_names()]
         except Exception: vn = []
         ton = "B193" in vn
-        SP["gs"][n] = dict(ton=ton, holo="B194" in vn, a=a, kn=kn, alt={}, mpc=K.V[(n, "mpc_gs2")], komp=None, chest=next((e for e in kn if e[1] == "spine_003"), None), kopf=next((e for e in kn if e[1] == "spine_006"), None))
+        SP["gs"][n] = dict(versatz=J.get("kopf"), ton=ton, holo="B194" in vn, a=a, kn=kn, alt={}, mpc=K.V[(n, "mpc_gs2")], komp=None, chest=next((e for e in kn if e[1] == "spine_003"), None), kopf=next((e for e in kn if e[1] == "spine_006"), None))
         a.set_actor_enable_collision(False); a.set_actor_hidden_in_game(True)
+
+
+def npc_ziele(S):
+    """Prolog-Figuren, die als Splat erscheinen: Name -> Hülle"""
+    import sys
+    pr = sys.modules.get("spiel.prolog"); PR = getattr(pr, "PR", None) or {}; Z = {}
+    if not SP.get("an") or S.get("menue") or PR.get("aus"): return Z
+    for key, n in (("carlos_a", PR.get("carlos")), ("fremder_a", PR.get("fremder_wer"))):
+        a = PR.get(key)
+        if a is None or n not in NPC_SPLAT or n not in SP["gs"] or n == S.get("figur"): continue
+        try:
+            if unreal.SystemLibrary.is_valid(a) and not a.get_editor_property("hidden"): Z[n] = a.skeletal_mesh_component
+        except Exception: pass
+    return Z
+
+
+def kopfversatz(n):
+    """Versatz (cm, Figurraum) für die Brille: der Kopf eines Scans in eigener Haltung sitzt anders als der Kopf des Spielskeletts (Mo, 16.12.)"""
+    v = (SP.get("gs", {}).get(n) or {}).get("versatz"); return unreal.Vector(*v) if v else unreal.Vector(0, 0, 0)
+
+
+def start(S):
+    SP.clear(); SP.update(an=STANDARD, figur=None, menue=None, gs={}, blink_t=random.uniform(1.5, 4.0), blink=None, bl=0.0, renn=0.0, atem=None, an_komp={},
+              holo=False, ho=0.0, ht=0.0, gl_n=3.0, gl_bis=0.0, gl_st=0.0, fl_n=4.0, fl_bis=0.0, fl_w=1.0, ho_alt=None, schatten=None)
+    for a in unreal.GameplayStatics.get_all_actors_with_tag(S["welt"], "SpielSplat"): a.set_actor_hidden_in_game(True)      # GS1-Reste
+    melden(S)
+    if "Mo" not in SP["gs"] and os.path.exists(os.path.join(K.PROJ, "Content", "Prolog", "L_MoSplat.umap")):      # 17.12.: Mos Splat-Actor steht nicht in der Karte, sondern in diesem kleinen Level
+        r = unreal.LevelStreamingDynamic.load_level_instance(S["welt"], "/Game/Prolog/L_MoSplat", unreal.Vector(0, 0, 0), unreal.Rotator(0, 0, 0)); SP["nach_ls"] = r[0] if isinstance(r, tuple) else r
     K.log("GS2-Splats", sorted(SP["gs"]))
+
+
+def _nachladen(S):
+    """Splat-Actor aus L_MoSplat übernehmen, sobald das Level da ist; Porträts ab Mo neu aufnehmen"""
+    if not SP.get("nach_ls") or not SP["nach_ls"].is_level_visible(): return
+    SP["nach_ls"] = None; melden(S); anwenden(S); K.log("GS2-Splats nachgeladen", sorted(SP["gs"]))
+    if S.get("menue"): st = K.modul("start"); st.ST["portrait_n"] = min(st.ST.get("portrait_n", 0), 24)
 
 
 def _gl(a, b):
@@ -63,6 +100,7 @@ def _haengen(n, komp):
     """Splat-Actor der Figur n an Komponente komp hängen (None = verstecken)"""
     G = SP["gs"][n]
     if _gl(G["komp"], komp): return
+    if not unreal.SystemLibrary.is_valid(G["a"]): G["komp"] = None; return            # Level des Splats schon entladen
     if G["komp"] is not None and unreal.SystemLibrary.is_valid(G["komp"]): _huelle(G["komp"], False)
     G["komp"] = komp
     if komp is None: G["a"].set_actor_hidden_in_game(True); return
@@ -79,6 +117,7 @@ def anwenden(S):
                     sk = a.skeletal_mesh_component.get_skeletal_mesh_asset(); n = sk.get_name()[3:] if sk else ""
                     if n in SP["gs"] and n != "Andis": ziel[n] = a.skeletal_mesh_component
         elif fig in SP["gs"]: ziel[fig] = S["mesh"]
+    SP["npc"] = npc_ziele(S); ziel.update(SP["npc"])
     for n in SP["gs"]:
         if SP["gs"][n]["komp"] is not None and not _gl(ziel.get(n), SP["gs"][n]["komp"]): _haengen(n, None)
     for n, k in ziel.items(): _haengen(n, k)
@@ -112,6 +151,7 @@ def zeichnen(S, dt=0.016):
     """Hautmatrizen + Blickrichtung je sichtbarer Figur in die MPC"""
     try: li = _licht(S, dt)
     except Exception as e: li = (1.0, 1.0, 1.0); (K.log("Splat-Licht", e) if not SP.get("licht_f") else None); SP["licht_f"] = True
+    if K.V.get("holo4") and SP.get("ho", 0.0) > 0.0: li = tuple(a + (b - a) * SP["ho"] for a, b in zip(li, (.82, .82, .82)))      # das Hologramm leuchtet selbst: Scan-Details auch nachts und im Schatten
     cam = None; W = S["welt"]; ML = unreal.MaterialLibrary; LC = unreal.LinearColor; KS = unreal.RelativeTransformSpace.RTS_COMPONENT
     for n, G in SP["gs"].items():
         k = G["komp"]
@@ -147,10 +187,14 @@ def zeichnen(S, dt=0.016):
         O = H if nah < 160 else k.get_socket_transform("spine_003", KS).translation; z = R_.get("spine_006" if nah < 160 else "spine_003"); v = (lok.x - O.x, lok.y - O.y, lok.z - O.z)
         if z: v = (z[0] * v[0] + z[3] * v[1] + z[6] * v[2], z[1] * v[0] + z[4] * v[1] + z[7] * v[2], z[2] * v[0] + z[5] * v[1] + z[8] * v[2])
         az = round(math.degrees(math.atan2(v[1], v[0])) / 15.0) % 24; el = max(0, min(4, round(math.degrees(math.atan2(v[2], math.hypot(v[0], v[1]))) / 30.0) + 2))
-        ML.set_vector_parameter_value(W, mpc, "B192", LC(el * 24 + az, SP["bl"], HELL, TOL_FIG.get(n, TOL)))
+        tol = TOL_FIG.get(n, TOL)
+        if _gl(G["komp"], S["mesh"]) and not S.get("menue"):           # 17.12.: Ärmel vor dem Mund ist dünner als die Toleranz -> Gesicht schien durch. Nur von vorn eng (Bind-Raum: +y = vorn)
+            ma = K.modul("mech_anim"); aw = float(getattr(ma, "A", {}).get("aermelW", 0.0) or 0.0) if ma else 0.0
+            if aw > .01: vn = max(0.0, min(1.0, .5 + 1.6 * v[1] / max(1.0, math.hypot(v[0], v[1])))); tol += (TOL_AERMEL - tol) * aw * vn
+        ML.set_vector_parameter_value(W, mpc, "B192", LC(el * 24 + az, SP["bl"], HELL, tol))
         if G["ton"]: ML.set_vector_parameter_value(W, mpc, "B193", LC(li[0], li[1], li[2], 1.0))
         if G.get("holo"):
-            hv = SP.get("ho_wert", (0.0, 0.0, 1.0, 0.0))
+            hv = SP.get("ho_wert", (0.0, 0.0, 1.0, 0.0)) if not K.V.get("holo4") else (0.0, 0.0, 1.0, 0.0)      # Holo 4 (16.12.): eigenes Figuren-Material, siehe holo.figur4
             if hv[0] > 0.0 or SP.get("ho_alt") != hv: ML.set_vector_parameter_value(W, mpc, "B194", LC(*hv)); SP["ho_alt"] = hv
 
 
@@ -203,7 +247,7 @@ def holo(S, dt):
         SP["holo"] = not SP["holo"]; SP["gl_bis"] = t + 0.45; SP["gl_st"] = 1.0
         if SP["holo"] and not SP["an"]: SP["an"] = True; anwenden(S)
         ok = S["figur"] in SP["gs"] and SP["gs"][S["figur"]].get("holo")
-        K.toast(("HOLOGRAMM" if ok else "HOLOGRAMM (nur LUCA 1)") if SP["holo"] else "SCAN-SPLAT", 1.8)
+        K.toast(("HOLOGRAMM · F SCANNT DIE UMGEBUNG" if ok else "HOLOGRAMM (nur LUCA 1)") if SP["holo"] else "SCAN-SPLAT", 1.8)
     ziel = 1.0 if SP["holo"] and not S.get("menue") else 0.0
     SP["ho"] += max(-dt * 2.2, min(dt * 2.2, ziel - SP["ho"]))
     if SP["ho"] <= 0.0: SP["ho_wert"] = (0.0, 0.0, 1.0, 0.0)
@@ -221,13 +265,17 @@ def holo(S, dt):
 
 
 def tick(S, dt):
+    _nachladen(S)
     try: holo(S, dt)
     except Exception as e: K.log("Holo", e)
     if K.gedrueckt("V"):
-        SP["an"] = not SP["an"]
-        K.toast("FIGUR: " + ("SCAN-SPLATS" if SP["an"] else "MESH") + ("" if S["figur"] in SP["gs"] else " (für diese Figur nur Mesh)"), 2.0)
+        if S["figur"] in NUR_SPLAT and SP["an"]: K.toast("DIESE FIGUR GIBT ES NUR ALS SCAN-SPLAT", 2.0)
+        else: SP["an"] = not SP["an"]; K.toast("FIGUR: " + ("SCAN-SPLATS" if SP["an"] else "MESH") + ("" if S["figur"] in SP["gs"] else " (für diese Figur nur Mesh)"), 2.0)
         anwenden(S)
     elif SP.get("figur") != S["figur"] or SP.get("menue") != bool(S.get("menue")): anwenden(S)
+    else:
+        Z_, A_ = npc_ziele(S), SP.get("npc") or {}
+        if set(Z_) != set(A_) or any(not _gl(Z_[n], A_[n]) for n in Z_): anwenden(S)
     try: _blinzeln(S, dt)
     except Exception as e: K.log("Blinzeln", e)
     try: _atem(S, dt)
@@ -237,6 +285,7 @@ def tick(S, dt):
 
 def menue_tick(S, dt):
     SP["ho_wert"] = (0.0, 0.0, 1.0, 0.0)                                      # im Startbildschirm nie Hologramm
+    _nachladen(S)
     if SP.get("menue") is not True: anwenden(S)
     try: _blinzeln(S, dt)
     except Exception as e: K.log("Blinzeln", e)

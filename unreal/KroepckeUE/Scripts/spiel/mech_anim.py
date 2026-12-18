@@ -1,7 +1,7 @@
 # Mech-Animation wie im Browser-Spiel (Mo, web/js/carlos.js @ a71a1048, 09.12.2026) – alle Clips UND alle Rechen-Ebenen.
 # Die Clips (mech_anim_daten.json, aus Mos mech.glb per figuren/mech_anim_vorbereiten.py) werden hier selbst gemischt wie im
 # three.js-Mixer (Zeiten und Gewichte aus dem Spielzustand), danach laufen Mos Rechen-Ebenen auf dem Skelett: lockere Arme beim
-# Gehen/Rennen, Kurvenlage/Gleichgewicht/Schub/Wandlauf-Neigung, Stampfer-Haltung, Seil-Haltung (Körper zum Anker gekippt,
+# Gehen/Rennen, Kurvenlage/Schub/Wandlauf-Neigung, Stampfer-Haltung, Seil-Haltung (Körper zum Anker gekippt,
 # Beine pendeln nach, Seilhand per IK am Griff), Zielen, Flughaltung nach dem Lösen, Federn (Sekundärbewegung), Kopf-Blick,
 # Nachfedern nach der Landung, Füße stützen sich am Seil an der Wand ab, Wand-Tritte/Hände auf der Kante beim Hochziehen.
 # Gerechnet wird in Mos Koordinaten (Meter, Y oben, Figur schaut nach +Z, +X = links, Wurzel = Fußpunkt); erst die fertige
@@ -313,7 +313,7 @@ def anfrage_aus():
 # ---------------- Zustand (st / g wie player.js, grappler.js) ----------------
 def zustand_init(S):
     A.update(phase=0.0, idleT=0.0, stumbleT=-1.0, fidget=None, fidgetT=0.0, fidgetW=0.0, nextFidget=6.0, idleTime=0.0,
-             w=dict(idle=1.0, walk=0.0, run=0.0, stumble=0.0, fidget=0.0), lean=dict(x=0.0, y=0.0, arms=0.0, bank=0.0, pitch=0.0, sbP=0.0, sbB=0.0, wl=0.0),
+             w=dict(idle=1.0, walk=0.0, run=0.0, stumble=0.0, fidget=0.0), lean=dict(bank=0.0, pitch=0.0, sbP=0.0, sbB=0.0, wl=0.0),
              hockW=0.0, crouchT=0.0, SP=dict(w=0.0, t=0.0), ov={}, clipOv=0.0, war_boden=True, landT=9.0, yaw_alt=None, v_alt=0.0,
              grade=0.0, grade_t=0.0, G=dict(w={n: 0.0 for n in GRAPPLE + ("aim", "fire")}, s=0.0, relT=0.0, flug=False, flip=False,
              landT=-1.0, landRoll=False, vyAir=0.0, prevUp=(0.0, 1.0, 0.0), om=0.0, lag=0.0, lagV=0.0, last=None,
@@ -357,10 +357,8 @@ def st_bauen(S, dt):
     wl = PK.get("wl"); wseite = 0.0
     if wl:
         n = wl["n"]; wseite = 1.0 if (n.x * links[0] + n.y * links[1]) < 0 else -1.0
-    bal = PK.get("bal") or {}
     st = dict(speed=math.hypot(v.x, v.y) / 100.0, vy=v.z / 100.0, grounded=boden, yawRate=clamp(yr, -12, 12), longAccel=clamp(la, -30, 30),
-              grade=A["grade"], careful=False, schmal=clamp(PK.get("schmal", 0.0), 0, 1), bal=(bal.get("x", 0.0) * clamp(PK.get("schmal", 0.0), 0, 1), 0.0),
-              stabilize=K.unten("Q") and K.unten("E") and PK.get("schmal", 0) > 0.5, stamina=S.get("ausdauer", 1.0),
+              grade=A["grade"], stamina=S.get("ausdauer", 1.0),
               hocke=1.0 if S.get("schleichen") else 0.0, sliding=S.get("slide") is not None, schub=schub, wandlauf=wseite,
               stampf=bool(PK.get("stampf")) and not boden)
     return st
@@ -457,6 +455,7 @@ def tick(S, dt):
 def bild(S, dt):
     sk = A["sk"]; C = A["clips"]; st = st_bauen(S, dt); g = g_bauen(S, dt, st)
     if S.get("leiter") or S.get("sonder") == "leiter": st.update(grounded=True, speed=0.0, vy=0.0)   # Leiter: Stand-Pose als Grundlage
+    if S.get("plattform"): st.update(grounded=True, speed=0.0, vy=0.0, grade=0.0, longAccel=0.0)     # 15.12.: Aufzug trägt die Figur (MOVE_FLYING) -> stehen statt Fallpose
     anf = A.get("anf")
     if anf is not None:
         anf["t"] += dt
@@ -572,13 +571,8 @@ def mo_update(S, st, g, dt):
     sk.kipp(sk.tq, sk.tp)
     mischen(sk, C.values())
     if A.get("fig") == "Mech": lockere_arme(st, dt)                    # FIGURE.lockereArme nur beim Mech
-    # --- Gleichgewicht, Kurvenlage, Schub, Wandlauf (Kipp-Knoten) ---
+    # --- Kurvenlage, Schub, Wandlauf (Kipp-Knoten) ---
     L = A["lean"]; k = (1 - wS) * (1 - A["clipOv"])
-    bx, by = st["bal"]; bm = max(abs(bx), abs(by))
-    L["x"] = damp(L["x"], bx * 0.34 * k, 14, dt)
-    L["y"] = damp(L["y"], (by * 0.26 + (0.07 if st["careful"] else 0)) * k, 14, dt)
-    armT = (smooth(0.18, 0.85, bm) * 0.85 + (0.04 if st["careful"] else 0) + (0.12 if st["stabilize"] else 0) + st["schmal"] * 0.42) * k
-    L["arms"] = damp(L["arms"], min(0.95, armT), 8, dt)
     L["bank"] = damp(L["bank"], clamp(-v * st["yawRate"] * 0.035, -0.22, 0.22) * k * (1 if st["grounded"] else 0), 6, dt)
     L["pitch"] = damp(L["pitch"], clamp(st["grade"] * 0.18 + st["longAccel"] * 0.012, -0.12, 0.16) * k if st["grounded"] else 0.0, 5, dt)
     sb = st["schub"]; skb = math.sin(math.pi * clamp(sb["t"] / 0.38, 0, 1)) if sb else 0.0
@@ -589,11 +583,34 @@ def mo_update(S, st, g, dt):
     tp = (L["wl"] * 0.30, 0.0, 0.0)
     if skb > 1e-3 and st["grounded"]: tp = (tp[0], tp[1] - 0.17 * skb, tp[2])     # Düsen-Schub am Boden: in die Knie
     sk.kipp(tq, tp)
-    apply_lean()
     if skb > 1e-3 and st["grounded"]: beugen(0.17 * skb)
     stampf_pose(st, dt)
     apply_grapple(st, g, dt)
     leiter_pose(S, dt)
+    aermel_pose(S, dt)
+
+
+# Maße im Kopfrahmen (links, hoch, vor; m), 17.12. an den Luca-1-Splats ausgerechnet: Ärmel liegt auf Mund und Nase (Achse 4,5 cm vor den Lippen = Ärmelradius),
+# kein Durchstoß, Augen frei, Hand an der rechten Wange. pol = Richtung des Oberarms im Körperrahmen. Damit das Gesicht nicht durch den Ärmel
+# scheint, verkleinert splats.zeichnen die Verdeckungs-Toleranz mit A["aermelW"].
+AERMEL = dict(hand=(-0.084, -0.036, 0.119), pol=(-0.27, 0.35, 0.90), finger=(-0.80, 0.02, -0.50), kopf=0.10)
+
+
+def aermel_pose(S, dt):
+    """Linker Unterarm vor Mund und Nase, solange S["aermel"] (smog.py: Rauch unter 15 m, Luca 16.12.). Beine und rechter Arm laufen normal weiter;
+    Grappler, Sprung und Leiter haben Vorrang."""
+    ziel = float(S.get("aermel") or 0.0) * (1.0 - clamp(A.get("clipOv", 0.0) * 2.0, 0.0, 1.0)) * (1.0 - A.get("leiterW", 0.0))
+    w = A["aermelW"] = damp(A.get("aermelW", 0.0), ziel, 4.5 if ziel else 6.0, dt)
+    if w < 1e-3: return
+    sk = A["sk"]; b = sk.b; ko, ua, fa, ha, fi = b("spine006"), b("upper_armL"), b("forearmL"), b("handL"), b("f_middle01L")
+    if None in (ko, ua, fa, ha): return
+    w = smooth(0.0, 1.0, w); fwd, left, up = sk.achsen(); p = AERMEL["pol"]
+    sk.rot_world(ko, left, AERMEL["kopf"] * w)                         # Gesicht in den Ärmel
+    dq = qmul(sk.wq[ko], qinv(tuple(D["ruhe_q"][ko])))                 # Kopfdrehung gegenüber der Ruhelage: der Arm folgt dem Mund auch beim Gehen
+    T = vadd(sk.pos(ko), qrot(dq, AERMEL["hand"])); Cp = sk.pos(ha)
+    sk.drehe_zu(ua, vsub(sk.pos(fa), sk.pos(ua)), vadd(vmul(left, p[0]), vadd(vmul(up, p[1]), vmul(fwd, p[2]))), w)
+    sk.ik2(ua, fa, ha, vlerp(Cp, T, w))
+    if fi is not None: sk.drehe_zu(ha, vsub(sk.pos(fi), sk.pos(ha)), qrot(dq, AERMEL["finger"]), w)
 
 
 def leiter_pose(S, dt):
@@ -766,17 +783,6 @@ def lockere_arme(st, dt):
             kn = 0.18 + a["h"]
             dH = vnorm(vadd(vmul(dF, math.cos(kn)), vmul(nH, math.sin(kn))))
             sk.drehe_zu(ha, vsub(sk.pos(fi), sk.pos(ha)), dH, wA)
-
-
-def apply_lean():
-    sk = A["sk"]; L = A["lean"]; b = sk.b
-    fwd, left, _ = sk.achsen()
-    for nm in ("spine001", "spine002", "spine003"):
-        sk.rot_world(b(nm), fwd, L["x"] / 3); sk.rot_world(b(nm), left, L["y"] / 3)
-    sk.rot_world(b("spine004"), fwd, -L["x"] * 0.55)
-    sk.rot_world(b("upper_armL"), fwd, L["arms"] + max(0.0, -L["x"]) * 0.5)
-    sk.rot_world(b("upper_armR"), fwd, -(L["arms"] + max(0.0, L["x"]) * 0.5))
-    sk.rot_world(b("forearmL"), fwd, L["arms"] * 0.25); sk.rot_world(b("forearmR"), fwd, -L["arms"] * 0.25)
 
 
 def stampf_pose(st, dt):

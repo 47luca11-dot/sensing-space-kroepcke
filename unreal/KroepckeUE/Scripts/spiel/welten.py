@@ -10,8 +10,8 @@ K = None
 WE = {}
 
 SMOG = dict(
-    nebel=0.09, abfall=0.16, nebel_z=1400.0,           # Dichte, Höhenabfall, Höhe der Nebel-Grundfläche (cm über Straßenniveau)
-    nebel2=0.35, abfall2=0.55, nebel2_z=300.0,         # zweite, dichte Schicht = Smogsee in den Straßen
+    nebel=0.02, abfall=0.16, nebel_z=1400.0,           # Dichte, Höhenabfall, Höhe der Nebel-Grundfläche (cm über Straßenniveau)
+    nebel2=0.05, abfall2=0.55, nebel2_z=300.0,         # zweite, dichte Schicht = Smogsee in den Straßen
     nebel_farbe=(0.30, 0.27, 0.22), start=0.0, max_deckkraft=1.0,
     sonne=0.22, sonne_farbe=(1.0, 0.72, 0.48), himmel=0.35, mie=6.0, rayleigh=0.35,
     saettigung=0.50, kontrast=1.06, tint=(1.0, 0.95, 0.86), vignette=0.70, koernung=0.25, staub=3.0,
@@ -19,9 +19,10 @@ SMOG = dict(
     # und Belichtung -1,2 Blenden überall (auch auf Dächern über dem Smogsee); vorher koernung 0.25, vignette 0.55, keine Belichtungskorrektur
     belichtung=-1.2, korn=dict(intensitaet=0.95, schatten=1.0, mitten=1.0, lichter=0.7),
     # 10.12. (Luca: Rauch animieren, Sicht sehr stark eingeschränkt): Nachbearbeitung M_PP_Smog + volumetrischer Nebel
-    pp_smog=1.0, volumetrisch=True,
-    smog=dict(Dichte=0.0032, SeeZ=1500.0, Abfall=600.0, MaxWeit=30000.0, Skala=0.0007, Brodeln=0.3, Kontrast=1.5,
-              Durchschein=0.25, Farbe=(0.33, 0.29, 0.23), Wind=(340.0, 130.0, 40.0)),     # 10.12.: stärker bewegt (Tester: kaum sichtbar)   # Dichte 1/cm: 3 m 55 %, 10 m 13 %, 20 m 2 % (Tester: 0.0012 -> >30 m)
+    pp_smog=1.0, volumetrisch=False,
+    # 15.12. (Luca: realistischer, atmosphärischer, „unwohl fühlen“): Material M_PP_Smog3, bewegt von spiel/smog.py. Fassung davor: Saved/sicherung/2026-12-15_vor_smog
+    smog=dict(Dichte=0.0013, SeeZ=1500.0, Abfall=420.0, MaxWeit=30000.0, Skala=0.0016, Brodeln=0.5, Kontrast=1.2, Nah=110.0, BodenSchicht=2.2, Enge=0.24, Asche=0.8, LampeWeit=1500.0, Kontur=2.6, HellUnten=0.75, Streu=7.0,
+              Farbe=(0.60, 0.51, 0.34), Dunkel=(0.12, 0.10, 0.07), Sonne=(0.4, 0.3, 0.6), SonnenFarbe=(0.55, 0.30, 0.10), Wind=(170.0, 65.0, 12.0), LampeKraft=0.9),
 )
 VIRTUELL = dict(
     nebel=0.004, abfall=0.2, nebel_z=0.0, nebel2=0.0, abfall2=0.2, nebel2_z=0.0,
@@ -36,7 +37,7 @@ SMOG_MAT = "/Game/Prolog/Material/M_PP_Smog"
 
 def vorrat(V):
     V["m_pp_smog"] = None
-    for pfad in (SMOG_MAT + "2", SMOG_MAT):                    # M_PP_Smog2 = Fassung 10.12. (Durchschein nur nah, freie Nähe)
+    for pfad in (SMOG_MAT + "3", SMOG_MAT + "2", SMOG_MAT):                    # M_PP_Smog2 = Fassung 10.12. (Durchschein nur nah, freie Nähe)
         try: V["m_pp_smog"] = unreal.load_asset(pfad)
         except Exception: V["m_pp_smog"] = None
         if V["m_pp_smog"]: break
@@ -153,6 +154,7 @@ def smog_pp(S, anteil, werte=None):
         mid = WE["smog_mid"] = unreal.MaterialLibrary.create_dynamic_material_instance(S["welt"], m)
     if mid is not None and werte:
         for k, x in werte.items():
+            if k in ("Wind", "LampeKraft"): continue              # nur für smog.py
             if isinstance(x, (tuple, list)): _f(mid.set_vector_parameter_value, k, unreal.LinearColor(*(list(x) + [1.0] * (4 - len(x)))))
             else: _f(mid.set_scalar_parameter_value, k, float(x))
         _f(mid.set_scalar_parameter_value, "BodenZ", float(WE.get("boden_z", 0.0)))
@@ -160,7 +162,7 @@ def smog_pp(S, anteil, werte=None):
     st = v.settings; wb = st.weighted_blendables; arr = [b for b in list(wb.array) if not (mid is not None and b.object == mid)]
     if anteil > 0 and mid is not None:
         b = unreal.WeightedBlendable(); b.weight = 1.0; b.object = mid; arr.append(b)
-        _f(unreal.SystemLibrary.execute_console_command, S["welt"], "r.CustomDepth 3")   # Splat-Figur (Custom Depth) im Smog sichtbar halten
+        K.tiefe3(S["welt"])   # Splat-Figur (Custom Depth) im Smog sichtbar halten
     wb.array = arr; st.weighted_blendables = wb; v.settings = st
     WE["smog_an"] = anteil
 

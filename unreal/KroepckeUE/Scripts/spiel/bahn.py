@@ -6,10 +6,14 @@
 # Daten: web/assets/city/karte/stationen.json (Eingänge, Ankunft; Spiel-Meter -> UE-cm: X = x*100, Y = z*100, Z = y*100).
 # Wageninneres: Streaming-Level /Game/Bahn/L_BahnWagen (Gauß-Splat der Stadtbahn, gebaut in GS_Test/Scripts/bahn_level.py), weit unter
 # der Stadt geladen; Kamera BahnKamera im mittleren Türraum (Maus schaut sich um), Tunnellampen (BahnLampe) ziehen an den Fenstern vorbei.
-# Fehlt das Level oder lädt es zu langsam, bleibt die Fahrt schwarz mit Lampenschimmer.
-import unreal, json, os, math, time, random
+# 17.12. (Luca: „nur Blackscreen“): Der Wagen lud erst bei der Zielwahl; nach dem Leeren des DDC (Platte aufgeräumt) baute UE Mesh + Texturen
+# neu und das Spiel stand 55 s im Schwarz. Jetzt: Assets schon beim Spielstart holen (vorrat), Level im Startbildschirm laden, einmal
+# kurz einblenden (aufwaermen: Rest-Bau und Shader passieren dort) und unsichtbar bereithalten; sichtbar nur am Eingang und in der Fahrt.
+# Abgeblendet wird erst, wenn der Wagen steht; sonst nach WARTE_MAX s kurze Fahrt ohne Wagen (OHNE_DAUER) und normale Ankunft.
+import unreal, json, os, math, time, random, traceback
 K = None
 B = {}
+WAG = {}                           # Wagen-Level, überlebt einen Neustart der Sitzung in derselben Welt: welt, ls, wagen, fehlt, warm
 DATEI = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "..", "..", "web", "assets", "city", "karte", "stationen.json")
 TASTE = "E"
 ZIFFERN = ("One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine")
@@ -18,6 +22,17 @@ WAGEN = "/Game/BahnW/L_BahnWagen"          # gebaut in GS_Test mit BAHN_DD=/Game
 WAGEN_ORT = (0.0, 0.0, -200000.0)  # cm, weit unter der Stadt (nichts von der Welt im Fenster)
 LAMPEN_X = (-500.0, 2600.0)        # cm im Wagenrahmen: Lampen laufen an der ganzen Wagenlänge vorbei
 V_MAX = 1500.0                     # cm/s Tunnelfahrt
+WARTE_MAX, OHNE_DAUER = 6.0, 4.0   # s: höchstens auf den Wagen warten (Bild bleibt an) / Fahrt ohne Wagen
+VORLADEN = ("/Game/BahnW/Quads/SM_BahnQuads_32k", "/Game/BahnW/T_Bahn_P", "/Game/BahnW/T_Bahn_Q", "/Game/BahnW/M_BahnGS", "/Game/BahnW/M_BahnLampe")
+
+
+def vorrat(V):
+    """beim Programmstart (nur -game): fehlt der DDC, baut UE diese Assets im Hintergrund, während die Stadt lädt"""
+    if not K.EIGEN: return
+    t = time.time()
+    try: V["bahn"] = [unreal.load_asset(p) for p in VORLADEN]
+    except Exception as e: K.log("bahn vorrat", e); return
+    K.log("bahn: Vorrat %d/%d in %.1f s" % (sum(1 for a in V["bahn"] if a), len(VORLADEN), time.time() - t))
 
 
 def _laden():
@@ -31,40 +46,63 @@ def _laden():
 
 
 def start(S):
+    if B.get("drin"): B["welt"] = S["welt"]; _showflags(True)         # Sitzung mitten in der Fahrt neu gestartet
     B.clear(); B.update(phase=None, t=0.0, ziel=None, von=None, dauer=0.0, lampe=0.0, lampe_n=1.0, ton_n=0.0, ton_i=0, gesetzt=False)
     B["ok"] = _laden()
+    if WAG.get("welt") != S["welt"].get_path_name(): WAG.clear(); WAG["welt"] = S["welt"].get_path_name()
+    if B["ok"] and K.EIGEN: _wagen_laden(S)                         # im Editor (PIE) wie bisher erst am Eingang
 
 
 def sitzung_ende():
-    B.clear()
+    B.clear(); WAG.clear()
 
 
 # ---------------------------------------------------------------- Wagen (Splat-Level)
 def _wagen_laden(S):
-    if B.get("wagen_ls") is not None or B.get("wagen_fehlt"): return
+    """Level im Hintergrund laden, unsichtbar (kein Bildaufwand, andere Module finden seine 483 Actors nicht)"""
+    if WAG.get("ls") is not None or WAG.get("fehlt"): return
     try:
         r = unreal.LevelStreamingDynamic.load_level_instance(S["welt"], WAGEN, unreal.Vector(*WAGEN_ORT), unreal.Rotator(0, 0, 0))
         ls = r[0] if isinstance(r, tuple) else r
         if not ls: raise RuntimeError("kein Level")
-        B["wagen_ls"] = ls; K.log("bahn: Wagen lädt")
+        WAG["ls"] = ls; ls.should_be_visible = False; WAG["t"] = time.time(); K.log("bahn: Wagen lädt")
     except Exception as e:
-        B["wagen_fehlt"] = True; K.log("bahn: Wagen fehlt", e)
+        WAG["fehlt"] = True; K.log("bahn: Wagen fehlt", e)
+
+
+def _wagen_sichtbar(S, an):
+    _wagen_laden(S); ls = WAG.get("ls")
+    if ls is None or WAG.get("an", False) == an: return
+    ls.should_be_visible = an; WAG["an"] = an
 
 
 def _wagen_bereit(S):
-    if B.get("wagen"): return True
-    ls = B.get("wagen_ls")
-    if not ls: return False
-    try:
-        if not ls.is_level_loaded(): return False
-    except Exception: pass
+    ls = WAG.get("ls")
+    if not ls or not WAG.get("an") or not ls.is_level_loaded() or not ls.is_level_visible(): return False
+    if WAG.get("wagen"): return True
     GS = unreal.GameplayStatics
     kam = (GS.get_all_actors_with_tag(S["welt"], "BahnKamera") or [None])[0]
     if kam is None: return False
     lampen = list(GS.get_all_actors_with_tag(S["welt"], "BahnLampe"))
-    B["wagen"] = dict(kam=kam, k0=kam.get_actor_location(), lampen=[(a, a.get_actor_location()) for a in lampen], off=0.0)
-    K.log("bahn: Wagen bereit", len(lampen), "Lampen")
+    WAG["wagen"] = dict(kam=kam, k0=kam.get_actor_location(), lampen=[(a, a.get_actor_location()) for a in lampen], off=0.0)
+    K.log("bahn: Wagen bereit", len(lampen), "Lampen, %.1f s nach dem Laden" % (time.time() - WAG.get("t", time.time())))
     return True
+
+
+def _aufwaermen(S):
+    """einmal je Welt, im Startbildschirm: Level kurz einblenden (wartet auf noch laufende Asset-Bauten, meldet die Shader an), dann verstecken"""
+    if WAG.get("warm") or WAG.get("fehlt") or not WAG.get("ls"): return
+    if not WAG.get("an"):
+        if WAG["ls"].is_level_loaded(): _wagen_sichtbar(S, True)
+    elif _wagen_bereit(S):
+        WAG["warm"] = True; _wagen_sichtbar(S, False); K.log("bahn: Wagen vorgewärmt")
+
+
+def menue_tick(S, dt):
+    if B.get("phase") is not None: _abbrechen(S)                     # aus der Pause mitten in der Fahrt zurück zum Startbildschirm
+    if not K.EIGEN: return
+    try: _aufwaermen(S)
+    except Exception as e: WAG["warm"] = True; K.log("bahn aufwärmen", e)
 
 
 def _showflags(an):
@@ -74,7 +112,7 @@ def _showflags(an):
 
 
 def _wagen_rein(S):
-    W = B["wagen"]; B["drin"] = True; S["kino"] = True; B["blick"] = [0.0, 0.0]
+    W = WAG["wagen"]; B["drin"] = True; W["off"] = 0.0; S["kino"] = True; B["blick"] = [0.0, 0.0]
     S["pawn"].set_actor_hidden_in_game(True); S["cm"].set_movement_mode(unreal.MovementMode.MOVE_NONE, 0)
     S["pc"].set_view_target_with_blend(W["kam"], 0.0, unreal.ViewTargetBlendFunction.VT_BLEND_LINEAR, 0.0, False)
     _showflags(False)
@@ -98,7 +136,7 @@ def _wagen_raus(S):
 
 def _wagen_tick(S, dt, t):
     """Kamera (Maus, Schaukeln), Lampen an den Fenstern vorbei; Tempo: 5 s anfahren, 5 s bremsen"""
-    W = B["wagen"]; rest = B["dauer"] - t
+    W = WAG["wagen"]; rest = B["dauer"] - t
     v = V_MAX * max(0.0, min(1.0, t / 5.0, rest / 5.0))
     W["off"] = W.get("off", 0.0) + v * dt
     span = LAMPEN_X[1] - LAMPEN_X[0]
@@ -162,7 +200,7 @@ def _station(name):
 def _wahl_auf(S, e):
     hm = _hud(); H = hm.H
     B.update(phase="wahl", von=e["station"], hover=None)
-    _wagen_laden(S)                                                # lädt im Hintergrund, während man das Ziel wählt
+    _wagen_sichtbar(S, True)                                       # ist seit dem Startbildschirm geladen, hier nur noch einblenden
     xs = [s["punkt"][0] for s in B["stationen"]]; zs = [s["punkt"][1] for s in B["stationen"]]
     W, Hh = H.get("vcw", 1280), H.get("vch", 800)
     mpp = max((max(xs) - min(xs)) / max(200.0, W - 360.0), (max(zs) - min(zs)) / max(200.0, Hh - 260.0), 0.9)
@@ -217,7 +255,8 @@ def _wahl_tick(S, dt):
     H["karte"] = False; _wahl_zu(S)
     a, b = _station(B["von"]), st
     d = math.hypot(a["punkt"][0] - b["punkt"][0], a["punkt"][1] - b["punkt"][1]) if a else 600.0
-    B.update(phase="ab", t=0.0, ziel=st, dauer=max(16.0, min(40.0, 12.0 + d / 30.0)), gesetzt=False, ton_i=0, ton_n=0.0, lampe=0.0, lampe_n=1.5)
+    S["sonder"] = "bahn"                                           # sperrt Grappler, Inventar, Roller, Geländer während der Fahrt
+    B.update(phase="warte", t=0.0, warte_t=time.time(), ohne=False, ziel=st, dauer=max(16.0, min(40.0, 12.0 + d / 30.0)), gesetzt=False, ton_i=0, ton_n=0.0, lampe=0.0, lampe_n=1.5)
     hm.ton("zu")
     K.log("bahn: Fahrt %s -> %s, %.0f m, %.0f s" % (B["von"], st["name"], d, B["dauer"]))
 
@@ -250,7 +289,7 @@ def _ankommen(S):
     P = K.modul("prolog"); z = None
     try: z = P.boden(x, y, 6000.0, 12000.0)
     except Exception: pass
-    if z is None: z = 0.0
+    if z is None: z = next((e["y_top"] * 100.0 for e in B["eingaenge"] if e["station"] == st["name"]), 0.0); K.log("bahn: kein Boden gefunden, nehme Eingangshöhe", z)
     yaw = 90.0 - float(a.get("yaw", 0.0))                         # Browser-yaw (Blick (sin, cos) in x/z) -> UE-yaw
     S["pawn"].set_actor_location_and_rotation(unreal.Vector(x, y, z + 100.0), unreal.Rotator(roll=0, pitch=0, yaw=yaw), False, True)
     try: S["cm"].stop_movement_immediately()
@@ -266,11 +305,17 @@ def _fahrt_tick(S, dt):
     B["t"] += dt; t = B["t"]
     S["ui_sperre"] = True                                          # Kamera/Laufen aus (kern liest es im nächsten Frame)
     st = B["ziel"]
+    if ph == "warte":                                              # Bild bleibt an, bis der Wagen steht
+        if _wagen_bereit(S): B.update(phase="ab", t=0.0)
+        elif WAG.get("fehlt") or time.time() - B["warte_t"] > WARTE_MAX:
+            K.log("bahn: Wagen nicht bereit, kurze Fahrt ohne Wagen"); B.update(phase="ab", t=0.0, ohne=True, dauer=OHNE_DAUER)
+        elif time.time() - B["warte_t"] > 0.3: hm.text("H_ToastText", "DIE BAHN FÄHRT EIN"); hm.deck("H_ToastText", 1.0); hm.deck("H_Toast", 0)
+        return
     if ph == "ab":
         _blende(t / AB)
         if t >= AB:
             B.update(phase="fahrt", t=0.0); _klang("stadtbahn_klingel_1", -4.0)
-            if _wagen_bereit(S): _wagen_rein(S)
+            if not B["ohne"]: _wagen_rein(S); B["rein_t"] = 0.0
         return
     if ph == "fahrt":
         # Tunnellampen: kurzer warmer Schimmer alle 1-3 s, beim Anfahren und Bremsen seltener
@@ -280,7 +325,6 @@ def _fahrt_tick(S, dt):
             B["lampe"] = 1.0; B["lampe_n"] = random.uniform(0.8, 2.2) * (2.0 if rand < 4.0 else 1.0)
         B["lampe"] = max(0.0, B["lampe"] - dt * 3.2)
         rest = B["dauer"] - t
-        if not B.get("drin") and rest > 3.0 and _wagen_bereit(S): _wagen_rein(S); B["rein_t"] = t
         if B.get("drin"):
             _wagen_tick(S, dt, t)
             auf = min(1.0, (t - B.get("rein_t", 0.0)) / 0.8)                 # aus dem Schwarz in den Wagen, am Ende wieder schwarz
@@ -301,15 +345,34 @@ def _fahrt_tick(S, dt):
         if K.gedrueckt(TASTE) and t > 0.5 and rest > 2.5: B["t"] = B["dauer"] - 2.5
         if t >= B["dauer"]:
             if B.pop("text_unten", False): hm.setz("H_ToastText", -900, 0, 1800, 36, anker=(0.5, 0.32)); hm.setz("H_PromptText", -500, 9, 1000, 16, anker=(0.5, 0.58))
-            _blende(1.0); _wagen_raus(S); _ankommen(S); B.update(phase="an", t=0.0); _klang("stadtbahn_klingel_2", -6.0)
+            _blende(1.0); _wagen_raus(S); _ankommen(S); _wagen_sichtbar(S, False); B.update(phase="an", t=0.0); _klang("stadtbahn_klingel_2", -6.0)
         return
     if ph == "an":
         _blende(1.0 - t / AN)
         hm.text("H_ToastText", st["name"].upper()); hm.deck("H_ToastText", max(0.0, 1.0 - t / (AN + 1.5)) if t > AN else 1.0)
         hm.text("H_PromptText", ""); hm.deck("H_PromptText", 0)
         if t >= AN:
-            _blende(0.0); B["phase"] = None; S["ui_sperre"] = False
+            _blende(0.0); B["phase"] = None; S["ui_sperre"] = False; _frei(S)
             K.toast(st["name"].upper(), 2.5)
+
+
+def _frei(S):
+    if S.get("sonder") == "bahn": S["sonder"] = None
+
+
+def _abbrechen(S):
+    """Fahrt ohne Ankunft beenden (zurück im Startbildschirm: Kamera und Figur stellt start.py selbst)"""
+    K.log("bahn: Fahrt abgebrochen"); B["welt"] = S["welt"]
+    if B.get("drin"): B["drin"] = False; S["kino"] = False; _showflags(True)
+    _wahl_zu(S); B.pop("text_unten", None); _blende(0.0); B["phase"] = None; _frei(S); _wagen_sichtbar(S, False)
+
+
+def _notankunft(S):
+    """Fehler während der Fahrt: nie im Schwarz stehen bleiben, sondern am Ziel aussteigen"""
+    for f in (_wagen_raus, _ankommen, _wahl_zu, _frei, lambda S_: _wagen_sichtbar(S_, False), lambda S_: _blende(0.0)):
+        try: f(S)
+        except Exception as e: K.log("bahn Notankunft", e)
+    B["phase"] = None; B.pop("text_unten", None); S["ui_sperre"] = False
 
 
 # ---------------------------------------------------------------- je Frame
@@ -321,14 +384,20 @@ def tick(S, dt):
     ph = B["phase"]
     B["welt"] = S["welt"]
     if ph == "wahl": _wahl_tick(S, dt); return
-    if ph in ("ab", "fahrt", "an"): _fahrt_tick(S, dt); return
+    if ph in ("warte", "ab", "fahrt", "an"):
+        try: _fahrt_tick(S, dt)
+        except Exception: K.log("bahn Fehler", traceback.format_exc()[-900:]); _notankunft(S)
+        return
     if hm.H.get("phase") != "spiel" or hm.H.get("pause") or hm.H.get("karte") or S.get("prompt"): return
     e = am_eingang(S)
-    if not e: return
+    if not e or S.get("sonder"):                                   # weg vom Eingang (oder auf dem Roller, am Seil): Wagen nach 10 s wieder verstecken
+        if WAG.get("an") and time.time() - B.get("nah_t", 0.0) > 10.0: _wagen_sichtbar(S, False)
+        return
     if not _welt_ok():
         w = K.modul("welten")
         if w and getattr(w, "WE", {}).get("zustand") == "virtuell":
             S["prompt"] = "U-BAHN · IN %s FÄHRT KEINE BAHN" % _welt_name().upper()
         return
+    B["nah_t"] = time.time(); _wagen_sichtbar(S, True)              # schon auf der Treppe einblenden, bis zur Zielwahl ist alles da
     S["prompt"] = "E · BAHN FAHREN"
     if K.gedrueckt(TASTE): _wahl_auf(S, e)

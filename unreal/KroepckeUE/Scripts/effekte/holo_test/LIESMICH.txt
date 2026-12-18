@@ -1,0 +1,2 @@
+Holo-Tests (17.12.): reihe.py = Bildzeiten aller Ansichten (t.sh datei reihe.py, Ergebnis Saved/_reihe.json); fruck.py = welches Modul ruckelt;
+stub.py/stub2.py <ordner> + fxc.py <ordner>/t.hlsl bzw. t2.hlsl = Shader ohne Unreal pruefen (aus dem Ordner unreal/ aufrufen); h.sh = hinstellen, Holo an, Bild; idle.ps1 = spielt gerade jemand?

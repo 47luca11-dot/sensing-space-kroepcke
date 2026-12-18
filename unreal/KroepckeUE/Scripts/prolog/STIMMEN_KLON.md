@@ -86,3 +86,9 @@ und importieren. Dateinamen anders? Kurz umbenennen oder per Liste zuordnen; der
 
 Vorsicht: Ein Klon überschreibt `Import/stimmen/<id>.wav`. Echte Aufnahmen vorher nicht in denselben Ordner legen oder die
 Zeilen mit `--ids` ausschließen.
+
+## Ohne deutschen Akzent (15.12.2026)
+
+Der direkte Klon aus der deutschen Sterling-Referenz übernahm auch die deutsche Aussprache. Neu: `stimmen_klon.py --akzentfrei`: der eingebaute englische
+Chatterbox-Sprecher liest, danach legt `ChatterboxVC` nur die Stimmfarbe der Referenz darüber. Alle 12 TV/KI-Zeilen so neu (3 Takes), Ähnlichkeit 0,77-0,92.
+`--nur-probe` schreibt nur Takes. Alte Fassung: `Saved/sicherung/2026-12-15_stimmen_akzent/`. Hörprobe alt/neu: `Import/stimmen/Hoerprobe_TV_alt_neu_1512.mp3`.

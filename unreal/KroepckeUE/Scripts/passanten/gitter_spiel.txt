@@ -1,0 +1,15 @@
+# im laufenden -game ausfuehren (prolog/test/t.sh datei): begehbares Gitter um die Uhr abtasten -> Import/passanten/gitter.json (0,5 m, Radius 110 m)
+import unreal, spiel.kern as K, json, os, time
+W = K.S["welt"]; N = 440; RES = 50.0; t0 = time.time(); TT = unreal.TraceTypeQuery.TRACE_TYPE_QUERY1; ND = unreal.DrawDebugTrace.NONE; V = unreal.Vector; ign = [K.S["pawn"]]; Z = []
+for j in range(N):
+    r = []
+    for i in range(N):
+        x = (i + .5 - N / 2) * RES; y = (j + .5 - N / 2) * RES
+        z = -999
+        for zo in (215, 420, 700, 1000):                          # Gelaende steigt nach Suedosten: Start in der Luft suchen
+            h = unreal.SystemLibrary.sphere_trace_single(W, V(x, y, zo), V(x, y, -450), 22.0, TT, False, ign, ND, True); t = h.to_tuple() if h else None
+            if t and t[0] and not t[1]: z = round(t[5].z); break
+            if not (t and t[0]): break
+        r.append(z)
+    Z.append(r)
+d = os.path.join(K.PROJ, "Import", "passanten"); os.makedirs(d, exist_ok=True); json.dump(dict(n=N, res=RES, z=Z), open(os.path.join(d, "gitter.json"), "w")); print("GITTER", round(time.time() - t0, 1), "s")

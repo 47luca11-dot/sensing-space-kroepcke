@@ -90,7 +90,7 @@ def gewicht(S, w):
         for m in (K.V["m_pp_schneedecke"], K.V["m_pp_schnee"]):
             b = unreal.WeightedBlendable(); b.weight = w; b.object = m; arr.append(b)
     wb.array = arr; st.weighted_blendables = wb; v.settings = st; SN["gewicht"] = w
-    if w > 0: unreal.SystemLibrary.execute_console_command(S["welt"], "r.CustomDepth 3")
+    if w > 0: K.tiefe3(S["welt"])
 
 
 def mpc(S, n, v): unreal.MaterialLibrary.set_vector_parameter_value(S["welt"], K.V["mpc_schnee"], n, unreal.LinearColor(*v))

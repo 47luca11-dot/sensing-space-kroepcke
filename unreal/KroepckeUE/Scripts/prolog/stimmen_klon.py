@@ -44,8 +44,8 @@ ASR = "openai/whisper-small.en"
 
 
 def unreal_laeuft():
-    r = subprocess.run(["tasklist", "/FI", "IMAGENAME eq UnrealEditor.exe", "/NH"], capture_output=True, text=True)
-    return "UnrealEditor.exe" in r.stdout
+    r = subprocess.run(["tasklist", "/FI", "IMAGENAME eq UnrealEditor.exe", "/NH"], capture_output=True, text=True, errors="replace")
+    return "UnrealEditor.exe" in (r.stdout or "")
 
 
 def norm(s):
@@ -70,6 +70,8 @@ def main():
     ap.add_argument("--takes", type=int, default=0); ap.add_argument("--ref", default="")
     ap.add_argument("--cpu", action="store_true"); ap.add_argument("--gpu", action="store_true")
     ap.add_argument("--seed", type=int, default=7); ap.add_argument("--probe", default="", help="Ordner für alle Takes (sonst Temp)")
+    ap.add_argument("--akzentfrei", action="store_true", help="15.12.: eingebauter englischer Sprecher liest, danach nur die Stimmfarbe der Referenz darüber (deutsche Referenz gab deutschen Akzent)")
+    ap.add_argument("--nur-probe", action="store_true", help="nur Takes im Probe-Ordner, nichts übernehmen")
     a = ap.parse_args()
     import numpy as np, torch, torchaudio as ta
     dev = "cuda" if (a.gpu or (not a.cpu and not unreal_laeuft())) and torch.cuda.is_available() else "cpu"
@@ -81,6 +83,10 @@ def main():
     from chatterbox.models.voice_encoder import VoiceEncoder
     from transformers import pipeline
     m = ChatterboxTTS.from_pretrained(device=dev)
+    vc = None; grund = m.conds                                  # eingebaute englische Stimme
+    if a.akzentfrei:
+        from chatterbox.vc import ChatterboxVC
+        vc = ChatterboxVC(m.s3gen, dev)
     ve = m.ve if hasattr(m, "ve") else VoiceEncoder().to(dev).eval()
     asr = pipeline("automatic-speech-recognition", model=ASR, device=0 if dev == "cuda" else -1)
     import librosa
@@ -100,7 +106,10 @@ def main():
         takes = []
         for k in range(n):
             torch.manual_seed(a.seed + 101 * k); text = var[k % len(var)]
-            w = m.generate(text.replace("|", " "), audio_prompt_path=ref, **stil)
+            if vc:
+                m.conds = grund; w = m.generate(text.replace("|", " "), **stil)
+                q = os.path.join(probe, "%s_q%d.wav" % (d["id"], k + 1)); ta.save(q, w.cpu(), m.sr); w = vc.generate(q, target_voice_path=ref)
+            else: w = m.generate(text.replace("|", " "), audio_prompt_path=ref, **stil)
             if "|" in text:   # Trägersatz: hinter dem letzten Wort vor "|" abschneiden
                 n_vor = len(text.split("|")[0].split())
                 full16 = librosa.resample(w.squeeze(0).cpu().numpy(), orig_sr=m.sr, target_sr=16000)
@@ -117,6 +126,7 @@ def main():
             takes.append((round(e + (0.5 if sim < 0.8 else 0) + (0.5 if spitze > 0.99 else 0), 3), -sim, p, hyp, sim, len(w16) / 16000, spitze, text))
             print("  %s t%d  WER %.2f  Ähnl. %.3f  %.2fs  Spitze %.2f  | %s" % (d["id"], k + 1, e, sim, len(w16) / 16000, spitze, hyp), flush=True)
         best = min(takes)
+        if a.nur_probe: continue
         ziel = os.path.join(ST, d["id"] + ".wav")
         subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", best[2], "-ac", "1", "-ar", "44100",
                         "-sample_fmt", "s16", ziel], check=True)

@@ -448,11 +448,8 @@ def meter(S, a, dt):
     busy = st < 0.98 or modus in ("RENNEN", "SCHLEICHEN")
     H["meter"] += ((1.0 if busy else 0.28) - H["meter"]) * min(1.0, dt * (6 if busy else 0.8))
     ma = a * H["meter"]
-    for n in ("M_Bal", "M_Mark", "M_KQ", "M_KE"):
-        deck(n, ma)
+    for n in ("M_Bal", "M_Mark", "M_KQ", "M_KE"): deck(n, 0)      # Gleichgewichts-Anzeige abgeschafft (16.12.), Widgets stecken noch im BP_SpielHUD
     adm = bool(H["optw"].get("opt-admin")) or bool(faehrt(S))
-    if faehrt(S):
-        for n in ("M_Bal", "M_Mark", "M_KQ", "M_KE"): deck(n, 0)
     for n in ("M_StamTrack", "M_StamFill", "M_StamLbl"):
         deck(n, 0 if adm else ma)
     cls = "empty" if st <= 0.02 else ("low" if st < 0.3 else "n")
@@ -634,6 +631,31 @@ def karte_tick(S, dt, offen):
 
 
 # ---------------- Pause ----------------
+# 17.12. (Luca): PROLOG STARTEN im Pausemenü. Die oberste Zeile WEITERSPIELEN wird zwei halbe Knöpfe wie PUNKTWOLKEN-ANSICHT / ZURÜCKSETZEN
+# (Bilder Scripts/play/ui_pauseprolog.py, zur Laufzeit geladen, Widgets zur Laufzeit angelegt). Geht das schief, bleibt das alte Menü.
+PZ_X = {"resume": 771, "prolog": 964}      # oben (y 153): unten ist das Panel auf 2560x1600 abgeschnitten
+def _pz_extra():
+    if "pz_x" in H: return H["pz_x"]
+    ok = False
+    try:
+        T = K.V["ui_tex"]
+        for n in ("pz_x_resume", "pz_x_resume_h", "pz_x_prolog", "pz_x_prolog_h"):
+            T[n] = unreal.RenderingLibrary.import_file_as_texture2d(K.S["welt"], os.path.join(PROJ, "Import", "ui", "sprites", n + ".png"))
+            if T[n] is None: raise RuntimeError("Bild fehlt " + n)
+            x = PZ_X["prolog" if "prolog" in n else "resume"]
+            SP[n] = {"x": float(x), "y": 153.0, "w": 185.0, "h": 48.0, "anchor": [0.5, 0.5], "vw": 1920, "vh": 1080, "el": [x, 153, 185, 48]}
+        wurzel = w("P_to_start").get_parent(); z = slot("P_to_start").get_z_order()
+        for n in ("P_prolog", "P_prolog_h"):
+            im = unreal.new_object(unreal.Image, outer=H["w"])
+            sl = wurzel.add_child_to_canvas(im); sl.set_z_order(z)
+            im.set_visibility(VIS.COLLAPSED); im.set_render_opacity(0.0)
+            H["wc"][n] = im; H["sl"][n] = sl
+        ok = True; K.log("Pausemenü: Knopf PROLOG STARTEN bereit")
+    except Exception as e:
+        K.log("Pausemenü-Prologknopf", e)
+    H["pz_x"] = ok; return ok
+
+
 def pause_tick(S, dt, an):
     a = tween("pause", 1.0 if an else 0.0, 0.0, dt)
     for n in ("P_Grund", "P_Panel"):
@@ -647,10 +669,13 @@ def pause_tick(S, dt, an):
     sprite("P_Panel", "pz_panel", dy=pdy)
     m = maus(S); mc = hud_xy(m)
     lmb = K.unten("LeftMouseButton"); klick = lmb and not H["lmb"]; los = (not lmb) and H["lmb"]; H["lmb"] = lmb
-    for b in ("resume", "opt-mesh", "opt-reset", "to-start"):
+    x_ = _pz_extra() if (an or "pz_x" in H) else False
+    knoepfe = [("resume", "pz_x_resume" if x_ else "pz_resume"), ("opt-mesh", "pz_opt-mesh"), ("opt-reset", "pz_opt-reset"), ("to-start", "pz_to-start")]
+    if x_: knoepfe.append(("prolog", "pz_x_prolog"))
+    for b, key in knoepfe:
         n = b.replace("-", "_")
-        hv = an and im_sprite(mc, "pz_" + b, dy=pdy)
-        sprite("P_" + n, "pz_" + b, dy=pdy); sprite("P_%s_h" % n, "pz_%s_h" % b, dy=pdy)
+        hv = an and im_sprite(mc, key, dy=pdy)
+        sprite("P_" + n, key, dy=pdy); sprite("P_%s_h" % n, key + "_h", dy=pdy)
         x = tween("ph_" + n, 1.0 if hv else 0.0, 0.0, dt)
         deck("P_" + n, a * (1 - x)); deck("P_%s_h" % n, a * x)
         if an and los and hv and not H.get("opt_drag_war"):
@@ -664,6 +689,8 @@ def pause_tick(S, dt, an):
                 opt_speichern()
             elif b == "to-start":
                 H["pause"] = False; H["zum_start"] = True
+            elif b == "prolog":                          # prolog.tick startet ihn von vorn (wie der Knopf PROLOG im Startbildschirm)
+                H["pause"] = False; S["prolog_wunsch"] = "an"; K.log("Pausemenü -> Prolog")
     if los: H["opt_drag_war"] = False
     cw, ch = H["cw"], H["ch"]
     smax, sth = SP["pz_rng_max"], SP["pz_thumb"]
@@ -767,7 +794,7 @@ def tick(S, dt):
     if H["phase"] == "start": phase("spielstart")
     # Tasten: Pause (Tab / Esc), Hilfe (H)
     taste = K.gedrueckt("Tab") | K.gedrueckt("Escape")
-    if taste and H["phase"] == "spiel" and not H.get("karte"):
+    if taste and H["phase"] in ("spiel", "prolog") and not H.get("karte"):      # 17.12.: auch im Prolog (PROLOG STARTEN)
         H["pause"] = not H["pause"]; ton("auf" if H["pause"] else "zu")
     if H["phase"] == "spiel" and K.gedrueckt("H"):
         H["hilfe_bis"] = 0 if H["hilfe_bis"] > time.time() else 1e18

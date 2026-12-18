@@ -65,6 +65,9 @@ def schulter(S):
     p = S["pawn"].get_actor_location(); return _vec(p.x, p.y, p.z + 50)
 
 
+SEIL_FARBE = unreal.LinearColor(0.13, 0.13, 0.137, 1)      # Grauton von Aus_Gurt (ue_aus_import.py), heller, weil die Debug-Linie kein Licht bekommt (0,04 wirkt schwarz)
+
+
 def seil_frei(a, b, nb=None):
     """freie Sichtlinie für das Seil von a nach b (letzte 35 cm am Ziel ausgenommen)"""
     d = b - a
@@ -307,10 +310,8 @@ def feuern(S, p, n, kante):
 
 
 def seil_zeichnen(S, ende):
-    h = hand(S)
-    unreal.SystemLibrary.draw_debug_line(S["welt"], h, ende, unreal.LinearColor(0.85, 0.87, 0.9, 1), 0.0, 1.6)
-    # oranger Tracer-Faden leicht versetzt
-    unreal.SystemLibrary.draw_debug_line(S["welt"], _vec(h.x, h.y, h.z + 0.8), _vec(ende.x, ende.y, ende.z + 0.8), unreal.LinearColor(1.0, 0.45, 0.1, 1), 0.0, 0.6)
+    """Seil wie auf der Trommel des Grapplers: dunkelgraues Dyneema (Aus_Gurt)"""
+    unreal.SystemLibrary.draw_debug_line(S["welt"], hand(S), ende, SEIL_FARBE, 0.0, 1.6)
 
 
 def flug(S, dt):

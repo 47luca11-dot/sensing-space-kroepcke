@@ -10,7 +10,7 @@ def _ki_b():
     ms = [m for m in (eal.load_asset(x) for x in eal.list_assets(d, recursive=True, include_folder=False)) if isinstance(m, unreal.StaticMesh)]
     for m in ms:
         e = m.get_bounds().box_extent; o = m.get_bounds().origin; print("KI mesh", m.get_name(), round(o.x), round(o.y), round(o.z), "|", round(e.x), round(e.y), round(e.z), len(m.static_materials))
-        if not (5 < max(e.x, e.y, e.z) < 600) or abs(o.x + 4800) > 500 or abs(o.y - 1500) > 500: print("KI FEHLER Grenzen unplausibel - nichts gespeichert"); return
+        if not (5 < max(e.x, e.y, e.z) < 600) or abs(o.x + 5200) > 400 or abs(o.y - 1680) > 400: print("KI FEHLER Grenzen unplausibel - nichts gespeichert"); return
     if len(ms) < 5: print("KI FEHLER Meshes fehlen", len(ms)); return
     gm = None
     if eal.does_asset_exist("/Game/Kroepcke/PBR/M_KroepckeGlas"):

@@ -17,6 +17,8 @@ for _v in range(20):
     except RuntimeError:
         time.sleep(15)
         if not _knoten(): time.sleep(15)
+if '.py' in code:   # 15.12.: Unreal haelt Code mit .py im Text sonst fuer einen Dateinamen
+    import base64; code = 'import base64; exec(compile(base64.b64decode("%s").decode("utf-8"), "ue_run", "exec"), globals())' % base64.b64encode(code.encode('utf-8')).decode()
 res = r.run_command(code, unattended=True, exec_mode=rx.MODE_EXEC_FILE)
 for o in res.get("output", []): print(o.get("output", "").rstrip())
 print("OK" if res.get("success") else "FEHLER: " + str(res.get("result")))

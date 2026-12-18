@@ -860,5 +860,11 @@
   "beschreibung": "Karmarschstr. 4 Erdgeschoss-Zusatz: LAURA-Schrift (deckt zero ab), Plakatfenster Corona-Testzentrum (korrekturen/europahaus_detail/bau_europahaus.py). Nur dazuladen.",
   "nur_einsetzen": true,
   "y_bereich": null
+ },
+ {
+  "glb": "citykiosk_innen.glb",
+  "beschreibung": "City-Kiosk (Europa-Haus, Georgstr. 26) INNENAUSBAU: Kuehlschrankreihe, Zigarettenwand, Theke mit Kasse, Regale, Waren, Decke/Boden (korrekturen/citykiosk_innen/bau_kiosk_innen.py). Nur dazuladen; Lichter + Nanite setzt korrekturen/citykiosk_innen/ue_b_setzen.py.",
+  "nur_einsetzen": true,
+  "y_bereich": null
  }
 ]

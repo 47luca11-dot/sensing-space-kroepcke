@@ -71,6 +71,7 @@ async function seite(url, w, h, css) {
 }
 // Zusätze der Unreal-Fassung im Stil der Browserseite: Bolt-Roller (Hilfe, Start-Tasten, Tacho), Lautstärkeregler
 const ZUSATZ = () => ev(`(()=>{
+  for(const e of document.querySelectorAll('#hint li,#start .keys span')) if(e.textContent.includes('Gleichgewicht')) e.remove();   // in Unreal abgeschafft (16.12.)
   const ul=document.querySelector('#hint ul'); if(ul&&!ul.dataset.z){ul.dataset.z=1;const li=document.createElement('li');
     li.innerHTML='<kbd>E</kbd> Bolt-Roller auf-/absteigen · <kbd>W</kbd><kbd>S</kbd> Gas/Bremse · <kbd>A</kbd><kbd>D</kbd> lenken · <kbd>B</kbd> Klingel';ul.insertBefore(li,ul.children[4]);}
   const ks=document.querySelector('#start .keys'); if(ks&&!ks.dataset.z){ks.dataset.z=1;const sp=document.createElement('span');sp.innerHTML='<kbd>E</kbd> Bolt-Roller';ks.insertBefore(sp,ks.lastElementChild);}

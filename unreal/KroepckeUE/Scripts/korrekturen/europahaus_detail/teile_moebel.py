@@ -136,7 +136,8 @@ def getraenkekisten(x, y, n, m='EH_Kunststoff_Rot'):
 def bau_moebel():
     # --- City-Kiosk: Eistruhe vor dem linken Schaufenster, Zeitungsstaender rechts, Kisten, Aufsteller
     eistruhe(1.50, 2.55, SF - 0.80, SF - 0.12)
-    zeitungsstaender(4.62, SF - 0.42); zeitungsstaender(5.28, SF - 0.42, 0.5)
+    if not KIOSK_INNEN: zeitungsstaender(4.62, SF - 0.42)
+    zeitungsstaender(5.28, SF - 0.42, 0.5)
     stopper_schwarz(3.3, -2.3, 75); stopper_schwarz(6.9, 0.35, 60)
     # --- Jack the Ripper's: Stehtische und Stuhlstapel im Arkadengang, Feld 2/3
     for k, (x, y) in enumerate(((9.0, 0.55), (9.5, 0.6), (10.0, 0.55), (10.5, 0.6), (11.0, 0.55), (9.25, 1.15), (9.9, 1.2), (10.6, 1.15))):

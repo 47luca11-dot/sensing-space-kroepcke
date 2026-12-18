@@ -1,7 +1,7 @@
 #!/bin/bash
 # City-Kiosk-Innenausbau in Unreal einbauen. Wartet (alle 4 min), bis keine fremde Sperre, kein fremder Editor und >= 25 GB freie
 # Zusage da sind; setzt Saved/_locks/kiosk_innen.lock, startet einen eigenen Editor, A (Import), B (setzen + speichern), Bilder, beendet den Editor.
-cd "$(dirname "$0")"; H="$PWD"; S="$H/../.."; P="$S/.."; K="$P/Import/korrekturen"; LK="$P/Saved/_locks/kiosk_innen.lock"; LOG="$H/_einbau.log"; export MSYS_NO_PATHCONV=1
+cd "$(dirname "$0")"; H="$(pwd -W)"; S="$H/../.."; P="$S/.."; K="$P/Import/korrekturen"; LK="$P/Saved/_locks/kiosk_innen.lock"; LOG="$H/_einbau.log"; export MSYS_NO_PATHCONV=1
 exec > >(tee -a "$LOG") 2>&1
 echo "=== $(date '+%d.%m. %H:%M') Start Warteschleife"
 ue() { ( cd "$S" && timeout ${2:-300} uv run --no-project --python 3.11 python ue_run.py "$1" 2>&1 | grep -E "KI |OK$|FEHLER|Error|kein Editor" | tail -${3:-8} ); }

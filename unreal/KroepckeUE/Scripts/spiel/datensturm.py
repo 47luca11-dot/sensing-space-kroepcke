@@ -66,7 +66,7 @@ def gewicht(S, w):
             if not m: continue
             b = unreal.WeightedBlendable(); b.weight = w; b.object = m; arr.append(b)
     wb.array = arr; st.weighted_blendables = wb; v.settings = st; DS["gewicht"] = w
-    if w > 0: unreal.SystemLibrary.execute_console_command(S["welt"], "r.CustomDepth 3")     # Figur (unsichtbarer Körper) für den Datamosh
+    if w > 0: K.tiefe3(S["welt"])     # Figur (unsichtbarer Körper) für den Datamosh
 
 
 def mpc(S, n, v): unreal.MaterialLibrary.set_vector_parameter_value(S["welt"], K.V["mpc_ds"], n, unreal.LinearColor(*v))

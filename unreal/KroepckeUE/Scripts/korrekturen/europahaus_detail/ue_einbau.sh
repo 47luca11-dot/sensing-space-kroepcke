@@ -1,7 +1,7 @@
 #!/bin/bash
 # Europa-Haus in Unreal einbauen: sichern, GLBs einsetzen, eigenen Editor starten, A/B, Bilder, Editor beenden, Sperre loeschen.
 # Nur starten, wenn kein anderer Editor laeuft und keine fremde Sperre existiert (prueft das Skript selbst noch einmal).
-cd "$(dirname "$0")"; H="$PWD"; S="$H/../.."; P="$S/.."; K="$P/Import/korrekturen"; LK="$P/Saved/_locks/europahaus.lock"; export MSYS_NO_PATHCONV=1
+cd "$(dirname "$0")"; H="$(pwd -W)"; S="$H/../.."; P="$S/.."; K="$P/Import/korrekturen"; LK="$P/Saved/_locks/europahaus.lock"; export MSYS_NO_PATHCONV=1
 ue() { ( cd "$S" && timeout ${2:-300} uv run --no-project --python 3.11 python ue_run.py "$1" 2>&1 | grep -E "EH |OK$|FEHLER|Error|kein Editor" | tail -${3:-8} ); }
 [ -n "$(ls "$P/Saved/_locks" | grep -v '^europahaus.lock$')" ] && { echo "fremde Sperre"; exit 1; }
 [ "$(powershell -NoProfile -Command "@(Get-Process UnrealEditor -ErrorAction SilentlyContinue).Count")" != "0" ] && { echo "fremder Editor laeuft"; exit 1; }

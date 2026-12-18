@@ -299,9 +299,17 @@ def ziel_von(S, m, st):
 
 
 # ---------------- Zeichnen ----------------
+def prolog_frei():
+    """Im Prolog (HUD-Phase "prolog") Zielpunkt und Mission zeigen, sobald es ein Ziel gibt (Luca 16.12.: im Rauch sah man nur Meter, keine
+    Richtung). Vorher verlangte sichtbar_spiel die Phase "spiel", der Punkt erschien im ganzen Prolog nie."""
+    _, PR = _pr()
+    return bool(PR.get("ziel")) and not PR.get("aus") and PR.get("phase") not in (None, "laden", "werbung", "boot", "login") \
+        and (PR.get("blende") or 0.0) < 0.5 and PR.get("k_schritt") != "konto_zeigen"
+
+
 def sichtbar_spiel(S):
     hm = K.modul("hud"); H = getattr(hm, "H", {}) if hm else {}
-    return (not S.get("menue")) and H.get("phase") == "spiel" and not H.get("pause") and not H.get("karte") and not S.get("inv_offen") and not S.get("kino")   # kino: Bahnfahrt im Wagen (bahn.py)
+    return (not S.get("menue")) and (H.get("phase") == "spiel" or (H.get("phase") == "prolog" and prolog_frei())) and not H.get("pause") and not H.get("karte") and not S.get("inv_offen") and not S.get("kino")   # kino: Bahnfahrt im Wagen (bahn.py)
 
 
 def kamera(S):

@@ -2,7 +2,7 @@
 # Beschreibung in pipeline/grappler/BEWEGUNG.md, Code in web/js/player.js + carlos.js). Einheiten cm, cm/s, Grad.
 #   Alle Figuren: Hochziehen ohne Seil (Leertaste vor einer Mauer bis 2,65 m; in der Luft vorwärts gegen die Wand, grappler.mantle),
 #     Abrollen (C in der Luft oder gehalten, Aufprall 5,6-13,5 m/s), harte Landung = Stolpern (ab 7,2 m/s, mit Düsen 9,6 m/s),
-#     Balancieren auf schmalen Stegen (links und rechts > 0,5 m tief; Q/E halten gegen, beide = ruhig), Weitsprung aus dem Rutschen.
+#     Weitsprung aus dem Rutschen.
 #   Mech (Sprungdüsen, Clips Backflip*/Vault): Doppelsprung (Leertaste in der Luft), Düsen-Schub (Y/Z), Wandlauf (Umschalt + W im
 #     Sprung an einer Wand), Stampfer (X in der Luft ab 2,2 m), Salto (T; Richtung relativ zur Figur: vorwärts / seitwärts / Schraube,
 #     ohne Richtung rückwärts; auch S + Leertaste im Stand), Übersteigen (Leertaste im Lauf vor 0,45-1,25 m hohem Hindernis),
@@ -10,7 +10,7 @@
 #   Inventar (I): 1 Scan-Brille, 2 Grappler, 3 Sprungdüsen an/ab (Saved/inventar.json).
 # Nicht übertragen (fehlt in Unreal): Drohnen (Haken an Drohnen, Stampfer blendet Drohnen), Beute/Auftrag/Alarm.
 # Mech-Animation (Mos Mixer + alle Rechen-Ebenen: lockere Arme, Federn, Blick, Seil-Haltung, Wand-IK, Flughaltung) in mech_anim.py.
-import unreal, math, time, json, os, random
+import unreal, math, time, json, os
 K = None
 PK = {}
 G = 1350.0           # Schwerkraft cm/s² (kern.P g = 13,5 m/s²)
@@ -32,8 +32,8 @@ def wrap(a):
 def start(S):
     PK.clear()
     PK.update(air_jump=1, luft_t=0.0, vz=0.0, war_boden=True, rollw=0.0, flip=None, vault=None, roll=None, stampf=None, wl=None,
-              wl_cd=0.0, wl_sperre=False, schub=None, schub_cd=0.0, stolpern=None, hocke=0.0, schmal=0.0, schmal_cd=0.0,
-              bal=dict(x=0.0, vx=0.0, n=0.0), lean=dict(up=(0.0, 0.0), wl=0.0, off=(0.0, 0.0, 0.0)), glut=0.0, blitz=0.0, mt=0.0,
+              wl_cd=0.0, wl_sperre=False, schub=None, schub_cd=0.0, stolpern=None, hocke=0.0,
+              lean=dict(up=(0.0, 0.0), wl=0.0, off=(0.0, 0.0, 0.0)), glut=0.0, blitz=0.0, mt=0.0,
               mats=None, mats_fig=None, inv_offen=False, mantle_t=0.0, yaw_alt=None, wellen=[], t=0.0)
     m = S.get("mesh")
     if m:
@@ -443,45 +443,7 @@ def wandlauf_tick(S, dt):
         wandlauf_ende(S, _v(t.x * W["v"] * 0.9 + n.x * 130, t.y * W["v"] * 0.9 + n.y * 130, W["vz"]))
 
 
-# ---------- Balancieren ----------
-def balancieren(S, dt, boden):
-    B = PK["bal"]
-    if not boden or S.get("slide") or S.get("sonder"):
-        PK["schmal"] = damp(PK["schmal"], 0.0, 5, dt); B["x"] = damp(B["x"], 0, 3, dt); B["vx"] = 0.0
-        return
-    fu = K.fuss(); a = yaw_r(S); r = _v(-math.sin(a), math.cos(a), 0)
-    gl = K.boden_bei(fu.x - r.x * 34, fu.y - r.y * 34, fu.z + 30, 6000)
-    gr = K.boden_bei(fu.x + r.x * 34, fu.y + r.y * 34, fu.z + 30, 6000)
-    dl = fu.z - gl[0] if gl else 9999.0; dr = fu.z - gr[0] if gr else 9999.0
-    jetzt = dl > 50 and dr > 50
-    vor = PK["schmal"]; PK["schmal"] = damp(vor, 1.0 if jetzt else 0.0, 9 if jetzt else 5, dt)
-    PK["schmal_cd"] -= dt
-    if vor <= 0.5 < PK["schmal"] and PK["schmal_cd"] <= 0:
-        PK["schmal_cd"] = 8; K.toast("BALANCIEREN · Q / E HALTEN GEGEN · BEIDE: RUHIG", 2.4)
-    if PK["schmal"] <= 0.5:
-        B["x"] = damp(B["x"], 0, 3, dt); B["vx"] = 0.0; return
-    setattr(S["cm"], "max_walk_speed", min(S["cm"].get_editor_property("max_walk_speed"), 1.5 * 0.85 * 100))
-    v = hv(S) / 100
-    yaw = S["pawn"].get_actor_rotation().yaw
-    yr = math.radians(wrap(yaw - PK["yaw_alt"])) / max(dt, 1e-3) if PK["yaw_alt"] is not None else 0.0
-    q = K.unten("Q"); e = K.unten("E")
-    ak = math.exp(-6 * dt); B["n"] = B["n"] * ak + (random.random() * 2 - 1) * (1 - ak) * 3.2
-    fx = B["n"] * (4.4 + 6.8 * v) + yr * 0.9 + 0.4 * v * yr
-    Kf = clamp(10 - 1.55 * v, 3.2, 10); C = 2 * 0.78 * math.sqrt(Kf)
-    if q and e: Kf *= 2.6; C *= 2.0; fx *= 0.45                     # beide: stabilisieren
-    else:
-        if q: fx += 7.5 * min(1.0, -B["x"] * 3 + 0.35) if B["x"] < 0 else 7.5 * 0.12
-        if e: fx -= 7.5 * min(1.0, B["x"] * 3 + 0.35) if B["x"] > 0 else 7.5 * 0.12
-    ux = 9 * (abs(B["x"]) - 0.6) * (1 if B["x"] > 0 else -1) if abs(B["x"]) > 0.6 else 0.0
-    B["vx"] += (fx - Kf * B["x"] - C * B["vx"] + ux) * dt; B["x"] += B["vx"] * dt
-    S["modus"] = "BALANCIEREN"
-    if abs(B["x"]) > 0.9:                                         # Gleichgewicht verloren: seitlich vom Steg (+ = nach rechts)
-        sg = 1 if B["x"] > 0 else -1; vv = S["pawn"].get_velocity()
-        launch(S, _v(vv.x + r.x * sg * 260, vv.y + r.y * sg * 260, 80.0))
-        B["x"] = 0.0; B["vx"] = 0.0; K.toast("ABGERUTSCHT", 1.0)
-
-
-# ---------- Neigen der ganzen Figur (Schub, Wandlauf, Gleichgewicht) ----------
+# ---------- Neigen der ganzen Figur (Schub, Wandlauf) ----------
 def neigen(S, dt):
     m = S.get("mesh")
     if not m or "rel_rot" not in PK: return
@@ -506,7 +468,6 @@ def neigen(S, dt):
         nx = n.x * math.cos(a) + n.y * math.sin(a); ny = -n.x * math.sin(a) + n.y * math.cos(a)
         ux += nx * math.sin(0.52) * L["wl"]; uy += ny * math.sin(0.52) * L["wl"]     # Kopf von der Wand weg, Füße zur Wand
         ox -= nx * 30 * L["wl"]; oy -= ny * 30 * L["wl"]
-    uy += PK["bal"]["x"] * 0.30 * clamp(PK["schmal"], 0, 1)
     tu = L["up"]; tu = (damp(tu[0], ux, 22, dt), damp(tu[1], uy, 22, dt)); L["up"] = tu
     to = L["off"]; to = (damp(to[0], ox, 18, dt), damp(to[1], oy, 18, dt), damp(to[2], oz, 18, dt)); L["off"] = to
     if abs(tu[0]) + abs(tu[1]) + abs(to[0]) + abs(to[1]) + abs(to[2]) < 1e-3 and not L.get("aktiv"): return
@@ -578,6 +539,5 @@ def tick(S, dt):
         if PK["schub"]: schub_tick(S, dt)
     PK["war_boden"] = boden or S.get("sonder") is not None
     if not boden: PK["vz"] = v.z
-    balancieren(S, dt, boden)
     neigen(S, dt)
     PK["yaw_alt"] = S["pawn"].get_actor_rotation().yaw

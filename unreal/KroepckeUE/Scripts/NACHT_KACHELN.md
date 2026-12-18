@@ -80,3 +80,9 @@ Reihenfolge: 1 Speicher/Teil-Level, 2 die 15 vorbereiteten Kacheln bis +-516 m, 
 - Grober Schotter bei k_344_-172 ist im ALTEN Stand genauso (FERNB_Schotter, schon vorher texturiert), nicht durch die neuen Texturen.
 - Spalt an der Oper: liegt innerhalb der Zelle k_172_172, im alten Stand weiter offen (Himmel sichtbar). Der Unterboden deckt ihn ab, die Kante bleibt dunkle Linie.
 - Bilder: Saved/UI_Vergleich/fern_oper_vgl.png, fern_ost_vgl.png.
+
+## 16.12. Verschobene Materialplaetze (Laternen/Uhr mit Pflaster)
+- Beim GLB-Import fielen leere Teilstuecke weg, Sektion i zeigte trotzdem auf Platz i: alles hinter der ersten Luecke traegt ein fremdes Material. Pruefen: Sektion i muss auf den i-ten NICHT leeren Platz zeigen.
+- Behoben: kroepcke w0, w2, w3, k_0_172 d0. Noch verschoben (nicht angefasst): kroepcke w1, w4; k_-172_0 d0, w0, w1, w2; k_0_-172 w0, w1; k_0_172 w1; k_172_0 w0, w1.
+- `bash Scripts/korrekturen/laternen_uhr/sektionen_fix.sh Kachel_kroepcke/w4/kroepcke_nah_w4 ...` (Commandlet ohne Karte, 3 GB). NIE im Editor mit geladener Karte umsetzen: 92 GB RAM.
+- Nach Neuimport eines Meshes oder erneutem materialien_baeume.py: sektionen_fix.sh <mesh> und `sektionen_fix.sh lack` wieder laufen lassen.

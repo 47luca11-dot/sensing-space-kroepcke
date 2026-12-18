@@ -110,6 +110,18 @@ def landung_grenze(S):
 
 
 # ---------------------------------------------------------------- Anbauteile an der Figur
+def leiter_setzen(S):
+    """Anbauteile an dieselbe Pose-Quelle wie den Körper hängen: Roller-Fahrer (S["pose_quelle"]), sonst Mos Mixer (S["anim_pose"]),
+    sonst das Mesh selbst. Unreal löst Leader-Ketten beim Setzen auf: über das Mesh gesetzt blieben die Teile auf dem Roller an der
+    eingefrorenen MechPose (Steh-Pose) hängen (16.12.). roller.py ruft das beim Auf-/Absteigen im selben Bild auf."""
+    if not A or not S.get("mesh"): return
+    q = S.get("pose_quelle") or S.get("anim_pose")
+    if q is None or not unreal.SystemLibrary.is_valid(q): q = S["mesh"]
+    for d in A["trage"].values():
+        c = d["c"]
+        if c and d["an"] and c.leader_pose_component != q: c.set_leader_pose_component(q, True)
+
+
 def _anbau(S):
     fig = S.get("figur"); mesh = S.get("mesh")
     for t, d in A["trage"].items():
@@ -122,12 +134,15 @@ def _anbau(S):
         if zeigen and d["an"] != mesh.get_path_name():
             d["a"].attach_to_component(mesh, "", unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.SNAP_TO_TARGET,
                                        unreal.AttachmentRule.SNAP_TO_TARGET, False)
-            c.set_leader_pose_component(mesh, True)
             setattr(c, "component_use_fixed_skel_bounds", True)
-            d["an"] = mesh.get_path_name()
+            d["an"] = mesh.get_path_name(); d["vs"] = None
+        if zeigen and t == "brille" and d.get("vs") != fig:            # 16.12.: Mos neuer Scan trägt den Kopf anders als das Spielskelett
+            sp = K.modul("splats"); d["vs"] = fig
+            if sp and hasattr(sp, "kopfversatz"): d["a"].set_actor_relative_location(sp.kopfversatz(fig), False, True)
         if d.get("zeigen") != zeigen:      # sichtbar <-> unsichtbar umschalten (is_hidden gibt es in Python nicht)
             d["a"].set_actor_hidden_in_game(not zeigen)
         d["zeigen"] = zeigen
+    leiter_setzen(S)
 
 
 def _mid(t, slot):

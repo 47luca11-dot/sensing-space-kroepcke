@@ -16,7 +16,7 @@ MASTER = db(5)
 # Grundpegel (dB) – Dateien sind gepegelt: Loops −23 LUFS, Einzelklänge −15 dB (lautestes 50-ms-Fenster)
 L = dict(grund_tag=-15, grund_nacht=-17, menschen_dicht=-10, menschen_locker=-13, verkehr_fern=-12, wind_stadt=-20, wind_blaetter=-15,
          wind_kopf=-9, cafe=-9, brunnen=-8, ubahn_eingang=-13, regen_pflaster=-7, regen_pfuetze=-16, regen_blaetter=-11, regen_dach=-10,
-         regen_rinne=-18, roller_motor_last=-19, roller_motor_frei=-25, roller_reifen=-14, roller_klappern=-24, roller_bremse=-22,
+         regen_rinne=-18, roller_motor_last=-19, roller_motor_frei=-25, roller_reifen=-14, roller_klappern=-24, roller_bremse=-22, smog_brummen=-9,
          rutschen_stein=-7, rutschen_gras=-10, rutschen_gelaender=-9, grappler_spule=-9, grappler_winde=-13)
 SCHRITT = dict(gehen=-12.0, rennen=-7.0, schleichen=-25.0)
 VAR = dict(gehen=8, rennen=8, schleichen=6)
@@ -361,6 +361,20 @@ def atmo(S, dt, hv):
     m = (w["menschen"] ** .6) * leute * (1 - .6 * hoch); v = (.35 + .65 * w["verkehr"] ** .5) * autos * (1 + .3 * hoch)
     da = .22 if unten else .55 if drin else 1.0; lp = 900 if unten else 3200 if drin else 20000 if hoch < .3 else 9000
     lo("grund_tag").ziel(.8 * tag * da, None, lp); lo("grund_nacht").ziel((1 - tag) * da, None, lp)
+    we = T["mod"].get("welten"); real = bool(we and we.WE.get("zustand") == "real")      # 15.12.: in der echten Welt ist niemand mehr -> keine Menschen, kein Verkehr
+    sm = getattr(T["mod"].get("smog"), "SM", {}) if real else {}; b_ = sm.get("boe", 0.0)
+    lo("smog_brummen", tau=2).ziel((.75 + .5 * b_) * (.45 if drin else 1.0) if real else 0.0, 1.0 - .05 * b_, 700 if drin else 20000)
+    if real:
+        for n_ in ("grund_tag", "grund_nacht", "menschen_dicht", "menschen_locker", "verkehr_fern", "wind_blaetter"): lo(n_).ziel(0.0)
+        lo("wind_stadt", tau=1.5).ziel((.8 + 1.6 * b_) * (.35 if drin else 1.0), .78 + .10 * b_, 2600 if drin else 20000)
+        for q, l in T["orte"].items(): l.ziel(0.0); l.tick(dt)
+        T["smog_t"] = T.get("smog_t", 9.0) - dt
+        if T["smog_t"] < 0:
+            T["smog_t"] = random.uniform(9, 22); a_ = random.uniform(0, 6.283); o_ = (p.x + math.cos(a_) * 2400, p.y + math.sin(a_) * 2400, p.z + 600)
+            if random.random() < .2: spiele("smog_sirene", -13, o_, .92, .05, 2, "u", "ATT_Weit")
+            elif random.random() < .35: spiele("schlag_fern", -11, o_, .7, .1, 3, "u", "ATT_Weit", 3)
+            else: spiele("smog_metall", -10, o_, .9, .12, 3, "u", "ATT_Weit", 3)
+        return
     dicht = max(0.0, min(1.0, (m - .35) / .5))
     lo("menschen_dicht", tau=2).ziel(dicht * (.4 + .6 * m) * da, None, lp)
     lo("menschen_locker", tau=2).ziel((1 - dicht) * min(1, m * 2.2) * da, None, lp)
@@ -445,7 +459,7 @@ def koerper(S, dt, hv, boden):
         lo("rutschen_" + a, "e", .06).ziel(min(1, sl["v"] / 4.5) if sl and a == art else 0, .75 + .07 * sl["v"] if sl else None)
     T["sl"] = bool(sl)
     # Atem: Anstrengung folgt Tempo/Ausdauer träge
-    last = 0.0 if auf_roller(S) else max(0.0, min(1.0, (1 - S.get("ausdauer", 1)) * 1.25 + (.18 if hv > 2.6 else 0) + (.35 if S.get("seil") else 0)))
+    last = float(S.get("atemnot", 0.0) or 0.0) if S.get("atemnot") and hv < 2.6 else 0.0 if auf_roller(S) else max(0.0, min(1.0, (1 - S.get("ausdauer", 1)) * 1.25 + (.18 if hv > 2.6 else 0) + (.35 if S.get("seil") else 0)))
     T["atem"] += (last - T["atem"]) * min(1, dt * (.8 if last > T["atem"] else .22)); A = T["atem"]; T["atem_t"] -= dt
     if T["atem_t"] < 0:
         art = "keuchen" if A > .62 else "schnell" if A > .25 else "ruhig"; ein = T["atem_r"] == "aus"; T["atem_r"] = "ein" if ein else "aus"
@@ -472,7 +486,9 @@ def aktionen(S, dt):
         T["ph"] = ph
     lo("grappler_spule", "e", .03).ziel(1 if ph == "flug" else (.35 if ph == "seil" and K.unten("C") else 0), 1.15 if ph == "flug" else .6)
     rv = gs.get("reel_v", 0) / 900.0 if ph == "seil" else (.45 if ph == "kante" and gs.get("t", 9) < gs.get("TA", 0) else 0.0)
-    lo("grappler_winde", "e", .06).ziel(min(1, rv * 1.6), .62 + .5 * rv)
+    pv = (getattr(K.modul("prolog"), "PR", None) or {}).get("lift_v", 0.0) / 260.0      # 16.12.: Winde des Lastenaufzugs, tiefer als der Grappler
+    if pv > 0.01: lo("grappler_winde", "e", .06).ziel(min(1, pv * 1.3), .38 + .16 * pv)
+    else: lo("grappler_winde", "e", .06).ziel(min(1, rv * 1.6), .62 + .5 * rv)
     if ph == "seil" and random.random() < dt * (.25 + S["pawn"].get_velocity().length() / 2600):
         spiele("grappler_seil", -23, _hoch(p, 60), 1, .12, 3, "e", "ATT_Nah", 3)
     # Geländer

@@ -17,6 +17,7 @@ Gesetzt in `NAMEN`:
 | KI | **THE GARDENERS** | DIE GÄRTNER |
 | HAENDLER | VENDOR | HÄNDLER |
 | FREMDER | USER 3306 | SPIELER 4471 |
+| CARLOS (Figur an der Uhr) | RILEY (seit 16.12.) | CARLOS |
 | NACHBARIN | Frau Behrens | FRAU BEHRENS |
 | TITEL, STIMME | KRÖPCKE, ??? | unverändert |
 
@@ -44,7 +45,8 @@ Gesetzt in `NAMEN`:
 - Gerät als Falle: „You'll never have to get up again“ als Werbeversprechen, „Logout subject to terms of service. Terms may change.“ im Kleingedruckten, Frau Behrens' Luke, die seit dem Frühjahr niemand gehört hat.
 - Die Firma weiß zu viel: Finanzierung abgelehnt, obwohl Luca 1 nie einen Antrag gestellt hat. Im Kontoauszug steht „ROW 3 · RESIDENTS CONNECTED .. 11 OF 12“.
 - Das eigene Gerät stimmt nicht: Der Händler hat „the lock“ ausgebaut und nennt es Kopierschutz. Im Boot steht „RETENTION MODULE … NOT FOUND“ und „PREVIOUS SESSION … NOT CLOSED“. Beim Abmelden: „ERROR 0x5C · RETENTION MODULE MISSING“. Nach dem Aufwachen: „…Why am I out?“
-- Die KIs: „They keep sweeping. Nobody told them to stop.“ Der Händler fürchtet „the units“.
+- Die Leute (16.12.): Alle sind körperlich am Kröpcke und irren mit Brille durch den Rauch. In NOON trifft man dieselben Leute mit denselben Sätzen. Auch Luca 1 war mit dem Körper draußen (nasse Stiefel).
+- Die KIs: Der Händler fürchtet „the units“.
 - Offen gelassen: für wen der Händler arbeitet. 200 Credits für ein 9.999-Credits-Gerät, und er kennt Ablehnung, Kontostand und Kapselnummer. Er kann ein Köder der Firma sein oder zu WILDWUCHS gehören. Der Text legt sich nicht fest.
 
 ## Prolog in Lesereihenfolge
@@ -106,11 +108,14 @@ Dinge in der Kapsel (E, in beliebiger Reihenfolge):
 - LUCA 1 (denkt): Below fifteen meters you breathe through your sleeve.
 
 ### 6 Smog-Stadt
-- LUCA 1 (denkt): Nobody down here anymore. Just the maintenance units.
-- LUCA 1 (denkt): They keep sweeping. Nobody told them to stop.
+- LUCA 1 (denkt): There they are. Glasses on, walking in circles.
+- LUCA 1 (denkt): They think the sun is out.
+- PASSER-BY (läuft dicht vorbei, sieht ihn nicht): Is it still twelve?
+- LUCA 1 (denkt): Walked right past me. Didn't see a thing.
+- PASSER-BY (weitere, unterwegs): Just one more lap. Then I'll log out. / Don't you love how nobody's tired?
 
 ### 7 Kiosk am Kröpcke
-- VENDOR: Still on your feet. Don't see that much anymore.
+- VENDOR: You looked at me. Nobody down here does that anymore.
 - LUCA 1: They say you've got a TORQ.
 - VENDOR: They say a lot. Not so loud.
 - VENDOR: Declined this morning, weren't you. It's all right. That's what I'm here for.
@@ -149,13 +154,13 @@ WELCOME TO NOON.
 - ??? (flüstert bei Glitches, zufällig eine): …you see me… / …not all of this is grass… / …look again…
 
 ### 10 Kröpcke-Uhr
-- CARLOS: You just get in too?
+- RILEY: You just get in too?
 - LUCA 1: A few minutes ago. You?
-- CARLOS: Yesterday. I think. It doesn't really get dark.
-- CARLOS: My sister's in here somewhere. We said the clock. Like when we were kids.
-- CARLOS: You keep looking past me. You okay?
+- RILEY: Yesterday. I think. It doesn't really get dark.
+- RILEY: My sister's in here somewhere. We said the clock. Like when we were kids.
+- RILEY: You keep looking past me. You okay?
 - LUCA 1: Thought I saw something.
-- CARLOS: Nothing to see here but sun. You get used to it.
+- RILEY: Nothing to see here but sun. You get used to it.
 
 ### 11 „Die Tür“
 Himmelsschrift, Absender — THE GARDENERS:
@@ -166,10 +171,10 @@ Himmelsschrift, Absender — THE GARDENERS:
 - THOSE WHO LEAVE THIS WORLD LEAVE EVERY WORLD.
 
 Danach:
-- CARLOS: My logout's gone. Yours too?
+- RILEY: My logout's gone. Yours too?
 - USER 3306 (Mo, an der Dachkante): It's a game. You fall, you wake up. Watch.
 - (Sturz in Zeitlupe)
-- CARLOS: …Where's the respawn? There's always a respawn.
+- RILEY: …Where's the respawn? There's always a respawn.
 - ???: …yours is still there. Hold on to it…
 - O halten: `LOG OUT … UNAVAILABLE` → `LOG OUT … FORCING` → `ERROR 0x5C · RETENTION MODULE MISSING` → `DISCONNECTING`
 
@@ -177,6 +182,7 @@ Danach:
 - LUCA 1 (denkt): …
 - LUCA 1 (denkt): I'm out.
 - LUCA 1 (denkt): …Why am I out?
+- LUCA 1 (denkt): My boots are wet. I never left the bed.
 - Ticker: `CONNECTION ISSUES ARE BEING RESOLVED · PLEASE STAY LOGGED IN · NOON – IT NEVER GETS LATE ·`
 - LUCA 1 (denkt, auf dem Dach): Frau Behrens's light is red.
 - Tafel: `KRÖPCKE` / `END OF PROLOGUE`
@@ -207,8 +213,9 @@ Grundton: müde, leise, spricht mit sich selbst. Kein Erzähler, nichts betonen.
 | V_5a9e200dd7 | Frau Behrens got her collar in spring. Haven't heard her hatch since. | sachlich, das macht es unheimlich |
 | V_be664517c0 | She smiles in her sleep now. | nach einer Pause, nicht neidisch, eher ratlos |
 | V_417fccdbb0 | Below fifteen meters you breathe through your sleeve. | durch den Ärmel gesprochen, gedämpft |
-| V_2eea18c702 | Nobody down here anymore. Just the maintenance units. | flach |
-| V_606429d95e | They keep sweeping. Nobody told them to stop. | beobachtend, zweiter Satz langsamer |
+| V_ce4c2a1ec9 | There they are. Glasses on, walking in circles. | flach, wie eine Feststellung |
+| V_1e8c05790e | They think the sun is out. | leise, fast Mitleid |
+| V_816b514477 | Walked right past me. Didn't see a thing. | irritiert, zweiter Satz leiser |
 | V_67da0c7853 | They say you've got a TORQ. | laut gesprochen, zu direkt, er macht das zum ersten Mal |
 | V_1a20f3a667 | How do you know that? | erschrocken, halb zurückgenommen |
 | V_fb7e005df8 | One-fifty. | versucht es, ohne Überzeugung |
@@ -222,6 +229,7 @@ Grundton: müde, leise, spricht mit sich selbst. Kein Erzähler, nichts betonen.
 | V_5209bade89 | Thought I saw something. | ausweichend |
 | V_4295ee5454 | I'm out. | keuchend, erleichtert |
 | V_33276c8951 | …Why am I out? | die Erleichterung kippt, ganz leise |
+| V_48812cb9ae | My boots are wet. I never left the bed. | begreift es erst beim Sprechen |
 | V_b0855f27bf | Frau Behrens's light is red. | tonlos, letzter Satz des Prologs |
 | V_b1fd12564a | Not that way. The lift. | Ersatz für „Nicht da runter. Der Lift.“, gilt erst nach Code-Wunsch 1 |
 
@@ -230,7 +238,7 @@ Grundton: redet leise und schnell, schaut dabei an Luca vorbei auf die Straße. 
 
 | id | Text | Spielhinweis |
 |---|---|---|
-| V_c8583d871f | Still on your feet. Don't see that much anymore. | zu herzlich, wie zu einem alten Bekannten |
+| V_d2602664fd | You looked at me. Nobody down here does that anymore. | zu herzlich, wie zu einem alten Bekannten |
 | V_dbb49755bb | They say a lot. Not so loud. | zweiter Satz scharf und leise, Blick zur Straße |
 | V_0858edf83d | Declined this morning, weren't you. It's all right. That's what I'm here for. | weich, fast fürsorglich, genau das ist das Unangenehme |
 | V_d2846d5ad0 | Two hundred. It's used. | übergeht die Frage völlig, Geschäftston |
@@ -243,7 +251,7 @@ Grundton: redet leise und schnell, schaut dabei an Luca vorbei auf die Straße. 
 | V_ffcaccd4a4 | The glasses are free. They show you what it sees. | drückt sie ihm in die Hand |
 | V_2437b641ae | Go home, forty-four seventy-one. The units come by on the hour. | die Nummer ruhig, als wäre sie ein Name, dann eilig, er will ihn weghaben |
 
-### CARLOS – 7 Zeilen
+### RILEY (Rolle CARLOS im Code, seit 16.12. eine Frau) – 7 Zeilen
 Grundton: entspannt, sonnig, etwas zu zufrieden. Nach dem Sturz ist davon nichts mehr übrig.
 
 | id | Text | Spielhinweis |
@@ -272,6 +280,23 @@ Grundton: geflüstert, nah am Mikro, kein Geschlecht, keine Drohung. Sie will et
 | V_9b8234f1a1 | …look again… | drängend |
 | V_fb23af45c3 | …yours is still there. Hold on to it… | dringlich, das einzige Mal, dass sie hilft |
 
+### Neu am 15.12. (Details, Passanten)
+
+| id | Rolle | Text | Spielhinweis |
+|---|---|---|---|
+| V_0464a9582d | ICH | That man just walked past me. Twice. Same steps. | leise, irritiert |
+| V_aafd163bc5 | ICH | All of them. | tonlos, alle Lämpchen auf den Dächern kippen auf Rot |
+| V_419b723d6d | ICH | The whole city. | fast geflüstert |
+| V_55147c06f5 | PASSER-BY | Is it still twelve? | beiläufig, freundlich; jede Zeile eine andere Stimme |
+| V_66aab1fd79 | PASSER-BY | My knees don't hurt in here. | ältere Person, glücklich |
+| V_4e9b7088d5 | PASSER-BY | I had a dog. I think I had a dog. | stockt beim zweiten Satz |
+| V_3d9b200f4d | PASSER-BY | Just one more lap. Then I'll log out. | gut gelaunt |
+| V_5793380d66 | PASSER-BY | They said Friday. Is it Friday? | etwas verloren |
+| V_1b1b4aed44 | PASSER-BY | Don't you love how nobody's tired? | strahlend |
+| V_8eb3c078fd | ICH | It tastes like batteries. | angewidert, kurzer Atem; im Rauch, wenn die Luft knapp wird. Noch keine Aufnahme |
+| V_c7ca7014b5 | ICH | Don't breathe through your mouth. | zu sich selbst, gepresst. Noch keine Aufnahme |
+| V_dedd3af50f | ICH | Hello? | leise, unsicher; die Gestalt im Rauch ist plötzlich weg. Noch keine Aufnahme |
+
 ### TV (Werbesprecher) – 7 Zeilen
 Grundton: glatte, warme Werbestimme, lächelt hörbar, nie ironisch. Je freundlicher, desto schlimmer.
 
@@ -298,7 +323,11 @@ Grundton: ruhig, freundlich, langsam. Wie eine Bahnhofsdurchsage, die es gut mei
 
 ## Code-Wünsche
 
-Nichts davon ist umgesetzt. `story.py` läuft mit dem jetzigen Code.
+**Stand 15.12.:** umgesetzt sind 1 (englische Hinweise), 3 (`stimmen_liste.py`: neue Zeile, Rolle ""), 4 (drittes Feld in `sagen`: `pause`, `blick`
+"strasse"/"weg", `naeher` cm), 6, 7, 8 (Sprung 0,4 s nach Mos Zeile, spätestens 12 s), 9 und 11 (Flackern statt Rot). Im Spiel geprüft: siehe `PROLOG.md`, Abschnitt 15.12.
+Offen: 5, 10, 12, 13, 14 und das Einlesen der Aufnahme-Dauern (macht `stimmen_wav.py`).
+
+Neue Zeile zum Einsprechen (ICH, Gedanke im Kiosk-Gespräch nach „That's what I'm here for.“): **V_bb0951038b** „I haven't told anyone.“ – trocken, mehr zu sich selbst.
 
 ### Nötig, damit alles englisch ist
 1. `prolog.py`, fest eingetragene deutsche Texte (Zeilennummern Stand 14.12.):

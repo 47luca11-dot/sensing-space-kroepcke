@@ -4,7 +4,8 @@ def _imp():
     import unreal, os, json
     PROJ = r"C:\Users\luca\Documents\Sensing Space\Claude Code\output\hannover\unreal\KroepckeUE"
     SRC = os.path.join(PROJ, "Import", "stimmen"); DST = "/Game/Prolog/Stimmen"
-    if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
+    # als Commandlet gibt es keinen LevelEditor: die Abfrage stürzt dort ab (15.12.)
+    if "-run=pythonscript" not in unreal.SystemLibrary.get_command_line().lower() and unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
         print("PIE laeuft"); return
     Z = json.load(open(os.path.join(SRC, "stimmen.json"), encoding="utf-8"))["zeilen"]
     eal = unreal.EditorAssetLibrary; at = unreal.AssetToolsHelpers.get_asset_tools()

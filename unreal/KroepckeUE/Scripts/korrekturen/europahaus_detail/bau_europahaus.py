@@ -311,7 +311,8 @@ TEXTE = []
 BODEN = {}
 def boden_abtasten():
     """Hoehe des vorhandenen Pflasters (Kachel kroepcke_nah_b0/p0) im Raster 0,5 m; lokal z. Ohne Kachel: ebene Annahme."""
-    pf = [os.path.join(PROJ, 'Import', f) for f in ('kroepcke_nah_b0.glb', 'kroepcke_nah_p0.glb')]
+    # Originalboden (16.12.2026): in Import/ ist der Boden unter der Arkade ausgeschnitten (arkade_frei.py), dort fehlten sonst die Hoehen
+    pf = [os.path.join(PROJ, 'Import/korrekturen/europahaus_detail/boden_original', f) for f in ('kroepcke_nah_b0.glb', 'kroepcke_nah_p0.glb')]
     vor = set(bpy.data.objects)
     ok = False
     for f in pf:
@@ -347,6 +348,32 @@ def fl(x, y):
     """Oberkante des eigenen Arkadenpflasters (liegt 3,5 cm ueber dem vorhandenen Boden, im Laden eben)."""
     return boden(x, y) + 0.035
 
+def boden_glaetten():
+    """16.12.2026: Arkadengang ohne Buckel. Der Bestand (b0/p0) springt an den Pfeilern um 30-40 cm; hier laeuft der Boden als glatte Flaeche
+    vom Strassenrand (y = -2) bis vor die Laeden (y = 3). Raender = Bestand, dazwischen harmonisch (Laplace). arkade_frei.py raeumt den alten Boden darunter weg."""
+    I, J = range(0, 36), range(-4, 7); rand = lambda i, j: i in (0, 35) or j in (-4, 6)
+    alt = {(i, j): BODEN.get((i, j)) for i in I for j in J}
+    if any(v is None for k, v in alt.items() if rand(*k)): print('GLAETTEN: Rand ohne Hoehe', [k for k, v in alt.items() if rand(*k) and v is None])
+    h = {k: (v if v is not None else 0.1) for k, v in alt.items()}
+    for _ in range(3000):
+        for i in I:
+            for j in J:
+                if not rand(i, j):
+                    z = (h[i - 1, j] + h[i + 1, j] + h[i, j - 1] + h[i, j + 1]) / 4
+                    h[i, j] = max(z, alt[i, j]) if j <= -1 and alt[i, j] is not None else z    # nie unter das Strassenpflaster b0
+    BODEN.update(h)
+    st = sorted(((abs(h[a] - h[b]) / 0.5, a) for a in h for b in ((a[0] + 1, a[1]), (a[0], a[1] + 1)) if b in h), reverse=True)[:8]
+    print('GLAETTEN groesste Neigungen', [('%.0f %%' % (n * 100), k[0] / 2, k[1] / 2) for n, k in st])
+
+def uv_strasse(pts):
+    """Textur-Lage wie das Strassenpflaster 'Ground slabs 3b6841b3' der Kachel b0 (glTF: u = .1815 x - .1023 z - .775, v = -.1023 x - .1815 z + 34.3228)."""
+    r = []
+    for q in pts:
+        w = WELT @ Vector(q); x, z = w.x, -w.y
+        # um ganze Kacheln (+10 / -36) nach 0 geschoben: gleiches Bild, aber Unreal speichert UVs mit halber Genauigkeit - bei 36 wurden die Fugen wellig
+        r.append((0.1815 * x - 0.1023 * z - 0.775 + 10.0, 1.0 - (-0.1023 * x - 0.1815 * z + 34.3228 - 36.0)))
+    return r
+
 exec(open(os.path.join(HERE, 'teile_arkade.py'), encoding='utf-8').read())
 exec(open(os.path.join(HERE, 'teile_laeden.py'), encoding='utf-8').read())
 exec(open(os.path.join(HERE, 'teile_oben.py'), encoding='utf-8').read())
@@ -378,7 +405,7 @@ def objekt(b, name):
 def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     materialien()
-    boden_abtasten()
+    boden_abtasten(); boden_glaetten()
     bau_arkade(); bau_laeden(); bau_oben(); bau_moebel()
     nt0 = len(TEXTE); NB = bau_nachbar(); NTEXTE = TEXTE[nt0:]; del TEXTE[nt0:]
     om = objekt(M, 'europahaus_georgstr26'); og = objekt(G, 'europahaus_georgstr26_glas')

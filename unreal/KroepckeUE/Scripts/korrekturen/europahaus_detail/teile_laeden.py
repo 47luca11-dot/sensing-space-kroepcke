@@ -1,4 +1,5 @@
 # Teil von bau_europahaus.py: Laeden im Erdgeschoss - City-Kiosk, Durchgang, Handy Klinik 24, Imbiss, Doener, Giovanni L.
+KIOSK_INNEN = True      # False = alte Platzhalter-Einrichtung im City-Kiosk
 def glasfront(fr, u0, u1, z0, z1, teiler=(), riegel=(), rahmen='EH_Rahmen_Alu', glas='EH_Glas', d=0.0, rw=0.05, rt=0.06):
     us = [u0] + list(teiler) + [u1]
     for u in us: fr.box(M, u - rw / 2, u + rw / 2, z0, z1, d - rt / 2, d + rt / 2, rahmen)
@@ -88,11 +89,12 @@ def bau_laeden():
     # offene Schiebefluegel, seitlich geparkt (Glas)
     FF.q(G, 2.58, 3.02, zs + 0.05, ZB - 0.08, -0.10, 'EH_Glas'); FF.q(G, 3.78, 4.18, zs + 0.05, ZB - 0.08, -0.10, 'EH_Glas')
     FF.box(M, 2.55, 4.20, ZB - 0.07, ZB, -0.13, 0.05, 'EH_Rahmen_Weiss')
-    # Plakate / Aufkleber hinter dem Glas
-    M.bild((1.52, SF + 0.04, zs + 0.45), (2.05, SF + 0.04, zs + 0.45), 1.25, 'EH_T_PlakatRot', (0, -1, 0))
-    M.bild((2.24, SF - 0.035, zs + 2.12), (2.50, SF - 0.035, zs + 2.12), 0.26, 'EH_T_96', (0, -1, 0))
-    M.bild((4.26, SF + 0.04, zs + 1.25), (4.84, SF + 0.04, zs + 1.25), 0.78, 'EH_T_PlakatKaffee', (0, -1, 0))
-    M.bild((4.93, SF + 0.04, zs + 0.25), (5.26, SF + 0.04, zs + 0.25), 1.75, 'EH_T_PlakatGruen', (0, -1, 0))
+    if not KIOSK_INNEN:    # 15.12.: echter Innenausbau liegt in citykiosk_innen.glb
+        # Plakate / Aufkleber hinter dem Glas
+        M.bild((1.52, SF + 0.04, zs + 0.45), (2.05, SF + 0.04, zs + 0.45), 1.25, 'EH_T_PlakatRot', (0, -1, 0))
+        M.bild((2.24, SF - 0.035, zs + 2.12), (2.50, SF - 0.035, zs + 2.12), 0.26, 'EH_T_96', (0, -1, 0))
+        M.bild((4.26, SF + 0.04, zs + 1.25), (4.84, SF + 0.04, zs + 1.25), 0.78, 'EH_T_PlakatKaffee', (0, -1, 0))
+        M.bild((4.93, SF + 0.04, zs + 0.25), (5.26, SF + 0.04, zs + 0.25), 1.75, 'EH_T_PlakatGruen', (0, -1, 0))
     # Blende "Coffee to go | Gilde CITY KIOSK | Gilde" + dunkles Gitter darueber
     M.box(1.10, 5.60, SF - 0.06, SF + 0.10, ZB, ZB1, 'EH_Rahmen_Weiss', skip='-y')
     M.bild((1.10, SF - 0.062, ZB), (5.60, SF - 0.062, ZB), ZB1 - ZB, 'EH_T_BlendeKiosk', (0, -1, 0))
@@ -109,42 +111,43 @@ def bau_laeden():
     FK.box(M, -0.30, FK.L, ZB, ZB1, -0.10, 0.03, 'EH_Rahmen_Weiss', skip=('aussen',))
     FK.q(M, -0.30, FK.L, ZB, ZB1, 0.032, 'EH_T_BlendeKioskSeite', uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
     M.box(KX1 - 0.10, KX1 + 0.02, 6.60, 13.0, -0.6, 3.25, 'EH_Klinker', skip='-z')
-    # Einrichtung: Tabakwand hinten, Regal links, Zeitschriften, Theke, Suesswaren-Stufenregal, Kuehlschraenke
-    regal(Fr((KX0 + 0.05, KY1 - 0.03), (KX1 - 0.15, KY1 - 0.03)), 0, KX1 - KX0 - 0.2, zs + 0.9, 2.75, 0.30, 9, tex='EH_T_Tabak', seed=1)
-    M.box(KX0 + 0.05, KX1 - 0.15, KY1 - 0.65, KY1 - 0.03, zs, zs + 0.9, 'EH_Theke', skip='-z')
-    regal(Fr((KX0 + 0.02, 5.6), (KX0 + 0.02, KY1 - 0.7)), 0, KY1 - 0.7 - 5.6, zs + 0.15, 2.5, 0.32, 7, tex='EH_T_Regal', seed=2)
-    # Zeitschriftenwand links vorn (hinter dem Schaufenster sichtbar)
-    FZ = Fr((KX0 + 0.02, 4.05), (KX0 + 0.02, 5.5))
-    FZ.q(M, 0, FZ.L, zs + 0.5, 2.5, 0.03, 'EH_T_Zeitungen', uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
-    for k in range(5): FZ.box(M, 0, FZ.L, zs + 0.5 + k * 0.4, zs + 0.53 + k * 0.4, 0.0, 0.10, 'EH_Kunststoff_Weiss', skip=('innen',))
-    # Theke mit Kasse links
-    M.box(1.75, 2.45, 4.35, 6.3, zs, zs + 0.95, 'EH_Theke', skip='-z'); M.box(1.72, 2.48, 4.32, 6.33, zs + 0.95, zs + 0.99, 'EH_Kunststoff_Grau')
-    M.box(1.9, 2.25, 5.2, 5.55, zs + 0.99, zs + 1.25, 'EH_Kunststoff_Grau'); M.box(1.95, 2.2, 5.15, 5.2, zs + 1.2, zs + 1.45, 'EH_Kunststoff_Grau')
-    regal(Fr((1.75, 4.34), (2.45, 4.34)), 0, 0.7, zs + 0.99, zs + 1.5, 0.25, 2, seed=5)
-    # weisses Stufenregal mit Suesswaren in der Mitte (von der Strasse gut sichtbar)
-    for k in range(4):
-        y = 4.55 + k * 0.28; z = zs + 0.45 + k * 0.22
-        M.box(3.0, 4.35, y, y + 0.30, zs, z, 'EH_Kunststoff_Weiss', skip='-z')
-        x = 3.03
-        while x < 4.28:
-            bw = rnd.uniform(0.09, 0.2); c = 'EH_Ware_%d' % rnd.randrange(10)
-            M.box(x, x + bw - 0.01, y + 0.03, y + 0.26, z, z + rnd.uniform(0.06, 0.16), c, skip='-z'); x += bw
-    regal(Fr((3.0, 5.72), (4.35, 5.72)), 0, 1.35, zs + 1.15, zs + 1.75, 0.22, 2, seed=7)
-    # Mittelgondel
-    regal(Fr((2.9, 7.6), (4.3, 7.6)), 0, 1.4, zs + 0.12, zs + 1.5, 0.28, 4, seed=8)
-    regal(Fr((4.3, 7.62), (2.9, 7.62)), 0, 1.4, zs + 0.12, zs + 1.5, 0.28, 4, seed=9)
-    # Kuehlschraenke an der Nordwand (Blick nach Sueden/Westen frei), blau und rot leuchtende Kopfblenden
-    FKS = Fr((KX1 - 0.12, 8.3), (KX1 - 0.12, 6.7))
-    kuehlschrank(FKS, 0.0, 0.78, zs, kopf='EH_Licht_Kuehl'); kuehlschrank(FKS, 0.80, 1.58, zs, kopf='EH_Schrift_Rot')
-    FK2 = Fr((4.15, 4.0), (4.15, 4.9))      # Kuehlschrank rechts vorn, von der Strasse sichtbar
-    FKV = Fr((4.45, SF + 0.75), (5.45, SF + 0.75))
-    kuehlschrank(Fr((5.50, 6.45), (5.50, 5.60)), 0, 0.85, zs, kopf='EH_Licht_Kuehl')
-    # Deckenleuchten
-    for x in (2.0, 3.3, 4.6):
-        for y in (4.4, 5.6, 6.8, 8.0): lichtfeld(x, y, 2.995)
-    for y in (5.0, 7.4): M.box(1.6, 5.2, y - 0.04, y + 0.04, 2.95, 2.999, 'EH_Licht_Kalt')
-    # Fussmatte
-    M.box(2.6, 4.15, SF - 0.05, SF + 0.75, zs, zs + 0.012, 'EH_Kunststoff_Grau', skip='-z')
+    if not KIOSK_INNEN:
+        # Einrichtung: Tabakwand hinten, Regal links, Zeitschriften, Theke, Suesswaren-Stufenregal, Kuehlschraenke
+        regal(Fr((KX0 + 0.05, KY1 - 0.03), (KX1 - 0.15, KY1 - 0.03)), 0, KX1 - KX0 - 0.2, zs + 0.9, 2.75, 0.30, 9, tex='EH_T_Tabak', seed=1)
+        M.box(KX0 + 0.05, KX1 - 0.15, KY1 - 0.65, KY1 - 0.03, zs, zs + 0.9, 'EH_Theke', skip='-z')
+        regal(Fr((KX0 + 0.02, 5.6), (KX0 + 0.02, KY1 - 0.7)), 0, KY1 - 0.7 - 5.6, zs + 0.15, 2.5, 0.32, 7, tex='EH_T_Regal', seed=2)
+        # Zeitschriftenwand links vorn (hinter dem Schaufenster sichtbar)
+        FZ = Fr((KX0 + 0.02, 4.05), (KX0 + 0.02, 5.5))
+        FZ.q(M, 0, FZ.L, zs + 0.5, 2.5, 0.03, 'EH_T_Zeitungen', uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
+        for k in range(5): FZ.box(M, 0, FZ.L, zs + 0.5 + k * 0.4, zs + 0.53 + k * 0.4, 0.0, 0.10, 'EH_Kunststoff_Weiss', skip=('innen',))
+        # Theke mit Kasse links
+        M.box(1.75, 2.45, 4.35, 6.3, zs, zs + 0.95, 'EH_Theke', skip='-z'); M.box(1.72, 2.48, 4.32, 6.33, zs + 0.95, zs + 0.99, 'EH_Kunststoff_Grau')
+        M.box(1.9, 2.25, 5.2, 5.55, zs + 0.99, zs + 1.25, 'EH_Kunststoff_Grau'); M.box(1.95, 2.2, 5.15, 5.2, zs + 1.2, zs + 1.45, 'EH_Kunststoff_Grau')
+        regal(Fr((1.75, 4.34), (2.45, 4.34)), 0, 0.7, zs + 0.99, zs + 1.5, 0.25, 2, seed=5)
+        # weisses Stufenregal mit Suesswaren in der Mitte (von der Strasse gut sichtbar)
+        for k in range(4):
+            y = 4.55 + k * 0.28; z = zs + 0.45 + k * 0.22
+            M.box(3.0, 4.35, y, y + 0.30, zs, z, 'EH_Kunststoff_Weiss', skip='-z')
+            x = 3.03
+            while x < 4.28:
+                bw = rnd.uniform(0.09, 0.2); c = 'EH_Ware_%d' % rnd.randrange(10)
+                M.box(x, x + bw - 0.01, y + 0.03, y + 0.26, z, z + rnd.uniform(0.06, 0.16), c, skip='-z'); x += bw
+        regal(Fr((3.0, 5.72), (4.35, 5.72)), 0, 1.35, zs + 1.15, zs + 1.75, 0.22, 2, seed=7)
+        # Mittelgondel
+        regal(Fr((2.9, 7.6), (4.3, 7.6)), 0, 1.4, zs + 0.12, zs + 1.5, 0.28, 4, seed=8)
+        regal(Fr((4.3, 7.62), (2.9, 7.62)), 0, 1.4, zs + 0.12, zs + 1.5, 0.28, 4, seed=9)
+        # Kuehlschraenke an der Nordwand (Blick nach Sueden/Westen frei), blau und rot leuchtende Kopfblenden
+        FKS = Fr((KX1 - 0.12, 8.3), (KX1 - 0.12, 6.7))
+        kuehlschrank(FKS, 0.0, 0.78, zs, kopf='EH_Licht_Kuehl'); kuehlschrank(FKS, 0.80, 1.58, zs, kopf='EH_Schrift_Rot')
+        FK2 = Fr((4.15, 4.0), (4.15, 4.9))      # Kuehlschrank rechts vorn, von der Strasse sichtbar
+        FKV = Fr((4.45, SF + 0.75), (5.45, SF + 0.75))
+        kuehlschrank(Fr((5.50, 6.45), (5.50, 5.60)), 0, 0.85, zs, kopf='EH_Licht_Kuehl')
+        # Deckenleuchten
+        for x in (2.0, 3.3, 4.6):
+            for y in (4.4, 5.6, 6.8, 8.0): lichtfeld(x, y, 2.995)
+        for y in (5.0, 7.4): M.box(1.6, 5.2, y - 0.04, y + 0.04, 2.95, 2.999, 'EH_Licht_Kalt')
+        # Fussmatte
+        M.box(2.6, 4.15, SF - 0.05, SF + 0.75, zs, zs + 0.012, 'EH_Kunststoff_Grau', skip='-z')
 
     # =================================================== DURCHGANG (zur London Tavern) x 5,62 .. 7,0
     DX0, DX1, DY1 = 5.62, 7.0, 13.0
@@ -152,7 +155,7 @@ def bau_laeden():
     M.q([(DX0, DY1, -0.6), (DX1, DY1, -0.6), (DX1, DY1, 2.9), (DX0, DY1, 2.9)], 'EH_Passage', (0, -1, 0))
     M.q([(DX0, SF, 2.9), (DX1, SF, 2.9), (DX1, DY1, 2.9), (DX0, DY1, 2.9)], 'EH_Passage', (0, 0, -1))
     zd = fl(6.3, SF)
-    M.q([(DX0 - 0.1, SF, zd), (DX1, SF, zd), (DX1, DY1, zd + 0.02), (DX0 - 0.1, DY1, zd + 0.02)], 'EH_Pflaster', (0, 0, 1))
+    qd = [(DX0 - 0.1, SF, zd), (DX1, SF, zd), (DX1, DY1, zd + 0.02), (DX0 - 0.1, DY1, zd + 0.02)]; M.q(qd, 'EH_Pflaster', (0, 0, 1), uv=uv_strasse(qd))
     for y in (9.5, 12.0): M.zyl((6.31, y, 2.885), (6.31, y, 2.9), 0.06, 'EH_Licht_Warm_Schwach', n=10)
     # Tuer am Ende (dunkles Holz, Messinggriff) + kleines Leuchtschild
     M.box(5.95, 6.75, DY1 - 0.06, DY1, zd, zd + 2.15, 'EH_Holz', skip='+y'); M.box(6.62, 6.66, DY1 - 0.11, DY1 - 0.06, zd + 0.95, zd + 1.25, 'EH_Schrift_Gold')

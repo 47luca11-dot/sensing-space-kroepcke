@@ -11,9 +11,37 @@ git lfs install
 git clone https://github.com/47luca11-dot/sensing-space-kroepcke.git
 ```
 
-Der Klon ist ca. 7 GB groß. Nur den Code ohne LFS-Dateien: `GIT_LFS_SKIP_SMUDGE=1 git clone …`, später gezielt nachladen, z. B. `git lfs pull --include="web/**"`.
+Der vollständige Klon ist groß (rund 30 GB in LFS). Nur den Code ohne LFS-Dateien: `GIT_LFS_SKIP_SMUDGE=1 git clone …`, später gezielt nachladen, z. B. `git lfs pull --include="web/**"`.
 
 Benötigt: [Node.js](https://nodejs.org/) ≥ 18, Python 3.11 (Pipeline, Scan-Viewer), Blender 5.0, Rhino 8 (Exporte aus `.3dm`).
+
+## Unreal-Spiel (`unreal/KroepckeUE`, Unreal Engine 5.8)
+
+Nur das Nötige für das Unreal-Spiel laden (Git Bash):
+
+```bash
+git lfs install
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/47luca11-dot/sensing-space-kroepcke.git
+cd sensing-space-kroepcke
+git lfs pull --include="unreal/KroepckeUE/Content/**"
+```
+
+`KroepckeUE.uproject` öffnen, Karte `/Game/Maps/Kroepcke`, Play. Ohne Editor: `Kroepcke spielen.bat` (erwartet die Engine unter
+`C:\Program Files\Epic Games\UE_5.8`). Die Spiellogik liegt in `Scripts/spiel/`.
+
+**Stand 18.12.2026:** Skripte und Laufzeitdaten sind aktuell. Die Assets in `Content/` sind auf GitHub noch vom 27.11.2026, weil das LFS-Kontingent voll ist.
+Es fehlen u. a. Prolog, Missionen, Drohnen, Bahn, Roller, Holo-Modus, Werbescreens, Liquid-Glass-UI und die neuen Personen. Mit den alten Assets läuft der neue Code nicht vollständig;
+den aktuellen `Content/`-Ordner direkt von Luca holen. Auch `git lfs pull` kann wegen des Kontingents abgelehnt werden.
+
+Nicht im Repo, weil es öffentlich ist oder zu groß wäre:
+
+- `Content/Kroepcke/Baeume/v3`–`v24`: Bäume aus dem gekauften botaniq-Paket. Ohne sie fehlen die Straßenbäume, der Editor meldet fehlende Assets.
+  Dann nicht „Alles speichern“, sonst gehen die Verweise in den Karten verloren.
+- `Content/UI/Schriften/FF_Consolas_*`: Microsoft-Schrift, das Spiel nimmt eine Ersatzschrift.
+- `Import/`: Rohdaten (~28 GB); die Laufzeit-JSONs daraus sind im Repo, die fertigen Assets liegen in `Content/`.
+- Klang-Arbeitsdateien unter `Scripts/sound/` (fertige Klänge: `Content/Spiel/Klang`).
+
+`GS_Test`, `RollerBau` und `Prolog_Bau` sind kleine Bau- und Testprojekte.
 
 ## Starten
 

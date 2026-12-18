@@ -46,6 +46,12 @@ def log(*a):
     unreal.log("[spiel] " + " ".join(str(x) for x in a))
 
 
+def tiefe3(welt):
+    """Custom Depth mit Stencil einschalten. Der Befehl baut die ganze Szene neu auf (0,3-0,7 s Standbild, gemessen 17.12.), auch wenn der Wert schon stimmt -
+    deshalb nur einmal beim Sitzungsstart und sonst nie direkt rufen."""
+    if unreal.SystemLibrary.get_console_variable_int_value("r.CustomDepth") != 3: unreal.SystemLibrary.execute_console_command(welt, "r.CustomDepth 3")
+
+
 def vorrat_laden():
     eal = unreal.EditorAssetLibrary
     for n in NAMEN:
@@ -238,7 +244,7 @@ def start(welt):
              yaw=pawn.get_actor_rotation().yaw, pitch=-10.0, modus="laufen", schleichen=False, slide=None,
              figur=None, clip=None, ausdauer=1.0, sonder=None, dist=P["cam_dist"])
     pawn.set_actor_tick_enabled(False)          # Blueprint-Logik aus, Python steuert
-    unreal.SystemLibrary.execute_console_command(welt, "DisableAllScreenMessages")
+    unreal.SystemLibrary.execute_console_command(welt, "DisableAllScreenMessages"); tiefe3(welt)
     cm = S["cm"]
     setattr(cm, "gravity_scale", P["g"] / 9.81)
     setattr(cm, "jump_z_velocity", P["jump"] * 100)
@@ -311,6 +317,8 @@ def kamera(dt):
     if arm:
         ziel = S["dist"] * (0.6 if S.get("zielen") else 1.0) + (150 if S.get("seil") else 0)
         akt = arm.get_editor_property("target_arm_length")
+        mx = S.pop("arm_max", None)                                # Obergrenze, die ein Modul je Bild neu setzt (Prolog-Dach: Kamera nicht in die Kapselreihe)
+        if mx is not None: ziel = min(ziel, mx); akt = min(akt, mx)
         setattr(arm, "target_arm_length", akt + (ziel - akt) * min(1.0, dt * 6))
     if S["cam"]:
         v = S["pawn"].get_velocity().length() / 100
@@ -395,7 +403,7 @@ def bewegung(dt):
     elif rennen: vmax = P["run"]
     else: vmax = P["walk"]
     if S.get("zielen"): vmax = min(vmax, P["walk"])
-    setattr(cm, "max_walk_speed", vmax * 100)
+    setattr(cm, "max_walk_speed", vmax * 100 * float(S.get("zaeh", 1.0)))       # smog.py: zähe Luft
     setattr(cm, "max_acceleration", (P["acc_run"] if rennen else P["acc_walk"]) * 100 * 2.2)
     if eingabe != (0, 0):
         richt = f * float(eingabe[0]) + r * float(eingabe[1])
@@ -540,7 +548,7 @@ def _cb(dt):
     tick(dt)
 
 
-def installieren(module_namen=("hud", "gelaender", "grappler", "parkour", "ausruestung", "mech_anim", "drohnen", "scan", "karte","start", "splats", "tauben", "roller", "sound", "ring", "leistung", "korrektur", "holo", "datensturm", "datamosh", "welten", "prolog", "dachkapseln", "bahn", "patch", "einsatz", "mission")):   # mission: Missions-HUD + Zielpunkt (10.12.); welten/prolog: Story-Prolog; patch/einsatz: Akt 2 (09.12.); drohnen: Mos Drohnen/Alarm/Fang (10.12.); bahn: Bahnfahrt, nur echte Welt (10.12.)
+def installieren(module_namen=("hud", "gelaender", "grappler", "parkour", "ausruestung", "mech_anim", "drohnen", "scan", "karte","start", "splats", "tauben", "roller", "sound", "ring", "leistung", "korrektur", "holo", "datensturm", "datamosh", "welten", "prolog", "dachkapseln", "passanten", "smog", "bahn", "patch", "einsatz", "mission", "werbung")):   # mission: Missions-HUD + Zielpunkt (10.12.); werbung: Medienfassaden (Mo, 16.12.); welten/prolog: Story-Prolog; patch/einsatz: Akt 2 (09.12.); drohnen: Mos Drohnen/Alarm/Fang (10.12.); bahn: Bahnfahrt, nur echte Welt (10.12.)
     global MODULE
     if _handle["h"] is not None:
         unreal.unregister_slate_post_tick_callback(_handle["h"]); _handle["h"] = None
@@ -554,4 +562,4 @@ def installieren(module_namen=("hud", "gelaender", "grappler", "parkour", "ausru
             log("Modul", n, e)
     vorrat_laden()
     _handle["h"] = unreal.register_slate_post_tick_callback(_cb)
-    log("installiert, Module:", [m.__name__ for
+    log("installiert, Module:", [m.__name__ for m in MODULE])

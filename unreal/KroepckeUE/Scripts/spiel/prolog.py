@@ -2,18 +2,21 @@
 # virtuelle Welt (Ankunft, Lichtsäulen, Glitches, Carlos an der Uhr) -> "Die Tür" (Durchsage, Abmelden weg, Sturz) ->
 # erzwungenes Abmelden (O halten) -> Aufwachen in der Kapsel, Nachbar-Lämpchen rot -> Schlusstafel -> freies Spiel.
 # Texte/Namen: story.py (Namen sind Platzhalter). Welt-Zustände: welten.py. Kapsel-Assets: Scripts/prolog/ue_prolog_assets.py.
-# Startet nach dem Startbildschirm (BEREIT) - vorerst nur mit Saved/prolog_an.flag, nie mit K.TEST["ohne_prolog"]/["ohne_menue"].
+# Startet über den Knopf PROLOG im Startbildschirm (start.py setzt S["prolog_wunsch"]), immer von vorn; BEREIT/SPIELEN = freies Spiel. Saved/prolog_an.flag: nur Tests (eigene Prozessnummer).
 # Überspringen: Rücktaste 1,5 s halten. Tests: K.modul("prolog").springe(S, "<phase>").
 # Alles wird zur Laufzeit erzeugt (Kolonie, Kapsel, Lift, NPCs) und am Ende wieder entfernt - das Level bleibt unverändert.
 import unreal, math, time, random, os, json
 K = None
 PR = {}
 ST = None                         # story-Modul (Texte)
+NA = None                         # nachher-Modul (17.12.): Ausstieg ohne Schnitt, freies Spiel nach dem Prolog
+SZ = None                         # saetze-Modul (17.12.): jeder Satz aus story.py fällt im normalen Durchlauf
 
 TASTE_E = "E"; TASTE_AB = "O"; TASTE_SKIP = "BackSpace"
 # Orte in UE-cm (Ursprung = Kröpcke-Uhr auf Straßenniveau, +X Ost, -Y Nord). DACH wird beim Test bestimmt (dach_suchen()).
 DACH = dict(x=-1100.0, y=4950.0, yaw=-90.0,        # Kröpcke-Center, Dach 22,2 m (dach_suchen 09.12.): Reihe entlang -Y, Laufsteg nach Osten
-            lift=(-480.0, 4600.0))                 # Lastenaufzug außerhalb der Ostkante (Brüstung bei x -700), unten Straße z -14
+            lift=(-180.0, 4600.0),                 # Lastenaufzug vor der Ostkante, unten Straße z -14. 15.12.: 3 m weiter draußen, bei -480 fuhr er durch das
+            lift_kante=-590.0)                     # P&C-Vordach (ragt hier bis x -350); Steg von der Dachkante (lift_kante) zur Plattform
 LICHTUNG = (1000.0, 1000.0)                        # Ankunft in der virtuellen Welt: freier Platz zwischen Uhr und Café (10.12.;
                                                    # (2600, 1500) lag im Café-Pavillon, Figur kam nicht hinaus)
 UHR = (0.0, 0.0)
@@ -27,6 +30,9 @@ KAPSEL_PUNKTE = dict(   # Rückfall, falls Import/kapsel/kapsel.json fehlt (m, r
     luke=(1.08, 0.0, 0.62), buchse=(-0.95, 0.25, 0.45))
 ASSET = "/Game/Prolog"
 ZEITLUPE = 0.3                                     # Spielzeit-Faktor, während Mo vom Dach fällt (Luca 10.12.)
+RILEY_FIGUR = "Natalia"      # Körper von RILEY an der Uhr: Natalias Scan, gezeichnet von passanten_splat (statist); hier steht nur ein leerer Träger (16.12.)
+RILEY_FIGUR_AN = True        # ohne Splat-Level bleibt automatisch der Carlos-Körper
+HAENDLER_SPLAT = True        # Verkäufer im Kiosk ist ein Scan (Luca 16.12.: Jan, sonst Leif), gezeichnet von passanten_splat; wer, steht in Import/Splat/npc/kiosk_verkaeufer.txt
 LIEGEN_ID = {"Luca1": "bv9", "Luca2": "bv10", "Mo": "bv11", "Carlos": "bv12"}   # Liege-Pose je Figur (Scripts/figuren/bl_liegen.py + ue_93_liegen_pose.py)
 KOPF_KNOCHEN = "spine_005"                         # Kopf-Punkte (mit spine_006) am Hals zusammengeklappt: die Ich-Kamera sitzt im Kopf
 
@@ -42,6 +48,9 @@ def vorrat(V):
         V["pr_" + n] = lade(ASSET + "/Kapsel/SM_" + n)          # Schlüssel pr_<Name> wie in mesh(name)
     for n in ("Schale", "Bett", "Kram"):                       # Kapsel 2 (10.12.): fotorealistisch, vermüllt; ersetzt Kapsel_Innen
         V["pr_Kapsel2_" + n] = lade(ASSET + "/Kapsel2/SM_Kapsel2_" + n)
+    for n in ("Gestell", "Trommel", "Rolle", "Buegel"):         # 16.12.: Seilwinde des Lastenaufzugs (Scripts/prolog/winde)
+        V["pr_Winde_" + n] = lade(ASSET + "/Winde/SM_WI_" + n)
+    V["pr_m_seil"] = lade(ASSET + "/Kapselstadt/MI_KS_Stahl")
     try: V["pr_kapsel2_json"] = json.load(open(os.path.join(K.PROJ, "Import", "kapsel2", "kapsel2.json"), encoding="utf-8"))
     except Exception: V["pr_kapsel2_json"] = None
     for n in getattr(K, "NAMEN", ()):                          # 14.12.: AR-Brille für alle NPCs (angepasstes SK je Figur, Scripts/ausruestung)
@@ -76,6 +85,15 @@ def vorrat(V):
 def _f(fn, *a):
     try: return fn(*a)
     except Exception as e: K.log("prolog", getattr(fn, "__name__", fn), e)
+
+
+def _sz(name, sonst, *a):
+    """Satz-Regie aufrufen; fehlt sie oder wirft sie einen Fehler, gilt sonst (Verhalten wie vor dem 17.12.)"""
+    if SZ is None: return sonst
+    try: return getattr(SZ, name)(*a)
+    except Exception as e:
+        if name not in PR.setdefault("sz_fehler", set()): PR["sz_fehler"].add(name); K.log("prolog Sätze", name, repr(e))
+        return sonst
 
 
 def vec(x, y, z): return unreal.Vector(x, y, z)
@@ -186,7 +204,7 @@ def mesh(name, ort, yaw=0.0, skala=(1, 1, 1), ersatz="pr_wuerfel", ersatz_skala=
     sm = K.V.get("pr_" + name) if name else None
     sk = skala; ort_ = ort
     if sm is not None:
-        m = 1.0 if name.startswith("Kapsel2") else masstab(); sk = (skala[0] * m, skala[1] * m, skala[2] * m)
+        m = 1.0 if name.startswith(("Kapsel2", "Winde")) else masstab(); sk = (skala[0] * m, skala[1] * m, skala[2] * m)
     if sm is None:
         sm = K.V.get(ersatz); sk = ersatz_skala or skala
         if ersatz == "pr_wuerfel" or ersatz == "pr_zylinder": ort_ = vec(ort.x, ort.y, ort.z + 50.0 * sk[2])
@@ -194,7 +212,8 @@ def mesh(name, ort, yaw=0.0, skala=(1, 1, 1), ersatz="pr_wuerfel", ersatz_skala=
     c = a.static_mesh_component
     _f(c.set_static_mesh, sm)
     if K.V.get("pr_" + (name or "")) is not None: slot_materialien(c)
-    if not kollision: a.set_actor_enable_collision(False)
+    if not kollision: a.set_actor_enable_collision(False); PR.setdefault("ohne_koll", set()).add(a.get_name())
+    else: PR.setdefault("ohne_koll", set()).discard(a.get_name())
     return a
 
 
@@ -266,6 +285,16 @@ def figur_npc(name, ort, yaw, clip="Idle_Breathing"):
     return a
 
 
+def _riley_da(rolle="carlos"):
+    try: pa = K.modul("passanten"); spl = getattr(pa, "SPL", None); return bool(spl) and spl.statist_da(rolle) and not (rolle == "haendler" and pa.PA.get("r_fehler"))
+    except Exception as e: K.log("prolog Riley", e); return False
+
+
+def _riley_traeger(ort, yaw):
+    """leere Pool-Figur ohne Mesh: passanten_splat zeichnet Natalias Scan an ihre Stelle (Brille steckt im Scan-Material)"""
+    a = teil(unreal.SkeletalMeshComponent, ort, yaw - 90.0); _f(a.skeletal_mesh_component.set_skeletal_mesh_asset, None); a.set_actor_enable_collision(False); return a
+
+
 # ---------------------------------------------------------------- AR-Brillen der NPCs (Luca 14.12.)
 # Alle sind körperlich in der echten (hässlichen) Welt und tragen die Brille, die Brille erzeugt die Illusion. Luca 1s Brille hat einen
 # Sprung: im Holo-Modus (Ö, splats.SP["ho"]) sieht er die Brillen der anderen. Regel: in der virtuellen Welt in normaler Sicht unsichtbar,
@@ -282,6 +311,7 @@ def _npc_brille_an(a, name):
     g.attach_to_component(a.skeletal_mesh_component, "", unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.SNAP_TO_TARGET,
                           unreal.AttachmentRule.SNAP_TO_TARGET, False)
     _f(c.set_leader_pose_component, a.skeletal_mesh_component, True)
+    _f(lambda: c.set_relative_location(K.modul("splats").kopfversatz(name), False, True))      # 16.12.: Mos neuer Scan trägt den Kopf anders
     _f(setattr, c, "component_use_fixed_skel_bounds", True); _f(c.set_bounds_scale, 6.0)
     PR.setdefault("brillen", {})[a.get_name()] = dict(npc=a, g=g, an=None)
     _npc_brillen_tick(True)
@@ -353,10 +383,10 @@ def _holo_reaktion(S):
         erledigt.add(best[1]); K.log("prolog: Holo-Reaktion", best[1], "%.1f m" % (best[0] / 100.0))
         sagen(ST.HOLO_REAKTION[best[1]]); return
     g = list(getattr(ST, "HOLO_GEDANKEN", []))
-    i = PR.get("hf_gedanke_i", 0)
-    if not g or i >= len(g) or PR["t_ges"] - PR.get("hf_gedanke_t", -1e9) < HOLO_GEDANKE_PAUSE: return
+    i = PR.get("hf_gedanke_i", 0); g_ = _sz("gedanke", g[i] if i < len(g) else None)
+    if not g_ or PR["t_ges"] - PR.get("hf_gedanke_t", -1e9) < HOLO_GEDANKE_PAUSE: return
     PR["hf_gedanke_i"] = i + 1; PR["hf_gedanke_t"] = PR["t_ges"]
-    K.log("prolog: Holo-Gedanke", i); sagen([g[i]])
+    K.log("prolog: Holo-Gedanke", i); sagen([g_])
 
 
 def _npc_brillen_tick(sofort=False):
@@ -399,6 +429,13 @@ def ui_bauen():
         try: PR["uiw"][n] = w.get_editor_property(n)
         except Exception as e: K.log("prolog ui", n, e)
     for n in UI_TEXTE: setz(n, "")
+    for n, gr in (("Untertitel", 22), ("Sprecher", 13), ("Klein", 12), ("Hinweis", 16)):      # 17.12.: Kontur, sonst im hellen Kiosk unlesbar; etwas größer für die Leinwand
+        t = PR["uiw"].get(n)
+        if not t: continue
+        try:
+            f = t.get_editor_property("font"); o = f.get_editor_property("outline_settings"); o.set_editor_property("outline_size", 3 if gr > 20 else 2); o.set_editor_property("outline_color", unreal.LinearColor(0, 0, 0, 0.75))
+            f.set_editor_property("outline_settings", o); f.set_editor_property("size", gr); t.set_font(f)
+        except Exception as e: K.log("prolog Schrift", n, e)
     try:                     # alte WBP-Fassung: Versatz -110 doppelt zur Ausrichtung -> Ränder ausdrücklich setzen (unten bündig)
         sl = PR["uiw"]["BalkenUnten"].slot; mg = unreal.Margin(); mg.left = 0; mg.top = 0; mg.right = 0; mg.bottom = 110
         sl.set_alignment(unreal.Vector2D(0, 1)); sl.set_offsets(mg)
@@ -429,6 +466,12 @@ def balken(a):
         if w: _f(w.set_render_opacity, a)
 
 
+def _zielpunkt():
+    """Zeigt mission.py den Leuchtpunkt mit Metern direkt am Ziel? Dann keine lose Meterzahl in der Bildmitte (Luca 16.12.)"""
+    m = K.modul("mission")
+    return bool(m and getattr(m, "M", {}).get("ui"))
+
+
 def ziel(key):
     PR["ziel"] = key
     setz("Ziel", txt(ST.ZIEL[key]).upper() if key else "")
@@ -436,11 +479,12 @@ def ziel(key):
 
 # ---------------------------------------------------------------- Untertitel / Dialoge
 def sagen(zeilen, fertig=None):
-    """zeilen: Liste von (Sprecher, Text) oder Text (Gedanke der Figur). Weiter mit E/Leertaste oder automatisch."""
+    """zeilen: Liste von (Sprecher, Text[, Regie]) oder Text (Gedanke der Figur). Weiter mit E/Leertaste oder automatisch.
+    Regie (15.12.): dict(pause=s Stille davor, blick="strasse"|"weg" (Händler dreht sich), naeher=cm (Händler kommt näher))"""
     q = []
-    for z in zeilen:
-        if isinstance(z, tuple): q.append((z[0], z[1]))
-        else: q.append(("", z))
+    for z in _sz("vor", zeilen, zeilen):
+        if isinstance(z, tuple): q.append((z[0], z[1], z[2] if len(z) > 2 else {}))
+        else: q.append(("", z, {}))
     PR["dialog"] = dict(q=q, i=-1, t=0.0, dauer=0.0, fertig=fertig)
     _naechste()
 
@@ -460,10 +504,39 @@ def _naechste():
         PR["dialog"] = None; setz("Untertitel", ""); setz("Sprecher", ""); stimme_stop("dialog")
         if d["fertig"]: d["fertig"]()
         return
-    sp, s = d["q"][d["i"]]
+    rg = d["q"][d["i"]][2]
+    if rg.get("pause"):                                            # Stille vor der Zeile
+        setz("Untertitel", ""); setz("Sprecher", ""); stimme_stop("dialog"); d["warte"] = rg["pause"]; d["t"] = 0.0; _regie(rg); return
+    _regie(rg); _zeile_zeigen()
+
+
+def _regie(rg):
+    """Händler: Grundhaltung oder für diese Zeile wegschauen / näher kommen (Bewegung in _regie_tick)"""
+    g = PR.get("regie")
+    if not g: return
+    g["yaw_z"] = {"strasse": 38.0 if PR.get("haendler_alt") else 70.0, "weg": 180.0}.get(rg.get("blick"), 0.0)
+    if "naeher" in rg: g["vor_z"] = rg["naeher"]
+    if rg.get("zeigen") == "geraet" and PR.get("kiosk_p") and not PR.get("theke"):      # der TORQ liegt auf der Theke, in seiner Kiste
+        P = PR["kiosk_p"]; o = P["thekenplatte_uebergabe"]; y = P["yaw_kunde_zur_theke"]
+        PR["theke"] = [m for m in (_f(lambda: mesh("Geraet_Kiste", vec(*o), y + 8.0, kollision=False)), _f(lambda: mesh("Geraet", vec(o[0], o[1], o[2] + 13.5), y + 90.0, kollision=False))) if m]; PR["theke_t"] = PR.get("t", 0.0)
+
+
+def _regie_tick(dt):
+    g = PR.get("regie"); a = PR.get("haendler_a")
+    if not g or not a: return
+    if PR.get("haendler_alt") and not _riley_da("haendler"):         # Scan fällt aus: der Mech übernimmt, der Laden bleibt nie leer
+        PR["haendler"] = PR.pop("haendler_alt"); PR["haendler_a"] = None; _f(zurueck, a); _haendler_hin(g["ort"], g["blick0"]); return
+    for k_, v_ in (("yaw", 190.0), ("vor", 55.0)):                 # Grad/s, cm/s
+        d_ = g[k_ + "_z"] - g[k_]; g[k_] += max(-v_ * dt, min(v_ * dt, d_))
+    w = math.radians(g["blick0"]); o = g["ort"]
+    a.set_actor_location_and_rotation(vec(o.x + math.cos(w) * g["vor"], o.y + math.sin(w) * g["vor"], o.z), unreal.Rotator(roll=0, pitch=0, yaw=g["yaw0"] + g["yaw"]), False, True)
+
+
+def _zeile_zeigen():
+    d = PR["dialog"]; sp, s, _ = d["q"][d["i"]]
     s = txt(s)
     d["t"] = 0.0; d["dauer"] = 1.6 + 0.055 * len(s)          # bis Higgsfield-Aufnahmen da sind: Lesezeit
-    setz("Sprecher", _sprecher_name(sp)); setz("Untertitel", s if sp else "»" + s + "«")
+    setz("Sprecher", _sprecher_name(sp)); setz("Untertitel", s if sp else "“" + s + "”")
     dv = stimme(sp, s)
     d["dv"] = dv; d["t0"] = time.time(); d["lief"] = False; d["still"] = None   # mit Aufnahme: 0,45 s nach dem echten Abspielende weiter (Tester 11)
 
@@ -517,6 +590,9 @@ def dialog_tick(dt):
     d = PR.get("dialog")
     if not d: return
     d["t"] += dt
+    if d.get("warte"):
+        if d["t"] >= d["warte"] or (d["t"] > 0.35 and (K.gedrueckt(TASTE_E) or K.gedrueckt("SpaceBar") or K.gedrueckt("Enter"))): d["warte"] = None; _zeile_zeigen()
+        return
     if d.get("dv"):                    # Echtzeit; der Ton kann bei Bildraten-Einbruch 2 s später einsetzen
         jetzt = time.time()
         if spricht("dialog"): d["lief"] = True; d["still"] = None
@@ -628,12 +704,71 @@ def kolonie_bauen():
     # Lastenaufzug an der Dachkante (quer zur Reihe auf der Laufsteg-Seite)
     lx, ly = DACH["lift"]; PR["lift_o"] = vec(lx, ly, z)
     PR["lift"] = mesh("Kapsel_Steg", vec(PR["lift_o"].x, PR["lift_o"].y, PR["lift_o"].z + 2), PR["kol_yaw"], (240.0 / _laenge_cm("pr_Kapsel_Steg", 260.0), 2.0, 1.0), ersatz_skala=(2.4, 2.4, 0.1))
+    sb = 95.0                                                      # halbe Plattformtiefe quer zur Fassade
+    try: sb = 2.0 * K.V["pr_Kapsel_Steg"].get_bounds().box_extent.y * masstab()
+    except Exception: pass
+    x0, x1 = DACH["lift_kante"], lx - sb + 4.0
+    PR["lift_steg"] = mesh("Kapsel_Steg", vec((x0 + x1) / 2.0, ly, z + 1), 180.0, ((x1 - x0) / _laenge_cm("pr_Kapsel_Steg", 260.0), 1.5, 1.0), ersatz_skala=((x1 - x0) / 100.0, 1.2, 0.1))
+    st_ = mesh("", vec(x0 - 8.0, ly + 70.0, z), 60.3, ersatz_skala=(3.4, 0.9, 0.24))          # Stufe: die Brüstung (47 cm) ist 2 cm höher als die größte Schritthöhe (45)
+    try: st_.static_mesh_component.set_material(0, PR["lift_steg"].static_mesh_component.get_material(0))
+    except Exception: pass
+    PR["lift_stufe"] = st_
     PR["lift_licht"] = licht(vec(PR["lift_o"].x, PR["lift_o"].y, PR["lift_o"].z + 300), (1.0, 0.55, 0.2), 4.0, 700.0)
+    _f(_winde_bauen)
     PR["kolonie"] = [a for a in PR["actors"]]
     for a in PR["kolonie"]:          # Kameraarm der Figur soll an Stegen/Kapseln nicht zusammenklappen (Kamera im Kopf, Tester 10.12.)
         for c in a.get_components_by_class(unreal.PrimitiveComponent):
             _f(c.set_collision_response_to_channel, unreal.CollisionChannel.ECC_CAMERA, unreal.CollisionResponseType.ECR_IGNORE)
     K.log("prolog Kolonie", len(PR["kolonie"]), "Actors, Dach z", round(z))
+
+
+# ---------------------------------------------------------------- Seilwinde (Luca 16.12.: der Seilzug soll physikalisch halbwegs Sinn ergeben)
+WINDE = dict(fuss=(-745.0, 4425.0), L=591.5, ZR=328.0, RR=19.0, trommel=(-62.0, 52.0), TR=17.0, buegel=292.0)      # cm, wie Scripts/prolog/winde/winde.py
+LIFT_V, LIFT_AN, LIFT_AB = 260.0, 170.0, 140.0                     # cm/s, Anfahren und Bremsen cm/s²
+
+
+def _winde_bauen():
+    """Dachkran nördlich des Stegs: Trommel -> Mastrolle -> Auslegerspitze -> Seil -> Bügel an der Plattform. Plattform steht danach oben"""
+    if PR.get("winde") or not PR.get("lift_o") or K.V.get("pr_Winde_Gestell") is None: return
+    o = PR["lift_o"]; fx, fy = WINDE["fuss"]; yaw = math.degrees(math.atan2(o.y - fy, o.x - fx)); c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    ort = lambda x, z: vec(fx + x * c, fy + x * s, o.z + z)
+    w = dict(yaw=yaw, neu=[])
+    def teil_(k, name, p, y, koll=False):
+        w[k] = mesh(name, p, y, ersatz="pr_zylinder", kollision=koll); w["neu"].append(w[k]); return w[k]
+    PR["winde"] = w
+    teil_("gestell", "Winde_Gestell", ort(0, 0), yaw, True); teil_("trommel", "Winde_Trommel", ort(WINDE["trommel"][0], WINDE["trommel"][1]), yaw)
+    teil_("rolle_a", "Winde_Rolle", ort(0, WINDE["ZR"]), yaw); teil_("rolle_b", "Winde_Rolle", ort(WINDE["L"] - WINDE["RR"], WINDE["ZR"]), yaw)
+    b = teil_("buegel", "Winde_Buegel", o, 0.0); teil_("seil", None, o, 0.0)
+    kl = teil_("sockel", "wuerfel", ort(0, 50.0), yaw, True); _f(kl.set_actor_scale3d, vec(1.4, 2.56, 1.0)); _f(kl.set_actor_hidden_in_game, True)      # unsichtbar: das Gestell selbst hat im Import keine Kollision
+    if K.V.get("pr_m_seil"): _f(w["seil"].static_mesh_component.set_material, 0, K.V["pr_m_seil"])
+    lm = leucht_mid((1.0, 0.62, 0.28), 14.0); bc = b.static_mesh_component
+    for i, n in enumerate(bc.get_material_slot_names()):
+        if lm and str(n).startswith("KS_Fenster"): _f(bc.set_material, i, lm)
+    if PR.get("kolonie"):                                          # später nachgebaut (Rückkehr in die Kapsel)
+        PR["kolonie"] += w["neu"]
+    _lift_stellen(0.0)
+
+
+def _winde_weg():
+    """Pool-Actors zurück, solange der Spieler in der virtuellen Welt ist (dort brauchen die Lichtsäulen den Vorrat)"""
+    w = PR.pop("winde", None)
+    for a in (w or {}).get("neu", []):
+        if a in PR.get("kolonie", []): PR["kolonie"].remove(a)
+        zurueck(a)
+
+
+def _lift_stellen(s):
+    """Plattform s cm unter der Dachstellung; Licht, Bügel, Seillänge und Drehung von Trommel und Rollen hängen daran"""
+    o = PR["lift_o"]; z = o.z - s; PR["lift_s"] = s
+    if PR.get("lift"): _f(PR["lift"].set_actor_location, vec(o.x, o.y, z + 2), False, True)
+    w = PR.get("winde")
+    if PR.get("lift_licht"): _f(PR["lift_licht"].set_actor_location, vec(o.x, o.y - (55.0 if w else 0.0), z + (215.0 if w else 300.0)), False, True)
+    if not w: return
+    _f(w["buegel"].set_actor_location, vec(o.x, o.y, z + 12), False, True)
+    oben, unten = o.z + WINDE["ZR"], z + 12 + WINDE["buegel"]; l = max(1.0, oben - unten)
+    _f(w["seil"].set_actor_location, vec(o.x, o.y, (oben + unten) / 2.0), False, True); _f(w["seil"].set_actor_scale3d, vec(0.023, 0.023, l / 100.0))
+    for k, r in (("trommel", WINDE["TR"]), ("rolle_a", WINDE["RR"]), ("rolle_b", WINDE["RR"])):
+        _f(w[k].set_actor_rotation, unreal.Rotator(roll=0, pitch=-(math.degrees(s / r) % 360.0), yaw=w["yaw"]), False)
 
 
 def _laenge_cm(key, rueckfall):
@@ -750,7 +885,7 @@ def _leiter_tick(S, dt):
         if best:
             _, L_, h0 = best
             if K.gedrueckt(TASTE_E): PR["leiter_d"] = L_; _leiter_an(S, h0, fu_)
-            return "E · LEITER " + ("HOCH" if h0 == 0.0 else "RUNTER")
+            return "E · LADDER " + ("UP" if h0 == 0.0 else "DOWN")
         return None
     hoch = (K.unten("W") or K.unten("Up")) - (K.unten("S") or K.unten("Down"))
     if K.gedrueckt("SpaceBar"): _leiter_aus(S, True); return ""
@@ -769,8 +904,8 @@ def _leiter_tick(S, dt):
         if abs(h - hk) < 0.12:
             if K.gedrueckt(TASTE_E) or (hoch > 0 and hk >= L["H"] - 1e-3 and h >= L["H"] - 1e-3):
                 _leiter_aus(S, False, p); return ""
-            return "E · AUF DEN STEG   W/S · KLETTERN"
-    return "W/S · KLETTERN   LEERTASTE · LOSLASSEN"
+            return "E · STEP OFF   W/S · CLIMB"
+    return "W/S · CLIMB   SPACE · LET GO"
 
 
 def k_welt(p):
@@ -788,7 +923,15 @@ def k_richt(n):
 
 def kolonie_zeigen(an):
     for a in PR.get("kolonie", []):
-        _f(a.set_actor_hidden_in_game, not an); _f(a.set_actor_enable_collision, an)
+        _f(a.set_actor_hidden_in_game, not an or a == (PR.get("winde") or {}).get("sockel")); _f(a.set_actor_enable_collision, an and a.get_name() not in PR.get("ohne_koll", ()))      # Luken, Kram: nie Kollision (15.12.)
+    if an: kamera_frei()
+
+
+def kamera_frei():
+    """Kameraarm ignoriert die Kolonie. Wird beim Phasenwechsel aufs Dach im selben Bild wieder zurückgesetzt (gemessen 15.12.), deshalb ruft tick() das in den ersten Sekunden erneut auf"""
+    for a in PR.get("kolonie", []):
+        for c in a.get_components_by_class(unreal.PrimitiveComponent):
+            _f(c.set_collision_response_to_channel, unreal.CollisionChannel.ECC_CAMERA, unreal.CollisionResponseType.ECR_IGNORE)
 
 
 # ---------------------------------------------------------------- Kamera in der Kapsel (Ich-Sicht)
@@ -812,7 +955,7 @@ def kapsel_kamera(an):
     else:
         _f(koerper, False)
         wb = PR.get("weich", 0.0)
-        S["pc"].set_view_target_with_blend(S["pawn"], wb, unreal.ViewTargetBlendFunction.VT_BLEND_EASE_IN_OUT if wb else unreal.ViewTargetBlendFunction.VT_BLEND_LINEAR, 2.0 if wb else 0.0, False)
+        if not PR.get("gleiten"): S["pc"].set_view_target_with_blend(S["pawn"], wb, unreal.ViewTargetBlendFunction.VT_BLEND_EASE_IN_OUT if wb else unreal.ViewTargetBlendFunction.VT_BLEND_LINEAR, 2.0 if wb else 0.0, False)
         S["pawn"].set_actor_hidden_in_game(False); S["cm"].set_movement_mode(unreal.MovementMode.MOVE_WALKING, 0)
         PR["modus"] = "frei"
         we = PR.get("we")
@@ -908,9 +1051,35 @@ def kapsel_ziel(dinge):
     return best[0] if best else None
 
 
+BETT = (-0.45, -0.47, 0.03)                                         # freie Bodenstelle neben der Matratze (Kapsel2, m, UE-Achsen)
+
+
+def _geraet_bett(an):
+    """Luca 16.12.: Der TORQ liegt in der Kapsel auf seiner Kiste direkt neben dem Bett, dort nimmt man ihn auch"""
+    g = PR.get("bett")
+    if an and not g:
+        y = PR["kapsel_yaw"] + 82.0; o = k_welt(BETT); t_ = vec(o.x, o.y, o.z + 15.0)
+        ki = mesh("Geraet_Kiste", o, y, kollision=False); ge = mesh("Geraet", t_, y + 20.0, kollision=False); li = _f(lambda: licht(vec(o.x, o.y, o.z + 34.0), (0.35, 0.9, 1.0), 6.0, 110.0))
+        PR["bett"] = dict(kiste=ki, geraet=ge, licht=li, ort=t_)
+        r = unreal.MathLibrary.find_look_at_rotation(k_welt(PR["kp"]["auge"]), t_); d = ((r.yaw - PR["kapsel_yaw"] + 180.0) % 360.0) - 180.0      # Blick: Fernseher und Gerät im Bild
+        PR["kam_dy"] += (((d - PR["kam_dy"] + 180.0) % 360.0) - 180.0) * .5; PR["kam_dp"] = r.pitch * .6
+    elif not an and g:
+        PR.pop("bett")
+        for k in ("kiste", "geraet", "licht"): zurueck(g.get(k))
+
+
+def _geraet_nehmen(t):
+    """Boot: das Gerät kommt vom Bettrand an den Hals"""
+    g = PR.get("bett")
+    if not g or not g.get("geraet"): return
+    k = min(1.0, t / 0.8); e = k * k * (3 - 2 * k); p = PR["kam"].get_actor_location(); a = g["ort"]
+    _f(g["geraet"].set_actor_location, vec(a.x + (p.x - a.x) * e, a.y + (p.y - a.y) * e, a.z + (p.z - 24.0 - a.z) * e + 10.0 * math.sin(math.pi * e)), False, True)
+    if k >= 1.0: zurueck(g.pop("geraet")); zurueck(g.pop("licht", None))
+
+
 def kapsel_dinge():
     P = PR["kp"]
-    return {"tv": k_welt(P["tv"]), "fenster": k_welt(P["fenster"]), "schlauch": k_welt(P.get("schlauch", P["buchse"])), "luke": k_welt(P["luke_blick"])}
+    return {**({"geraet": PR["bett"]["ort"]} if PR.get("bett") else {}), "tv": k_welt(P["tv"]), "fenster": k_welt(P["fenster"]), "schlauch": k_welt(P.get("schlauch", P["buchse"])), "luke": k_welt(P["luke_blick"])}
 
 
 # ---------------------------------------------------------------- Fernseher (SceneCapture auf Rendertarget)
@@ -919,7 +1088,7 @@ def tv_an(an):
     if an and not PR.get("tv_cap") and rt and m:
         a = teil(unreal.SceneCaptureComponent2D, vec(0, 0, 500))
         c = a.capture_component2d
-        c.set_editor_property("texture_target", rt); c.set_editor_property("capture_every_frame", True)
+        c.set_editor_property("texture_target", rt); c.set_editor_property("capture_every_frame", False); _f(setattr, c, "always_persist_rendering_state", True)
         c.set_editor_property("capture_source", unreal.SceneCaptureSource.SCS_FINAL_COLOR_LDR); c.set_editor_property("fov_angle", 60.0)
         try:
             fl = list(c.get_editor_property("show_flag_settings"))
@@ -951,14 +1120,16 @@ def tv_an(an):
 
 def tv_tick(dt):
     cap = PR.get("tv_cap")
-    if not cap: return
-    if PR.get("phase") == "kapsel" and PR.get("k_schritt") == "werbung":
-        ort, rot = werbe_pose(PR.get("wt", 0.0)); _f(cap.set_actor_location_and_rotation, ort, rot, False, True); return
-    t = PR["t_ges"] * 0.06
-    x = UHR[0] + math.cos(t) * 2600; y = UHR[1] + math.sin(t) * 2600; z = 900 + 300 * math.sin(t * 0.7)
-    d = vec(UHR[0] - x, UHR[1] - y, 200 - z)
-    rot = unreal.MathLibrary.make_rot_from_x(d)
-    _f(cap.set_actor_location_and_rotation, vec(x, y, z), rot, False, True)
+    if not cap or PR.get("modus") == "frei": return                    # draußen sieht den Fernseher niemand: Dach 45-56 -> 63 fps
+    PR["tv_ta"] = PR.get("tv_ta", 1.0) + dt                         # 15.12.: 25 Bilder/s wie ein echter Fernseher statt in jedem Bild (sparte 5-7 ms, Kapsel 55 -> über 60 fps)
+    if PR["tv_ta"] < 0.039: return
+    PR["tv_ta"] = min(0.039, PR["tv_ta"] - 0.039)
+    if PR.get("phase") == "kapsel" and PR.get("k_schritt") == "werbung": ort, rot = werbe_pose(PR.get("wt", 0.0))
+    else:
+        t = PR["t_ges"] * 0.06
+        x = UHR[0] + math.cos(t) * 2600; y = UHR[1] + math.sin(t) * 2600; z = 900 + 300 * math.sin(t * 0.7)
+        ort = vec(x, y, z); rot = unreal.MathLibrary.make_rot_from_x(vec(UHR[0] - x, UHR[1] - y, 200 - z))
+    _f(cap.set_actor_location_and_rotation, ort, rot, False, True); _f(cap.capture_component2d.capture_scene)
 
 
 # ---------------------------------------------------------------- Ablauf
@@ -969,6 +1140,12 @@ def start(S):
     global ST
     import importlib
     ST = importlib.import_module("spiel.story"); importlib.reload(ST)
+    global SZ
+    try: SZ = importlib.reload(importlib.import_module("spiel.saetze")); SZ.K = K; SZ.pr = __import__("sys").modules[__name__]
+    except Exception as e: SZ = None; K.log("prolog Sätze laden", repr(e))
+    global NA
+    try: NA = importlib.reload(importlib.import_module("spiel.nachher")); NA.K = K; NA.pr = __import__("sys").modules[__name__]      # 17.12.: freies Spiel in der Smog-Welt
+    except Exception as e: NA = None; K.log("prolog nachher laden", repr(e))
     # gleiche Welt (Sitzungs-Neustart): Pool-Level und Oberfläche behalten, sonst bleiben verwaiste Kinobalken und Pools zurück
     behalten = {}
     if PR.get("pool_ls") and PR.get("welt") is not None:
@@ -982,14 +1159,33 @@ def start(S):
     PR.clear(); PR.update(behalten)
     if behalten and pf is not None: PR["pool_frei"] = pf
     # Solange der Prolog in Arbeit ist, läuft er nur mit Saved/prolog_an.flag (andere Sitzungen testen im selben Projekt)
-    fl = os.path.join(K.PROJ, "Saved", "prolog_an.flag"); an = os.path.exists(fl)
-    if an:                                                  # steht eine Prozessnummer drin, gilt die Datei nur für diesen Prozess
-        try:
-            inhalt = open(fl).read().strip()
-            if inhalt.isdigit() and int(inhalt) != os.getpid(): an = False
-        except Exception: pass
+    # 16.12. (Luca): Den Prolog startet jetzt der Knopf PROLOG im Startbildschirm (start.py, S["prolog_wunsch"]). Von selbst läuft er nur noch,
+    # wenn in der Datei die Nummer dieses Prozesses steht (Testläufe, prolog/test/t.sh).
+    fl = os.path.join(K.PROJ, "Saved", "prolog_an.flag"); an = False
+    try: an = os.path.exists(fl) and open(fl).read().strip() == str(os.getpid())
+    except Exception: pass
     PR.update(phase=None, aus=(not an) or bool(K.TEST.get("ohne_prolog")) or bool(K.TEST.get("ohne_menue")),
               actors=[], t=0.0, t_ges=0.0, S=S, welt=S["welt"], pc=S["pc"], dialog=None, skip_t=0.0, modus="frei")
+
+
+def _schluss(S, sprung=False):
+    """Prologende (17.12., Luca): nahtlos ins freie Spiel in der Smog-Welt statt schwarzer Tafel; ohne nachher.py wie früher"""
+    try:
+        if NA is None or PR.get("phase") in (None, "laden") or not PR.get("lift_o"): raise RuntimeError("nicht bereit")
+        (NA.ueberspringen if sprung else NA.anfang)(S)
+    except Exception as e:
+        K.log("prolog Schluss: alter Weg", repr(e)); PR.pop("offen", None); PR["aus"] = False
+        if sprung: ende(S)
+        else: springe(S, "ende")
+
+
+def _nachher(S, dt):
+    try: NA.tick(S, dt)
+    except Exception as e:
+        import traceback
+        PR["na_f"] = PR.get("na_f", 0) + 1
+        if PR["na_f"] < 6: K.log("nachher Fehler", traceback.format_exc()[-700:])
+        if PR["na_f"] == 40: K.log("nachher: aufgegeben, Figur frei"); _f(NA.weiter, S)
 
 
 def beginnen(S, ab="kapsel"):          # 09.12. abends: Start in der Kapsel, Werbung läuft im Fernseher
@@ -999,18 +1195,20 @@ def beginnen(S, ab="kapsel"):          # 09.12. abends: Start in der Kapsel, Wer
     PR["ich"] = S.get("figur") or "Luca1"
     PR["ich_name"] = {"Luca1": "LUCA 1", "Luca2": "LUCA 2", "Mo": "MO", "Carlos": "CARLOS", "Mech": "MO"}.get(PR["ich"], PR["ich"].upper())
     PR["carlos"] = "Carlos" if PR["ich"] != "Carlos" else "Luca2"
-    PR["carlos_name"] = "CARLOS" if PR["carlos"] == "Carlos" else "LUCA 2"
+    PR["carlos_name"] = ST.NAMEN.get("CARLOS", "CARLOS")          # 16.12.: RILEY; Körper siehe RILEY_FIGUR
     PR["haendler"] = "Mech" if PR["ich"] != "Mech" else "Luca1"      # der Typ am Kiosk, der Gerät und Brille übergibt, ist der Mech (Luca 10.12.)
     hm = K.modul("hud")
     if hm: hm.phase("prolog")                                   # HUD und Spielstart-Panel aus
     PR["we"] = K.modul("welten")
     if PR.get("pool_ls") and PR.get("actors"):                    # läuft schon: Actors in den Pool zurück, Kamera zurück
         _f(kamera_zurueck); _f(_aufraeumen, False)
-    PR["aus"] = False; PR["modus"] = "frei"; PR["dialog"] = None
-    for k_ in ("uhr_flacker", "hf_war", "hf_reagiert", "hf_gedanke_i", "hf_gedanke_t", "hf_direkt", "tuer_2", "uhr_dialog", "uhr_fertig", "rot_gesehen", "fremder", "fremder_a", "erhalten_t", "kiosk_halt"):
+    if NA: _f(NA.aus, S)
+    PR["aus"] = False; PR.pop("ausstieg", None); PR["modus"] = "frei"; PR["dialog"] = None
+    for k_ in ("uhr_flacker", "hf_war", "hf_reagiert", "hf_gedanke_i", "hf_gedanke_t", "hf_direkt", "tuer_2", "uhr_dialog", "uhr_fertig", "rot_gesehen", "fremder", "fremder_a", "erhalten_t", "kiosk_halt", "ka_t"):
         PR.pop(k_, None)                                            # Einmal-Merker: zweiter Durchlauf hing sonst in "tuer" (Tester 9)
     S.pop("blick_frei", None)  # nach ende() wieder startbar (hing sonst in "laden", Tester 10.12.)
     S["gesperrt"] = {"brille", "grappler", "duesen", "federn"}    # neues Spiel: keine Ausrüstung, die Brille gibt es am Kiosk
+    _sz("neu", None)
     PR["ab"] = ab; PR["phase"] = "laden"; PR["t"] = 0.0
     pool_laden()
     K.log("Prolog lädt, beginnt bei", ab, "Figur", PR["ich"])
@@ -1025,10 +1223,19 @@ def _nach_laden(S):
 
 def springe(S, ph):
     """Phase direkt starten (auch für Tests)"""
+    _sz("wechsel", None)
     PR["phase"] = ph; PR["t"] = 0.0; PR["dialog"] = None; PR["schritt"] = 0
     setz("Untertitel", ""); setz("Sprecher", ""); setz("Hinweis", ""); setz("Gross", ""); setz("Klein", ""); setz("Logo", "")
     setz("Durchsage", ""); setz("Fortschritt", ""); setz("Boot", ""); setz("Ticker", "")
     if PR.get("k_schritt") == "konto_zeigen": _f(_konto_zu, S)      # Panel nicht in die nächste Phase mitnehmen
+    S["plattform"] = False                                         # nur während der Aufzugfahrt an (mech_anim: stehen)
+    PR["lift_v"] = 0.0
+    if ph != "login": _f(_geraet_bett, False)
+    if ph == "login": _f(_winde_weg)
+    elif ph in ("dach", "lift", "wach") and not PR.get("winde"): _f(_winde_bauen)
+    if ph not in ("kiosk", "kiosk_aus"): _f(_punkte_figur, S, True)          # 15.12.: Phasenwechsel mitten im Thekengespräch ließ die Figur unsichtbar
+    if ph not in ("werbung", "kapsel", "login", "boot", "wach") and (PR.get("koerper") or S.get("splat_weg")):      # nie mit Liegehaltung ohne Kopf in eine Phase draußen
+        _f(koerper, False); S["pose_quelle"] = None; S.pop("splat_weg", None)
     we = PR["we"]
     if ph == "werbung":
         we.setzen(S, "virtuell"); kolonie_zeigen(False); balken(1.0); blende(1.0)
@@ -1042,7 +1249,7 @@ def springe(S, ph):
         if ph == "kapsel":
             blende(1.0); PR["wackeln"] = 0.6; PR["k_schritt"] = "aufwachen"; PR["wt"] = 0.0; PR["w_i"] = 0; PR.pop("w_t0", None); ziel(None)
             sagen(ST.KAPSEL_START)
-        if ph == "login": blende(1.0); sagen([ST.ZURUECK])
+        if ph == "login": blende(1.0); _f(_geraet_bett, True); sagen([ST.ZURUECK])
         if ph == "wach":
             blende(1.0); PR["wackeln"] = 1.0
             nb = PR.get("nachbar")
@@ -1052,7 +1259,7 @@ def springe(S, ph):
         we.setzen(S, "real"); kolonie_zeigen(True); kapsel_kamera(False)
         P = PR["kp"]; l = k_welt(P["luke"]); r = k_richt((1, 0, 0)) if P["luke"][0] > 0 else k_richt((-1, 0, 0))
         PR["dach_start"] = (vec(l.x + r.x * 260, l.y + r.y * 260, l.z + 20), math.degrees(math.atan2(-r.y, -r.x)))   # Blick zurück zur Kapsel
-        A_ = PR.pop("aus", None)
+        A_ = PR.pop("ausstieg", None)
         if A_: PR["dach_start"] = (vec(A_["fuss"].x, A_["fuss"].y, A_["fuss"].z + 100.0), A_["yaw"])   # Ausstieg ohne Schnitt (10.12.)
         _setze_figur(S, *PR["dach_start"])
         PR.pop("weich", None)
@@ -1060,6 +1267,7 @@ def springe(S, ph):
     elif ph == "lift":
         S["yaw"] = 180.0                                              # Kamera weg von der Fassade (Tester 7: Arm stieß an, Hinterkopf-Bild)
         _f(setattr, S["arm"], "do_collision_test", False)              # Vordach unten drückte die Kamera an den Kopf (Tester 9); setattr, NICHT set_editor_property
+        S["plattform"] = True; PR["lift_p0"] = S["pawn"].get_actor_location(); _lift_stellen(0.0)
         ziel(None); PR["lift_z0"] = PR["lift_o"].z; PR["lift_unten"] = boden(PR["lift_o"].x, PR["lift_o"].y, 250.0) or 0.0      # von 2,5 m abwärts: Straße, nicht Vordach
         sagen(ST.LIFT)
     elif ph == "smog":
@@ -1071,6 +1279,7 @@ def springe(S, ph):
         sagen(ST.SMOG)
     elif ph == "kiosk":
         ziel("kiosk")
+        if not PR.get("kiosk"): kiosk_finden(S)                       # direkter Sprung in die Szene (Test)
         k = PR["kiosk"]; p = S["pawn"].get_actor_location()
         d = vec(p.x - k.x, p.y - k.y, 0); L = max(1.0, d.length())
         if not PR.get("haendler_a"):
@@ -1078,9 +1287,12 @@ def springe(S, ph):
             hz = boden(hx, hy, k.z + 150.0)
             if hz is None or hz > k.z + 35: hz = boden(hx, hy, k.z + 20.0)          # Sims/Theke getroffen: unterhalb weitersuchen (Straße)
             if hz is None: hz = k.z
-            PR["haendler_a"] = figur_npc(PR["haendler"], vec(hx, hy, hz),
-                                         math.degrees(math.atan2(d.y, d.x)))
-        PR["kiosk_halt"] = S["pawn"].get_actor_location()            # Figur bleibt im Gespräch stehen (lief sonst in den Händler)
+            _haendler_hin(vec(hx, hy, hz), math.degrees(math.atan2(d.y, d.x)))
+        PR["kiosk_von"] = PR["kiosk_halt"] = S["pawn"].get_actor_location()
+        if PR.get("kiosk_p"):
+            P = PR["kiosk_p"]; kv = P["kunde_vor_theke"]; PR["kiosk_halt"] = vec(kv[0], kv[1], kv[2] + 2.0 + K.hh()); S["yaw"] = P["yaw_kunde_zur_theke"]; S["pitch"] = -4.0
+            S["pawn"].set_actor_rotation(unreal.Rotator(roll=0, pitch=0, yaw=P["yaw_kunde_zur_theke"]), False); _f(_kiosk_kamera, S)
+        # Figur bleibt im Gespräch stehen (lief sonst in den Händler)
         sagen(ST.KIOSK, fertig=lambda: _kiosk_fertig(S))
     elif ph == "virtuell":
         werbe_kamera(S, False); kapsel_kamera(False); kolonie_zeigen(False); tv_an(False); balken(0.0)
@@ -1094,7 +1306,8 @@ def springe(S, ph):
         if not PR.get("carlos_a"):
             z = boden(UHR[0] + 300, UHR[1] + 250) or 0.0
             cy = math.degrees(math.atan2(LICHTUNG[1] - (UHR[1] + 250), LICHTUNG[0] - (UHR[0] + 300)))   # zum ankommenden Spieler (Tester: Rücken)
-            PR["carlos_a"] = figur_npc(PR["carlos"], vec(UHR[0] + 300, UHR[1] + 250, z), cy)
+            if RILEY_FIGUR_AN and _riley_da(): PR["carlos"] = RILEY_FIGUR      # Natalia spielt Riley (Luca 16.12.)
+            PR["carlos_a"] = (_riley_traeger if PR["carlos"] == RILEY_FIGUR else lambda o_, y_: figur_npc(PR["carlos"], o_, y_))(vec(UHR[0] + 300, UHR[1] + 250, z), cy)
     elif ph == "tuer":
         ziel(None); PR["durch_i"] = -1; PR["durch_n"] = 0.0; PR.pop("durch_fertig", None)
         if PR["we"]: PR["we"].VIRTUELL_SONNE = None
@@ -1128,11 +1341,19 @@ def _figur_weg(S):
     S["pawn"].set_actor_hidden_in_game(True); S["cm"].set_movement_mode(unreal.MovementMode.MOVE_NONE, 0)
 
 
+def _dach_kamera(S):
+    """15.12.: Kolonie blockt die Kamera nicht (sonst klappt der Arm in den Kopf); neben der Kapselreihe stand sie deshalb mit Blick zum Aufzug
+    in den Kapseln (Bild schwarz). Arm so kürzen, dass die Kamera vor der Reihe bleibt (Leitern enden bei x -828)"""
+    p = S["pawn"].get_actor_location(); a = math.radians(S["yaw"]); cx = math.cos(a) * math.cos(math.radians(S["pitch"]))
+    if cx > 0.05 and -950.0 < p.x and 4200.0 < p.y < 5700.0:
+        S["arm_max"] = max(45.0, (p.x - 52.0 * math.sin(a) + 830.0) / cx)
+
+
 def _setze_figur(S, ort, yaw):
     S["pawn"].set_actor_location_and_rotation(ort, unreal.Rotator(roll=0, pitch=0, yaw=yaw), False, True)
     S["yaw"] = yaw; S["pitch"] = -8.0
     S["pawn"].set_actor_hidden_in_game(False); S["cm"].set_movement_mode(unreal.MovementMode.MOVE_WALKING, 0)
-    if not PR.get("weich"): S["pc"].set_view_target_with_blend(S["pawn"], 0.0, unreal.ViewTargetBlendFunction.VT_BLEND_LINEAR, 0.0, False)
+    if not PR.get("weich") and not PR.get("gleiten"): S["pc"].set_view_target_with_blend(S["pawn"], 0.0, unreal.ViewTargetBlendFunction.VT_BLEND_LINEAR, 0.0, False)
     PR["modus"] = "frei"
 
 
@@ -1213,8 +1434,14 @@ def werbe_pose(t):
 
 def kiosk_finden(S):
     """Kiosk-Actor am Kröpcke (Name enthält 'kiosk'): Mitte der Bounds; Rückfall Arkade"""
-    best = None
+    best = None; PR["kiosk_p"] = None
     for a in unreal.GameplayStatics.get_all_actors_of_class(PR["welt"], unreal.StaticMeshActor):
+        if a.static_mesh_component and a.static_mesh_component.static_mesh and a.static_mesh_component.static_mesh.get_name().lower().startswith("citykiosk_innen"):
+            try:                                                   # 15.12.: echter City-Kiosk mit Innenraum eingebaut -> dort spielt die Szene
+                P = json.load(open(os.path.join(K.PROJ, "Import", "korrekturen", "citykiosk_innen_info.json"), encoding="utf-8"))["punkte_ue_cm"]
+                PR["kiosk_p"] = P; PR["kiosk"] = vec(*P["eingang_mitte"]); PR["kiosk_r"] = 0.0; _haendler_hin(vec(*P["haendler_stand"]), P["yaw_haendler_zum_kunden"])
+                K.log("prolog Kiosk: Innenraum"); return
+            except Exception as e: K.log("prolog Kiosk innen", e); PR["kiosk_p"] = None
         n = (a.get_name() + " " + (a.static_mesh_component.static_mesh.get_name() if a.static_mesh_component and a.static_mesh_component.static_mesh else "")).lower()
         if "kiosk" in n and "arkade" not in n:
             o, e = a.get_actor_bounds(False)
@@ -1226,7 +1453,43 @@ def kiosk_finden(S):
     K.log("prolog Kiosk bei", round(best.x), round(best.y), round(z))
 
 
+def _haendler_hin(ort, yaw):
+    if not PR.get("haendler_a"):
+        if HAENDLER_SPLAT and _riley_da("haendler"): PR["haendler_alt"] = PR["haendler"]; PR["haendler"] = K.modul("passanten").SPL.ROLLEN["haendler"][2]; PR["haendler_a"] = _riley_traeger(ort, yaw)
+        else: PR["haendler_a"] = figur_npc(PR["haendler"], ort, yaw)
+        K.log("prolog Händler", PR["haendler"])
+    a = PR["haendler_a"]
+    if a: PR["regie"] = dict(ort=ort, blick0=yaw, yaw0=a.get_actor_rotation().yaw, yaw=0.0, yaw_z=0.0, vor=0.0, vor_z=0.0)
+
+
+def _kiosk_kamera(S):
+    """Gespräch im Laden: ruhige Kamera neben dem Kopf der Figur, leicht von unten auf den Händler"""
+    P = PR["kiosk_p"]; k = P["kunde_vor_theke"]; h = P["haendler_stand"]; w = math.radians(P["yaw_kunde_zur_theke"]); c, s = math.cos(w), math.sin(w)
+    a = kamera_holen(58.0); o = vec(k[0] - c * 42 - s * 52, k[1] - s * 42 + c * 52, k[2] + 152.0); u = P["thekenplatte_uebergabe"]
+    PR["kiosk_blick"] = [a, o, vec(h[0], h[1], h[2] + 150.0), vec(u[0], u[1], u[2] + 10.0), 0.0]; _kiosk_blick(0.0); _f(_punkte_figur, S, False)
+    S["pc"].set_view_target_with_blend(a, 0.9, unreal.ViewTargetBlendFunction.VT_BLEND_EASE_IN_OUT, 2.0, False); PR["kiosk_kam"] = True
+
+
+def _punkte_figur(S, an):
+    """eigene Punktwolken-Figur zeigen/verstecken (in der Theken-Kamera ragten die Unterarme als dunkle Wolken ins Bild)"""
+    sp = K.modul("splats"); G = sp.SP.get("gs", {}).get(S.get("figur")) if sp else None
+    if G and G.get("komp") is not None: G["a"].set_actor_hidden_in_game(not an)
+    S["mesh"].set_cast_hidden_shadow(True) if not an and hasattr(S["mesh"], "set_cast_hidden_shadow") else None
+
+
+def _kiosk_blick(dt):
+    """Blick auf den Händler; legt er das Gerät hin, wandert er für ein paar Sekunden auf die Theke"""
+    b = PR.get("kiosk_blick")
+    if not b or not b[0]: return
+    z = 1.0 if PR.get("theke") and PR.get("t", 0.0) - PR.get("theke_t", 0.0) < 5.5 else 0.0
+    b[4] += (z - b[4]) * min(1.0, dt * 2.2); g = b[4] * .82
+    b[0].set_actor_location_and_rotation(b[1], unreal.MathLibrary.find_look_at_rotation(b[1], vec(*[getattr(b[2], q) + (getattr(b[3], q) - getattr(b[2], q)) * g for q in "xyz"])), False, True)
+
+
 def _kiosk_fertig(S):
+    if PR.pop("kiosk_blick", None): _f(_punkte_figur, S, True)
+    for m in PR.pop("theke", None) or []: _f(zurueck, m)          # eingesteckt
+    if PR.pop("kiosk_kam", None): S["pc"].set_view_target_with_blend(S["pawn"], 0.8, unreal.ViewTargetBlendFunction.VT_BLEND_EASE_IN_OUT, 2.0, False)
     setz("Gross", txt(ST.KIOSK_ERHALTEN), 0.9); PR["erhalten_t"] = 3.5; ziel("zurueck")
     try: K.INV["brille"] = True
     except Exception: pass
@@ -1255,7 +1518,9 @@ def _glitch(S):
     we = PR["we"]; we.setzen(S, "real"); PR["glitch_aus"] = random.uniform(0.12, 0.25)
     hm = K.modul("hud")
     if hm: _f(hm.blitz)
-    if PR.get("dialog") is None and random.random() < 0.7:
+    fl = _sz("fluestern", None) if PR.get("dialog") is None else None      # 17.12.: nie in ein laufendes Gespräch, der Satz kommt beim nächsten Glitch
+    if fl: sagen(fl[0], fertig=fl[1])                              # der Reihe nach statt zufällig
+    elif SZ is None and PR.get("dialog") is None and random.random() < 0.7:
         sagen([("STIMME", random.choice(ST.FLUESTERN))])
 
 
@@ -1281,6 +1546,8 @@ def _lichtsaeule(S):
 def _kapsel_schritt(S, dt, ks):
     """Startszene: aufwachen -> werbung (im Fernseher, Luke zu) -> konto (E am Bildschirm) -> konto_zeigen -> frei (Mission 1)"""
     if ks == "aufwachen":
+        if not PR.get("holo_vor"):                                   # Brillenansicht schon im Schwarzbild vorbereiten (sonst 0,8 s Ruck am Kiosk, 17.12.)
+            hm = K.modul("holo"); PR["holo_vor"] = not hm or not hasattr(hm, "pkt_bereit") or bool(_f(hm.pkt_bereit, S))
         if PR.get("dialog") is None and PR["t"] > 1.0:
             PR["k_schritt"] = "werbung"; PR["wt"] = 0.0; PR["w_i"] = 0; PR["tv_q"] = []; PR["w_t0"] = time.time(); ziel("werbung_tv")
             if PR.get("we") and hasattr(PR["we"], "smog_pp"): _f(PR["we"].smog_pp, S, 0.0)   # sonst wäre auch das TV-Bild braun
@@ -1329,26 +1596,57 @@ def _mission1(S):
     except Exception: pass
 
 
+def menue_tick(S, dt):              # 17.12.: mitten im Prolog ins Menü zurück -> Zielanzeige und Untertitel nicht über dem Menü stehen lassen
+    if not PR.get("ui"): return
+    for n in ("Hinweis", "Ziel", "Untertitel", "Sprecher", "Klein", "Gross", "Ticker", "Durchsage", "Fortschritt"):
+        if PR.get("ui_text", {}).get(n): setz(n, "")
+
+
+def _pause_stimmen(an):
+    """17.12.: Pausemenü im Prolog: laufende Sprachaufnahmen anhalten / weiterlaufen lassen"""
+    if PR.get("st_pausiert", False) == an: return
+    PR["st_pausiert"] = an
+    for c in list(PR.get("st_kanal", {}).values()):
+        try: c.set_paused(an)
+        except Exception: pass
+    if PR.get("ui"): _f(PR["ui"].set_render_opacity, 0.0 if an else 1.0)      # Untertitel/Hinweise nicht über dem Pausemenü
+
+
 def tick(S, dt):
-    if PR.get("aus") or S.get("menue"): return
+    if S.get("menue"): return
+    hm_ = K.modul("hud")
+    if hm_ and hm_.H.get("pause"): _pause_stimmen(True); return     # Pausemenü offen: Prolog steht (er zählt sonst in Echtzeit weiter)
+    _pause_stimmen(False)
+    w_ = S.pop("prolog_wunsch", None)
+    if w_ == "an": PR["wunsch"] = True
+    elif w_ == "aus" and PR.get("offen") and NA: _f(NA.weiter, S)                          # Menü aus der Smog-Welt: bleibt die Smog-Welt
+    elif w_ == "aus" and PR.get("phase") not in (None, "fertig") and not PR.get("aus"): ende(S)      # mitten im Prolog ins Menü zurück und dann BEREIT: freies Spiel
+    if PR.get("wunsch"):                                           # immer von vorn, auch wenn er schon lief
+        hm = K.modul("hud")
+        if hm and hm.H.get("phase") in ("spielstart", "spiel", "prolog") and "w" in hm.H: PR.pop("wunsch"); beginnen(S)
+        return
+    if PR.get("offen") and NA: _nachher(S, dt); return
+    if PR.get("aus"): return
     if PR.get("phase") is None:
         hm = K.modul("hud")
         if hm and hm.H.get("phase") in ("spielstart", "spiel") and "w" in hm.H:
             beginnen(S)
         return
     PR["t"] += dt; PR["t_ges"] += dt; t = PR["t"]; ph = PR["phase"]; we = PR["we"]
+    if ph in ("dach", "wach_dach") and t < 3.0 and PR.get("kf") != (ph, int(t * 3)): PR["kf"] = (ph, int(t * 3)); kamera_frei()
     if ph == "laden":
         S["ui_sperre"] = True
         if pool_bereit(): _nach_laden(S)
-        elif t > 20.0: K.log("prolog: Pool-Level lädt nicht, Abbruch"); ende(S)
+        elif t > 120.0: K.log("prolog: Pool-Level lädt nicht, Abbruch"); ende(S)      # 17.12.: 20 s reichten nicht, wenn Werbung/Glas noch laden
         return
     S["ui_sperre"] = PR.get("modus") != "frei" or ph in ("werbung", "ende")
+    if PR.get("gleiten") and NA: NA.gleiten_tick(S, dt)
     # Überspringen
     if K.unten(TASTE_SKIP):
-        PR["skip_t"] += dt; setz("Hinweis", "PROLOG ÜBERSPRINGEN …")
-        if PR["skip_t"] > 1.5: ende(S); return
+        PR["skip_t"] += dt; setz("Hinweis", "SKIPPING PROLOGUE …")
+        if PR["skip_t"] > 1.5: _schluss(S, True); return
     elif PR["skip_t"] > 0: PR["skip_t"] = 0.0; setz("Hinweis", "")
-    dialog_tick(dt)
+    dialog_tick(dt); _sz("tick", None, S, dt)
     if PR.get("blende_ziel") is not None:
         b = PR["blende"] + max(-dt / 0.8, min(dt / 0.8, PR["blende_ziel"] - PR["blende"])); blende(b, PR.get("blende_farbe", (0, 0, 0)))
         if abs(b - PR["blende_ziel"]) < 1e-3: PR["blende_ziel"] = None
@@ -1381,73 +1679,90 @@ def tick(S, dt):
         if PR["blende"] >= 1.0 and PR.get("blende_ziel") is None and t > 0.4: PR["blende_ziel"] = 0.0
         ks = PR.get("k_schritt", "frei") if ph == "kapsel" else "frei"
         if ph == "kapsel": _kapsel_schritt(S, dt, ks); ks = PR.get("k_schritt", "frei")
-        frei = {"kapsel": ("tv", "fenster", "schlauch", "luke"), "login": ("tv", "fenster", "schlauch"), "wach": ("fenster", "luke")}[ph]
+        frei = {"kapsel": ("tv", "fenster", "schlauch", "luke"), "login": ("geraet", "tv", "fenster", "schlauch"), "wach": ("fenster", "luke")}[ph]
         d = {k: v for k, v in kapsel_dinge().items() if k in frei}
         z = kapsel_ziel(d) if (PR.get("dialog") is None or ks == "werbung") else None
         hin = ST.KAPSEL_DINGE.get(z, ("", ""))[0] if z else ""
         if ph == "kapsel" and ks != "frei":
-            hin = {"luke": "LUKE VERRIEGELT", "tv": "E · KONTOSTAND" if ks == "konto" else ""}.get(z, "" if ks in ("werbung", "aufwachen") else hin)
+            hin = {"luke": "HATCH LOCKED", "tv": "E · BALANCE" if ks == "konto" else ""}.get(z, "" if ks in ("werbung", "aufwachen") else hin)
         if PR.get("sperr_t", 0) > 0:
-            PR["sperr_t"] -= dt; hin = txt(ST.LUKE_ZU) if ks in ("werbung", "aufwachen") else "LUKE VERRIEGELT · ERST KONTOSTAND PRÜFEN"
-        if ph == "login" and z == "schlauch": hin = "E · " + txt("{GERAET} ANLEGEN")
-        if ph == "wach" and z == "luke": hin = "E · LUKE ÖFFNEN"
+            PR["sperr_t"] -= dt; hin = txt(ST.LUKE_ZU) if ks in ("werbung", "aufwachen") else "HATCH LOCKED · CHECK YOUR BALANCE FIRST"
+        if ph == "login" and (z == "geraet" or (z == "schlauch" and not PR.get("bett"))): hin = "E · PUT ON " + txt("{GERAET}")
+        if ph == "wach" and z == "luke": hin = "E · OPEN HATCH"
         setz("Hinweis", hin)
-        setz("Ticker", txt(ST.WACH_TICKER if ph == "wach" else ST.KAPSEL_TICKER) if z == "tv" else "")
+        tk = [x for x in txt(ST.WACH_TICKER if ph == "wach" else ST.KAPSEL_TICKER).split(" · ") if x.strip()]      # Meldung für Meldung: die ganze Zeile ragte über den Fernseher
+        setz("Ticker", tk[int(time.time() / 2.6) % len(tk)] if z == "tv" and tk else "")
         if z and K.gedrueckt(TASTE_E) and ph == "kapsel" and ks != "frei":
             if z == "luke": PR["sperr_t"] = 2.2
             elif z == "tv" and ks == "konto": _konto_zeigen(S)
             elif z in ("fenster", "schlauch") and ks == "konto" and PR.get("dialog") is None: sagen([ST.KAPSEL_DINGE[z][1]])
         elif z and K.gedrueckt(TASTE_E) and PR.get("dialog") is None:
             if ph == "kapsel" and z == "luke": _luke_auf(S, "dach")
-            elif ph == "login" and z == "schlauch": PR["phase"] = "boot"; PR["t"] = 0.0; setz("Hinweis", "")
+            elif ph == "login" and (z == "geraet" or (z == "schlauch" and not PR.get("bett"))): PR["phase"] = "boot"; PR["t"] = 0.0; setz("Hinweis", "")
             elif ph == "wach" and z == "luke": _luke_auf(S, "wach_dach")
             else: sagen([ST.KAPSEL_DINGE[z][1]])
     elif ph == "luke":
+        if NA and PR.get("ausstieg"):                               # 17.12.: eine Bewegung von der Ich-Sicht in die Schulteransicht
+            NA.luke(t / 0.5)
+            if not NA.hinaus(S, t): return
+            PR["gleiten"] = True; nach = PR.get("luke_nach", "dach"); springe(S, "dach" if nach == "wach_dach" else nach); NA.gleiten_an(S)
+            if nach == "wach_dach": ziel("wach"); PR["phase"] = "wach_dach"; PR["dialog"] = None; setz("Untertitel", ""); stimme_stop("dialog")
+            return
         k = min(1.0, t / 0.7); k = k * k * (3 - 2 * k)
         if PR.get("luke"): _f(PR["luke"].set_actor_rotation, unreal.Rotator(roll=0, pitch=95 * k, yaw=PR["kapsel_yaw"]), False)
         _f(_aussteigen_tick, S, t)
-        if t > 1.8 or (t > 0.9 and not PR.get("aus")):
-            if PR.get("aus"): PR["weich"] = 0.9                         # weiche Überblendung Kapselkamera -> Figur (kein Schnitt)
+        if t > 1.8 or (t > 0.9 and not PR.get("ausstieg")):
+            if PR.get("ausstieg"): PR["weich"] = 0.9                         # weiche Überblendung Kapselkamera -> Figur (kein Schnitt)
             nach = PR.get("luke_nach", "dach")
             if nach == "wach_dach":
                 springe(S, "dach"); ziel("wach"); PR["phase"] = "wach_dach"; PR["dialog"] = None; setz("Untertitel", ""); stimme_stop("dialog")
             else:
                 springe(S, nach)
     elif ph == "dach":
+        _f(_dach_kamera, S)
         p = S["pawn"].get_actor_location(); l = PR["lift_o"]; dist = math.hypot(p.x - l.x, p.y - l.y)
         lh = _f(_leiter_tick, S, dt)
         if lh is not None: setz("Hinweis", lh)
         elif p.z < l.z - 400 and PR.get("dach_start"):                      # vom Dach gefallen: zurück an die Luke
-            _setze_figur(S, *PR["dach_start"]); sagen(["Nicht da runter. Der Lift."])
-        elif dist < 200 and abs(p.z - l.z) < 260:
-            setz("Hinweis", "E · LASTENAUFZUG")
+            _setze_figur(S, *PR["dach_start"]); sagen(["Not that way. The lift."])
+        elif dist < 150 and abs(p.z - l.z) < 260:
+            setz("Hinweis", "E · FREIGHT LIFT")
             if K.gedrueckt(TASTE_E): springe(S, "lift")
-        else: setz("Hinweis", "LASTENAUFZUG  %d M" % max(1, round(dist / 100.0)))
+        else: setz("Hinweis", "" if _zielpunkt() else "FREIGHT LIFT  %d M" % max(1, round(dist / 100.0)))
         if PR.get("lift_licht"): _f(PR["lift_licht"].light_component.set_intensity, 30.0 * (0.55 + 0.45 * math.sin(PR["t"] * 4.0)))
     elif ph == "lift":
-        v = 260.0 if t > 1.0 else 0.0                              # cm/s
-        z = max(PR["lift_unten"], PR["lift_z0"] - v * max(0.0, t - 1.0))
-        if PR.get("lift"): _f(PR["lift"].set_actor_location, vec(PR["lift_o"].x, PR["lift_o"].y, z + 2), False, True)
-        if PR.get("lift_licht"): _f(PR["lift_licht"].set_actor_location, vec(PR["lift_o"].x, PR["lift_o"].y, z + 300), False, True)
+        rest = PR["lift_z0"] - PR.get("lift_s", 0.0) - PR["lift_unten"]          # 16.12.: anfahren und abbremsen statt Ruck
+        v = min(LIFT_V, PR.get("lift_v", 0.0) + LIFT_AN * dt, 30.0 + math.sqrt(2.0 * LIFT_AB * max(0.0, rest))) if t > 1.0 else 0.0
+        PR["lift_v"] = v; z = max(PR["lift_unten"], PR["lift_z0"] - PR.get("lift_s", 0.0) - v * dt)
+        _lift_stellen(PR["lift_z0"] - z)
         hh = K.hh(); lo = PR["lift_o"]
-        S["pawn"].set_actor_location(vec(lo.x, lo.y, z + 12 + hh), False, True)
+        w = min(1.0, t / 0.9); w = w * w * (3 - 2 * w); p0 = PR.get("lift_p0") or lo          # weich in die Mitte statt Sprung
+        S["pawn"].set_actor_location(vec(p0.x + (lo.x - p0.x) * w, p0.y + (lo.y - p0.y) * w, z + 12 + hh), False, True)
         S["cm"].set_movement_mode(unreal.MovementMode.MOVE_FLYING, 0); _halt(S)
         if z <= PR["lift_unten"] + 1:
             S["cm"].set_movement_mode(unreal.MovementMode.MOVE_WALKING, 0); springe(S, "smog")
     elif ph == "smog":
         k = PR["kiosk"]; p = S["pawn"].get_actor_location(); dist = math.hypot(p.x - k.x, p.y - k.y) / 100.0
-        setz("Hinweis", "KIOSK  %d M" % dist if dist > 6 else "")
-        if dist < (PR.get("kiosk_r", 100.0) + 290.0) / 100.0: springe(S, "kiosk")
+        setz("Hinweis", "KIOSK  %d M" % dist if dist > 6 and not _zielpunkt() else "")
+        if PR.get("kiosk_p"):                                      # erst zur Tür, drinnen bis vor die Theke
+            kv = PR["kiosk_p"]["kunde_vor_theke"]
+            if dist < 3.0: PR["kiosk"] = vec(*kv)
+            if math.hypot(p.x - kv[0], p.y - kv[1]) < 190.0 and abs(p.z - kv[2]) < 200.0 and _sz("weiter", True, "kiosk", 5.0): springe(S, "kiosk")
+        elif dist < (PR.get("kiosk_r", 100.0) + 290.0) / 100.0: springe(S, "kiosk")
     elif ph == "kiosk":
         if PR.get("kiosk_halt"):
-            _f(S["pawn"].set_actor_location, PR["kiosk_halt"], False, True); _halt(S)
+            k_ = min(1.0, t / 0.6); a_, b_ = PR.get("kiosk_von", PR["kiosk_halt"]), PR["kiosk_halt"]
+            _f(S["pawn"].set_actor_location, vec(a_.x + (b_.x - a_.x) * k_, a_.y + (b_.y - a_.y) * k_, a_.z + (b_.z - a_.z) * k_), False, True); _halt(S)
+        if PR.get("kiosk_licht"): _f(PR["kiosk_licht"].light_component.set_intensity, 160.0 * (0.25 if t < 2.0 and int(t * 13) % 4 == 1 else 1.0))
+        _f(_regie_tick, dt); _f(_kiosk_blick, dt)
     elif ph == "kiosk_aus":                                        # ein paar Sekunden zum Ausprobieren der Brille
-        setz("Hinweis", "F · SCANNEN    N · BRILLE    Ö · CODE-ANSICHT" if t < 8.0 else "")
-        if t > 8.5 and PR.get("blende_ziel") is None and PR["blende"] < 1: PR["blende_ziel"] = 1.0
-        if t > 9.6: setz("Hinweis", ""); springe(S, "login")
+        setz("Hinweis", "F · SCAN    N · GLASSES    Ö · CODE VIEW" if t < 8.0 else "")
+        if _sz("kiosk_aus_ende", t > 8.5, t) or PR.get("ka_t"): PR.setdefault("ka_t", t)      # erst, wenn beide Sätze zur Brille gefallen sind (höchstens 19 s)
+        if PR.get("ka_t") and PR.get("blende_ziel") is None and PR["blende"] < 1: PR["blende_ziel"] = 1.0
+        if PR.get("ka_t") and t > PR["ka_t"] + 1.1: PR.pop("ka_t"); setz("Hinweis", ""); springe(S, "login")
     elif ph == "boot":
-        n = int(t / 0.9)
-        setz("Boot", "\n".join(txt(z) for z in ST.BOOT[:min(n + 1, len(ST.BOOT))]))
+        n = int(t / 0.9); _f(_geraet_nehmen, t)
+        setz("Boot", "\n".join(("" if i_ in (4, 5) and n - i_ < 2 and int(t * 11) % 3 == 0 else txt(z)) for i_, z in enumerate(ST.BOOT[:min(n + 1, len(ST.BOOT))])))
         PR["wackeln"] = min(0.4, t * 0.06)
         if t > len(ST.BOOT) * 0.9 + 0.6 and PR.get("blende_ziel") is None and PR["blende"] < 1:
             PR["blende_farbe"] = (1, 1, 1); PR["blende_ziel"] = 1.0
@@ -1464,20 +1779,23 @@ def tick(S, dt):
             ls["t"] += dt; k = max(0.0, 1.0 - ls["t"] / 2.2)
             if ls.get("s"): _f(ls["s"].set_actor_scale3d, vec(0.7 * k + 0.01, 0.7 * k + 0.01, 60.0))
             if k <= 0 and ls.get("s"): zurueck(ls["s"]); ls["s"] = None
-        if ph == "virtuell" and t > 22.0 and PR.get("dialog") is None: springe(S, "uhr")
+        if ph == "virtuell" and _sz("virtuell_ende", t > 22.0 and PR.get("dialog") is None, S, t): springe(S, "uhr")
         if ph == "uhr":
             p = S["pawn"].get_actor_location(); c = PR["carlos_a"].get_actor_location() if PR.get("carlos_a") else vec(*UHR, 0)
             dist = math.hypot(p.x - c.x, p.y - c.y) / 100.0
             if PR.get("uhr_dialog") is None:
-                setz("Hinweis", "KRÖPCKE-UHR  %d M" % dist if dist > 4 else "")
-                if dist < 3.5:
+                setz("Hinweis", "KRÖPCKE CLOCK  %d M" % dist if dist > 4 else "")
+                if dist < 3.5 and _sz("weiter", True, "uhr", 3.5):
                     PR["uhr_dialog"] = True
                     sagen(ST.UHR, fertig=lambda: (PR.update(uhr_fertig=PR["t"])))
-            elif PR.get("uhr_fertig") is not None:
+            elif PR.get("uhr_fertig") is None:                         # 17.12. Sicherung: Gespräch weg, aber nicht als fertig gemeldet
+                PR["uhr_still"] = PR.get("uhr_still", 0.0) + dt if PR.get("dialog") is None else 0.0
+                if PR["uhr_still"] > 1.5: PR["uhr_still"] = 0.0; PR["uhr_fertig"] = PR["t"]; K.log("prolog Uhr: Gespräch ging verloren, weiter")
+            else:
                 if PR.get("uhr_flacker") is None and PR["t"] - PR["uhr_fertig"] > 1.2 and PR.get("dialog") is None:
                     PR["uhr_flacker"] = PR["t"]; holo_flacker_zwingen(S, 1.3)      # 14.12.: Carlos merkt den Blick sicher
                 fertig_ = "CARLOS" in PR.get("hf_reagiert", ()) or (PR.get("uhr_flacker") is not None and PR["t"] - PR["uhr_flacker"] > 8.0)
-                if fertig_ and PR.get("dialog") is None and PR["t"] - PR["uhr_fertig"] > 3.0:
+                if fertig_ and PR.get("dialog") is None and PR["t"] - PR["uhr_fertig"] > 3.0 and _sz("uhr_ende", True):
                     springe(S, "tuer")
     elif ph == "tuer":
         # Durchsage: nächste Zeile nach 3,4 s oder wenn die Aufnahme durch ist (10.12.: Stimme der KI)
@@ -1518,15 +1836,27 @@ def tick(S, dt):
                 if PR.get(n): _f(PR[n].set_actor_hidden_in_game, True)
             springe(S, "wach")
     elif ph == "wach_dach":
-        nb = PR.get("nachbar"); p = S["pawn"].get_actor_location()
+        _f(_dach_kamera, S); nb = PR.get("nachbar"); p = S["pawn"].get_actor_location()
         lh = _f(_leiter_tick, S, dt); setz("Hinweis", lh or "")
         if nb:
             l = nb["led"].get_actor_location()
             if math.hypot(p.x - l.x, p.y - l.y) < 260 and PR.get("rot_gesehen") is None:
                 PR["rot_gesehen"] = t; sagen([ST.NACHBAR_ROT])
-        if PR.get("rot_gesehen") is not None and t - PR["rot_gesehen"] > 4.5 and PR.get("dialog") is None:
-            springe(S, "ende")
-        if t > 60: springe(S, "ende")
+        dk = K.modul("dachkapseln"); rt = PR.get("rot_gesehen")
+        if rt is not None and dk and dk.DK.get("gruppen"):         # 15.12.: ein Lämpchen nach dem anderen, dann die ganze Stadt
+            if PR.get("welle_t") is None and t - rt > 2.6 and PR.get("dialog") is None:
+                PR["welle_t"] = t; dk.welle(S); PR["welle_eigen"] = sorted(PR.get("kapseln", {}).values(), key=lambda q: abs(q["u"]) + 10 * q["k"])
+            if PR.get("welle_t") is not None:
+                w_ = t - PR["welle_t"]; E_ = PR.get("welle_eigen") or []
+                while E_ and (PR.get("welle_n", 0)) * 0.09 < w_:
+                    q = E_.pop(0); PR["welle_n"] = PR.get("welle_n", 0) + 1
+                    if q.get("mid"):
+                        for n_ in ("Glutfarbe", "Farbe"): q["mid"].set_vector_parameter_value(n_, unreal.LinearColor(1.0, 0.05, 0.02, 1))
+                if w_ > 2.2 and not PR.get("welle_sag") and PR.get("dialog") is None: PR["welle_sag"] = True; sagen(ST.WELLE)
+                if w_ > 8.5 and PR.get("dialog") is None: _schluss(S)
+        elif rt is not None and t - rt > 4.5 and PR.get("dialog") is None:
+            _schluss(S)
+        if t > 75: _schluss(S)
     elif ph == "ende":
         if t > 5.0 or (t > 1.5 and K.gedrueckt("Enter")): ende(S)
 
@@ -1552,22 +1882,25 @@ def _aussteigen_vorbereiten(S):
     r = k_richt((1, 0, 0)) if P["luke"][0] > 0 else k_richt((-1, 0, 0))
     lb = k_welt(P["luke_blick"]); a0 = kam.get_actor_location(); r0 = kam.get_actor_rotation()
     zb = None
-    for d_ in (120.0, 150.0, 90.0):                                    # Boden vor der Luke (Dach oder Steg)
+    for d_ in (200.0, 150.0, 120.0):                                    # Boden vor der Luke (Dach oder Steg)
         q = vec(lb.x + r.x * d_, lb.y + r.y * d_, lb.z)
         zb = boden(q.x, q.y, lb.z + 60.0, 500.0)
         if zb is not None: break
     if zb is None: zb = PR["kapsel_o"].z - 15.0
-    aus = vec(lb.x + r.x * 120, lb.y + r.y * 120, zb)
+    aus = vec(lb.x + r.x * d_, lb.y + r.y * d_, zb)
+    l_ = k_richt((0, 1, 0)); li = PR.get("lift_o")                     # 15.12.: Blick an der Kapselreihe entlang Richtung Aufzug, sonst steht die Kamera in der Kapselwand
+    if li and (li.x - aus.x) * l_.x + (li.y - aus.y) * l_.y < 0: l_ = vec(-l_.x, -l_.y, 0)
+    blick = math.degrees(math.atan2(l_.y + r.y * .25, l_.x + r.x * .25))
     pts = [a0, vec(lb.x - r.x * 40, lb.y - r.y * 40, lb.z - 4), vec(lb.x + r.x * 35, lb.y + r.y * 35, lb.z - 4),
            vec(aus.x, aus.y, zb + 165.0)]
-    PR["aus"] = dict(pts=pts, y0=r0.yaw, p0=r0.pitch, yaw=math.degrees(math.atan2(r.y, r.x)), fuss=aus)
+    PR["ausstieg"] = dict(pts=pts, y0=r0.yaw, p0=r0.pitch, yaw=blick, fuss=aus)
     PR["modus"] = "aussteigen"; setz("Ticker", "")
     _f(koerper, False)
 
 
 def _aussteigen_tick(S, t):
     """Kamerafahrt durch die Luke (Spieler behält die Maus für kleine Blickänderungen)"""
-    A_ = PR.get("aus"); kam = PR.get("kam")
+    A_ = PR.get("ausstieg"); kam = PR.get("kam")
     if not A_ or kam is None: return
     s = max(0.0, min(1.0, (t - 0.3) / 1.5)); e = s * s * (3 - 2 * s)
     p = _catmull(A_["pts"], e)
@@ -1607,7 +1940,7 @@ def _ragdoll(a, f):
         a.set_actor_enable_collision(True)
         c.set_collision_profile_name("Ragdoll")
         c.set_collision_enabled(unreal.CollisionEnabled.QUERY_AND_PHYSICS)
-        c.set_collision_response_to_all_channels(unreal.CollisionResponse.ECR_IGNORE)
+        c.set_collision_response_to_all_channels(unreal.CollisionResponseType.ECR_IGNORE)
         c.set_all_bodies_simulate_physics(True); c.set_simulate_physics(True)
         vx, vy = f["vx"] * 0.9, f["vy"] * 0.9; L = max(1.0, math.hypot(vx, vy))
         c.set_all_physics_linear_velocity(vec(vx, vy, 190.0), False)                    # kleiner Absprung nach vorn
@@ -1623,8 +1956,8 @@ def _ragdoll(a, f):
 def _ragdoll_tick(S, a, f):
     c = a.skeletal_mesh_component; q = _fremder_ort(a); jetzt = time.time()
     if not f.get("kollision") and q.z < f["dach_z"] - 250.0:        # unter der Dachkante: wieder mit der Welt kollidieren, schlägt auf der Straße auf
-        _f(c.set_collision_response_to_all_channels, unreal.CollisionResponse.ECR_BLOCK)
-        _f(c.set_collision_response_to_channel, unreal.CollisionChannel.ECC_PAWN, unreal.CollisionResponse.ECR_IGNORE)
+        _f(c.set_collision_response_to_all_channels, unreal.CollisionResponseType.ECR_BLOCK)
+        _f(c.set_collision_response_to_channel, unreal.CollisionChannel.ECC_PAWN, unreal.CollisionResponseType.ECR_IGNORE)
         f["kollision"] = True
     if f.get("auf_t") is None and (q.z < f["boden"] + 60.0 or jetzt - f["rt0"] > 10.0):
         f["auf_t"] = jetzt; zeitlupe(0.55)                          # Aufprall: Zeitlupe läuft aus
@@ -1640,7 +1973,7 @@ def _ragdoll_aus(a):
     try:
         if c.is_simulating_physics() or c.get_collision_profile_name() == "Ragdoll":
             c.set_simulate_physics(False); c.set_all_bodies_simulate_physics(False)
-            c.set_collision_response_to_all_channels(unreal.CollisionResponse.ECR_BLOCK)
+            c.set_collision_response_to_all_channels(unreal.CollisionResponseType.ECR_BLOCK)
             c.set_collision_profile_name("NoCollision"); a.set_actor_enable_collision(False)
     except Exception: pass
 
@@ -1671,15 +2004,16 @@ def _fremder_tick(S, dt):
     f = PR.get("fremder"); a = PR.get("fremder_a")
     if not f or not a: return
     f["t"] += dt
-    S["blick_frei"] = (3.5 < f["t"] < 10.0 or f["fall"]) and not f["weg"]   # Kamera darf steiler hoch (Kante ~50° über dem Spieler, Tester 9)
-    if (3.5 < f["t"] < 10.5 or f["fall"]) and not f["weg"]:         # Blick sanft zum Fremden ziehen (auch im ganzen Fall), sonst verpasst man den Sturz
+    S["blick_frei"] = (3.5 < f["t"] < 15.5 or f["fall"]) and not f["weg"]   # Kamera darf steiler hoch (Kante ~50° über dem Spieler, Tester 9)
+    if (3.5 < f["t"] < 15.5 or f["fall"]) and not f["weg"]:         # Blick sanft zum Fremden ziehen (auch im ganzen Fall), sonst verpasst man den Sturz
         try:
             p = S["pawn"].get_actor_location(); q = _fremder_ort(a)
             zy = math.degrees(math.atan2(q.y - p.y, q.x - p.x)); dy = ((zy - S["yaw"] + 180.0) % 360.0) - 180.0
             zp = math.degrees(math.atan2(q.z - p.z, max(1.0, math.hypot(q.x - p.x, q.y - p.y)))) - 5.0
             k = min(1.0, dt * 1.1); S["yaw"] += dy * k; S["pitch"] += (max(-20.0, min(45.0, zp)) - S["pitch"]) * k
         except Exception: pass
-    if not f["fall"] and f["t"] > 7.5:
+    if PR.get("dialog") is None and f["t"] > 2.0: f.setdefault("still_t", f["t"])
+    if not f["fall"] and (f["t"] > f.get("still_t", 1e9) + 0.4 or f["t"] > 15.0):      # 0,4 s nach seiner Zeile (15.12., vorher fest 7,5 s)
         q = a.get_actor_location(); ox, oy = FREMDER_FALL[0] - q.x, FREMDER_FALL[1] - q.y     # über die Kante, frei auf die Straße
         f["fall"] = True; f["boden"] = boden(q.x + ox, q.y + oy, 300.0) or 0.0      # bis auf die Straße
         f["vx"], f["vy"] = ox / 0.7, oy / 0.7                        # Absprung über die Kante in 0,7 s statt seitlich zu teleportieren (Tester 10: schwebte)
@@ -1707,6 +2041,7 @@ def _fremder_tick(S, dt):
 
 def ende(S):
     """Prolog beenden: alles aufräumen, Welt normal, freies Spiel"""
+    S["plattform"] = False
     K.log("Prolog Ende")
     S.pop("blick_frei", None); _f(setattr, S["arm"], "do_collision_test", True)
     if S.get("pitch", 0) > 20.0: S["pitch"] = -8.0                 # nach dem Sturz-Blick nicht in den Himmel schauen (Tester 10)
@@ -1716,6 +2051,7 @@ def ende(S):
     _aufraeumen(entladen=True)
     we = PR.get("we") or K.modul("welten")
     if we: _f(we.setzen, S, "normal")
+    if PR.pop("kiosk_blick", None): _f(_punkte_figur, K.S, True)      # mitten im Kiosk übersprungen
     PR["aus"] = True; PR["phase"] = "fertig"
     S["ui_sperre"] = False
     S.pop("gesperrt", None)                                        # freies Spiel: Fundstücke (ausruestung.py) entscheiden wieder
@@ -1752,7 +2088,7 @@ def _aufraeumen(entladen=False):
         if ls: _f(ls.set_is_requesting_unload_and_removal, True)
     for k in ("actors", "kolonie", "lichtsaeulen"):
         if k in PR: PR[k] = []
-    for k in ("kam", "werbe_kam", "tv_cap", "carlos_a", "fremder_a", "haendler_a", "kiosk_licht", "innen", "luke", "lift", "leiter_d", "leitern", "l_weg", "aus", "weich", "nachbar_lichter"):
+    for k in ("kam", "werbe_kam", "tv_cap", "carlos_a", "fremder_a", "haendler_a", "regie", "theke", "kiosk_blick", "welle_t", "welle_n", "welle_sag", "welle_eigen", "rot_gesehen", "kiosk", "kiosk_p", "kiosk_kam", "kiosk_von", "kiosk_halt", "kiosk_licht", "innen", "luke", "lift", "winde", "lift_s", "lift_v", "bett", "leiter_d", "leitern", "l_weg", "aus", "weich", "nachbar_lichter"):
         PR.pop(k, None)
     S_ = PR.get("S")
     if S_ and S_.get("sonder") == "leiter": S_["sonder"] = None; S_["leiter"] = None

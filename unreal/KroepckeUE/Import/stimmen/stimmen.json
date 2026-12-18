@@ -1,12 +1,13 @@
 {
  "stimmen": {
-  "ICH": "Julian",
-  "CARLOS": "Cillian",
-  "HAENDLER": "Barrett",
-  "FREMDER": "Dylan",
-  "STIMME": "Vesper",
-  "TV": "Sterling",
-  "KI": "Vera"
+  "ICH": "PJ (ElevenLabs)",
+  "CARLOS": "Riley (ElevenLabs)",
+  "HAENDLER": "Northern Terry (ElevenLabs)",
+  "FREMDER": "Anatoly (ElevenLabs)",
+  "STIMME": "Kaylin (ElevenLabs)",
+  "TV": "Nikki (ElevenLabs)",
+  "PASSANT": "Lauren B / Buster / Veda Sky (ElevenLabs)",
+  "KI": "Samantha (ElevenLabs)"
  },
  "zeilen": [
   {
@@ -549,48 +550,48 @@
    "rolle": "TV",
    "text": "Remember the sky?",
    "tts": "Remember the sky?",
-   "quelle": "chatterbox-klon",
-   "dauer": 1.04
+   "quelle": "elevenlabs",
+   "dauer": 1.23
   },
   {
    "id": "V_b71aafdb4c",
    "rolle": "TV",
    "text": "Remember leaves that weren't plastic?",
    "tts": "Remember leaves that weren't plastic?",
-   "quelle": "chatterbox-klon",
-   "dauer": 1.9
+   "quelle": "elevenlabs",
+   "dauer": 2.27
   },
   {
    "id": "V_3634d26c7f",
    "rolle": "TV",
    "text": "NOON",
    "tts": "NOON",
-   "quelle": "chatterbox-klon",
-   "dauer": 0.55
+   "quelle": "elevenlabs",
+   "dauer": 0.68
   },
   {
    "id": "V_d2e580d842",
    "rolle": "TV",
    "text": "It never gets late.",
    "tts": "It never gets late.",
-   "quelle": "chatterbox-klon",
-   "dauer": 1.86
+   "quelle": "elevenlabs",
+   "dauer": 1.39
   },
   {
    "id": "V_de0abf4ddf",
    "rolle": "TV",
    "text": "Full life support included. You'll never have to get up again.",
    "tts": "Full life support included. You'll never have to get up again.",
-   "quelle": "chatterbox-klon",
-   "dauer": 3.44
+   "quelle": "elevenlabs",
+   "dauer": 3.67
   },
   {
    "id": "V_20a71a9eae",
    "rolle": "TV",
    "text": "TORQ. From 9,999 credits. Financed through your capsule rent.",
    "tts": "TORQ. From 9,999 credits. Financed through your capsule rent.",
-   "quelle": "chatterbox-klon",
-   "dauer": 6.68
+   "quelle": "elevenlabs",
+   "dauer": 5.97
   },
   {
    "id": "V_6c00244907",
@@ -598,48 +599,712 @@
    "text": "MERIDIAN INTERACTIVE, in partnership with the City of Hannover. Logout subject to terms of service. Terms may change.",
    "tts": "MERIDIAN INTERACTIVE, in partnership with the City of Hannover. Logout subject to terms of service. Terms may change.",
    "tempo": 1.35,
-   "quelle": "chatterbox-klon",
-   "dauer": 6.55
+   "quelle": "elevenlabs",
+   "dauer": 5.16
   },
   {
    "id": "V_01201e67a7",
    "rolle": "KI",
    "text": "RESIDENTS.",
    "tts": "RESIDENTS.",
-   "quelle": "chatterbox-klon",
-   "dauer": 0.93
+   "quelle": "elevenlabs",
+   "dauer": 0.94
   },
   {
    "id": "V_da6bbb5fc0",
    "rolle": "KI",
    "text": "LOGOUT IS NO LONGER PART OF THE SERVICE.",
    "tts": "LOGOUT IS NO LONGER PART OF THE SERVICE.",
-   "quelle": "chatterbox-klon",
-   "dauer": 2.86
+   "quelle": "elevenlabs",
+   "dauer": 2.61
   },
   {
    "id": "V_07f7ba1db8",
    "rolle": "KI",
    "text": "YOU ARE HOME.",
    "tts": "YOU ARE HOME.",
-   "quelle": "chatterbox-klon",
-   "dauer": 1.26
+   "quelle": "elevenlabs",
+   "dauer": 0.95
   },
   {
    "id": "V_4ceeec68e5",
    "rolle": "KI",
    "text": "FROM NOW ON, WE WILL TAKE CARE OF YOU.",
    "tts": "FROM NOW ON, WE WILL TAKE CARE OF YOU.",
-   "quelle": "chatterbox-klon",
-   "dauer": 2.72
+   "quelle": "elevenlabs",
+   "dauer": 2.42
   },
   {
    "id": "V_6475bd0462",
    "rolle": "KI",
    "text": "THOSE WHO LEAVE THIS WORLD LEAVE EVERY WORLD.",
    "tts": "THOSE WHO LEAVE THIS WORLD LEAVE EVERY WORLD.",
-   "quelle": "chatterbox-klon",
-   "dauer": 3.08
+   "quelle": "elevenlabs",
+   "dauer": 3.06
+  },
+  {
+   "id": "V_c81ed03152",
+   "rolle": "CARLOS",
+   "text": "You just get in too?",
+   "tts": "You just get in too?",
+   "quelle": "elevenlabs-riley",
+   "dauer": 1.09
+  },
+  {
+   "id": "V_dd19e75bf8",
+   "rolle": "CARLOS",
+   "text": "Yesterday. I think. It doesn't really get dark.",
+   "tts": "Yesterday. I think. It doesn't really get dark.",
+   "quelle": "elevenlabs-riley",
+   "dauer": 3.52
+  },
+  {
+   "id": "V_65cdaa63b6",
+   "rolle": "CARLOS",
+   "text": "My sister's in here somewhere. We said the clock. Like when we were kids.",
+   "tts": "My sister's in here somewhere. We said the clock. Like when we were kids.",
+   "quelle": "elevenlabs-riley",
+   "dauer": 4.3
+  },
+  {
+   "id": "V_5d2e861eeb",
+   "rolle": "CARLOS",
+   "text": "You keep looking past me. You okay?",
+   "tts": "You keep looking past me. You okay?",
+   "quelle": "elevenlabs-riley",
+   "dauer": 2.5
+  },
+  {
+   "id": "V_81cc8aa0a1",
+   "rolle": "CARLOS",
+   "text": "Nothing to see here but sun. You get used to it.",
+   "tts": "Nothing to see here but sun. You get used to it.",
+   "quelle": "elevenlabs-riley",
+   "dauer": 2.92
+  },
+  {
+   "id": "V_6f773aa685",
+   "rolle": "CARLOS",
+   "text": "My logout's gone. Yours too?",
+   "tts": "My logout's gone. Yours too?",
+   "quelle": "elevenlabs-riley",
+   "dauer": 2.19
+  },
+  {
+   "id": "V_e1934f5455",
+   "rolle": "CARLOS",
+   "text": "…Where's the respawn? There's always a respawn.",
+   "tts": "…Where's the respawn? There's always a respawn.",
+   "quelle": "elevenlabs-riley",
+   "dauer": 3.33
+  },
+  {
+   "id": "V_7186529046",
+   "rolle": "CARLOS",
+   "text": "Why are you looking at me like that?",
+   "tts": "Why are you looking at me like that?",
+   "quelle": "elevenlabs-riley",
+   "dauer": 1.61
+  },
+  {
+   "id": "V_23f7a7d5a0",
+   "rolle": "CARLOS",
+   "text": "Like I'm not here.",
+   "tts": "Like I'm not here.",
+   "quelle": "elevenlabs-riley",
+   "dauer": 1.13
+  },
+  {
+   "id": "V_f37cf475bf",
+   "rolle": "ICH",
+   "text": "Day three without air. They cut that first.",
+   "tts": "Day three without air. They cut that first.",
+   "quelle": "elevenlabs",
+   "dauer": 3.41
+  },
+  {
+   "id": "V_959f40600f",
+   "rolle": "ICH",
+   "text": "The screen they never cut.",
+   "tts": "The screen they never cut.",
+   "quelle": "elevenlabs",
+   "dauer": 1.52
+  },
+  {
+   "id": "V_227134d69d",
+   "rolle": "ICH",
+   "text": "Finally.",
+   "tts": "Finally.",
+   "quelle": "elevenlabs",
+   "dauer": 0.76
+  },
+  {
+   "id": "V_c7be72c39c",
+   "rolle": "ICH",
+   "text": "All right. How bad is it.",
+   "tts": "All right. How bad is it.",
+   "quelle": "elevenlabs",
+   "dauer": 1.49
+  },
+  {
+   "id": "V_5deed6e4ae",
+   "rolle": "ICH",
+   "text": "Two hundred and twelve. Rent takes that by Friday.",
+   "tts": "Two hundred and twelve. Rent takes that by Friday.",
+   "quelle": "elevenlabs",
+   "dauer": 3.06
+  },
+  {
+   "id": "V_b1250e8cdd",
+   "rolle": "ICH",
+   "text": "Nine, nine, nine, nine. Not in this life.",
+   "tts": "Nine, nine, nine, nine. Not in this life.",
+   "quelle": "elevenlabs",
+   "dauer": 3.38
+  },
+  {
+   "id": "V_a4c70b4347",
+   "rolle": "ICH",
+   "text": "The kiosk down on Kröpcke has one. Used. Cracked.",
+   "tts": "The kiosk down on Kröpcke has one. Used. Cracked.",
+   "quelle": "elevenlabs",
+   "dauer": 3.37
+  },
+  {
+   "id": "V_f625c798b4",
+   "rolle": "ICH",
+   "text": "Nobody says where he gets them.",
+   "tts": "Nobody says where he gets them.",
+   "quelle": "elevenlabs",
+   "dauer": 1.56
+  },
+  {
+   "id": "V_7e7d5f4cd0",
+   "rolle": "ICH",
+   "text": "Fine. Cracked it is.",
+   "tts": "Fine. Cracked it is.",
+   "quelle": "elevenlabs",
+   "dauer": 1.58
+  },
+  {
+   "id": "V_ae02f02e41",
+   "rolle": "ICH",
+   "text": "Declined. I never even applied.",
+   "tts": "Declined. I never even applied.",
+   "quelle": "elevenlabs",
+   "dauer": 2.06
+  },
+  {
+   "id": "V_35dff6c5be",
+   "rolle": "ICH",
+   "text": "Kröpcke's somewhere under that. You can only make out the clock at night.",
+   "tts": "Kröpcke's somewhere under that. You can only make out the clock at night.",
+   "quelle": "elevenlabs",
+   "dauer": 3.41
+  },
+  {
+   "id": "V_5700321172",
+   "rolle": "ICH",
+   "text": "The paste is grey again. Economy tier.",
+   "tts": "The paste is grey again. Economy tier.",
+   "quelle": "elevenlabs",
+   "dauer": 2.63
+  },
+  {
+   "id": "V_432dc8839d",
+   "rolle": "ICH",
+   "text": "Out of here.",
+   "tts": "Out of here.",
+   "quelle": "elevenlabs",
+   "dauer": 0.77
+  },
+  {
+   "id": "V_b1fd12564a",
+   "rolle": "ICH",
+   "text": "Not that way. The lift.",
+   "tts": "Not that way. The lift.",
+   "quelle": "elevenlabs",
+   "dauer": 1.66
+  },
+  {
+   "id": "V_57eed82191",
+   "rolle": "ICH",
+   "text": "Green. Green. Green. The whole row is inside.",
+   "tts": "Green. Green. Green. The whole row is inside.",
+   "quelle": "elevenlabs",
+   "dauer": 3.69
+  },
+  {
+   "id": "V_5a9e200dd7",
+   "rolle": "ICH",
+   "text": "Frau Behrens got her collar in spring. Haven't heard her hatch since.",
+   "tts": "Frau Behrens got her collar in spring. Haven't heard her hatch since.",
+   "quelle": "elevenlabs",
+   "dauer": 3.63
+  },
+  {
+   "id": "V_be664517c0",
+   "rolle": "ICH",
+   "text": "She smiles in her sleep now.",
+   "tts": "She smiles in her sleep now.",
+   "quelle": "elevenlabs",
+   "dauer": 1.56
+  },
+  {
+   "id": "V_417fccdbb0",
+   "rolle": "ICH",
+   "text": "Below fifteen meters you breathe through your sleeve.",
+   "tts": "Below fifteen meters you breathe through your sleeve.",
+   "quelle": "elevenlabs",
+   "dauer": 2.47
+  },
+  {
+   "id": "V_ce4c2a1ec9",
+   "rolle": "ICH",
+   "text": "There they are. Glasses on, walking in circles.",
+   "tts": "There they are. Glasses on, walking in circles.",
+   "quelle": "elevenlabs",
+   "dauer": 3.84
+  },
+  {
+   "id": "V_1e8c05790e",
+   "rolle": "ICH",
+   "text": "They think the sun is out.",
+   "tts": "They think the sun is out.",
+   "quelle": "elevenlabs",
+   "dauer": 1.4
+  },
+  {
+   "id": "V_8771fcba63",
+   "rolle": "ICH",
+   "text": "Two hundred for a ten-thousand-credit collar. And he knew my number.",
+   "tts": "Two hundred for a ten-thousand-credit collar. And he knew my number.",
+   "quelle": "elevenlabs",
+   "dauer": 4.13
+  },
+  {
+   "id": "V_dc042f75fa",
+   "rolle": "ICH",
+   "text": "…Air.",
+   "tts": "…Air.",
+   "quelle": "elevenlabs",
+   "dauer": 0.68
+  },
+  {
+   "id": "V_6333c7da6a",
+   "rolle": "ICH",
+   "text": "It smells like rain. I'd forgotten that.",
+   "tts": "It smells like rain. I'd forgotten that.",
+   "quelle": "elevenlabs",
+   "dauer": 2.24
+  },
+  {
+   "id": "V_4295ee5454",
+   "rolle": "ICH",
+   "text": "I'm out.",
+   "tts": "I'm out.",
+   "quelle": "elevenlabs",
+   "dauer": 0.53
+  },
+  {
+   "id": "V_33276c8951",
+   "rolle": "ICH",
+   "text": "…Why am I out?",
+   "tts": "…Why am I out?",
+   "quelle": "elevenlabs",
+   "dauer": 0.89
+  },
+  {
+   "id": "V_48812cb9ae",
+   "rolle": "ICH",
+   "text": "My boots are wet. I never left the bed.",
+   "tts": "My boots are wet. I never left the bed.",
+   "quelle": "elevenlabs",
+   "dauer": 2.62
+  },
+  {
+   "id": "V_b0855f27bf",
+   "rolle": "ICH",
+   "text": "Frau Behrens's light is red.",
+   "tts": "Frau Behrens's light is red.",
+   "quelle": "elevenlabs",
+   "dauer": 1.69
+  },
+  {
+   "id": "V_d2602664fd",
+   "rolle": "HAENDLER",
+   "text": "You looked at me. Nobody down here does that anymore.",
+   "tts": "You looked at me. Nobody down here does that anymore.",
+   "quelle": "elevenlabs",
+   "dauer": 3.62
+  },
+  {
+   "id": "V_67da0c7853",
+   "rolle": "ICH",
+   "text": "They say you've got a TORQ.",
+   "tts": "They say you've got a TORQ.",
+   "quelle": "elevenlabs",
+   "dauer": 1.35
+  },
+  {
+   "id": "V_dbb49755bb",
+   "rolle": "HAENDLER",
+   "text": "They say a lot. Not so loud.",
+   "tts": "They say a lot. Not so loud.",
+   "quelle": "elevenlabs",
+   "dauer": 2.63
+  },
+  {
+   "id": "V_0858edf83d",
+   "rolle": "HAENDLER",
+   "text": "Declined this morning, weren't you. It's all right. That's what I'm here for.",
+   "tts": "Declined this morning, weren't you. It's all right. That's what I'm here for.",
+   "quelle": "elevenlabs",
+   "dauer": 3.83
+  },
+  {
+   "id": "V_bb0951038b",
+   "rolle": "ICH",
+   "text": "I haven't told anyone.",
+   "tts": "I haven't told anyone.",
+   "quelle": "elevenlabs",
+   "dauer": 1.11
+  },
+  {
+   "id": "V_1a20f3a667",
+   "rolle": "ICH",
+   "text": "How do you know that?",
+   "tts": "How do you know that?",
+   "quelle": "elevenlabs",
+   "dauer": 0.89
+  },
+  {
+   "id": "V_d2846d5ad0",
+   "rolle": "HAENDLER",
+   "text": "Two hundred. It's used.",
+   "tts": "Two hundred. It's used.",
+   "quelle": "elevenlabs",
+   "dauer": 2.06
+  },
+  {
+   "id": "V_fb7e005df8",
+   "rolle": "ICH",
+   "text": "One-fifty.",
+   "tts": "One-fifty.",
+   "quelle": "elevenlabs",
+   "dauer": 0.86
+  },
+  {
+   "id": "V_fb2c9edb59",
+   "rolle": "HAENDLER",
+   "text": "This isn't a market.",
+   "tts": "This isn't a market.",
+   "quelle": "elevenlabs",
+   "dauer": 1.39
+  },
+  {
+   "id": "V_cade60148d",
+   "rolle": "HAENDLER",
+   "text": "…Two hundred. Leaves you twelve. Eat something.",
+   "tts": "…Two hundred. Leaves you twelve. Eat something.",
+   "quelle": "elevenlabs",
+   "dauer": 3.4
+  },
+  {
+   "id": "V_91ea063867",
+   "rolle": "ICH",
+   "text": "Where is it from?",
+   "tts": "Where is it from?",
+   "quelle": "elevenlabs",
+   "dauer": 0.92
+  },
+  {
+   "id": "V_5c73dc976b",
+   "rolle": "HAENDLER",
+   "text": "Not out of a box. The woman who wore it is done with it.",
+   "tts": "Not out of a box. The woman who wore it is done with it.",
+   "quelle": "elevenlabs",
+   "dauer": 3.65
+  },
+  {
+   "id": "V_bca30d300e",
+   "rolle": "ICH",
+   "text": "Done how?",
+   "tts": "Done how?",
+   "quelle": "elevenlabs",
+   "dauer": 0.88
+  },
+  {
+   "id": "V_f594052306",
+   "rolle": "HAENDLER",
+   "text": "Done.",
+   "tts": "Done.",
+   "quelle": "elevenlabs",
+   "dauer": 0.57
+  },
+  {
+   "id": "V_d266c3946c",
+   "rolle": "HAENDLER",
+   "text": "I pulled the lock. No account, no rent, no terms.",
+   "tts": "I pulled the lock. No account, no rent, no terms.",
+   "quelle": "elevenlabs",
+   "dauer": 3.8
+  },
+  {
+   "id": "V_ba9647cafa",
+   "rolle": "HAENDLER",
+   "text": "It flickers. If you see things that shouldn't be there, that's the crack. Don't look at them.",
+   "tts": "It flickers. If you see things that shouldn't be there, that's the crack. Don't look at them.",
+   "quelle": "elevenlabs",
+   "dauer": 5.32
+  },
+  {
+   "id": "V_ffcaccd4a4",
+   "rolle": "HAENDLER",
+   "text": "The glasses are free. They show you what it sees.",
+   "tts": "The glasses are free. They show you what it sees.",
+   "quelle": "elevenlabs",
+   "dauer": 2.85
+  },
+  {
+   "id": "V_af71f2c3a6",
+   "rolle": "ICH",
+   "text": "And what does it see?",
+   "tts": "And what does it see?",
+   "quelle": "elevenlabs",
+   "dauer": 1.04
+  },
+  {
+   "id": "V_2437b641ae",
+   "rolle": "HAENDLER",
+   "text": "Go home, forty-four seventy-one. The units come by on the hour.",
+   "tts": "Go home, forty-four seventy-one. The units come by on the hour.",
+   "quelle": "elevenlabs",
+   "dauer": 4.1
+  },
+  {
+   "id": "V_28f3a737b4",
+   "rolle": "ICH",
+   "text": "A few minutes ago. You?",
+   "tts": "A few minutes ago. You?",
+   "quelle": "elevenlabs",
+   "dauer": 1.56
+  },
+  {
+   "id": "V_5209bade89",
+   "rolle": "ICH",
+   "text": "Thought I saw something.",
+   "tts": "Thought I saw something.",
+   "quelle": "elevenlabs",
+   "dauer": 1.15
+  },
+  {
+   "id": "V_d626e4cedf",
+   "rolle": "FREMDER",
+   "text": "It's a game. You fall, you wake up. Watch.",
+   "tts": "It's a game. You fall, you wake up. Watch.",
+   "quelle": "elevenlabs",
+   "dauer": 3.6
+  },
+  {
+   "id": "V_fb23af45c3",
+   "rolle": "STIMME",
+   "text": "…yours is still there. Hold on to it…",
+   "tts": "…yours is still there. Hold on to it…",
+   "quelle": "elevenlabs",
+   "dauer": 3.22
+  },
+  {
+   "id": "V_3a2229a9c5",
+   "rolle": "STIMME",
+   "text": "…you see me…",
+   "tts": "…you see me…",
+   "quelle": "elevenlabs",
+   "dauer": 1.1
+  },
+  {
+   "id": "V_e2c3b5c428",
+   "rolle": "STIMME",
+   "text": "…not all of this is grass…",
+   "tts": "…not all of this is grass…",
+   "quelle": "elevenlabs",
+   "dauer": 1.95
+  },
+  {
+   "id": "V_9b8234f1a1",
+   "rolle": "STIMME",
+   "text": "…look again…",
+   "tts": "…look again…",
+   "quelle": "elevenlabs",
+   "dauer": 1.24
+  },
+  {
+   "id": "V_0464a9582d",
+   "rolle": "ICH",
+   "text": "That man just walked past me. Twice. Same steps.",
+   "tts": "That man just walked past me. Twice. Same steps.",
+   "quelle": "elevenlabs",
+   "dauer": 3.48
+  },
+  {
+   "id": "V_aafd163bc5",
+   "rolle": "ICH",
+   "text": "All of them.",
+   "tts": "All of them.",
+   "quelle": "elevenlabs",
+   "dauer": 0.7
+  },
+  {
+   "id": "V_419b723d6d",
+   "rolle": "ICH",
+   "text": "The whole city.",
+   "tts": "The whole city.",
+   "quelle": "elevenlabs",
+   "dauer": 0.99
+  },
+  {
+   "id": "V_8eb3c078fd",
+   "rolle": "ICH",
+   "text": "It tastes like batteries.",
+   "tts": "It tastes like batteries.",
+   "quelle": "elevenlabs",
+   "dauer": 1.44
+  },
+  {
+   "id": "V_c7ca7014b5",
+   "rolle": "ICH",
+   "text": "Don't breathe through your mouth.",
+   "tts": "Don't breathe through your mouth.",
+   "quelle": "elevenlabs",
+   "dauer": 1.36
+  },
+  {
+   "id": "V_dedd3af50f",
+   "rolle": "ICH",
+   "text": "Hello?",
+   "tts": "Hello?",
+   "quelle": "elevenlabs",
+   "dauer": 0.52
+  },
+  {
+   "id": "V_55147c06f5",
+   "rolle": "PASSANT",
+   "text": "Is it still twelve?",
+   "tts": "Is it still twelve?",
+   "quelle": "elevenlabs",
+   "dauer": 1.45
+  },
+  {
+   "id": "V_816b514477",
+   "rolle": "ICH",
+   "text": "Walked right past me. Didn't see a thing.",
+   "tts": "Walked right past me. Didn't see a thing.",
+   "quelle": "elevenlabs",
+   "dauer": 2.4
+  },
+  {
+   "id": "V_66aab1fd79",
+   "rolle": "PASSANT",
+   "text": "My knees don't hurt in here.",
+   "tts": "My knees don't hurt in here.",
+   "quelle": "elevenlabs",
+   "dauer": 1.64
+  },
+  {
+   "id": "V_4e9b7088d5",
+   "rolle": "PASSANT",
+   "text": "I had a dog. I think I had a dog.",
+   "tts": "I had a dog. I think I had a dog.",
+   "quelle": "elevenlabs",
+   "dauer": 2.95
+  },
+  {
+   "id": "V_3d9b200f4d",
+   "rolle": "PASSANT",
+   "text": "Just one more lap. Then I'll log out.",
+   "tts": "Just one more lap. Then I'll log out.",
+   "quelle": "elevenlabs",
+   "dauer": 2.76
+  },
+  {
+   "id": "V_5793380d66",
+   "rolle": "PASSANT",
+   "text": "They said Friday. Is it Friday?",
+   "tts": "They said Friday. Is it Friday?",
+   "quelle": "elevenlabs",
+   "dauer": 2.48
+  },
+  {
+   "id": "V_1b1b4aed44",
+   "rolle": "PASSANT",
+   "text": "Don't you love how nobody's tired?",
+   "tts": "Don't you love how nobody's tired?",
+   "quelle": "elevenlabs",
+   "dauer": 2.46
+  },
+  {
+   "id": "V_02dc43ba72",
+   "rolle": "HAENDLER",
+   "text": "Don't do that here. Whatever you're looking at.",
+   "tts": "Don't do that here. Whatever you're looking at.",
+   "quelle": "elevenlabs",
+   "dauer": 2.65
+  },
+  {
+   "id": "V_342a68fbdb",
+   "rolle": "ICH",
+   "text": "You didn't see the lines.",
+   "tts": "You didn't see the lines.",
+   "quelle": "elevenlabs",
+   "dauer": 1.29
+  },
+  {
+   "id": "V_5264b2460d",
+   "rolle": "ICH",
+   "text": "Like what?",
+   "tts": "Like what?",
+   "quelle": "elevenlabs",
+   "dauer": 0.64
+  },
+  {
+   "id": "V_b4302acb84",
+   "rolle": "FREMDER",
+   "text": "You're seeing it too. Don't let them notice.",
+   "tts": "You're seeing it too. Don't let them notice.",
+   "quelle": "elevenlabs",
+   "dauer": 2.87
+  },
+  {
+   "id": "V_9ad52a085f",
+   "rolle": "ICH",
+   "text": "Boxes. Around everything. Numbers.",
+   "tts": "Boxes. Around everything. Numbers.",
+   "quelle": "elevenlabs",
+   "dauer": 2.78
+  },
+  {
+   "id": "V_841877ca0d",
+   "rolle": "ICH",
+   "text": "It's gone again.",
+   "tts": "It's gone again.",
+   "quelle": "elevenlabs",
+   "dauer": 0.89
+  },
+  {
+   "id": "V_9b52f17cf5",
+   "rolle": "ICH",
+   "text": "Nobody else sees it.",
+   "tts": "Nobody else sees it.",
+   "quelle": "elevenlabs",
+   "dauer": 1.09
+  },
+  {
+   "id": "V_a1594ecf49",
+   "rolle": "ICH",
+   "text": "That wasn't the smog.",
+   "tts": "That wasn't the smog.",
+   "quelle": "elevenlabs",
+   "dauer": 1.27
   }
  ]
 }

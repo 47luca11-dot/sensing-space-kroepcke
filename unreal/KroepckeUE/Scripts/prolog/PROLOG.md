@@ -132,3 +132,106 @@ In der Ich-Sicht liegt der eigene Körper halb aufgerichtet auf der Matratze, di
 - Haken: `_kiosk_fertig` ruft `scan.enthuellen(S)`, Mos Sturz `scan.verschleiss_plus(S, 0.05)`, Kontostand über `hud.glas_konto`
   (Liquid Glass; `_konto_zu` in `_mission1`, `springe`, `_aufraeumen`). Werbung wartet schon auf das Ende der TV-Stimme (`spricht("tv")`).
 - Sicherungen: `Saved/*_vor_kapsel_1412.*`, Content in `Saved/sicherung/2026-12-14_vor_kapsel/`.
+
+## Dächer, Passanten, Kiosk, Rauch (15.12.2026)
+- **Dach-Kapseln** (Platzhalter = heutige Kapsel): `Scripts/dachkapseln/`. Kapsel tauschen: Tabelle `TEILE` in `ue_dachkapseln.py`, dann `bash bau.sh nurlevel`
+  (Verteilung neu: `bau.sh`). Level `/Game/Prolog/L_DachKapseln`, Laufzeit `spiel/dachkapseln.py`, aus: `Saved/dachkapseln_aus.flag`.
+  Jedes Lämpchen hat einen Lichthof (`M_Lichthof`, zur Kamera gedreht, Parameter Nahgroesse/Ferngroesse). Prolog-Ende: `welle(S)` kippt die Ringe 0–13 auf Rot,
+  der Rauch reißt dabei auf (`SM["auf"]`), rote Lichter brennen durch (Smog-Parameter `Rot`).
+- **Passanten** (Platzhalter Manny): `Scripts/passanten/`. Figuren tauschen: `MESHES`/`BLEND` in `ue_menge.py`, dann `bash bau.sh`. Laufzeit `spiel/passanten.py`, aus: `Saved/passanten_aus.flag`.
+  Bewegung = unsere Luca-1-Clips, übertragen mit `ue_gang.py` (IK-Retargeter, legt `P_*` in /Game/Prolog/Menge an; vorher SK_Luca1 samt Skeleton, BS_Luca1_Fortbewegung und die Clips Walk/Run/Idle_Breathing nach Prolog_Bau/Content/Figuren/Luca1 kopieren). Die Engine-Clips MM_* schleichen geduckt, nicht verwenden.
+- **Kiosk**: Händlerszene im echten City-Kiosk (Europa-Haus). TORQ liegt ab „I pulled the lock…“ in seiner Kiste auf der Theke, die Kamera schaut kurz hin (`_kiosk_blick`).
+  Belichtung geht im Laden hoch (`smog._auge`), auch im normalen Spiel bei Tag (dort noch nicht angesehen).
+- **Rauch**: `Scripts/smog/` (`smog.hlsl`, `bau.sh`), Werte in `welten.SMOG["smog"]`, Laufzeit `spiel/smog.py`, aus: `Saved/smog_aus.flag`.
+- **Behoben**: `PR["aus"]` war zugleich Aus-Schalter und Ausstiegspfad: nach „OPEN HATCH“ blieb der Prolog stehen. Pfad heißt jetzt `PR["ausstieg"]`.
+  Kameraarm klappte auf dem Dach ins Gesicht (`kolonie_zeigen` schaltete Kollision der Luken ein und der Phasenwechsel setzt die Kamera-Ausnahme zurück → `kamera_frei`).
+  `unreal.CollisionResponse` gibt es nicht, richtig ist `CollisionResponseType`. `_f()` nimmt keine benannten Argumente → `lambda`.
+- **Bildrate** (1920×1080, 80 %, `prolog/test/mess.sh <name>`): Straße 73, Kiosk 76, Dach 62, NOON 62, Kapsel 72 (vorher 55, TV läuft jetzt mit 25 Bildern/s). Rauch kostet rund 1,3 ms.
+- Test: `prolog/test/t.sh` (start/phase/shot/stand/ende), `welle.sh` (Prolog-Ende ansehen). Bilder: `Saved/Prolog_1512/`.
+- Offen: drei neue Zeilen ohne Aufnahme (DIALOGE_EN.md), Leiter S auf Steg-Höhe, alte Vitrinen/Platte aus Kachel b0 an der Kiosk-Tür.
+
+## Kapselstadt (15.12.2026 abends, Lucas Auftrag „Wohnkapseln und Bestandsintegration“)
+Gewachsene Schicht aus 33.362 Kapseln auf (30.019), an (3.343) und zwischen den Bestandsgebäuden, dazu 193 Brücken, 950 Stege, Rohre, Kanäle, Leitern, 2.400 Kabel.
+**Rein additiv:** eigenes Level `/Game/Prolog/L_Kapselstadt`, eigener Ordner `/Game/Prolog/Kapselstadt`. Karte `Kroepcke`, Gebäude und `L_DachKapseln` unverändert
+(Prüfsummen aller 34.337 Dateien: `Saved/sicherung/2026-12-15_vor_kapselstadt/bestand.json`).
+- **Skripte `Scripts/kapselstadt/`**, Reihenfolge: `kit.py` (Blender, 35 Module aus `kit_teile.py`/`kit_basis.py` → FBX), `texturen.py`, `volumen.py` (tastet Bestand ab),
+  `wachsen.py` (Verteilung, 4 min, → `instanzen.json` + `plan.jpg`), `bau.sh` (Import, Materialien, Level, 2 min; `bau.sh nurlevel` = nur Verteilung neu).
+- **Kapsel tauschen:** FBX `Import/kapselstadt/fbx/SM_KS_K_<Name>.fbx` ersetzen (Ursprung Mitte unten, Tür +X, Slots `KS_*`), dann `bau.sh`.
+- **Sichtprüfung ohne Spiel:** `vorschau.py` (Blender, mit Bestand), `foto.sh` (Unreal-Materialien, ohne Bestand, ab 12 GB Commit).
+- **Frei gehalten** (in `wachsen.py`): GESPERRT (Kolonie, Aufzug, Absprungkante), RUHE (Uhr, Kiosktür), Straßen unter 5,4 m.
+- **Schalter in `Saved/`:** `kapselstadt_alt.flag` = alte Dach-Kapseln, `kapselstadt_immer.flag` = auch im normalen Tagspiel sichtbar, `dachkapseln_aus.flag` = ganz aus.
+- Laufzeit weiter `spiel/dachkapseln.py`, sichtbar nur in der echten Welt. Status-LEDs: `LEDS` = Anteil in % (`ue_kapselstadt.py`), 14 Ringe für die rote Welle.
+- **Im Spiel geprüft 15.12. 20:30:** Dach 63–68, Straße 61–64, Kiosk 69, NOON 60, Kapsel 77 fps; mit/ohne Kapselstadt kein messbarer Unterschied. 200 von 200 Stichproben der
+  Kollisionsblöcke greifen, kein Block unter 5,2 m, Abstand zu Aufzug 7,6 m und Absprungkante 5 m.
+- **Helligkeit:** Die Sonne steht im Spiel bei 16.500, Leuchten brauchen deshalb Zehntausende (Fenster 60.000, LEDs 90.000, Lichthöfe 6.000 in `ue_kapselstadt.py`). Werte unter 1.000 sieht man draußen nicht.
+- **TV-Pause:** `tv_tick` rendert nicht mehr, sobald man draußen ist (`PR["modus"] == "frei"`): Dach 45–56 → 63 fps.
+- Auf der Straße verdeckt der Rauch die Kapseln fast ganz, sichtbar werden nur nahe Umrisse und einzelne Lichter. Dichte: `Scripts/smog`, `spiel/smog.py`.
+
+## Durchlauf, Aufzug, Werbestimme (15.12.2026 abends)
+
+- **Autopilot** `test/autopilot.py`: spielt den Prolog nur mit Tasten und Blickrichtung durch (`t.sh start`, `t.sh taste Enter`, `t.sh datei autopilot.py`),
+  Protokoll `Saved/autopilot.log`, Stopp `t.sh py "K._ap['aus']=True"`. Erste Zeile des Skripts muss Code ohne Dateinamen sein, sonst hält Unreal den Text für einen Pfad.
+  Lauf 15.12.: 352 s vom Aufwachen bis Prolog-Ende, kein Hänger, kein Fehler.
+- **Figur nach Kiosk-Sprung**: `springe()` schaltet die Punktfigur bei jedem Phasenwechsel außer Kiosk wieder ein; geprüft Kiosk -> Dach, Kiosk -> Wach.
+- **Aufzug**: `DACH["lift"]` -480 -> -180 (fuhr durch das P&C-Vordach, das hier bis x -380 reicht), Steg `PR["lift_steg"]` von `lift_kante` zur Plattform.
+  Schacht per Kasten-Trace frei. Pose: die Fahrt läuft in MOVE_FLYING, mech_anim spielte deshalb die Fallpose; `S["plattform"]` = stehen, gesetzt in Phase lift.
+- **Stufe vor der Brüstung** (`PR["lift_stufe"]`): Brüstung 47 cm, größte Schritthöhe 45; ohne Stufe kam man nur mit Sprung auf den Steg.
+- **Dachkamera** `_dach_kamera()`: kürzt den Kameraarm über `S["arm_max"]` (kern.kamera, gilt je Bild), damit die Kamera nicht in der Kapselreihe steht (Bild war schwarz).
+- **Bildrate**: An der Uhr/im Lauf 20-40 fps bei 86-90 Grad GPU (Leistungsgrenze); das Dach fiel im selben heißen Zustand von 66 auf 41 fps. Messungen nur kühl vergleichen.
+
+## 16.12.: Riley statt Carlos an der Uhr
+
+Luca: Die Figur an der Kröpcke-Uhr ist jetzt eine Frau, RILEY (`NAMEN["CARLOS"]` in `story.py`). Der Schlüssel `CARLOS` und `PR["carlos_a"]` bleiben.
+Körper: Scan A (Natalia), von Luca bestätigt. **Seit 17.12. eingeschaltet (`RILEY_FIGUR_AN = True`), gezeichnet von `passanten_splat` (statist); der Rest dieses Absatzes ist der Stand davor.** `RILEY_FIGUR = "Natalia"` in `prolog.py` nimmt `/Game/Figuren/Natalia/SK_Natalia` + `Clips/A_Natalia_Idle_Breathing`, aber erst mit `RILEY_FIGUR_AN = True`. SK_Natalia ist nur eine unsichtbare Kopie von SK_Mo; sichtbar ist der Splat (`_Splat/GS2/M_GS2_Natalia`, `GS2_Natalia.json`). Das Anhängen an den NPC macht `splats.npc_ziele` / `NPC_SPLAT` (Sitzung „Blender Splat-Scans für NPCs“, noch nicht im Spiel getestet; sie stellt den Schalter nach ihrem Test um); bis dahin steht dort der Carlos-Körper. Stimme: 9 Zeilen aus `prolog_stimmen/Riley.mp3` (ElevenLabs v4), geschnitten nach `Import/stimmen/`, per Whisper geprüft, Quelle `elevenlabs-riley`. OFFEN: Unreal-Import der Stimmen (`stimmen_import_warten.sh`, Log `Saved/stimmen_import.log`), Figur importieren, im Spiel testen. Sicherungen: `Saved/*_vor_riley_1612.py`.
+
+## Leute im Rauch, TORQ am Bett, Ärmel, Seilwinde, Zielpunkt (16.12.2026, nachts)
+
+Lucas Regel: Alle Menschen sind körperlich in der echten, hässlichen Welt. Sie tragen die Brille und sehen NOON.
+- **Leute im Rauch:** fünf Splat-Passanten irren mit Brille zwischen Aufzug und Kiosk umher (`spiel/passanten.py`, `_rauch_*`, Phasen `RAUCH_PHASEN`). Bereiche: `Scripts/passanten/smog_orte.py` → `Import/passanten/smog_orte.json` (aus dem Gehraster, Weg 87,5 m). Es sind dieselben Körper wie später in NOON, sie sagen dort auch dieselben Sätze.
+- **Text:** `SMOG`, `SMOG_NAH`, `SMOG_MURMELN`, erste Händlerzeile und letzte `WACH`-Zeile neu.
+- **TORQ am Bett:** In der Phase `login` liegt er auf seiner Kiste am Boden neben der Matratze (`BETT`, `_geraet_bett`), E nimmt ihn (`_geraet_nehmen`). Der Schlauch ist dafür nicht mehr nötig.
+- **Ärmel:** `smog.py` setzt `S["aermel"]` (Lift unter 15 m, Rauch, nicht im Kiosk), `mech_anim.aermel_pose` hält den linken Unterarm vor den Mund. Maße in `AERMEL`. Grappler, Sprung und Leiter haben Vorrang.
+- **Seilwinde:** `Scripts/prolog/winde` (Modell, `bau.sh` wartet auf freies Unreal), im Spiel `_winde_bauen` / `_lift_stellen`. In der virtuellen Welt gehen ihre Pool-Actors zurück.
+- **Zielpunkt:** `mission.prolog_frei` zeigt Punkt, Pfeil und Meter auch in der HUD-Phase „prolog“. Vorher erschien er dort nie.
+- Sicherungen: `Saved/sicherung/2026-12-16_winde_zielpunkt`, `2026-12-16_reale_leute`, `2026-12-16_werbestimme`.
+
+### Stand 17.12.2026, 03:30 (Demo-Nacht)
+- **Knopf PROLOG** im Startbildschirm (`start.py`: `STORY`, `story_bilder`, `bereit(True)`, Taste P; Bilder: `Scripts/play/ui_prologknopf.py`). `prolog.tick` liest `S["prolog_wunsch"]`. BEREIT/SPIELEN = freies Spiel. `prolog_an.flag` zählt nur noch mit der eigenen Prozessnummer (Tests).
+- **Geprüft im Spiel:** fünf komplette Durchläufe über den Knopf PROLOG ohne Abbruch, einer davon im Vollbild wie `Kroepcke spielen.bat`. Auch Menü → PROLOG noch einmal (beginnt von vorn) und mitten im Prolog → Menü → BEREIT (freie Stadt).
+- **Bildrate Vollbild (2560x1600, 60 %):** je Abschnitt 48 bis 71 fps im Schnitt; am niedrigsten in der Luke (48) und nach dem Kiosk (50).
+- **Ruckler, behoben:** `r.CustomDepth 3` baut die Szene jedes Mal neu (0,3-0,7 s). Nur noch über `kern.tiefe3(welt)`, einmal je Sitzung. `holo.pkt_bereit` sammelt die Holo-Punkte schon im Schwarzbild. `dachkapseln.py` schaltet im Abmelde-Flackern nicht mehr um.
+- **Ruckler, offen:** etwa einmal pro Minute ein Standbild von 0,47 s, auch im Leerlauf. Der Zeichen-Thread wartet in InitViews (View Visibility), die Grafikkarte steht dabei auf 0 %. Nicht Python, nicht Speicherbereinigung. `r.NumBufferedOcclusionQueries 2` half nicht (wieder entfernt).
+- **Seilwinde:** unsichtbarer Kollisionswürfel am Sockel (`_winde_bauen`), im Spiel noch nicht angestoßen. Er muss beim Wiedereinblenden von `PR["kolonie"]` versteckt bleiben, sonst steht er nach NOON als grauer Klotz da.
+- **Demo-Sicherungen:** `Saved/DEMO_SICHERUNG_2026-12-17/` (LIESMICH.txt, `kopie.sh <name>`).
+- **Testwerkzeuge** in `Scripts/prolog/test/`: `neustart.sh` (frisch starten, PROLOG klicken, Autopilot), `verfolgen.sh` (bis Ende warten, zusammenfassen), `warten_start.sh <nr> <NAME>` (Reihenfolge-Datei), `klick_prolog.py` (BEREIT: `K._ap_knopf = "play"`), `fenster.py` (Bilder nur vom Spielfenster). `t.sh start` läuft jetzt im Vollbild.
+
+## Neues Voiceover, alle Rollen (16.12.2026 nachts)
+
+- Alle 95 Zeilen haben eine ElevenLabs-Stimme (Eleven v4): Luca 1 = PJ, Verkäufer = Northern Terry, Riley = Riley, Werbung = Nikki (Zeile 1-5) und Titan (Preis, Kleingedrucktes), The Gardeners = Samantha, User 3306 = Anatoly, Flüstern = Kaylin, Passanten = Lauren B, Buster, Veda Sky.
+- Ganze Aufnahmen (je 2 Versionen): `sensing-space-kroepcke/prolog_stimmen/aufnahmen/`, dort sagt `schnitt.json`, welche Datei je Zeile benutzt wird.
+- Neue oder geänderte Zeile: auf der ElevenLabs-Website mit derselben Stimme erzeugen, mp3 in einen leeren Ordner, dann `stimmen_schneiden.py --quelle .. --ziel .. --schreiben` (Aufruf im Kopf des Skripts; schneidet an Pausen, prüft jede Zeile mit Whisper), wavs nach `Import/stimmen/`, `stimmen_wav.py --quelle elevenlabs --ids ..`, `stimmen_import_warten.sh`.
+- Die id hängt am Untertitel: Wer einen Satz in `story.py` ändert, macht ihn stumm, bis er neu aufgenommen ist.
+- Alte Werbung/Durchsage: `Saved/stimmen_alt_1612/`, alte Liste `Saved/stimmen_vor_allen_rollen_1612.json`.
+- Offen: im laufenden Spiel anhören (Lautstärken, Dauer der Werbung jetzt rund 27 s).
+
+## Satz-Regie und Ärmel vor dem Mund (17.12.2026, vor der Präsentation)
+Auftrag Luca: Jeder Satz aus dem Drehbuch muss im Spiel fallen. Im vollständigen Autopilot-Lauf davor fehlten 21 von 95 Sätzen, weil sie an Zufall, Nähe oder Extra-Tasten hingen; zwei waren unerreichbar.
+- **`Scripts/spiel/saetze.py`** (neu) verteilt diese Sätze. `prolog.py` ruft sie nur über `_sz(name, sonst, ...)` auf. Fehlt das Modul oder wirft es einen Fehler, gilt das alte Verhalten (Log: "prolog Sätze").
+- Kapsel: Nährstoffleitung nach der Werbung, "Declined" beim Konto, "Out of here." beim Öffnen der Luke. Fenster-Satz auf der Aufzugfahrt. Was beim Einsteigen noch läuft, läuft in der nächsten Phase weiter (`WEITERTRAGEN`).
+- Rauch: erster Satz aus dem Rauch früher, Batterien-Satz spätestens 24 m vor dem Kiosk, "Hello?" notfalls an der Ladentür.
+- Kiosk danach: Gedanke zur Brille, erzwungenes Flackern, Reaktion des Verkäufers. NOON: feste Reihenfolge in `FOLGE`, bis zu 42 s. Uhr: Reste nach Rileys Gespräch, höchstens 26 s. Tür: der Fremde hat eine Zeile mehr.
+- "Not that way. The lift." kommt nur, wenn man sich auf dem Dach verläuft, 45 s braucht oder abstürzt.
+- Texte in `story.py` nie ändern, sonst wird die Zeile stumm. Neue Sätze in `saetze.py` einordnen.
+- **Ärmel:** `mech_anim.AERMEL` rechnet jetzt im Koordinatensystem des Kopfes, der Unterarm folgt also jeder Kopfbewegung. Das durchscheinende Gesicht kam von `splats.py`: Splats werden in Ruhepose-Reihenfolge gezeichnet und erst ab 20 cm hinter der Hülle verdeckt, der Ärmel ist nur 10 cm dick. Bei gehobenem Arm und Blick von vorn gelten 6 cm (`TOL_AERMEL`).
+- Sicherung des Stands davor: `Saved/sicherung/2026-12-17_aermel_dialoge/`.
+
+## Nach dem Prolog: freie Smog-Welt, NOON nur über die Kapsel (17.12.2026, 04:00-06:00)
+Lucas Auftrag: Prologende = freies Spiel in der realistischen Smog-Welt; zurück nach NOON nur über die Kapsel und den TORQ; Rausgehen aus der Kapsel ohne Cutscene, flüssig von 1st in 3rd Person.
+- Alles Neue steht in `spiel/nachher.py` (Quelle `prolog/uebergang/nachher.py`). Zustand `PR["offen"]`: stadt | rein | kapsel | boot | noon | raus. prolog.py ruft es nur über kurze Haken auf, die `uebergang/einbau.py` setzt (läuft auch auf Stand mit NPC-Patch). Fehlt nachher.py oder wirft es, endet der Prolog wie früher.
+- Zurücknehmen: `bash prolog/uebergang/einbau.sh zurueck` (holt prolog.py/passanten.py aus `Saved/sicherung/2026-12-17_vor_uebergang`, Stand mit NPC-Scans).
+- Luke: `hinaus()` fährt die Kamera durch die Luke, `gleiten_*` von Kopf zu Schulter (Figur wird ab 88 cm sichtbar). Aufzug unten/oben per E, an der Luke „E · ENTER CAPSULE“, in der Kapsel E am TORQ, in NOON O 2 s halten = abmelden.
+- Menü aus diesem Zustand: BEREIT = bleibt Smog-Welt (`NA.weiter`), PROLOG = von vorn. Nach frischem Start führt BEREIT weiter in die normale Stadt (Lucas Entscheidung offen).
+- Fix Uhr-Szene (`uebergang/fix_uhr.py`, auch in Stand B): ein Flüstersatz ersetzte Rileys Gespräch, `uhr_fertig` kam nie, Prolog hing in NOON. Jetzt flüstert der Glitch nie in ein laufendes Gespräch, und nach 1,5 s ohne Gespräch geht die Szene weiter. Prüfen: `test/stoer_uhr.py`.
+- Tests: `test/nach_test.py` (ohne K._nt_teil: Aufzug/Kapsel/TORQ/NOON; "bahn": Bahn Kröpcke->Hbf, Brille, Scan, Geländer; "fahren": Roller, Grappler). Ergebnis in Saved/nachtest.log.
+- Endtest 05:42-05:57 bestanden, Stand `Saved/DEMO_SICHERUNG_2026-12-17/D_0557_endtest`.
+- Offen: Grappler-Zielen steil nach oben zeigt die TORQ-Brille allein im Bild; Bahnwagen ~32 fps; Rückweg Kiosk -> Kapsel im Prolog bleibt Schwarzblende; Satz „My boots are wet“ war meine Idee (streichbar).

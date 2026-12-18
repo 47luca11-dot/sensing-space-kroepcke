@@ -15,6 +15,8 @@ for runde in range(4):
         if n.get("project_name") != "KroepckeUE": continue
         try:
             r.open_command_connection(n["node_id"])
+            if '.py' in wrap:   # 15.12.: Unreal haelt Code mit .py im Text sonst fuer einen Dateinamen
+                import base64; wrap = 'import base64; exec(compile(base64.b64decode("%s").decode("utf-8"), "ue_run", "exec"), globals())' % base64.b64encode(wrap.encode('utf-8')).decode()
             res = r.run_command(wrap, unattended=True, exec_mode=rx.MODE_EXEC_FILE)
         except Exception as e:
             print("knoten", n["node_id"][:6], "antwortet nicht:", e)

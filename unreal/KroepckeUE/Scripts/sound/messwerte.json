@@ -1,4742 +1,4792 @@
 {
-"Taube_Abflug1": {
-"dauer": 1.495,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.28,
-"rms_db": -20.05,
-"mom50_db": -10.62,
-"naht": 0.0,
-"echt": false
-},
-"Taube_Abflug2": {
-"dauer": 1.861,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.17,
-"rms_db": -20.13,
-"mom50_db": -10.27,
-"naht": 0.0,
-"echt": false
-},
-"Taube_Abflug3": {
-"dauer": 1.717,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.9,
-"rms_db": -20.11,
-"mom50_db": -9.97,
-"naht": 0.0,
-"echt": false
-},
-"Taube_Flattern": {
-"dauer": 2.0,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.84,
-"rms_db": -24.0,
-"mom50_db": -15.6,
-"naht": 0.0,
-"echt": false
-},
-"Taube_Gurren1": {
-"dauer": 0.894,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -18.97,
-"rms_db": -30.0,
-"mom50_db": -24.93,
-"naht": 0.0,
-"echt": false
-},
-"Taube_Gurren2": {
-"dauer": 2.099,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -17.48,
-"rms_db": -30.0,
-"mom50_db": -23.41,
-"naht": 0.0,
-"echt": false
-},
-"Taube_Gurren3": {
-"dauer": 1.267,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -19.32,
-"rms_db": -30.0,
-"mom50_db": -24.56,
-"naht": 0.0,
-"echt": false
-},
-"Taube_Gurren4": {
-"dauer": 3.251,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -18.37,
-"rms_db": -30.0,
-"mom50_db": -24.15,
-"naht": 0.0,
-"echt": false
-},
-"Taube_Gurren5": {
-"dauer": 2.359,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -18.78,
-"rms_db": -30.0,
-"mom50_db": -24.75,
-"naht": 0.0,
-"echt": false
-},
-"Taube_Gurren6": {
-"dauer": 3.781,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -19.59,
-"rms_db": -30.0,
-"mom50_db": -25.03,
-"naht": 0.0,
-"echt": false
-},
-"Taube_Gurren7": {
-"dauer": 1.926,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -18.89,
-"rms_db": -30.0,
-"mom50_db": -24.13,
-"naht": 0.0,
-"echt": false
-},
-"Taube_Gurren8": {
-"dauer": 3.583,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -18.32,
-"rms_db": -30.0,
-"mom50_db": -24.28,
-"naht": 0.0,
-"echt": false
-},
-"Taube_Landung": {
-"dauer": 0.8,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.57,
-"rms_db": -24.0,
-"mom50_db": -12.62,
-"naht": 0.0,
-"echt": false
-},
-"atem_keuchen_aus_1": {
-"dauer": 0.383,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.57,
-"rms_db": -21.6,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_keuchen_aus_2": {
-"dauer": 0.362,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -7.27,
-"rms_db": -22.07,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_keuchen_aus_3": {
-"dauer": 0.357,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.28,
-"rms_db": -21.59,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_keuchen_aus_4": {
-"dauer": 0.389,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -7.11,
-"rms_db": -22.7,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_keuchen_aus_5": {
-"dauer": 0.411,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.96,
-"rms_db": -20.86,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_keuchen_aus_6": {
-"dauer": 0.418,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.71,
-"rms_db": -21.3,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_keuchen_ein_1": {
-"dauer": 0.301,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.29,
-"rms_db": -20.1,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_keuchen_ein_2": {
-"dauer": 0.353,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.03,
-"rms_db": -20.29,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_keuchen_ein_3": {
-"dauer": 0.288,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.45,
-"rms_db": -20.81,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_keuchen_ein_4": {
-"dauer": 0.299,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.21,
-"rms_db": -21.44,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_keuchen_ein_5": {
-"dauer": 0.358,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.75,
-"rms_db": -21.07,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_keuchen_ein_6": {
-"dauer": 0.341,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.32,
-"rms_db": -21.49,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_ruhig_aus_1": {
-"dauer": 1.416,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.21,
-"rms_db": -22.19,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_ruhig_aus_2": {
-"dauer": 1.354,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.4,
-"rms_db": -22.49,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_ruhig_aus_3": {
-"dauer": 1.282,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.62,
-"rms_db": -22.12,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_ruhig_aus_4": {
-"dauer": 1.275,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -7.65,
-"rms_db": -22.78,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_ruhig_ein_1": {
-"dauer": 0.962,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.56,
-"rms_db": -21.77,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_ruhig_ein_2": {
-"dauer": 1.015,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -7.52,
-"rms_db": -21.51,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_ruhig_ein_3": {
-"dauer": 1.168,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.15,
-"rms_db": -21.69,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_ruhig_ein_4": {
-"dauer": 1.074,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.54,
-"rms_db": -21.49,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_schnell_aus_1": {
-"dauer": 0.59,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.68,
-"rms_db": -21.76,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_schnell_aus_2": {
-"dauer": 0.621,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.81,
-"rms_db": -22.6,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_schnell_aus_3": {
-"dauer": 0.602,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.38,
-"rms_db": -21.1,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_schnell_aus_4": {
-"dauer": 0.588,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.69,
-"rms_db": -21.96,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_schnell_aus_5": {
-"dauer": 0.537,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.64,
-"rms_db": -21.04,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_schnell_aus_6": {
-"dauer": 0.572,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -7.15,
-"rms_db": -22.29,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_schnell_ein_1": {
-"dauer": 0.422,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -7.0,
-"rms_db": -21.31,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_schnell_ein_2": {
-"dauer": 0.517,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -7.29,
-"rms_db": -20.78,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_schnell_ein_3": {
-"dauer": 0.51,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.25,
-"rms_db": -21.42,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_schnell_ein_4": {
-"dauer": 0.411,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.67,
-"rms_db": -21.09,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_schnell_ein_5": {
-"dauer": 0.47,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -7.54,
-"rms_db": -21.73,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"atem_schnell_ein_6": {
-"dauer": 0.504,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.75,
-"rms_db": -21.07,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"auto_nass_1": {
-"dauer": 9.0,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.41,
-"rms_db": -26.63,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"auto_nass_2": {
-"dauer": 9.0,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.22,
-"rms_db": -24.42,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"auto_nass_3": {
-"dauer": 9.0,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.84,
-"rms_db": -25.09,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"auto_vorbei_1": {
-"dauer": 9.0,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.45,
-"rms_db": -23.87,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"auto_vorbei_2": {
-"dauer": 9.0,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.64,
-"rms_db": -23.85,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"auto_vorbei_3": {
-"dauer": 9.0,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.26,
-"rms_db": -24.82,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"auto_vorbei_4": {
-"dauer": 9.0,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.06,
-"rms_db": -23.99,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"auto_vorbei_5": {
-"dauer": 9.0,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.56,
-"rms_db": -22.7,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"brille_an": {
-"dauer": 0.9,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.56,
-"rms_db": -27.72,
-"mom50_db": -15.66,
-"naht": 0.0,
-"echt": false
-},
-"brille_aus": {
-"dauer": 0.9,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.57,
-"rms_db": -27.4,
-"mom50_db": -15.7,
-"naht": 0.0,
-"echt": false
-},
-"brunnen": {
-"dauer": 29.0,
-"kanaele": 1,
-"loop": true,
-"spitze_dbtp": -2.82,
-"rms_db": -25.02,
-"mom50_db": -18.91,
-"naht": 0.014,
-"echt": false
-},
-"cafe": {
-"dauer": 39.0,
-"kanaele": 2,
-"loop": true,
-"spitze_dbtp": -5.61,
-"rms_db": -26.32,
-"mom50_db": -12.74,
-"naht": 0.076,
-"echt": false
-},
-"fahrrad_1": {
-"dauer": 5.335,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.19,
-"rms_db": -25.01,
-"mom50_db": -15.11,
-"naht": 0.0,
-"echt": false
-},
-"fahrrad_2": {
-"dauer": 4.182,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.14,
-"rms_db": -25.27,
-"mom50_db": -15.07,
-"naht": 0.0,
-"echt": false
-},
-"fahrrad_3": {
-"dauer": 5.104,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.13,
-"rms_db": -25.29,
-"mom50_db": -15.23,
-"naht": 0.0,
-"echt": false
-},
-"fahrradklingel_1": {
-"dauer": 1.8,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -9.91,
-"rms_db": -31.12,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"fahrradklingel_2": {
-"dauer": 1.8,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -10.11,
-"rms_db": -28.72,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"gelaender_griff_1": {
-"dauer": 0.8,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.04,
-"rms_db": -26.15,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"gelaender_griff_2": {
-"dauer": 0.8,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.21,
-"rms_db": -26.11,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"gelaender_griff_3": {
-"dauer": 0.8,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.24,
-"rms_db": -26.1,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"glocke_fern": {
-"dauer": 7.0,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -7.77,
-"rms_db": -26.31,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"grappler_haken_1": {
-"dauer": 0.9,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.81,
-"rms_db": -27.29,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"grappler_haken_2": {
-"dauer": 0.9,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.21,
-"rms_db": -27.3,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"grappler_haken_3": {
-"dauer": 0.9,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.76,
-"rms_db": -27.46,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"grappler_loesen_1": {
-"dauer": 0.7,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -26.33,
-"mom50_db": -15.23,
-"naht": 0.0,
-"echt": false
-},
-"grappler_loesen_2": {
-"dauer": 0.7,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -26.43,
-"mom50_db": -15.23,
-"naht": 0.0,
-"echt": false
-},
-"grappler_schuss_1": {
-"dauer": 1.1,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -8.86,
-"rms_db": -27.74,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"grappler_schuss_2": {
-"dauer": 1.1,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -8.88,
-"rms_db": -27.8,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"grappler_schuss_3": {
-"dauer": 1.1,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -8.93,
-"rms_db": -27.82,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"grappler_seil_1": {
-"dauer": 0.9,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -20.19,
-"mom50_db": -15.13,
-"naht": 0.0,
-"echt": false
-},
-"grappler_seil_2": {
-"dauer": 0.9,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -19.38,
-"mom50_db": -15.33,
-"naht": 0.0,
-"echt": false
-},
-"grappler_seil_3": {
-"dauer": 0.9,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -20.41,
-"mom50_db": -15.05,
-"naht": 0.0,
-"echt": false
-},
-"grappler_spule": {
-"dauer": 2.4,
-"kanaele": 1,
-"loop": true,
-"spitze_dbtp": -6.9,
-"rms_db": -25.41,
-"mom50_db": -21.43,
-"naht": 0.111,
-"echt": false
-},
-"grappler_winde": {
-"dauer": 3.6,
-"kanaele": 1,
-"loop": true,
-"spitze_dbtp": -10.77,
-"rms_db": -23.51,
-"mom50_db": -20.91,
-"naht": 0.029,
-"echt": false
-},
-"grund_nacht": {
-"dauer": 59.0,
-"kanaele": 2,
-"loop": true,
-"spitze_dbtp": -8.77,
-"rms_db": -23.53,
-"mom50_db": -18.26,
-"naht": 0.537,
-"echt": false
-},
-"grund_tag": {
-"dauer": 61.0,
-"kanaele": 2,
-"loop": true,
-"spitze_dbtp": -8.48,
-"rms_db": -23.92,
-"mom50_db": -19.42,
-"naht": 0.308,
-"echt": false
-},
-"landung_asphalt_1": {
-"dauer": 0.95,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.21,
-"rms_db": -27.64,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"landung_asphalt_2": {
-"dauer": 0.95,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.76,
-"rms_db": -27.72,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"landung_asphalt_3": {
-"dauer": 0.95,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.37,
-"rms_db": -27.26,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"landung_asphalt_4": {
-"dauer": 0.95,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.71,
-"rms_db": -27.61,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"landung_gras_1": {
-"dauer": 0.95,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -26.96,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"landung_gras_2": {
-"dauer": 0.95,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -27.46,
-"mom50_db": -15.05,
-"naht": 0.0,
-"echt": false
-},
-"landung_gras_3": {
-"dauer": 0.95,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.36,
-"rms_db": -27.43,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"landung_gras_4": {
-"dauer": 0.95,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.5,
-"rms_db": -27.43,
-"mom50_db": -15.02,
-"naht": 0.0,
-"echt": false
-},
-"landung_metall_1": {
-"dauer": 0.95,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.53,
-"rms_db": -26.95,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"landung_metall_2": {
-"dauer": 0.95,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.9,
-"rms_db": -27.04,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"landung_metall_3": {
-"dauer": 0.95,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.32,
-"rms_db": -26.97,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"landung_metall_4": {
-"dauer": 0.95,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.93,
-"rms_db": -27.0,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"landung_pflaster_1": {
-"dauer": 0.95,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.76,
-"rms_db": -27.48,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"landung_pflaster_2": {
-"dauer": 0.95,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.73,
-"rms_db": -27.18,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"landung_pflaster_3": {
-"dauer": 0.95,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.56,
-"rms_db": -26.97,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"landung_pflaster_4": {
-"dauer": 0.95,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.21,
-"rms_db": -27.37,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"menschen_dicht": {
-"dauer": 47.0,
-"kanaele": 2,
-"loop": true,
-"spitze_dbtp": -9.03,
-"rms_db": -26.23,
-"mom50_db": -16.84,
-"naht": 0.185,
-"echt": false
-},
-"menschen_locker": {
-"dauer": 43.0,
-"kanaele": 2,
-"loop": true,
-"spitze_dbtp": -7.4,
-"rms_db": -26.33,
-"mom50_db": -13.34,
-"naht": 0.056,
-"echt": false
-},
-"regen_blaetter": {
-"dauer": 27.0,
-"kanaele": 2,
-"loop": true,
-"spitze_dbtp": -1.96,
-"rms_db": -26.99,
-"mom50_db": -17.57,
-"naht": 0.225,
-"echt": false
-},
-"regen_dach": {
-"dauer": 21.0,
-"kanaele": 2,
-"loop": true,
-"spitze_dbtp": -1.59,
-"rms_db": -24.96,
-"mom50_db": -14.23,
-"naht": 0.035,
-"echt": false
-},
-"regen_pflaster": {
-"dauer": 31.0,
-"kanaele": 2,
-"loop": true,
-"spitze_dbtp": -4.19,
-"rms_db": -28.69,
-"mom50_db": -19.28,
-"naht": 0.058,
-"echt": false
-},
-"regen_pfuetze": {
-"dauer": 23.0,
-"kanaele": 2,
-"loop": true,
-"spitze_dbtp": -3.97,
-"rms_db": -28.21,
-"mom50_db": -18.92,
-"naht": 0.149,
-"echt": false
-},
-"regen_rinne": {
-"dauer": 19.0,
-"kanaele": 2,
-"loop": true,
-"spitze_dbtp": -8.29,
-"rms_db": -25.96,
-"mom50_db": -16.33,
-"naht": 0.061,
-"echt": false
-},
-"roller_bremse": {
-"dauer": 4.8,
-"kanaele": 1,
-"loop": true,
-"spitze_dbtp": -9.76,
-"rms_db": -24.23,
-"mom50_db": -18.75,
-"naht": 0.299,
-"echt": false
-},
-"roller_klappern": {
-"dauer": 11.2,
-"kanaele": 1,
-"loop": true,
-"spitze_dbtp": -1.55,
-"rms_db": -23.43,
-"mom50_db": -13.56,
-"naht": 0.0,
-"echt": false
-},
-"roller_klingel_1": {
-"dauer": 2.0,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -10.06,
-"rms_db": -32.73,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"roller_klingel_2": {
-"dauer": 2.0,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -10.12,
-"rms_db": -32.7,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"roller_klingel_3": {
-"dauer": 2.0,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -10.13,
-"rms_db": -32.7,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"roller_motor_frei": {
-"dauer": 9.6,
-"kanaele": 1,
-"loop": true,
-"spitze_dbtp": -11.24,
-"rms_db": -21.53,
-"mom50_db": -21.01,
-"naht": 0.398,
-"echt": false
-},
-"roller_motor_last": {
-"dauer": 9.6,
-"kanaele": 1,
-"loop": true,
-"spitze_dbtp": -13.34,
-"rms_db": -22.07,
-"mom50_db": -20.48,
-"naht": 0.123,
-"echt": false
-},
-"roller_reifen_asphalt": {
-"dauer": 11.2,
-"kanaele": 1,
-"loop": true,
-"spitze_dbtp": -5.98,
-"rms_db": -23.49,
-"mom50_db": -19.82,
-"naht": 0.01,
-"echt": false
-},
-"roller_reifen_nass": {
-"dauer": 11.2,
-"kanaele": 1,
-"loop": true,
-"spitze_dbtp": -7.63,
-"rms_db": -26.08,
-"mom50_db": -19.47,
-"naht": 0.149,
-"echt": false
-},
-"roller_reifen_pflaster": {
-"dauer": 11.2,
-"kanaele": 1,
-"loop": true,
-"spitze_dbtp": -5.03,
-"rms_db": -21.19,
-"mom50_db": -19.24,
-"naht": 0.15,
-"echt": false
-},
-"roller_reifen_platten": {
-"dauer": 11.2,
-"kanaele": 1,
-"loop": true,
-"spitze_dbtp": -1.59,
-"rms_db": -22.41,
-"mom50_db": -19.15,
-"naht": 0.043,
-"echt": false
-},
-"roller_staender_1": {
-"dauer": 0.7,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -27.17,
-"mom50_db": -15.03,
-"naht": 0.0,
-"echt": false
-},
-"roller_staender_2": {
-"dauer": 0.7,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -26.95,
-"mom50_db": -15.02,
-"naht": 0.0,
-"echt": false
-},
-"roller_staender_3": {
-"dauer": 0.7,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -27.14,
-"mom50_db": -15.03,
-"naht": 0.0,
-"echt": false
-},
-"roller_stoss_1": {
-"dauer": 0.55,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -24.08,
-"mom50_db": -15.02,
-"naht": 0.0,
-"echt": false
-},
-"roller_stoss_2": {
-"dauer": 0.55,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.57,
-"rms_db": -24.28,
-"mom50_db": -15.04,
-"naht": 0.0,
-"echt": false
-},
-"roller_stoss_3": {
-"dauer": 0.55,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -24.18,
-"mom50_db": -15.03,
-"naht": 0.0,
-"echt": false
-},
-"roller_stoss_4": {
-"dauer": 0.55,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -24.22,
-"mom50_db": -15.03,
-"naht": 0.0,
-"echt": false
-},
-"rollkoffer_1": {
-"dauer": 8.325,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -26.33,
-"mom50_db": -15.13,
-"naht": 0.0,
-"echt": false
-},
-"rollkoffer_2": {
-"dauer": 8.182,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -25.31,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"rollkoffer_3": {
-"dauer": 7.629,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -25.89,
-"mom50_db": -15.07,
-"naht": 0.0,
-"echt": false
-},
-"rutschen_gelaender": {
-"dauer": 5.3,
-"kanaele": 1,
-"loop": true,
-"spitze_dbtp": -1.9,
-"rms_db": -24.5,
-"mom50_db": -17.22,
-"naht": 0.021,
-"echt": false
-},
-"rutschen_gras": {
-"dauer": 5.3,
-"kanaele": 1,
-"loop": true,
-"spitze_dbtp": -8.55,
-"rms_db": -25.25,
-"mom50_db": -17.31,
-"naht": 0.109,
-"echt": false
-},
-"rutschen_stein": {
-"dauer": 5.3,
-"kanaele": 1,
-"loop": true,
-"spitze_dbtp": -4.7,
-"rms_db": -24.81,
-"mom50_db": -18.6,
-"naht": 0.19,
-"echt": false
-},
-"scan_welle": {
-"dauer": 2.2,
-"kanaele": 2,
-"loop": false,
-"spitze_dbtp": -8.08,
-"rms_db": -25.87,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schlag_fern_1": {
-"dauer": 1.5,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.82,
-"rms_db": -26.08,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schlag_fern_2": {
-"dauer": 1.5,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.15,
-"rms_db": -26.3,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schlag_fern_3": {
-"dauer": 1.5,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.87,
-"rms_db": -26.1,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_gehen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.57,
-"rms_db": -25.13,
-"mom50_db": -15.14,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_gehen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.5,
-"rms_db": -24.99,
-"mom50_db": -15.07,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_gehen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.52,
-"rms_db": -25.54,
-"mom50_db": -15.04,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_gehen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -25.59,
-"mom50_db": -15.07,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_gehen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.32,
-"rms_db": -25.9,
-"mom50_db": -15.09,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_gehen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -25.68,
-"mom50_db": -15.08,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_gehen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -25.24,
-"mom50_db": -15.09,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_gehen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.57,
-"rms_db": -25.29,
-"mom50_db": -15.08,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_rennen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.7,
-"rms_db": -26.57,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_rennen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.36,
-"rms_db": -26.29,
-"mom50_db": -15.03,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_rennen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.88,
-"rms_db": -26.54,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_rennen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -26.53,
-"mom50_db": -15.07,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_rennen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -26.54,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_rennen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.49,
-"rms_db": -26.29,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_rennen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -26.68,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_rennen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.97,
-"rms_db": -26.48,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_schleichen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.0,
-"rms_db": -24.83,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_schleichen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.57,
-"rms_db": -23.99,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_schleichen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -25.27,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_schleichen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.28,
-"rms_db": -25.19,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_schleichen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.77,
-"rms_db": -25.12,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_asphalt_schleichen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.53,
-"rms_db": -24.27,
-"mom50_db": -15.03,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_gehen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -25.51,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_gehen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.51,
-"rms_db": -25.7,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_gehen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.53,
-"rms_db": -25.05,
-"mom50_db": -15.05,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_gehen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.63,
-"rms_db": -26.11,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_gehen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.5,
-"rms_db": -25.09,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_gehen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.7,
-"rms_db": -25.38,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_gehen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.49,
-"rms_db": -24.1,
-"mom50_db": -15.03,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_gehen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.15,
-"rms_db": -25.84,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_rennen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.3,
-"rms_db": -25.82,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_rennen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.59,
-"rms_db": -25.7,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_rennen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.43,
-"rms_db": -25.96,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_rennen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.55,
-"rms_db": -25.93,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_rennen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.63,
-"rms_db": -26.29,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_rennen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.26,
-"rms_db": -25.61,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_rennen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.09,
-"rms_db": -25.84,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_rennen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.88,
-"rms_db": -25.03,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_schleichen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -25.53,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_schleichen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.63,
-"rms_db": -25.49,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_schleichen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.5,
-"rms_db": -25.79,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_schleichen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.04,
-"rms_db": -25.32,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_schleichen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.52,
-"rms_db": -25.79,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_beton_schleichen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -25.55,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_gehen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -26.27,
-"mom50_db": -15.4,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_gehen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -24.46,
-"mom50_db": -15.13,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_gehen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -26.25,
-"mom50_db": -15.29,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_gehen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.52,
-"rms_db": -26.39,
-"mom50_db": -15.31,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_gehen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.16,
-"rms_db": -26.37,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_gehen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -26.3,
-"mom50_db": -15.02,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_gehen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -25.95,
-"mom50_db": -15.27,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_gehen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.45,
-"rms_db": -26.34,
-"mom50_db": -15.11,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_rennen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.83,
-"rms_db": -26.44,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_rennen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.5,
-"rms_db": -26.59,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_rennen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.22,
-"rms_db": -26.75,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_rennen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.94,
-"rms_db": -26.43,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_rennen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.16,
-"rms_db": -26.59,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_rennen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.5,
-"rms_db": -26.54,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_rennen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.79,
-"rms_db": -26.88,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_rennen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.54,
-"rms_db": -26.92,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_schleichen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -25.8,
-"mom50_db": -15.04,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_schleichen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.54,
-"rms_db": -26.07,
-"mom50_db": -15.07,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_schleichen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.74,
-"rms_db": -26.64,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_schleichen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.42,
-"rms_db": -26.71,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_schleichen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -25.88,
-"mom50_db": -15.21,
-"naht": 0.0,
-"echt": false
-},
-"schritt_fliesen_schleichen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.62,
-"rms_db": -25.92,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_gehen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.52,
-"rms_db": -25.84,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_gehen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.29,
-"rms_db": -23.74,
-"mom50_db": -15.16,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_gehen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.31,
-"rms_db": -24.04,
-"mom50_db": -15.24,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_gehen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.49,
-"rms_db": -24.95,
-"mom50_db": -15.22,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_gehen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -25.43,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_gehen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -24.7,
-"mom50_db": -15.09,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_gehen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.51,
-"rms_db": -24.32,
-"mom50_db": -15.45,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_gehen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.37,
-"rms_db": -24.71,
-"mom50_db": -15.12,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_rennen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -27.41,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_rennen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.53,
-"rms_db": -26.99,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_rennen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -27.79,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_rennen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.47,
-"rms_db": -27.16,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_rennen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.77,
-"rms_db": -27.17,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_rennen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.61,
-"rms_db": -27.14,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_rennen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -27.33,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_rennen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -27.27,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_schleichen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.49,
-"rms_db": -23.55,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_schleichen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.47,
-"rms_db": -22.87,
-"mom50_db": -15.27,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_schleichen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.57,
-"rms_db": -24.46,
-"mom50_db": -15.04,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_schleichen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.55,
-"rms_db": -23.68,
-"mom50_db": -15.34,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_schleichen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -26.68,
-"mom50_db": -15.02,
-"naht": 0.0,
-"echt": false
-},
-"schritt_gras_schleichen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -24.0,
-"mom50_db": -15.15,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_gehen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.75,
-"rms_db": -25.36,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_gehen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.49,
-"rms_db": -25.17,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_gehen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.99,
-"rms_db": -25.44,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_gehen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.12,
-"rms_db": -24.73,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_gehen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.68,
-"rms_db": -24.6,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_gehen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.42,
-"rms_db": -25.01,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_gehen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.35,
-"rms_db": -24.97,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_gehen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.03,
-"rms_db": -24.97,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_rennen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.93,
-"rms_db": -25.05,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_rennen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.95,
-"rms_db": -25.14,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_rennen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.33,
-"rms_db": -25.44,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_rennen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.84,
-"rms_db": -25.26,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_rennen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.1,
-"rms_db": -25.41,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_rennen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.02,
-"rms_db": -25.16,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_rennen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.6,
-"rms_db": -25.3,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_rennen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.38,
-"rms_db": -25.04,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_schleichen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.9,
-"rms_db": -24.36,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_schleichen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.55,
-"rms_db": -24.68,
-"mom50_db": -15.02,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_schleichen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.48,
-"rms_db": -24.52,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_schleichen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.98,
-"rms_db": -25.0,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_schleichen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.46,
-"rms_db": -24.97,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_holz_schleichen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.72,
-"rms_db": -25.32,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_gehen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.53,
-"rms_db": -25.27,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_gehen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.35,
-"rms_db": -24.86,
-"mom50_db": -15.1,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_gehen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.5,
-"rms_db": -25.24,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_gehen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.01,
-"rms_db": -25.93,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_gehen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.54,
-"rms_db": -25.41,
-"mom50_db": -15.02,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_gehen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.18,
-"rms_db": -25.93,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_gehen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.53,
-"rms_db": -25.19,
-"mom50_db": -15.04,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_gehen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.48,
-"rms_db": -25.73,
-"mom50_db": -15.02,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_rennen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.99,
-"rms_db": -27.2,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_rennen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.05,
-"rms_db": -28.05,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_rennen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.07,
-"rms_db": -27.43,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_rennen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.97,
-"rms_db": -27.47,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_rennen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.85,
-"rms_db": -27.89,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_rennen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.7,
-"rms_db": -27.84,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_rennen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.37,
-"rms_db": -28.33,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_rennen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.17,
-"rms_db": -28.29,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_schleichen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.36,
-"rms_db": -23.67,
-"mom50_db": -15.17,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_schleichen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -26.25,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_schleichen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.49,
-"rms_db": -24.0,
-"mom50_db": -15.47,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_schleichen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.56,
-"rms_db": -25.12,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_schleichen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.37,
-"rms_db": -24.06,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_kies_schleichen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -24.94,
-"mom50_db": -15.04,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_gehen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.58,
-"rms_db": -25.03,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_gehen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.46,
-"rms_db": -24.58,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_gehen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.68,
-"rms_db": -25.05,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_gehen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.2,
-"rms_db": -24.23,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_gehen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.23,
-"rms_db": -23.62,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_gehen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.64,
-"rms_db": -25.04,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_gehen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.53,
-"rms_db": -24.07,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_gehen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.31,
-"rms_db": -24.32,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_rennen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.54,
-"rms_db": -24.86,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_rennen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -7.98,
-"rms_db": -24.56,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_rennen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.75,
-"rms_db": -25.03,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_rennen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.1,
-"rms_db": -25.05,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_rennen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.91,
-"rms_db": -25.85,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_rennen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.84,
-"rms_db": -25.56,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_rennen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.43,
-"rms_db": -25.3,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_rennen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.62,
-"rms_db": -24.4,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_schleichen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.56,
-"rms_db": -21.96,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_schleichen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.5,
-"rms_db": -22.53,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_schleichen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.72,
-"rms_db": -22.19,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_schleichen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.83,
-"rms_db": -21.79,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_schleichen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.39,
-"rms_db": -23.59,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_metall_schleichen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.21,
-"rms_db": -22.66,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_gehen_1": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.53,
-"rms_db": -27.33,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_gehen_2": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -28.2,
-"mom50_db": -15.05,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_gehen_3": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.13,
-"rms_db": -27.26,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_gehen_4": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.46,
-"rms_db": -27.35,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_gehen_5": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.86,
-"rms_db": -27.56,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_gehen_6": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.26,
-"rms_db": -27.47,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_rennen_1": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.57,
-"rms_db": -27.01,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_rennen_2": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.4,
-"rms_db": -24.74,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_rennen_3": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.83,
-"rms_db": -26.85,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_rennen_4": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.46,
-"rms_db": -26.78,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_rennen_5": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.23,
-"rms_db": -25.09,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_rennen_6": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.67,
-"rms_db": -26.32,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_schleichen_1": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.52,
-"rms_db": -28.11,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_schleichen_2": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -28.05,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_schleichen_3": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.5,
-"rms_db": -28.13,
-"mom50_db": -15.16,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_schleichen_4": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.28,
-"rms_db": -28.73,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_schleichen_5": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.16,
-"rms_db": -28.35,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_nass_schleichen_6": {
-"dauer": 0.75,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.89,
-"rms_db": -28.49,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_gehen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -25.94,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_gehen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -26.37,
-"mom50_db": -15.08,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_gehen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.49,
-"rms_db": -26.22,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_gehen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.72,
-"rms_db": -26.18,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_gehen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.03,
-"rms_db": -26.49,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_gehen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.86,
-"rms_db": -26.06,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_gehen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.56,
-"rms_db": -26.05,
-"mom50_db": -15.37,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_gehen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -26.05,
-"mom50_db": -15.1,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_rennen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.46,
-"rms_db": -26.56,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_rennen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.55,
-"rms_db": -26.59,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_rennen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.38,
-"rms_db": -26.42,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_rennen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -26.09,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_rennen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.77,
-"rms_db": -26.39,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_rennen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.88,
-"rms_db": -26.38,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_rennen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.93,
-"rms_db": -26.51,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_rennen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.05,
-"rms_db": -26.38,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_schleichen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.54,
-"rms_db": -25.83,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_schleichen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.5,
-"rms_db": -25.75,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_schleichen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.29,
-"rms_db": -25.81,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_schleichen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -25.47,
-"mom50_db": -15.02,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_schleichen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.67,
-"rms_db": -25.91,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_pflaster_schleichen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.14,
-"rms_db": -25.83,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_gehen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.75,
-"rms_db": -26.16,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_gehen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -25.37,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_gehen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -25.46,
-"mom50_db": -15.02,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_gehen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.36,
-"rms_db": -26.09,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_gehen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.4,
-"rms_db": -26.03,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_gehen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -26.07,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_gehen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -25.91,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_gehen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -26.04,
-"mom50_db": -15.07,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_rennen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.15,
-"rms_db": -26.17,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_rennen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.52,
-"rms_db": -26.19,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_rennen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.56,
-"rms_db": -26.18,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_rennen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.44,
-"rms_db": -26.15,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_rennen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.89,
-"rms_db": -26.26,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_rennen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.16,
-"rms_db": -26.17,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_rennen_7": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.85,
-"rms_db": -25.64,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_rennen_8": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.43,
-"rms_db": -26.38,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_schleichen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.04,
-"rms_db": -25.94,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_schleichen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.42,
-"rms_db": -25.55,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_schleichen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.21,
-"rms_db": -25.13,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_schleichen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.64,
-"rms_db": -25.26,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_schleichen_5": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -25.63,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"schritt_platten_schleichen_6": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.1,
-"rms_db": -25.73,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stadtbahn_1": {
-"dauer": 15.0,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.8,
-"rms_db": -19.09,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stadtbahn_2": {
-"dauer": 15.0,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.93,
-"rms_db": -19.43,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stadtbahn_3": {
-"dauer": 15.0,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.44,
-"rms_db": -19.82,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stadtbahn_klingel_1": {
-"dauer": 2.4,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -8.64,
-"rms_db": -29.15,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stadtbahn_klingel_2": {
-"dauer": 2.4,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -8.11,
-"rms_db": -26.46,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stoff_gehen_1": {
-"dauer": 0.34,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -22.34,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stoff_gehen_2": {
-"dauer": 0.34,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.82,
-"rms_db": -22.43,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stoff_gehen_3": {
-"dauer": 0.34,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.97,
-"rms_db": -22.76,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stoff_gehen_4": {
-"dauer": 0.34,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.22,
-"rms_db": -22.89,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stoff_gehen_5": {
-"dauer": 0.34,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.64,
-"rms_db": -24.29,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stoff_gehen_6": {
-"dauer": 0.34,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.2,
-"rms_db": -23.78,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stoff_gehen_7": {
-"dauer": 0.34,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.53,
-"rms_db": -21.49,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stoff_gehen_8": {
-"dauer": 0.34,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.15,
-"rms_db": -23.99,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stoff_rennen_1": {
-"dauer": 0.24,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.32,
-"rms_db": -23.84,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stoff_rennen_2": {
-"dauer": 0.24,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.4,
-"rms_db": -21.09,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stoff_rennen_3": {
-"dauer": 0.24,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.09,
-"rms_db": -20.76,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stoff_rennen_4": {
-"dauer": 0.24,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.35,
-"rms_db": -21.93,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stoff_rennen_5": {
-"dauer": 0.24,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.54,
-"rms_db": -22.77,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stoff_rennen_6": {
-"dauer": 0.24,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.13,
-"rms_db": -23.65,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stoff_rennen_7": {
-"dauer": 0.24,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.05,
-"rms_db": -22.95,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"stoff_rennen_8": {
-"dauer": 0.24,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.39,
-"rms_db": -22.48,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"ubahn_1": {
-"dauer": 15.801,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.66,
-"rms_db": -22.68,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"ubahn_2": {
-"dauer": 15.687,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.17,
-"rms_db": -23.21,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"ubahn_3": {
-"dauer": 15.364,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.26,
-"rms_db": -21.09,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"ubahn_eingang": {
-"dauer": 26.0,
-"kanaele": 1,
-"loop": true,
-"spitze_dbtp": -8.39,
-"rms_db": -21.92,
-"mom50_db": -20.03,
-"naht": 0.43,
-"echt": false
-},
-"ui_auf": {
-"dauer": 0.38,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.95,
-"rms_db": -24.22,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"ui_hover": {
-"dauer": 0.142,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -24.36,
-"mom50_db": -17.96,
-"naht": 0.0,
-"echt": false
-},
-"ui_klick": {
-"dauer": 0.202,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.55,
-"rms_db": -21.28,
-"mom50_db": -15.87,
-"naht": 0.0,
-"echt": false
-},
-"ui_regler": {
-"dauer": 0.062,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -23.94,
-"mom50_db": -22.0,
-"naht": 0.0,
-"echt": false
-},
-"ui_start": {
-"dauer": 1.6,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.89,
-"rms_db": -26.56,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"ui_toast": {
-"dauer": 0.502,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.68,
-"rms_db": -26.13,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"ui_zu": {
-"dauer": 0.38,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.92,
-"rms_db": -24.99,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"ui_zurueck": {
-"dauer": 0.202,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -21.54,
-"mom50_db": -15.44,
-"naht": 0.0,
-"echt": false
-},
-"verkehr_fern": {
-"dauer": 53.0,
-"kanaele": 2,
-"loop": true,
-"spitze_dbtp": -9.08,
-"rms_db": -24.83,
-"mom50_db": -18.25,
-"naht": 0.199,
-"echt": false
-},
-"whoosh_1": {
-"dauer": 0.559,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.88,
-"rms_db": -21.99,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"whoosh_2": {
-"dauer": 0.444,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.3,
-"rms_db": -21.97,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"whoosh_3": {
-"dauer": 0.509,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.73,
-"rms_db": -22.12,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"wind_blaetter": {
-"dauer": 37.0,
-"kanaele": 2,
-"loop": true,
-"spitze_dbtp": -1.58,
-"rms_db": -28.54,
-"mom50_db": -11.95,
-"naht": 0.193,
-"echt": false
-},
-"wind_kopf": {
-"dauer": 13.0,
-"kanaele": 2,
-"loop": true,
-"spitze_dbtp": -5.22,
-"rms_db": -24.3,
-"mom50_db": -15.31,
-"naht": 0.055,
-"echt": false
-},
-"wind_stadt": {
-"dauer": 43.0,
-"kanaele": 2,
-"loop": true,
-"spitze_dbtp": -3.56,
-"rms_db": -24.53,
-"mom50_db": -12.53,
-"naht": 0.138,
-"echt": false
-},
-"luca_atem_sprint_1": {
-"dauer": 0.435,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.09,
-"rms_db": -22.39,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"luca_atem_sprint_10": {
-"dauer": 0.885,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.92,
-"rms_db": -22.52,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"luca_atem_sprint_2": {
-"dauer": 0.665,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.74,
-"rms_db": -21.83,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"luca_atem_sprint_3": {
-"dauer": 0.585,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.01,
-"rms_db": -22.29,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"luca_atem_sprint_4": {
-"dauer": 0.245,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.64,
-"rms_db": -22.73,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"luca_atem_sprint_5": {
-"dauer": 0.44,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.74,
-"rms_db": -20.41,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"luca_atem_sprint_6": {
-"dauer": 0.885,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -5.63,
-"rms_db": -20.62,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"luca_atem_sprint_7": {
-"dauer": 0.705,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.95,
-"rms_db": -20.48,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"luca_atem_sprint_8": {
-"dauer": 0.685,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.14,
-"rms_db": -21.07,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"luca_atem_sprint_9": {
-"dauer": 0.505,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -4.26,
-"rms_db": -20.29,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"luca_schritt_gehen_1": {
-"dauer": 0.32,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -23.93,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": true
-},
-"luca_schritt_gehen_2": {
-"dauer": 0.32,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.1,
-"rms_db": -23.31,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"luca_schritt_gehen_3": {
-"dauer": 0.32,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -22.81,
-"mom50_db": -15.21,
-"naht": 0.0,
-"echt": true
-},
-"luca_schritt_gehen_4": {
-"dauer": 0.32,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -22.78,
-"mom50_db": -15.02,
-"naht": 0.0,
-"echt": true
-},
-"luca_schritt_gehen_5": {
-"dauer": 0.32,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -22.61,
-"mom50_db": -15.15,
-"naht": 0.0,
-"echt": true
-},
-"luca_schritt_gehen_6": {
-"dauer": 0.32,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -3.19,
-"rms_db": -22.25,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"luca_schritt_gehen_7": {
-"dauer": 0.32,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -2.67,
-"rms_db": -23.56,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"luca_schritt_gehen_8": {
-"dauer": 0.32,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -22.32,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": true
-},
-"luca_schritt_rennen_1": {
-"dauer": 0.19,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -21.72,
-"mom50_db": -15.41,
-"naht": 0.0,
-"echt": true
-},
-"luca_schritt_rennen_2": {
-"dauer": 0.19,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.57,
-"rms_db": -20.35,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"luca_schritt_rennen_3": {
-"dauer": 0.19,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.57,
-"rms_db": -21.9,
-"mom50_db": -15.06,
-"naht": 0.0,
-"echt": true
-},
-"luca_schritt_rennen_4": {
-"dauer": 0.19,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -22.66,
-"mom50_db": -15.02,
-"naht": 0.0,
-"echt": true
-},
-"luca_schritt_rennen_5": {
-"dauer": 0.19,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -25.75,
-"mom50_db": -16.94,
-"naht": 0.0,
-"echt": true
-},
-"luca_schritt_rennen_6": {
-"dauer": 0.19,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -19.84,
-"mom50_db": -15.11,
-"naht": 0.0,
-"echt": true
-},
-"luca_schritt_rennen_7": {
-"dauer": 0.19,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.55,
-"rms_db": -21.86,
-"mom50_db": -15.67,
-"naht": 0.0,
-"echt": true
-},
-"luca_schritt_rennen_8": {
-"dauer": 0.19,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -22.99,
-"mom50_db": -15.49,
-"naht": 0.0,
-"echt": true
-},
-"hell_asphalt_gehen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.41,
-"rms_db": -25.4,
-"mom50_db": -15.25,
-"naht": 0.0,
-"echt": false
-},
-"hell_asphalt_gehen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.5,
-"rms_db": -26.15,
-"mom50_db": -15.03,
-"naht": 0.0,
-"echt": false
-},
-"hell_asphalt_gehen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.53,
-"rms_db": -27.07,
-"mom50_db": -15.28,
-"naht": 0.0,
-"echt": false
-},
-"hell_asphalt_gehen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.3,
-"rms_db": -26.78,
-"mom50_db": -15.22,
-"naht": 0.0,
-"echt": false
-},
-"hell_asphalt_rennen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -28.94,
-"mom50_db": -15.01,
-"naht": 0.0,
-"echt": false
-},
-"hell_asphalt_rennen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.2,
-"rms_db": -29.22,
-"mom50_db": -15.29,
-"naht": 0.0,
-"echt": false
-},
-"hell_asphalt_rennen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.45,
-"rms_db": -28.8,
-"mom50_db": -15.04,
-"naht": 0.0,
-"echt": false
-},
-"hell_asphalt_rennen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.57,
-"rms_db": -28.77,
-"mom50_db": -15.15,
-"naht": 0.0,
-"echt": false
-},
-"hell_beton_gehen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -27.61,
-"mom50_db": -15.67,
-"naht": 0.0,
-"echt": false
-},
-"hell_beton_gehen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.38,
-"rms_db": -27.5,
-"mom50_db": -15.46,
-"naht": 0.0,
-"echt": false
-},
-"hell_beton_gehen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.56,
-"rms_db": -28.02,
-"mom50_db": -15.68,
-"naht": 0.0,
-"echt": false
-},
-"hell_beton_gehen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.49,
-"rms_db": -28.54,
-"mom50_db": -15.44,
-"naht": 0.0,
-"echt": false
-},
-"hell_beton_rennen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.07,
-"rms_db": -29.55,
-"mom50_db": -15.47,
-"naht": 0.0,
-"echt": false
-},
-"hell_beton_rennen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.28,
-"rms_db": -29.27,
-"mom50_db": -15.02,
-"naht": 0.0,
-"echt": false
-},
-"hell_beton_rennen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.34,
-"rms_db": -29.51,
-"mom50_db": -15.28,
-"naht": 0.0,
-"echt": false
-},
-"hell_beton_rennen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -29.48,
-"mom50_db": -15.46,
-"naht": 0.0,
-"echt": false
-},
-"hell_fliesen_gehen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.56,
-"rms_db": -27.17,
-"mom50_db": -15.61,
-"naht": 0.0,
-"echt": false
-},
-"hell_fliesen_gehen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.49,
-"rms_db": -27.53,
-"mom50_db": -15.77,
-"naht": 0.0,
-"echt": false
-},
-"hell_fliesen_gehen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.21,
-"rms_db": -27.48,
-"mom50_db": -15.35,
-"naht": 0.0,
-"echt": false
-},
-"hell_fliesen_gehen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.45,
-"rms_db": -27.93,
-"mom50_db": -16.09,
-"naht": 0.0,
-"echt": false
-},
-"hell_fliesen_rennen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.18,
-"rms_db": -28.97,
-"mom50_db": -15.15,
-"naht": 0.0,
-"echt": false
-},
-"hell_fliesen_rennen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.41,
-"rms_db": -29.37,
-"mom50_db": -15.11,
-"naht": 0.0,
-"echt": false
-},
-"hell_fliesen_rennen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -29.9,
-"mom50_db": -15.72,
-"naht": 0.0,
-"echt": false
-},
-"hell_fliesen_rennen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.55,
-"rms_db": -29.58,
-"mom50_db": -15.29,
-"naht": 0.0,
-"echt": false
-},
-"hell_pflaster_gehen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -27.82,
-"mom50_db": -15.13,
-"naht": 0.0,
-"echt": false
-},
-"hell_pflaster_gehen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.56,
-"rms_db": -27.96,
-"mom50_db": -15.35,
-"naht": 0.0,
-"echt": false
-},
-"hell_pflaster_gehen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.54,
-"rms_db": -27.89,
-"mom50_db": -15.12,
-"naht": 0.0,
-"echt": false
-},
-"hell_pflaster_gehen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.38,
-"rms_db": -27.58,
-"mom50_db": -15.28,
-"naht": 0.0,
-"echt": false
-},
-"hell_pflaster_rennen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.19,
-"rms_db": -29.31,
-"mom50_db": -15.32,
-"naht": 0.0,
-"echt": false
-},
-"hell_pflaster_rennen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.5,
-"rms_db": -29.2,
-"mom50_db": -15.17,
-"naht": 0.0,
-"echt": false
-},
-"hell_pflaster_rennen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.19,
-"rms_db": -29.34,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": false
-},
-"hell_pflaster_rennen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -28.98,
-"mom50_db": -15.02,
-"naht": 0.0,
-"echt": false
-},
-"hell_platten_gehen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.35,
-"rms_db": -27.87,
-"mom50_db": -15.35,
-"naht": 0.0,
-"echt": false
-},
-"hell_platten_gehen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -27.59,
-"mom50_db": -15.24,
-"naht": 0.0,
-"echt": false
-},
-"hell_platten_gehen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.28,
-"rms_db": -27.16,
-"mom50_db": -15.5,
-"naht": 0.0,
-"echt": false
-},
-"hell_platten_gehen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.05,
-"rms_db": -28.32,
-"mom50_db": -15.31,
-"naht": 0.0,
-"echt": false
-},
-"hell_platten_rennen_1": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -29.45,
-"mom50_db": -15.1,
-"naht": 0.0,
-"echt": false
-},
-"hell_platten_rennen_2": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.34,
-"rms_db": -29.42,
-"mom50_db": -15.32,
-"naht": 0.0,
-"echt": false
-},
-"hell_platten_rennen_3": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -29.28,
-"mom50_db": -15.03,
-"naht": 0.0,
-"echt": false
-},
-"hell_platten_rennen_4": {
-"dauer": 0.62,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.47,
-"rms_db": -29.55,
-"mom50_db": -15.46,
-"naht": 0.0,
-"echt": false
-},
-"mo_atem_sprint_1": {
-"dauer": 0.76,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -6.91,
-"rms_db": -25.13,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"mo_atem_sprint_2": {
-"dauer": 0.885,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -8.19,
-"rms_db": -23.45,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"mo_atem_sprint_3": {
-"dauer": 0.275,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -8.02,
-"rms_db": -22.97,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"mo_atem_sprint_4": {
-"dauer": 0.665,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -7.53,
-"rms_db": -25.3,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"mo_schritt_gehen_1": {
-"dauer": 0.32,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -24.22,
-"mom50_db": -15.64,
-"naht": 0.0,
-"echt": true
-},
-"mo_schritt_gehen_2": {
-"dauer": 0.32,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.23,
-"rms_db": -22.15,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"mo_schritt_gehen_3": {
-"dauer": 0.32,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.49,
-"rms_db": -23.52,
-"mom50_db": -15.02,
-"naht": 0.0,
-"echt": true
-},
-"mo_schritt_gehen_4": {
-"dauer": 0.32,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -23.28,
-"mom50_db": -15.13,
-"naht": 0.0,
-"echt": true
-},
-"mo_schritt_gehen_5": {
-"dauer": 0.32,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -24.51,
-"mom50_db": -15.69,
-"naht": 0.0,
-"echt": true
-},
-"mo_schritt_gehen_6": {
-"dauer": 0.32,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -23.48,
-"mom50_db": -15.13,
-"naht": 0.0,
-"echt": true
-},
-"mo_schritt_gehen_7": {
-"dauer": 0.32,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.56,
-"rms_db": -24.6,
-"mom50_db": -15.5,
-"naht": 0.0,
-"echt": true
-},
-"mo_schritt_gehen_8": {
-"dauer": 0.32,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -24.39,
-"mom50_db": -15.61,
-"naht": 0.0,
-"echt": true
-},
-"mo_schritt_rennen_1": {
-"dauer": 0.19,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -21.96,
-"mom50_db": -15.64,
-"naht": 0.0,
-"echt": true
-},
-"mo_schritt_rennen_2": {
-"dauer": 0.19,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.4,
-"rms_db": -20.91,
-"mom50_db": -15.0,
-"naht": 0.0,
-"echt": true
-},
-"mo_schritt_rennen_3": {
-"dauer": 0.19,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.49,
-"rms_db": -21.31,
-"mom50_db": -15.02,
-"naht": 0.0,
-"echt": true
-},
-"mo_schritt_rennen_4": {
-"dauer": 0.19,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -21.02,
-"mom50_db": -15.13,
-"naht": 0.0,
-"echt": true
-},
-"mo_schritt_rennen_5": {
-"dauer": 0.19,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.59,
-"rms_db": -22.25,
-"mom50_db": -15.69,
-"naht": 0.0,
-"echt": true
-},
-"mo_schritt_rennen_6": {
-"dauer": 0.19,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -21.25,
-"mom50_db": -15.13,
-"naht": 0.0,
-"echt": true
-},
-"mo_schritt_rennen_7": {
-"dauer": 0.19,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.56,
-"rms_db": -22.34,
-"mom50_db": -15.5,
-"naht": 0.0,
-"echt": true
-},
-"mo_schritt_rennen_8": {
-"dauer": 0.19,
-"kanaele": 1,
-"loop": false,
-"spitze_dbtp": -1.58,
-"rms_db": -22.14,
-"mom50_db": -15.61,
-"naht": 0.0,
-"echt": true
-}
+ "Taube_Abflug1": {
+  "dauer": 1.495,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.28,
+  "rms_db": -20.05,
+  "mom50_db": -10.62,
+  "naht": 0.0,
+  "echt": false
+ },
+ "Taube_Abflug2": {
+  "dauer": 1.861,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.17,
+  "rms_db": -20.13,
+  "mom50_db": -10.27,
+  "naht": 0.0,
+  "echt": false
+ },
+ "Taube_Abflug3": {
+  "dauer": 1.717,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.9,
+  "rms_db": -20.11,
+  "mom50_db": -9.97,
+  "naht": 0.0,
+  "echt": false
+ },
+ "Taube_Flattern": {
+  "dauer": 2.0,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.84,
+  "rms_db": -24.0,
+  "mom50_db": -15.6,
+  "naht": 0.0,
+  "echt": false
+ },
+ "Taube_Gurren1": {
+  "dauer": 0.894,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -18.97,
+  "rms_db": -30.0,
+  "mom50_db": -24.93,
+  "naht": 0.0,
+  "echt": false
+ },
+ "Taube_Gurren2": {
+  "dauer": 2.099,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -17.48,
+  "rms_db": -30.0,
+  "mom50_db": -23.41,
+  "naht": 0.0,
+  "echt": false
+ },
+ "Taube_Gurren3": {
+  "dauer": 1.267,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -19.32,
+  "rms_db": -30.0,
+  "mom50_db": -24.56,
+  "naht": 0.0,
+  "echt": false
+ },
+ "Taube_Gurren4": {
+  "dauer": 3.251,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -18.37,
+  "rms_db": -30.0,
+  "mom50_db": -24.15,
+  "naht": 0.0,
+  "echt": false
+ },
+ "Taube_Gurren5": {
+  "dauer": 2.359,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -18.78,
+  "rms_db": -30.0,
+  "mom50_db": -24.75,
+  "naht": 0.0,
+  "echt": false
+ },
+ "Taube_Gurren6": {
+  "dauer": 3.781,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -19.59,
+  "rms_db": -30.0,
+  "mom50_db": -25.03,
+  "naht": 0.0,
+  "echt": false
+ },
+ "Taube_Gurren7": {
+  "dauer": 1.926,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -18.89,
+  "rms_db": -30.0,
+  "mom50_db": -24.13,
+  "naht": 0.0,
+  "echt": false
+ },
+ "Taube_Gurren8": {
+  "dauer": 3.583,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -18.32,
+  "rms_db": -30.0,
+  "mom50_db": -24.28,
+  "naht": 0.0,
+  "echt": false
+ },
+ "Taube_Landung": {
+  "dauer": 0.8,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.57,
+  "rms_db": -24.0,
+  "mom50_db": -12.62,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_keuchen_aus_1": {
+  "dauer": 0.383,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.57,
+  "rms_db": -21.6,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_keuchen_aus_2": {
+  "dauer": 0.362,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -7.27,
+  "rms_db": -22.07,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_keuchen_aus_3": {
+  "dauer": 0.357,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.28,
+  "rms_db": -21.59,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_keuchen_aus_4": {
+  "dauer": 0.389,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -7.11,
+  "rms_db": -22.7,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_keuchen_aus_5": {
+  "dauer": 0.411,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.96,
+  "rms_db": -20.86,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_keuchen_aus_6": {
+  "dauer": 0.418,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.71,
+  "rms_db": -21.3,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_keuchen_ein_1": {
+  "dauer": 0.301,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.29,
+  "rms_db": -20.1,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_keuchen_ein_2": {
+  "dauer": 0.353,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.03,
+  "rms_db": -20.29,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_keuchen_ein_3": {
+  "dauer": 0.288,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.45,
+  "rms_db": -20.81,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_keuchen_ein_4": {
+  "dauer": 0.299,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.21,
+  "rms_db": -21.44,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_keuchen_ein_5": {
+  "dauer": 0.358,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.75,
+  "rms_db": -21.07,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_keuchen_ein_6": {
+  "dauer": 0.341,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.32,
+  "rms_db": -21.49,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_ruhig_aus_1": {
+  "dauer": 1.416,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.21,
+  "rms_db": -22.19,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_ruhig_aus_2": {
+  "dauer": 1.354,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.4,
+  "rms_db": -22.49,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_ruhig_aus_3": {
+  "dauer": 1.282,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.62,
+  "rms_db": -22.12,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_ruhig_aus_4": {
+  "dauer": 1.275,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -7.65,
+  "rms_db": -22.78,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_ruhig_ein_1": {
+  "dauer": 0.962,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.56,
+  "rms_db": -21.77,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_ruhig_ein_2": {
+  "dauer": 1.015,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -7.52,
+  "rms_db": -21.51,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_ruhig_ein_3": {
+  "dauer": 1.168,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.15,
+  "rms_db": -21.69,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_ruhig_ein_4": {
+  "dauer": 1.074,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.54,
+  "rms_db": -21.49,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_schnell_aus_1": {
+  "dauer": 0.59,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.68,
+  "rms_db": -21.76,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_schnell_aus_2": {
+  "dauer": 0.621,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.81,
+  "rms_db": -22.6,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_schnell_aus_3": {
+  "dauer": 0.602,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.38,
+  "rms_db": -21.1,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_schnell_aus_4": {
+  "dauer": 0.588,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.69,
+  "rms_db": -21.96,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_schnell_aus_5": {
+  "dauer": 0.537,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.64,
+  "rms_db": -21.04,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_schnell_aus_6": {
+  "dauer": 0.572,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -7.15,
+  "rms_db": -22.29,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_schnell_ein_1": {
+  "dauer": 0.422,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -7.0,
+  "rms_db": -21.31,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_schnell_ein_2": {
+  "dauer": 0.517,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -7.29,
+  "rms_db": -20.78,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_schnell_ein_3": {
+  "dauer": 0.51,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.25,
+  "rms_db": -21.42,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_schnell_ein_4": {
+  "dauer": 0.411,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.67,
+  "rms_db": -21.09,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_schnell_ein_5": {
+  "dauer": 0.47,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -7.54,
+  "rms_db": -21.73,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "atem_schnell_ein_6": {
+  "dauer": 0.504,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.75,
+  "rms_db": -21.07,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "auto_nass_1": {
+  "dauer": 9.0,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.41,
+  "rms_db": -26.63,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "auto_nass_2": {
+  "dauer": 9.0,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.22,
+  "rms_db": -24.42,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "auto_nass_3": {
+  "dauer": 9.0,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.84,
+  "rms_db": -25.09,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "auto_vorbei_1": {
+  "dauer": 9.0,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.45,
+  "rms_db": -23.87,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "auto_vorbei_2": {
+  "dauer": 9.0,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.64,
+  "rms_db": -23.85,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "auto_vorbei_3": {
+  "dauer": 9.0,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.26,
+  "rms_db": -24.82,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "auto_vorbei_4": {
+  "dauer": 9.0,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.06,
+  "rms_db": -23.99,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "auto_vorbei_5": {
+  "dauer": 9.0,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.56,
+  "rms_db": -22.7,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "brille_an": {
+  "dauer": 0.9,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.56,
+  "rms_db": -27.72,
+  "mom50_db": -15.66,
+  "naht": 0.0,
+  "echt": false
+ },
+ "brille_aus": {
+  "dauer": 0.9,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.57,
+  "rms_db": -27.4,
+  "mom50_db": -15.7,
+  "naht": 0.0,
+  "echt": false
+ },
+ "brunnen": {
+  "dauer": 29.0,
+  "kanaele": 1,
+  "loop": true,
+  "spitze_dbtp": -2.82,
+  "rms_db": -25.02,
+  "mom50_db": -18.91,
+  "naht": 0.014,
+  "echt": false
+ },
+ "cafe": {
+  "dauer": 39.0,
+  "kanaele": 2,
+  "loop": true,
+  "spitze_dbtp": -5.61,
+  "rms_db": -26.32,
+  "mom50_db": -12.74,
+  "naht": 0.076,
+  "echt": false
+ },
+ "fahrrad_1": {
+  "dauer": 5.335,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.19,
+  "rms_db": -25.01,
+  "mom50_db": -15.11,
+  "naht": 0.0,
+  "echt": false
+ },
+ "fahrrad_2": {
+  "dauer": 4.182,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.14,
+  "rms_db": -25.27,
+  "mom50_db": -15.07,
+  "naht": 0.0,
+  "echt": false
+ },
+ "fahrrad_3": {
+  "dauer": 5.104,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.13,
+  "rms_db": -25.29,
+  "mom50_db": -15.23,
+  "naht": 0.0,
+  "echt": false
+ },
+ "fahrradklingel_1": {
+  "dauer": 1.8,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -9.91,
+  "rms_db": -31.12,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "fahrradklingel_2": {
+  "dauer": 1.8,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -10.11,
+  "rms_db": -28.72,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "gelaender_griff_1": {
+  "dauer": 0.8,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.04,
+  "rms_db": -26.15,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "gelaender_griff_2": {
+  "dauer": 0.8,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.21,
+  "rms_db": -26.11,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "gelaender_griff_3": {
+  "dauer": 0.8,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.24,
+  "rms_db": -26.1,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "glocke_fern": {
+  "dauer": 7.0,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -7.77,
+  "rms_db": -26.31,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "grappler_haken_1": {
+  "dauer": 0.9,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.81,
+  "rms_db": -27.29,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "grappler_haken_2": {
+  "dauer": 0.9,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.21,
+  "rms_db": -27.3,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "grappler_haken_3": {
+  "dauer": 0.9,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.76,
+  "rms_db": -27.46,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "grappler_loesen_1": {
+  "dauer": 0.7,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -26.33,
+  "mom50_db": -15.23,
+  "naht": 0.0,
+  "echt": false
+ },
+ "grappler_loesen_2": {
+  "dauer": 0.7,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -26.43,
+  "mom50_db": -15.23,
+  "naht": 0.0,
+  "echt": false
+ },
+ "grappler_schuss_1": {
+  "dauer": 1.1,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -8.86,
+  "rms_db": -27.74,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "grappler_schuss_2": {
+  "dauer": 1.1,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -8.88,
+  "rms_db": -27.8,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "grappler_schuss_3": {
+  "dauer": 1.1,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -8.93,
+  "rms_db": -27.82,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "grappler_seil_1": {
+  "dauer": 0.9,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -20.19,
+  "mom50_db": -15.13,
+  "naht": 0.0,
+  "echt": false
+ },
+ "grappler_seil_2": {
+  "dauer": 0.9,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -19.38,
+  "mom50_db": -15.33,
+  "naht": 0.0,
+  "echt": false
+ },
+ "grappler_seil_3": {
+  "dauer": 0.9,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -20.41,
+  "mom50_db": -15.05,
+  "naht": 0.0,
+  "echt": false
+ },
+ "grappler_spule": {
+  "dauer": 2.4,
+  "kanaele": 1,
+  "loop": true,
+  "spitze_dbtp": -6.9,
+  "rms_db": -25.41,
+  "mom50_db": -21.43,
+  "naht": 0.111,
+  "echt": false
+ },
+ "grappler_winde": {
+  "dauer": 3.6,
+  "kanaele": 1,
+  "loop": true,
+  "spitze_dbtp": -10.77,
+  "rms_db": -23.51,
+  "mom50_db": -20.91,
+  "naht": 0.029,
+  "echt": false
+ },
+ "grund_nacht": {
+  "dauer": 59.0,
+  "kanaele": 2,
+  "loop": true,
+  "spitze_dbtp": -8.77,
+  "rms_db": -23.53,
+  "mom50_db": -18.26,
+  "naht": 0.537,
+  "echt": false
+ },
+ "grund_tag": {
+  "dauer": 61.0,
+  "kanaele": 2,
+  "loop": true,
+  "spitze_dbtp": -8.48,
+  "rms_db": -23.92,
+  "mom50_db": -19.42,
+  "naht": 0.308,
+  "echt": false
+ },
+ "landung_asphalt_1": {
+  "dauer": 0.95,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.21,
+  "rms_db": -27.64,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "landung_asphalt_2": {
+  "dauer": 0.95,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.76,
+  "rms_db": -27.72,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "landung_asphalt_3": {
+  "dauer": 0.95,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.37,
+  "rms_db": -27.26,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "landung_asphalt_4": {
+  "dauer": 0.95,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.71,
+  "rms_db": -27.61,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "landung_gras_1": {
+  "dauer": 0.95,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -26.96,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "landung_gras_2": {
+  "dauer": 0.95,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -27.46,
+  "mom50_db": -15.05,
+  "naht": 0.0,
+  "echt": false
+ },
+ "landung_gras_3": {
+  "dauer": 0.95,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.36,
+  "rms_db": -27.43,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "landung_gras_4": {
+  "dauer": 0.95,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.5,
+  "rms_db": -27.43,
+  "mom50_db": -15.02,
+  "naht": 0.0,
+  "echt": false
+ },
+ "landung_metall_1": {
+  "dauer": 0.95,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.53,
+  "rms_db": -26.95,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "landung_metall_2": {
+  "dauer": 0.95,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.9,
+  "rms_db": -27.04,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "landung_metall_3": {
+  "dauer": 0.95,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.32,
+  "rms_db": -26.97,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "landung_metall_4": {
+  "dauer": 0.95,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.93,
+  "rms_db": -27.0,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "landung_pflaster_1": {
+  "dauer": 0.95,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.76,
+  "rms_db": -27.48,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "landung_pflaster_2": {
+  "dauer": 0.95,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.73,
+  "rms_db": -27.18,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "landung_pflaster_3": {
+  "dauer": 0.95,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.56,
+  "rms_db": -26.97,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "landung_pflaster_4": {
+  "dauer": 0.95,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.21,
+  "rms_db": -27.37,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "menschen_dicht": {
+  "dauer": 47.0,
+  "kanaele": 2,
+  "loop": true,
+  "spitze_dbtp": -9.03,
+  "rms_db": -26.23,
+  "mom50_db": -16.84,
+  "naht": 0.185,
+  "echt": false
+ },
+ "menschen_locker": {
+  "dauer": 43.0,
+  "kanaele": 2,
+  "loop": true,
+  "spitze_dbtp": -7.4,
+  "rms_db": -26.33,
+  "mom50_db": -13.34,
+  "naht": 0.056,
+  "echt": false
+ },
+ "regen_blaetter": {
+  "dauer": 27.0,
+  "kanaele": 2,
+  "loop": true,
+  "spitze_dbtp": -1.96,
+  "rms_db": -26.99,
+  "mom50_db": -17.57,
+  "naht": 0.225,
+  "echt": false
+ },
+ "regen_dach": {
+  "dauer": 21.0,
+  "kanaele": 2,
+  "loop": true,
+  "spitze_dbtp": -1.59,
+  "rms_db": -24.96,
+  "mom50_db": -14.23,
+  "naht": 0.035,
+  "echt": false
+ },
+ "regen_pflaster": {
+  "dauer": 31.0,
+  "kanaele": 2,
+  "loop": true,
+  "spitze_dbtp": -4.19,
+  "rms_db": -28.69,
+  "mom50_db": -19.28,
+  "naht": 0.058,
+  "echt": false
+ },
+ "regen_pfuetze": {
+  "dauer": 23.0,
+  "kanaele": 2,
+  "loop": true,
+  "spitze_dbtp": -3.97,
+  "rms_db": -28.21,
+  "mom50_db": -18.92,
+  "naht": 0.149,
+  "echt": false
+ },
+ "regen_rinne": {
+  "dauer": 19.0,
+  "kanaele": 2,
+  "loop": true,
+  "spitze_dbtp": -8.29,
+  "rms_db": -25.96,
+  "mom50_db": -16.33,
+  "naht": 0.061,
+  "echt": false
+ },
+ "roller_bremse": {
+  "dauer": 4.8,
+  "kanaele": 1,
+  "loop": true,
+  "spitze_dbtp": -9.76,
+  "rms_db": -24.23,
+  "mom50_db": -18.75,
+  "naht": 0.299,
+  "echt": false
+ },
+ "roller_klappern": {
+  "dauer": 11.2,
+  "kanaele": 1,
+  "loop": true,
+  "spitze_dbtp": -1.55,
+  "rms_db": -23.43,
+  "mom50_db": -13.56,
+  "naht": 0.0,
+  "echt": false
+ },
+ "roller_klingel_1": {
+  "dauer": 2.0,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -10.06,
+  "rms_db": -32.73,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "roller_klingel_2": {
+  "dauer": 2.0,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -10.12,
+  "rms_db": -32.7,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "roller_klingel_3": {
+  "dauer": 2.0,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -10.13,
+  "rms_db": -32.7,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "roller_motor_frei": {
+  "dauer": 9.6,
+  "kanaele": 1,
+  "loop": true,
+  "spitze_dbtp": -11.24,
+  "rms_db": -21.53,
+  "mom50_db": -21.01,
+  "naht": 0.398,
+  "echt": false
+ },
+ "roller_motor_last": {
+  "dauer": 9.6,
+  "kanaele": 1,
+  "loop": true,
+  "spitze_dbtp": -13.34,
+  "rms_db": -22.07,
+  "mom50_db": -20.48,
+  "naht": 0.123,
+  "echt": false
+ },
+ "roller_reifen_asphalt": {
+  "dauer": 11.2,
+  "kanaele": 1,
+  "loop": true,
+  "spitze_dbtp": -5.98,
+  "rms_db": -23.49,
+  "mom50_db": -19.82,
+  "naht": 0.01,
+  "echt": false
+ },
+ "roller_reifen_nass": {
+  "dauer": 11.2,
+  "kanaele": 1,
+  "loop": true,
+  "spitze_dbtp": -7.63,
+  "rms_db": -26.08,
+  "mom50_db": -19.47,
+  "naht": 0.149,
+  "echt": false
+ },
+ "roller_reifen_pflaster": {
+  "dauer": 11.2,
+  "kanaele": 1,
+  "loop": true,
+  "spitze_dbtp": -5.03,
+  "rms_db": -21.19,
+  "mom50_db": -19.24,
+  "naht": 0.15,
+  "echt": false
+ },
+ "roller_reifen_platten": {
+  "dauer": 11.2,
+  "kanaele": 1,
+  "loop": true,
+  "spitze_dbtp": -1.59,
+  "rms_db": -22.41,
+  "mom50_db": -19.15,
+  "naht": 0.043,
+  "echt": false
+ },
+ "roller_staender_1": {
+  "dauer": 0.7,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -27.17,
+  "mom50_db": -15.03,
+  "naht": 0.0,
+  "echt": false
+ },
+ "roller_staender_2": {
+  "dauer": 0.7,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -26.95,
+  "mom50_db": -15.02,
+  "naht": 0.0,
+  "echt": false
+ },
+ "roller_staender_3": {
+  "dauer": 0.7,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -27.14,
+  "mom50_db": -15.03,
+  "naht": 0.0,
+  "echt": false
+ },
+ "roller_stoss_1": {
+  "dauer": 0.55,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -24.08,
+  "mom50_db": -15.02,
+  "naht": 0.0,
+  "echt": false
+ },
+ "roller_stoss_2": {
+  "dauer": 0.55,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.57,
+  "rms_db": -24.28,
+  "mom50_db": -15.04,
+  "naht": 0.0,
+  "echt": false
+ },
+ "roller_stoss_3": {
+  "dauer": 0.55,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -24.18,
+  "mom50_db": -15.03,
+  "naht": 0.0,
+  "echt": false
+ },
+ "roller_stoss_4": {
+  "dauer": 0.55,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -24.22,
+  "mom50_db": -15.03,
+  "naht": 0.0,
+  "echt": false
+ },
+ "rollkoffer_1": {
+  "dauer": 8.325,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -26.33,
+  "mom50_db": -15.13,
+  "naht": 0.0,
+  "echt": false
+ },
+ "rollkoffer_2": {
+  "dauer": 8.182,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -25.31,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "rollkoffer_3": {
+  "dauer": 7.629,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -25.89,
+  "mom50_db": -15.07,
+  "naht": 0.0,
+  "echt": false
+ },
+ "rutschen_gelaender": {
+  "dauer": 5.3,
+  "kanaele": 1,
+  "loop": true,
+  "spitze_dbtp": -1.9,
+  "rms_db": -24.5,
+  "mom50_db": -17.22,
+  "naht": 0.021,
+  "echt": false
+ },
+ "rutschen_gras": {
+  "dauer": 5.3,
+  "kanaele": 1,
+  "loop": true,
+  "spitze_dbtp": -8.55,
+  "rms_db": -25.25,
+  "mom50_db": -17.31,
+  "naht": 0.109,
+  "echt": false
+ },
+ "rutschen_stein": {
+  "dauer": 5.3,
+  "kanaele": 1,
+  "loop": true,
+  "spitze_dbtp": -4.7,
+  "rms_db": -24.81,
+  "mom50_db": -18.6,
+  "naht": 0.19,
+  "echt": false
+ },
+ "scan_welle": {
+  "dauer": 2.2,
+  "kanaele": 2,
+  "loop": false,
+  "spitze_dbtp": -8.08,
+  "rms_db": -25.87,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schlag_fern_1": {
+  "dauer": 1.5,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.82,
+  "rms_db": -26.08,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schlag_fern_2": {
+  "dauer": 1.5,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.15,
+  "rms_db": -26.3,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schlag_fern_3": {
+  "dauer": 1.5,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.87,
+  "rms_db": -26.1,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_gehen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.57,
+  "rms_db": -25.13,
+  "mom50_db": -15.14,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_gehen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.5,
+  "rms_db": -24.99,
+  "mom50_db": -15.07,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_gehen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.52,
+  "rms_db": -25.54,
+  "mom50_db": -15.04,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_gehen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -25.59,
+  "mom50_db": -15.07,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_gehen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.32,
+  "rms_db": -25.9,
+  "mom50_db": -15.09,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_gehen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -25.68,
+  "mom50_db": -15.08,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_gehen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -25.24,
+  "mom50_db": -15.09,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_gehen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.57,
+  "rms_db": -25.29,
+  "mom50_db": -15.08,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_rennen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.7,
+  "rms_db": -26.57,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_rennen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.36,
+  "rms_db": -26.29,
+  "mom50_db": -15.03,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_rennen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.88,
+  "rms_db": -26.54,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_rennen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -26.53,
+  "mom50_db": -15.07,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_rennen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -26.54,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_rennen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.49,
+  "rms_db": -26.29,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_rennen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -26.68,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_rennen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.97,
+  "rms_db": -26.48,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_schleichen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.0,
+  "rms_db": -24.83,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_schleichen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.57,
+  "rms_db": -23.99,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_schleichen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -25.27,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_schleichen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.28,
+  "rms_db": -25.19,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_schleichen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.77,
+  "rms_db": -25.12,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_asphalt_schleichen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.53,
+  "rms_db": -24.27,
+  "mom50_db": -15.03,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_gehen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -25.51,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_gehen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.51,
+  "rms_db": -25.7,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_gehen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.53,
+  "rms_db": -25.05,
+  "mom50_db": -15.05,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_gehen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.63,
+  "rms_db": -26.11,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_gehen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.5,
+  "rms_db": -25.09,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_gehen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.7,
+  "rms_db": -25.38,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_gehen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.49,
+  "rms_db": -24.1,
+  "mom50_db": -15.03,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_gehen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.15,
+  "rms_db": -25.84,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_rennen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.3,
+  "rms_db": -25.82,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_rennen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.59,
+  "rms_db": -25.7,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_rennen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.43,
+  "rms_db": -25.96,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_rennen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.55,
+  "rms_db": -25.93,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_rennen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.63,
+  "rms_db": -26.29,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_rennen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.26,
+  "rms_db": -25.61,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_rennen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.09,
+  "rms_db": -25.84,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_rennen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.88,
+  "rms_db": -25.03,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_schleichen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -25.53,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_schleichen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.63,
+  "rms_db": -25.49,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_schleichen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.5,
+  "rms_db": -25.79,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_schleichen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.04,
+  "rms_db": -25.32,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_schleichen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.52,
+  "rms_db": -25.79,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_beton_schleichen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -25.55,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_gehen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -26.27,
+  "mom50_db": -15.4,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_gehen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -24.46,
+  "mom50_db": -15.13,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_gehen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -26.25,
+  "mom50_db": -15.29,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_gehen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.52,
+  "rms_db": -26.39,
+  "mom50_db": -15.31,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_gehen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.16,
+  "rms_db": -26.37,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_gehen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -26.3,
+  "mom50_db": -15.02,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_gehen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -25.95,
+  "mom50_db": -15.27,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_gehen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.45,
+  "rms_db": -26.34,
+  "mom50_db": -15.11,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_rennen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.83,
+  "rms_db": -26.44,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_rennen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.5,
+  "rms_db": -26.59,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_rennen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.22,
+  "rms_db": -26.75,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_rennen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.94,
+  "rms_db": -26.43,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_rennen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.16,
+  "rms_db": -26.59,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_rennen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.5,
+  "rms_db": -26.54,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_rennen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.79,
+  "rms_db": -26.88,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_rennen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.54,
+  "rms_db": -26.92,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_schleichen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -25.8,
+  "mom50_db": -15.04,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_schleichen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.54,
+  "rms_db": -26.07,
+  "mom50_db": -15.07,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_schleichen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.74,
+  "rms_db": -26.64,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_schleichen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.42,
+  "rms_db": -26.71,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_schleichen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -25.88,
+  "mom50_db": -15.21,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_fliesen_schleichen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.62,
+  "rms_db": -25.92,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_gehen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.52,
+  "rms_db": -25.84,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_gehen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.29,
+  "rms_db": -23.74,
+  "mom50_db": -15.16,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_gehen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.31,
+  "rms_db": -24.04,
+  "mom50_db": -15.24,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_gehen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.49,
+  "rms_db": -24.95,
+  "mom50_db": -15.22,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_gehen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -25.43,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_gehen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -24.7,
+  "mom50_db": -15.09,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_gehen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.51,
+  "rms_db": -24.32,
+  "mom50_db": -15.45,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_gehen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.37,
+  "rms_db": -24.71,
+  "mom50_db": -15.12,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_rennen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -27.41,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_rennen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.53,
+  "rms_db": -26.99,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_rennen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -27.79,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_rennen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.47,
+  "rms_db": -27.16,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_rennen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.77,
+  "rms_db": -27.17,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_rennen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.61,
+  "rms_db": -27.14,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_rennen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -27.33,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_rennen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -27.27,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_schleichen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.49,
+  "rms_db": -23.55,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_schleichen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.47,
+  "rms_db": -22.87,
+  "mom50_db": -15.27,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_schleichen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.57,
+  "rms_db": -24.46,
+  "mom50_db": -15.04,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_schleichen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.55,
+  "rms_db": -23.68,
+  "mom50_db": -15.34,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_schleichen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -26.68,
+  "mom50_db": -15.02,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_gras_schleichen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -24.0,
+  "mom50_db": -15.15,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_gehen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.75,
+  "rms_db": -25.36,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_gehen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.49,
+  "rms_db": -25.17,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_gehen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.99,
+  "rms_db": -25.44,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_gehen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.12,
+  "rms_db": -24.73,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_gehen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.68,
+  "rms_db": -24.6,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_gehen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.42,
+  "rms_db": -25.01,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_gehen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.35,
+  "rms_db": -24.97,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_gehen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.03,
+  "rms_db": -24.97,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_rennen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.93,
+  "rms_db": -25.05,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_rennen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.95,
+  "rms_db": -25.14,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_rennen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.33,
+  "rms_db": -25.44,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_rennen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.84,
+  "rms_db": -25.26,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_rennen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.1,
+  "rms_db": -25.41,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_rennen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.02,
+  "rms_db": -25.16,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_rennen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.6,
+  "rms_db": -25.3,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_rennen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.38,
+  "rms_db": -25.04,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_schleichen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.9,
+  "rms_db": -24.36,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_schleichen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.55,
+  "rms_db": -24.68,
+  "mom50_db": -15.02,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_schleichen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.48,
+  "rms_db": -24.52,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_schleichen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.98,
+  "rms_db": -25.0,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_schleichen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.46,
+  "rms_db": -24.97,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_holz_schleichen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.72,
+  "rms_db": -25.32,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_gehen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.53,
+  "rms_db": -25.27,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_gehen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.35,
+  "rms_db": -24.86,
+  "mom50_db": -15.1,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_gehen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.5,
+  "rms_db": -25.24,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_gehen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.01,
+  "rms_db": -25.93,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_gehen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.54,
+  "rms_db": -25.41,
+  "mom50_db": -15.02,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_gehen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.18,
+  "rms_db": -25.93,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_gehen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.53,
+  "rms_db": -25.19,
+  "mom50_db": -15.04,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_gehen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.48,
+  "rms_db": -25.73,
+  "mom50_db": -15.02,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_rennen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.99,
+  "rms_db": -27.2,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_rennen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.05,
+  "rms_db": -28.05,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_rennen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.07,
+  "rms_db": -27.43,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_rennen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.97,
+  "rms_db": -27.47,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_rennen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.85,
+  "rms_db": -27.89,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_rennen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.7,
+  "rms_db": -27.84,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_rennen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.37,
+  "rms_db": -28.33,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_rennen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.17,
+  "rms_db": -28.29,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_schleichen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.36,
+  "rms_db": -23.67,
+  "mom50_db": -15.17,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_schleichen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -26.25,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_schleichen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.49,
+  "rms_db": -24.0,
+  "mom50_db": -15.47,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_schleichen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.56,
+  "rms_db": -25.12,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_schleichen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.37,
+  "rms_db": -24.06,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_kies_schleichen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -24.94,
+  "mom50_db": -15.04,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_gehen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.58,
+  "rms_db": -25.03,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_gehen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.46,
+  "rms_db": -24.58,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_gehen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.68,
+  "rms_db": -25.05,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_gehen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.2,
+  "rms_db": -24.23,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_gehen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.23,
+  "rms_db": -23.62,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_gehen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.64,
+  "rms_db": -25.04,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_gehen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.53,
+  "rms_db": -24.07,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_gehen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.31,
+  "rms_db": -24.32,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_rennen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.54,
+  "rms_db": -24.86,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_rennen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -7.98,
+  "rms_db": -24.56,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_rennen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.75,
+  "rms_db": -25.03,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_rennen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.1,
+  "rms_db": -25.05,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_rennen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.91,
+  "rms_db": -25.85,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_rennen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.84,
+  "rms_db": -25.56,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_rennen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.43,
+  "rms_db": -25.3,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_rennen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.62,
+  "rms_db": -24.4,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_schleichen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.56,
+  "rms_db": -21.96,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_schleichen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.5,
+  "rms_db": -22.53,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_schleichen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.72,
+  "rms_db": -22.19,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_schleichen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.83,
+  "rms_db": -21.79,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_schleichen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.39,
+  "rms_db": -23.59,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_metall_schleichen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.21,
+  "rms_db": -22.66,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_gehen_1": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.53,
+  "rms_db": -27.33,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_gehen_2": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -28.2,
+  "mom50_db": -15.05,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_gehen_3": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.13,
+  "rms_db": -27.26,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_gehen_4": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.46,
+  "rms_db": -27.35,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_gehen_5": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.86,
+  "rms_db": -27.56,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_gehen_6": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.26,
+  "rms_db": -27.47,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_rennen_1": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.57,
+  "rms_db": -27.01,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_rennen_2": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.4,
+  "rms_db": -24.74,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_rennen_3": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.83,
+  "rms_db": -26.85,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_rennen_4": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.46,
+  "rms_db": -26.78,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_rennen_5": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.23,
+  "rms_db": -25.09,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_rennen_6": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.67,
+  "rms_db": -26.32,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_schleichen_1": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.52,
+  "rms_db": -28.11,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_schleichen_2": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -28.05,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_schleichen_3": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.5,
+  "rms_db": -28.13,
+  "mom50_db": -15.16,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_schleichen_4": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.28,
+  "rms_db": -28.73,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_schleichen_5": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.16,
+  "rms_db": -28.35,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_nass_schleichen_6": {
+  "dauer": 0.75,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.89,
+  "rms_db": -28.49,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_gehen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -25.94,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_gehen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -26.37,
+  "mom50_db": -15.08,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_gehen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.49,
+  "rms_db": -26.22,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_gehen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.72,
+  "rms_db": -26.18,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_gehen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.03,
+  "rms_db": -26.49,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_gehen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.86,
+  "rms_db": -26.06,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_gehen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.56,
+  "rms_db": -26.05,
+  "mom50_db": -15.37,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_gehen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -26.05,
+  "mom50_db": -15.1,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_rennen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.46,
+  "rms_db": -26.56,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_rennen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.55,
+  "rms_db": -26.59,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_rennen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.38,
+  "rms_db": -26.42,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_rennen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -26.09,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_rennen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.77,
+  "rms_db": -26.39,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_rennen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.88,
+  "rms_db": -26.38,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_rennen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.93,
+  "rms_db": -26.51,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_rennen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.05,
+  "rms_db": -26.38,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_schleichen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.54,
+  "rms_db": -25.83,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_schleichen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.5,
+  "rms_db": -25.75,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_schleichen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.29,
+  "rms_db": -25.81,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_schleichen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -25.47,
+  "mom50_db": -15.02,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_schleichen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.67,
+  "rms_db": -25.91,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_pflaster_schleichen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.14,
+  "rms_db": -25.83,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_gehen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.75,
+  "rms_db": -26.16,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_gehen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -25.37,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_gehen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -25.46,
+  "mom50_db": -15.02,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_gehen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.36,
+  "rms_db": -26.09,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_gehen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.4,
+  "rms_db": -26.03,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_gehen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -26.07,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_gehen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -25.91,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_gehen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -26.04,
+  "mom50_db": -15.07,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_rennen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.15,
+  "rms_db": -26.17,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_rennen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.52,
+  "rms_db": -26.19,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_rennen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.56,
+  "rms_db": -26.18,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_rennen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.44,
+  "rms_db": -26.15,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_rennen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.89,
+  "rms_db": -26.26,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_rennen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.16,
+  "rms_db": -26.17,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_rennen_7": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.85,
+  "rms_db": -25.64,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_rennen_8": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.43,
+  "rms_db": -26.38,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_schleichen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.04,
+  "rms_db": -25.94,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_schleichen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.42,
+  "rms_db": -25.55,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_schleichen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.21,
+  "rms_db": -25.13,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_schleichen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.64,
+  "rms_db": -25.26,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_schleichen_5": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -25.63,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "schritt_platten_schleichen_6": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.1,
+  "rms_db": -25.73,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stadtbahn_1": {
+  "dauer": 15.0,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.8,
+  "rms_db": -19.09,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stadtbahn_2": {
+  "dauer": 15.0,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.93,
+  "rms_db": -19.43,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stadtbahn_3": {
+  "dauer": 15.0,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.44,
+  "rms_db": -19.82,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stadtbahn_klingel_1": {
+  "dauer": 2.4,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -8.64,
+  "rms_db": -29.15,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stadtbahn_klingel_2": {
+  "dauer": 2.4,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -8.11,
+  "rms_db": -26.46,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stoff_gehen_1": {
+  "dauer": 0.34,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -22.34,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stoff_gehen_2": {
+  "dauer": 0.34,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.82,
+  "rms_db": -22.43,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stoff_gehen_3": {
+  "dauer": 0.34,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.97,
+  "rms_db": -22.76,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stoff_gehen_4": {
+  "dauer": 0.34,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.22,
+  "rms_db": -22.89,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stoff_gehen_5": {
+  "dauer": 0.34,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.64,
+  "rms_db": -24.29,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stoff_gehen_6": {
+  "dauer": 0.34,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.2,
+  "rms_db": -23.78,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stoff_gehen_7": {
+  "dauer": 0.34,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.53,
+  "rms_db": -21.49,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stoff_gehen_8": {
+  "dauer": 0.34,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.15,
+  "rms_db": -23.99,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stoff_rennen_1": {
+  "dauer": 0.24,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.32,
+  "rms_db": -23.84,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stoff_rennen_2": {
+  "dauer": 0.24,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.4,
+  "rms_db": -21.09,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stoff_rennen_3": {
+  "dauer": 0.24,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.09,
+  "rms_db": -20.76,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stoff_rennen_4": {
+  "dauer": 0.24,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.35,
+  "rms_db": -21.93,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stoff_rennen_5": {
+  "dauer": 0.24,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.54,
+  "rms_db": -22.77,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stoff_rennen_6": {
+  "dauer": 0.24,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.13,
+  "rms_db": -23.65,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stoff_rennen_7": {
+  "dauer": 0.24,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.05,
+  "rms_db": -22.95,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "stoff_rennen_8": {
+  "dauer": 0.24,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.39,
+  "rms_db": -22.48,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "ubahn_1": {
+  "dauer": 15.801,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.66,
+  "rms_db": -22.68,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "ubahn_2": {
+  "dauer": 15.687,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.17,
+  "rms_db": -23.21,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "ubahn_3": {
+  "dauer": 15.364,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.26,
+  "rms_db": -21.09,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "ubahn_eingang": {
+  "dauer": 26.0,
+  "kanaele": 1,
+  "loop": true,
+  "spitze_dbtp": -8.39,
+  "rms_db": -21.92,
+  "mom50_db": -20.03,
+  "naht": 0.43,
+  "echt": false
+ },
+ "ui_auf": {
+  "dauer": 0.38,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.95,
+  "rms_db": -24.22,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "ui_hover": {
+  "dauer": 0.142,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -24.36,
+  "mom50_db": -17.96,
+  "naht": 0.0,
+  "echt": false
+ },
+ "ui_klick": {
+  "dauer": 0.202,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.55,
+  "rms_db": -21.28,
+  "mom50_db": -15.87,
+  "naht": 0.0,
+  "echt": false
+ },
+ "ui_regler": {
+  "dauer": 0.062,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -23.94,
+  "mom50_db": -22.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "ui_start": {
+  "dauer": 1.6,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.89,
+  "rms_db": -26.56,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "ui_toast": {
+  "dauer": 0.502,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.68,
+  "rms_db": -26.13,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "ui_zu": {
+  "dauer": 0.38,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.92,
+  "rms_db": -24.99,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "ui_zurueck": {
+  "dauer": 0.202,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -21.54,
+  "mom50_db": -15.44,
+  "naht": 0.0,
+  "echt": false
+ },
+ "verkehr_fern": {
+  "dauer": 53.0,
+  "kanaele": 2,
+  "loop": true,
+  "spitze_dbtp": -9.08,
+  "rms_db": -24.83,
+  "mom50_db": -18.25,
+  "naht": 0.199,
+  "echt": false
+ },
+ "whoosh_1": {
+  "dauer": 0.559,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.88,
+  "rms_db": -21.99,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "whoosh_2": {
+  "dauer": 0.444,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.3,
+  "rms_db": -21.97,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "whoosh_3": {
+  "dauer": 0.509,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.73,
+  "rms_db": -22.12,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "wind_blaetter": {
+  "dauer": 37.0,
+  "kanaele": 2,
+  "loop": true,
+  "spitze_dbtp": -1.58,
+  "rms_db": -28.54,
+  "mom50_db": -11.95,
+  "naht": 0.193,
+  "echt": false
+ },
+ "wind_kopf": {
+  "dauer": 13.0,
+  "kanaele": 2,
+  "loop": true,
+  "spitze_dbtp": -5.22,
+  "rms_db": -24.3,
+  "mom50_db": -15.31,
+  "naht": 0.055,
+  "echt": false
+ },
+ "wind_stadt": {
+  "dauer": 43.0,
+  "kanaele": 2,
+  "loop": true,
+  "spitze_dbtp": -3.56,
+  "rms_db": -24.53,
+  "mom50_db": -12.53,
+  "naht": 0.138,
+  "echt": false
+ },
+ "luca_atem_sprint_1": {
+  "dauer": 0.435,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.09,
+  "rms_db": -22.39,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_atem_sprint_10": {
+  "dauer": 0.885,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.92,
+  "rms_db": -22.52,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_atem_sprint_2": {
+  "dauer": 0.665,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.74,
+  "rms_db": -21.83,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_atem_sprint_3": {
+  "dauer": 0.585,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.01,
+  "rms_db": -22.29,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_atem_sprint_4": {
+  "dauer": 0.245,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.64,
+  "rms_db": -22.73,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_atem_sprint_5": {
+  "dauer": 0.44,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.74,
+  "rms_db": -20.41,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_atem_sprint_6": {
+  "dauer": 0.885,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -5.63,
+  "rms_db": -20.62,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_atem_sprint_7": {
+  "dauer": 0.705,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.95,
+  "rms_db": -20.48,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_atem_sprint_8": {
+  "dauer": 0.685,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.14,
+  "rms_db": -21.07,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_atem_sprint_9": {
+  "dauer": 0.505,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -4.26,
+  "rms_db": -20.29,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_schritt_gehen_1": {
+  "dauer": 0.32,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -23.93,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_schritt_gehen_2": {
+  "dauer": 0.32,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.1,
+  "rms_db": -23.31,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_schritt_gehen_3": {
+  "dauer": 0.32,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -22.81,
+  "mom50_db": -15.21,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_schritt_gehen_4": {
+  "dauer": 0.32,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -22.78,
+  "mom50_db": -15.02,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_schritt_gehen_5": {
+  "dauer": 0.32,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -22.61,
+  "mom50_db": -15.15,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_schritt_gehen_6": {
+  "dauer": 0.32,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -3.19,
+  "rms_db": -22.25,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_schritt_gehen_7": {
+  "dauer": 0.32,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -2.67,
+  "rms_db": -23.56,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_schritt_gehen_8": {
+  "dauer": 0.32,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -22.32,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_schritt_rennen_1": {
+  "dauer": 0.19,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -21.72,
+  "mom50_db": -15.41,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_schritt_rennen_2": {
+  "dauer": 0.19,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.57,
+  "rms_db": -20.35,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_schritt_rennen_3": {
+  "dauer": 0.19,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.57,
+  "rms_db": -21.9,
+  "mom50_db": -15.06,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_schritt_rennen_4": {
+  "dauer": 0.19,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -22.66,
+  "mom50_db": -15.02,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_schritt_rennen_5": {
+  "dauer": 0.19,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -25.75,
+  "mom50_db": -16.94,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_schritt_rennen_6": {
+  "dauer": 0.19,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -19.84,
+  "mom50_db": -15.11,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_schritt_rennen_7": {
+  "dauer": 0.19,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.55,
+  "rms_db": -21.86,
+  "mom50_db": -15.67,
+  "naht": 0.0,
+  "echt": true
+ },
+ "luca_schritt_rennen_8": {
+  "dauer": 0.19,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -22.99,
+  "mom50_db": -15.49,
+  "naht": 0.0,
+  "echt": true
+ },
+ "hell_asphalt_gehen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.41,
+  "rms_db": -25.4,
+  "mom50_db": -15.25,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_asphalt_gehen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.5,
+  "rms_db": -26.15,
+  "mom50_db": -15.03,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_asphalt_gehen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.53,
+  "rms_db": -27.07,
+  "mom50_db": -15.28,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_asphalt_gehen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.3,
+  "rms_db": -26.78,
+  "mom50_db": -15.22,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_asphalt_rennen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -28.94,
+  "mom50_db": -15.01,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_asphalt_rennen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.2,
+  "rms_db": -29.22,
+  "mom50_db": -15.29,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_asphalt_rennen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.45,
+  "rms_db": -28.8,
+  "mom50_db": -15.04,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_asphalt_rennen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.57,
+  "rms_db": -28.77,
+  "mom50_db": -15.15,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_beton_gehen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -27.61,
+  "mom50_db": -15.67,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_beton_gehen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.38,
+  "rms_db": -27.5,
+  "mom50_db": -15.46,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_beton_gehen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.56,
+  "rms_db": -28.02,
+  "mom50_db": -15.68,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_beton_gehen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.49,
+  "rms_db": -28.54,
+  "mom50_db": -15.44,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_beton_rennen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.07,
+  "rms_db": -29.55,
+  "mom50_db": -15.47,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_beton_rennen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.28,
+  "rms_db": -29.27,
+  "mom50_db": -15.02,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_beton_rennen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.34,
+  "rms_db": -29.51,
+  "mom50_db": -15.28,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_beton_rennen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -29.48,
+  "mom50_db": -15.46,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_fliesen_gehen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.56,
+  "rms_db": -27.17,
+  "mom50_db": -15.61,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_fliesen_gehen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.49,
+  "rms_db": -27.53,
+  "mom50_db": -15.77,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_fliesen_gehen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.21,
+  "rms_db": -27.48,
+  "mom50_db": -15.35,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_fliesen_gehen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.45,
+  "rms_db": -27.93,
+  "mom50_db": -16.09,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_fliesen_rennen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.18,
+  "rms_db": -28.97,
+  "mom50_db": -15.15,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_fliesen_rennen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.41,
+  "rms_db": -29.37,
+  "mom50_db": -15.11,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_fliesen_rennen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -29.9,
+  "mom50_db": -15.72,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_fliesen_rennen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.55,
+  "rms_db": -29.58,
+  "mom50_db": -15.29,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_pflaster_gehen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -27.82,
+  "mom50_db": -15.13,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_pflaster_gehen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.56,
+  "rms_db": -27.96,
+  "mom50_db": -15.35,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_pflaster_gehen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.54,
+  "rms_db": -27.89,
+  "mom50_db": -15.12,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_pflaster_gehen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.38,
+  "rms_db": -27.58,
+  "mom50_db": -15.28,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_pflaster_rennen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.19,
+  "rms_db": -29.31,
+  "mom50_db": -15.32,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_pflaster_rennen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.5,
+  "rms_db": -29.2,
+  "mom50_db": -15.17,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_pflaster_rennen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.19,
+  "rms_db": -29.34,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_pflaster_rennen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -28.98,
+  "mom50_db": -15.02,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_platten_gehen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.35,
+  "rms_db": -27.87,
+  "mom50_db": -15.35,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_platten_gehen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -27.59,
+  "mom50_db": -15.24,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_platten_gehen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.28,
+  "rms_db": -27.16,
+  "mom50_db": -15.5,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_platten_gehen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.05,
+  "rms_db": -28.32,
+  "mom50_db": -15.31,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_platten_rennen_1": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -29.45,
+  "mom50_db": -15.1,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_platten_rennen_2": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.34,
+  "rms_db": -29.42,
+  "mom50_db": -15.32,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_platten_rennen_3": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -29.28,
+  "mom50_db": -15.03,
+  "naht": 0.0,
+  "echt": false
+ },
+ "hell_platten_rennen_4": {
+  "dauer": 0.62,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.47,
+  "rms_db": -29.55,
+  "mom50_db": -15.46,
+  "naht": 0.0,
+  "echt": false
+ },
+ "mo_atem_sprint_1": {
+  "dauer": 0.76,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -6.91,
+  "rms_db": -25.13,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_atem_sprint_2": {
+  "dauer": 0.885,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -8.19,
+  "rms_db": -23.45,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_atem_sprint_3": {
+  "dauer": 0.275,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -8.02,
+  "rms_db": -22.97,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_atem_sprint_4": {
+  "dauer": 0.665,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -7.53,
+  "rms_db": -25.3,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_schritt_gehen_1": {
+  "dauer": 0.32,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -24.22,
+  "mom50_db": -15.64,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_schritt_gehen_2": {
+  "dauer": 0.32,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.23,
+  "rms_db": -22.15,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_schritt_gehen_3": {
+  "dauer": 0.32,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.49,
+  "rms_db": -23.52,
+  "mom50_db": -15.02,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_schritt_gehen_4": {
+  "dauer": 0.32,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -23.28,
+  "mom50_db": -15.13,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_schritt_gehen_5": {
+  "dauer": 0.32,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -24.51,
+  "mom50_db": -15.69,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_schritt_gehen_6": {
+  "dauer": 0.32,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -23.48,
+  "mom50_db": -15.13,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_schritt_gehen_7": {
+  "dauer": 0.32,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.56,
+  "rms_db": -24.6,
+  "mom50_db": -15.5,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_schritt_gehen_8": {
+  "dauer": 0.32,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -24.39,
+  "mom50_db": -15.61,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_schritt_rennen_1": {
+  "dauer": 0.19,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -21.96,
+  "mom50_db": -15.64,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_schritt_rennen_2": {
+  "dauer": 0.19,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.4,
+  "rms_db": -20.91,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_schritt_rennen_3": {
+  "dauer": 0.19,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.49,
+  "rms_db": -21.31,
+  "mom50_db": -15.02,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_schritt_rennen_4": {
+  "dauer": 0.19,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -21.02,
+  "mom50_db": -15.13,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_schritt_rennen_5": {
+  "dauer": 0.19,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.59,
+  "rms_db": -22.25,
+  "mom50_db": -15.69,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_schritt_rennen_6": {
+  "dauer": 0.19,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -21.25,
+  "mom50_db": -15.13,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_schritt_rennen_7": {
+  "dauer": 0.19,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.56,
+  "rms_db": -22.34,
+  "mom50_db": -15.5,
+  "naht": 0.0,
+  "echt": true
+ },
+ "mo_schritt_rennen_8": {
+  "dauer": 0.19,
+  "kanaele": 1,
+  "loop": false,
+  "spitze_dbtp": -1.58,
+  "rms_db": -22.14,
+  "mom50_db": -15.61,
+  "naht": 0.0,
+  "echt": true
+ },
+ "smog_brummen": {
+  "dauer": 40.0,
+  "kanaele": 2,
+  "loop": true,
+  "spitze_dbtp": -11.11,
+  "rms_db": -24.0,
+  "mom50_db": -24.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "smog_metall_1": {
+  "dauer": 7.9,
+  "kanaele": 2,
+  "loop": false,
+  "spitze_dbtp": -7.8,
+  "rms_db": -24.26,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "smog_metall_2": {
+  "dauer": 9.1,
+  "kanaele": 2,
+  "loop": false,
+  "spitze_dbtp": -6.53,
+  "rms_db": -21.85,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "smog_metall_3": {
+  "dauer": 7.3,
+  "kanaele": 2,
+  "loop": false,
+  "spitze_dbtp": -5.26,
+  "rms_db": -22.87,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ },
+ "smog_sirene": {
+  "dauer": 13.0,
+  "kanaele": 2,
+  "loop": false,
+  "spitze_dbtp": -5.39,
+  "rms_db": -20.28,
+  "mom50_db": -15.0,
+  "naht": 0.0,
+  "echt": false
+ }
 }

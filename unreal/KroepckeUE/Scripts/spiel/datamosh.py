@@ -40,7 +40,7 @@ def gewicht(S, w):
     if w > 0:
         b = unreal.WeightedBlendable(); b.weight = w; b.object = K.V["m_pp_datamosh"]; arr.append(b)
     wb.array = arr; st.weighted_blendables = wb; v.settings = st; DM["gewicht"] = w
-    if w > 0: unreal.SystemLibrary.execute_console_command(S["welt"], "r.CustomDepth 3")    # Figur ausnehmen (unsichtbarer Körper)
+    if w > 0: K.tiefe3(S["welt"])    # Figur ausnehmen (unsichtbarer Körper)
 
 
 def mpc(S, n, v): unreal.MaterialLibrary.set_vector_parameter_value(S["welt"], K.V["mpc_datamosh"], n, unreal.LinearColor(*v))

@@ -16,3 +16,13 @@ if os.path.exists(FLAG):
                 unreal.log("[kroepcke] Nanite aus: " + p)
     sp = os.path.join(PROJ, "Scripts", "shots.py")
     exec(open(sp, encoding="utf-8").read(), {"__file__": sp, "__name__": "shots"})
+
+# Kröpcke-Spiel: Python-Laufzeit (Steuerung, Grappler, Geländer, Scan/Brille, Karte, HUD) für Play-in-Editor installieren
+try:
+    import sys as _sys
+    _sp = os.path.join(PROJ, "Scripts")
+    if _sp not in _sys.path: _sys.path.insert(0, _sp)
+    import spiel.kern as _spiel_kern
+    _spiel_kern.installieren()
+except Exception as _e:
+    unreal.log_warning("[spiel] Laufzeit nicht installiert: " + str(_e))
